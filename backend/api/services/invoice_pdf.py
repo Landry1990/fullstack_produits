@@ -9,7 +9,7 @@ from reportlab.lib.units import cm, inch
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from api.models import PharmacySettings
-from api.utils_doclang import T, get_document_language
+from api.utils_doclang import T, facture_status_label, get_document_language
 from api.utils_licence import valider_licence_systeme
 
 
@@ -38,7 +38,7 @@ def _header_footer(canvas, doc, company_info, facture_info, facture, lang='fr'):
     info_data = [
         [
             Paragraph(f"<b>{T(lang, 'inv_lbl_client')}</b><br/>{facture_info['client_name']}<br/>{facture_info['client_address']}<br/>{T(lang, 'inv_lbl_tel')} {facture_info['client_phone']}", styles['Normal']),
-            Paragraph(f"<b>{T(lang, 'inv_lbl_invoice_no')}</b> {facture_info['facture_id']}<br/><b>{T(lang, 'inv_lbl_date')}</b> {facture_info['date_facture']}<br/><b>{T(lang, 'inv_lbl_statut')}</b> {facture.get_status_display()}", styles['Normal'])
+            Paragraph(f"<b>{T(lang, 'inv_lbl_invoice_no')}</b> {facture_info['facture_id']}<br/><b>{T(lang, 'inv_lbl_date')}</b> {facture_info['date_facture']}<br/><b>{T(lang, 'inv_lbl_statut')}</b> {facture_status_label(facture, lang)}", styles['Normal'])
         ]
     ]
     info_table = Table(info_data, colWidths=[content_width / 2, content_width / 2])

@@ -2,6 +2,153 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-29 — Correctifs de revue (langue documentaire, rétention backups)
+
+- `BackupsTab.tsx` : vider le champ rétention renvoie 30 (défaut backend
+  `backup_retention_count or 30`) au lieu de 1 — un effacement suivi d'un
+  enregistrement ne réduit plus silencieusement la rétention à une seule
+  sauvegarde.
+- `utils_doclang.payment_mode_label` : le repli pour les modes inconnus
+  retrouve la casse titre (`.title()`) comme avant la refonte — les modes
+  personnalisés ne s'affichent plus en bas de casse dans le rapport journalier.
+- `excel_general_extra.py` : type de promotion inconnu → libellé réel
+  (`get_discount_type_display()`) au lieu d'un « Pourcentage » masquant.
+- Tests : `test_promis_ticket_pdf_uses_english_status` prouve désormais que
+  `promis_status_label` est appelée avec `'en'` (avant : simple `%PDF` + 200) ;
+  nom trompeur corrigé dans `useSidebarShortcut.test.tsx`. 26 tests backend et
+  6/6 hook verts, typecheck OK.
+
+## 2026-11-28 — Langue documentaire FR/EN généralisée
+
+- `api/utils_doclang.py` devient le catalogue central des documents générés :
+  statuts facture/promis/coupon, modes de paiement, motifs d'ajustement,
+  exports stock/ventes/compta, livre de caisse, régime fiscal, promotions et
+  libellés de caisse. Test de parité FR/EN des clés ajouté.
+- Montants en toutes lettres : `pdf_utils.number_to_words(number, lang)`
+  ajoute la conversion anglaise sans casser la conversion française ;
+  `serializers/billing.py` produit `total_lettres` selon `PharmacySettings.locale`.
+- Backend : factures PDF, tickets promis/coupons, reçus de créances, exports
+  ajustements/périmés/historique des ventes, exports comptables et liasse OHADA,
+  rapport général Excel, livre de caisse et synthèse fiscale utilisent la langue
+  documentaire. Les exports normés FEC/SAGE restent volontairement inchangés.
+- Frontend : tickets ESC/POS et exports/tables documentaires (inventaire,
+  analyse stock, historique achats, périmés, pilotage, centre de rapports,
+  dates Excel) utilisent `useDocumentLocale` au lieu de la langue d'interface.
+- Tests : tickets ESC/POS FR↔EN, statuts coupon/promis, livre de caisse anglais,
+  exports stock/compta/liasse, conversion montants et parité des catalogues.
+  Validation finale : 26 tests `test_document_language`, 103 tests finance/
+  rapports ciblés, 597 tests frontend, typecheck TypeScript, ESLint et gardes-fous
+  stock/index réussis.
+
+## 2026-11-28 — Raccourci Ctrl+B pour réduire / restaurer la sidebar
+
+- `hooks/useSidebarShortcut.ts` : nouveau hook global Ctrl+B basculant
+  `toggleCollapse`, même pattern que `useLogoutShortcut` — ignoré dans les
+  champs de saisie, `preventDefault` neutralise la barre de favoris, alt/shift
+  exclus. Choix de B (convention VS Code) après essai de H : Ctrl+H ouvre
+  réellement l'historique navigateur malgré `preventDefault` sur certains
+  navigateurs, Cmd+H est système macOS (masquer l'app, non interceptable),
+  et Ctrl+F était déjà pris par la recherche client en facturation.
+- `components/Layout.tsx` : câblé dans `LayoutContent` (donc uniquement en zone
+  authentifiée, à l'intérieur du `SidebarProvider`).
+- Tests `useSidebarShortcut.test.tsx` : déclenchement, preventDefault, champs
+  de saisie ignorés, modificateurs exclus, désactivation, nettoyage du listener.
+  6/6 verts, typecheck et lint OK.
+
+## 2026-11-28 — Tests de bascule documentaire FR/EN
+
+- `backend/api/tests/test_document_language.py` : les tests du rapport Excel et de la
+  facture PDF ne forcent plus `lang='en'` ; ils reproduisent le comportement réel où
+  `PharmacySettings.locale='en-US'` pilote la génération. Assertions renforcées sur
+  les textes anglais (`Summary`, `Sales & Margins`, `INVOICE`, `Invoice No.`,
+  `Description`) et absence du titre français.
+- `frontend/frontend/src/utils/escpos/ticketEscpos.test.ts` : nouveau test de bascule
+  dynamique `en-US` ↔ `fr-FR` du ticket ESC/POS avec les vraies ressources i18n
+  (`Ticket No.`, `CUSTOMER`, `NET TO PAY (CFA)` puis retour aux libellés français).
+- Vérifications : 8 tests backend `test_document_language`, 2 tests frontend
+  `ticketEscpos`, typecheck TypeScript et ESLint ciblé réussis.
+- Constat d'exploration documenté pour un chantier séparé : certains exports restent
+  partiellement français (comptabilité hors EBE, ajustements/périmés, historique des
+  ventes, montants en toutes lettres et statuts Django) ; aucun code métier modifié ici.
+
+## 2026-11-28 — Test matériel du tiroir-caisse depuis les paramètres
+
+- `services/qzPrinter.ts` : `printTestTicket` envoie désormais l'impulsion
+  tiroir (`ESC p`) avant la coupe quand l'option « Ouvrir le tiroir-caisse »
+  est active — même ordre feed → impulsion → coupe qu'un vrai ticket de caisse.
+  Avant, aucun test du tiroir n'était possible sans encaisser une vraie vente.
+- `components/settings/PrintingTab.tsx` : bouton « Tester le tiroir » à côté de
+  la case tiroir — envoie l'impulsion seule (`openCashDrawer`, existante mais
+  jamais câblée à l'UI) pour isoler un problème matériel sans gaspiller de
+  papier ; hint explicite sous « Tester l'impression » quand l'option est active.
+- i18n fr/en : `buttons.test_drawer`, `messages.drawer_test_sent`,
+  `hints.test_drawer`, `hints.test_print_drawer`.
+- Tests `qzPrinter.test.ts` : impulsion présente/absente selon l'option, ordre
+  impulsion < coupe, contenu exact de `openCashDrawer` (init + page de code +
+  impulsion). 12/12 verts, typecheck et lint OK.
+
+## 2026-11-28 — Archivage immuable des relevés de clôture
+
+- `models/billing.py` + migration `0311_cloturecaisse_ventes_snapshot` : champ
+  JSON `ventes_snapshot` sur `ClotureCaisse` figeant à la clôture le relevé des
+  ventes (numéro, heure, vendeur, caissier, montant/réglé/en compte) et le
+  détail chronologique des lignes produits. Additif, `null` par défaut.
+- `views/ventes/cloture_ventes_report.py` : calcul du relevé extrait dans un
+  module partagé entre la création de clôture (archivage) et l'action `ventes`
+  (lecture). `build_snapshot` retourne `None` en cas d'échec — l'archivage ne
+  bloque jamais la clôture.
+- `cloture_mixin` : snapshot figé juste après création de la clôture.
+- `caisse.py` : l'action `ventes` sert le snapshot quand il existe — une
+  réimpression reste identique même si les factures, lignes produits ou
+  vendeurs sont modifiés ensuite. Les clôtures antérieures (sans snapshot)
+  conservent le calcul en direct, inchangé. Contrat de l'API identique :
+  aucun changement frontend nécessaire.
+- Tests : immutabilité prouvée (modification montant facture, lignes, vendeur
+  → relevé inchangé), clôture sans ventes archivée correctement, comportement
+  historique vérifié pour les clôtures sans snapshot. **41 tests backend
+  réussis**, gardes-fous index et stock verts. Migration non encore appliquée
+  à la base de dev — le sera au prochain déploiement.
+
+## 2026-11-28 — TypeScript CI : 262 erreurs résorbées + garde-fou stock stabilisé
+
+- **Typecheck réel** : les erreurs révélées par la correction de la commande CI
+  (`tsc -p tsconfig.app.json`) sont toutes corrigées — de 262 à **0**, configs
+  application et Node vertes. Aucun contrôle désactivé, aucun calcul modifié.
+- Contrats corrigés à la racine : doublon d'interface `Paiement` fusionné dans
+  `types/finance.ts`, `PharmacySettings` complété (11 champs optionnels manquants),
+  `CommandeProduit.id` devenu optionnel (les lignes nouvelles/dupliquées n'ont
+  pas d'id backend — le code le traitait déjà comme tel), types `qz-tray`
+  complétés (`setClosedCallbacks`/`setErrorCallbacks`, `find()` → tableau).
+- Props `t` harmonisées sur `TFunction` (rows du panier, `useCartRowState`,
+  `useLotDisplay`) au lieu de signatures manuelles incompatibles entre elles.
+- Corrections de vrais bugs révélés par le typage : libellé « date d'expiration »
+  jamais affiché dans la modale d'ajustement de stock (prop `label` inexistante
+  sur `LocalizedDateInput`), cache produit optimiste qui pouvait écrire un
+  produit partiel `{stock}` dans un cache vide (`useProduits`), `handleSendTelegram`
+  non ré-exporté par `useFacturationState` alors que la modale l'attendait,
+  `handleExportExcel` des créances accepte désormais `exclude_transmis`.
+- Tests : fixtures complétées pour refléter les contrats réels (16 fichiers de
+  test), `showCaisseHelp` ajouté au fixture clavier, `low_stock.change` ajouté
+  au fixture dashboard. **590 tests frontend, 44 tests backend, build et
+  typecheck réussis.**
+- **Garde-fou stock** (`check_stock_boundaries`) : baseline re-cléée sur le
+  contenu des lignes au lieu des numéros de ligne — un import ajouté en tête de
+  fichier ne casse plus la baseline ; modifier une ligne incriminée la fait
+  ressortir comme nouvelle violation (re-revue forcée, voulu). Test négatif
+  vérifié : une nouvelle écriture directe fait toujours échouer le check.
+
+## 2026-11-28 — Présentation du détail de clôture
+
+- `frontend/frontend/src/components/caisse/clotures/ClotureDetailDialog.tsx` :
+  modale élargie, date/période responsive et regroupement des montants théorique,
+  réel et écart sur une ligne sur grand écran. Contraste des flux renforcé et
+  ventilation des paiements plus aérée.
+- Sélecteur de contenu et actions A4/Excel réunis dans un bloc dédié défilant ;
+  réimpression du ticket et fermeture conservées dans le pied de modale fixe.
+  Libellés FR/EN existants réutilisés, calculs et actions métier inchangés.
+- Vérifications : ESLint ciblé, 5 tests `clotureSales.test.ts` et build Vite
+  réussis. Validation visuelle dans l'application restant à effectuer.
+
 ## 2026-11-28 — Sécurité caisse : délégation nominative de clôture
 
 - `models/users.py`, `serializers/users.py`, `views/users.py` et migration

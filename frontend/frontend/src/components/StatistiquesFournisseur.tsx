@@ -33,6 +33,7 @@ import { logger } from '../utils/logger'
 import financeService from '../services/financeService';
 import fournisseurService from '../services/fournisseurService';
 import type { Fournisseur, PaiementFournisseur } from '../types';
+import { useDocumentLocale } from '../hooks/usePharmacySettings';
 
 interface StatsFournisseur {
   id: number;
@@ -62,6 +63,9 @@ const formatDate = (date: Date) => {
 
 export default function StatistiquesFournisseur() {
   const { t, i18n } = useTranslation(['supplier_stats', 'common']);
+  // Langue des documents exportés (PharmacySettings.locale), découplée de l'UI.
+  const { lang: docLang, locale: docLocale } = useDocumentLocale();
+  const { t: docT } = useTranslation(['supplier_stats', 'common'], { lng: docLang });
   const location = useLocation();
   const navigate = useNavigate();
   // Persiste l'onglet actif dans l'historique du navigateur pour qu'il survive à un F5.
@@ -233,22 +237,22 @@ export default function StatistiquesFournisseur() {
         ordering: '-date_paiement'
       });
       const rows = all.map((p) => ({
-        [t('payments_tab.export.headers.date')]: formatDateDisplay(p.date_paiement),
-        [t('payments_tab.export.headers.supplier')]: p.fournisseur_name,
-        [t('payments_tab.export.headers.amount')]: Number(p.montant),
-        [t('payments_tab.export.headers.mode')]: t(`payments_tab.modes.${p.mode_paiement}`),
-        [t('payments_tab.export.headers.reference')]: p.reference || '',
-        [t('payments_tab.export.headers.invoices')]: p.commandes_liees && p.commandes_liees.length > 0
+        [docT('payments_tab.export.headers.date')]: formatDateDisplay(p.date_paiement, docLocale),
+        [docT('payments_tab.export.headers.supplier')]: p.fournisseur_name,
+        [docT('payments_tab.export.headers.amount')]: Number(p.montant),
+        [docT('payments_tab.export.headers.mode')]: docT(`payments_tab.modes.${p.mode_paiement}`),
+        [docT('payments_tab.export.headers.reference')]: p.reference || '',
+        [docT('payments_tab.export.headers.invoices')]: p.commandes_liees && p.commandes_liees.length > 0
           ? p.commandes_liees.join(', ')
           : (p.commande_numero || ''),
-        [t('payments_tab.export.headers.created_by')]: p.created_by_name || '',
-        [t('payments_tab.export.headers.notes')]: p.notes || ''
+        [docT('payments_tab.export.headers.created_by')]: p.created_by_name || '',
+        [docT('payments_tab.export.headers.notes')]: p.notes || ''
       }));
       const ws = XLSX.utils.json_to_sheet(rows);
       fitExcelColumns(ws);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, t('payments_tab.export.sheet_name'));
-      const filename = `${t('payments_tab.export.filename')}_${formatDate(new Date())}.xlsx`;
+      XLSX.utils.book_append_sheet(wb, ws, docT('payments_tab.export.sheet_name'));
+      const filename = `${docT('payments_tab.export.filename')}_${formatDate(new Date())}.xlsx`;
       XLSX.writeFile(wb, filename);
     } catch (error) {
       logger.error('Erreur lors de l\'export Excel des paiements', error);

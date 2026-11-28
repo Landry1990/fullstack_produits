@@ -67,7 +67,7 @@ export function useJournalCaisse() {
     return endToday;
   });
 
-  const [users, setUsers] = useState<{ id: number; username: string; full_name: string }[]>([]);
+  const [users, setUsers] = useState<{ id: number; username: string; full_name: string; first_name?: string; last_name?: string }[]>([]);
   const [selectedUser, setSelectedUser] = useState<string>('');
 
   const [page, setPage] = useState(1);

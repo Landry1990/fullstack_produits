@@ -2,6 +2,7 @@ import React from 'react'
 import { normalizeNumberInput } from '../utils/formatters'
 import { gooeyToast } from 'goey-toast'
 import type { LigneFacture } from '../types'
+import type { TFunction } from 'i18next'
 
 interface UseCartRowStateParams {
   ligne: LigneFacture
@@ -9,7 +10,7 @@ interface UseCartRowStateParams {
   updatePrix: (lineId: string, prix: string) => void
   updateRemiseProduit: (lineId: string, remise: string) => void
   maxDiscount: number
-  t: (key: string, options?: unknown) => string
+  t: TFunction
   refreshTrigger?: number
 }
 

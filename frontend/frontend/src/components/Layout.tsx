@@ -21,6 +21,7 @@ import { usePopupAlertsEnabled } from '../utils/popupPrefs'
 import { SidebarProvider } from '../context/SidebarContext'
 import { OmnisearchProvider } from '../context/OmnisearchContext'
 import { useSidebar } from '../hooks/useSidebar'
+import { useSidebarShortcut } from '../hooks/useSidebarShortcut'
 import { usePosteCaisseMode } from '../context/PosteCaisseModeContext'
 import { useLicence } from '../context/LicenceContext'
 import LicenceExpirationBanner from './LicenceExpirationBanner'
@@ -39,7 +40,8 @@ function PopupAlertsContainer() {
 }
 
 function LayoutContent() {
-  const { isZenithMode, isMidnightTheme } = useSidebar()
+  const { isZenithMode, isMidnightTheme, toggleCollapse } = useSidebar()
+  useSidebarShortcut(toggleCollapse)
   const { isPosMode, activePoste, closePoste, isLoading } = usePosteCaisseMode()
   const { daysRemaining } = useLicence()
   const { t } = useTranslation(['dashboard', 'common'])

@@ -4,7 +4,10 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PaymentModal } from './PaymentModal';
 import type { CouponMonnaie, Facture } from '../../types';
 
-vi.mock('../../hooks/usePharmacySettings', () => ({ usePharmacySettings: () => ({ settings: {} }) }));
+vi.mock('../../hooks/usePharmacySettings', () => ({
+  usePharmacySettings: () => ({ settings: {} }),
+  useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' }),
+}));
 vi.mock('../common/PremiumModal', () => ({
     default: ({ isOpen, children, footer }: { isOpen: boolean; children: ReactNode; footer: ReactNode }) => isOpen ? <div role="dialog">{children}{footer}</div> : null,
 }));

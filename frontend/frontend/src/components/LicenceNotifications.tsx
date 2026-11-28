@@ -66,60 +66,43 @@ export function LicenceNotifications() {
 
     activeNotifications.forEach((notification: LicenceNotification) => {
       // Afficher comme toast persistant selon la sévérité
+      let toastId: string | number;
+      const description = (
+        <LicenceToastContent notification={notification} onDismiss={() => {
+          gooeyToast.dismiss(toastId);
+          handleDismiss(notification);
+        }} />
+      );
       switch (notification.severity) {
         case 'CRITICAL':
-          gooeyToast.error(
-            (t) => <LicenceToastContent notification={notification} onDismiss={() => {
-              gooeyToast.dismiss(t.id);
-              handleDismiss(notification);
-            }} />,
+          toastId = gooeyToast.error(
+            notification.title,
             {
+              description,
+              icon: <XCircle className="size-6" />,
               duration: Infinity,
-              style: {
-                background: '#dc2626',
-                color: 'white',
-                padding: '16px',
-                borderRadius: '8px',
-                maxWidth: '500px',
-              },
             }
           );
           break;
 
         case 'WARNING':
-          gooeyToast.error(
-            (t) => <LicenceToastContent notification={notification} onDismiss={() => {
-              gooeyToast.dismiss(t.id);
-              handleDismiss(notification);
-            }} />,
+          toastId = gooeyToast.warning(
+            notification.title,
             {
+              description,
+              icon: <AlertTriangle className="size-6" />,
               duration: 30000, // 30 secondes
-              style: {
-                background: '#f59e0b',
-                color: 'white',
-                padding: '16px',
-                borderRadius: '8px',
-                maxWidth: '500px',
-              },
             }
           );
           break;
 
         case 'INFO':
-          gooeyToast.success(
-            (t) => <LicenceToastContent notification={notification} onDismiss={() => {
-              gooeyToast.dismiss(t.id);
-              handleDismiss(notification);
-            }} />,
+          toastId = gooeyToast.success(
+            notification.title,
             {
+              description,
+              icon: <Info className="size-6" />,
               duration: 10000, // 10 secondes
-              style: {
-                background: '#3b82f6',
-                color: 'white',
-                padding: '16px',
-                borderRadius: '8px',
-                maxWidth: '500px',
-              },
             }
           );
           break;
@@ -140,22 +123,9 @@ interface LicenceToastContentProps {
 
 function LicenceToastContent({ notification, onDismiss }: LicenceToastContentProps) {
   const { t } = useTranslation('auth');
-  const getIcon = () => {
-    switch (notification.severity) {
-      case 'CRITICAL':
-        return <XCircle className="size-6 mr-2" />;
-      case 'WARNING':
-        return <AlertTriangle className="size-6 mr-2" />;
-      default:
-        return <Info className="size-6 mr-2" />;
-    }
-  };
-
   return (
     <div className="flex items-start gap-3">
-      <div className="flex-shrink-0 mt-0.5">{getIcon()}</div>
       <div className="flex-1">
-        <div className="font-bold text-lg mb-1">{notification.title}</div>
         <div className="text-sm opacity-90 leading-relaxed">
           {notification.message}
         </div>

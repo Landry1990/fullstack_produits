@@ -102,6 +102,35 @@ DOC_STRINGS = {
         'pay_en_compte': 'En compte',
         'pay_depot': 'Dépôt',
         'pay_recouvrement': 'Recouvrement',
+        'pay_retenue': 'Retenue sur salaire',
+
+        # ── livre_caisse_excel (finance.py) ────────────────────────────────
+        'lc_sheet': 'Livre de Caisse',
+        'lc_detail_sheet': 'Détail des opérations',
+        'lc_title': 'Livre de Caisse — Période du {d} au {f}',
+        'lc_detail_title': 'Détail des opérations — Période du {d} au {f}',
+        'lc_period': 'Période : {d} au {f}',
+        'lc_col_invoice_ref': 'N° Facture / Réf.',
+        'lc_col_operation_type': 'Type opération',
+        'lc_col_category_mode': 'Rubrique / Mode',
+        'lc_col_motif_description': 'Motif / Description',
+        'lc_col_direction': 'Sens',
+        'lc_manual_entries': 'Entrées manuelles',
+        'lc_manual_exits': 'Sorties manuelles',
+        'lc_daily_balance': 'Solde jour',
+        'lc_total_general': 'TOTAL GÉNÉRAL',
+        'lc_sale': 'Vente',
+        'lc_manual_entry': 'Entrée manuelle',
+        'lc_manual_exit': 'Sortie manuelle',
+        'lc_subtotal': 'Sous-total {d}',
+        'lc_grand_total': 'GRAND TOTAL',
+        'lc_total_credit': 'TOTAL CRÉDIT',
+        'lc_total_debit': 'TOTAL DÉBIT',
+        'lc_net_balance': 'SOLDE NET',
+        'fis_regime_reel': 'Régime du Réel',
+        'fis_regime_simplifie': 'Régime Simplifié',
+        'fis_mode_marge_administree': 'Marge Administrée (14% sur marge brute)',
+        'fis_mode_droit_commun': "Droit Commun (sur chiffre d'affaires global)",
 
         # ── valeur_stock_pdf (inventory.py) ────────────────────────────────
         'stock_type_pharmacie': ' - PHARMACIE (sans divers)',
@@ -561,6 +590,10 @@ DOC_STRINGS = {
         'xe_sheet_promos': 'Promotions',
         'xe_t_promos': 'PROMOTIONS ACTIVES — {mois}',
         'xe_no_promo': 'Aucune promotion active ce mois',
+        'promo_type_percentage': 'Pourcentage (%)',
+        'promo_type_fixed_amount': 'Montant fixe (F)',
+        'promo_type_buy_x_get_y': 'Acheter X, recevoir Y',
+        'promo_type_bundle': 'Pack / lot (prix fixe)',
         'xe_sheet_clients_pro': 'Clients Pro & Mutuelles',
         'xe_t_clients_pro': 'CLIENTS PRO & MUTUELLES — {mois}',
         'xe_no_client_pro': 'Aucun client pro actif ce mois',
@@ -610,6 +643,83 @@ DOC_STRINGS = {
         'cmd_txt_head': 'Commande #{id} - Fournisseur : {f}',
         'cmd_cip_demande': 'CIP demandé : {c}',
         'cmd_sans_cip_txt': 'PRODUITS SANS CIP (à saisir manuellement) :',
+
+        # ── Statuts documentaires (Facture / Promis) ─────────────────────────
+        'st_brouillon': 'Brouillon',
+        'st_proforma': 'Proforma',
+        'st_validee': 'Validée',
+        'st_payee': 'Payée',
+        'st_annulee': 'Annulée',
+        'stp_en_attente': 'En attente',
+        'stp_pret': 'Prêt à retirer',
+        'stp_delivre': 'Délivré',
+        'stp_annule': 'Annulé',
+
+        # ── adjustments.py / historique_ventes.py (exports Excel) ────────────
+        'adj_col_qte_change': 'Qté Change',
+        'adj_col_valorisation': 'Valorisation',
+        'adj_reason_INVENTAIRE': 'Ajustement inventaire',
+        'adj_reason_CASSE': 'Cassé',
+        'adj_reason_VOL': 'Vol',
+        'adj_reason_CONFUSION': 'Confusion',
+        'adj_reason_ERR_ENTREE': "Erreur d'entrée en stock",
+        'adj_reason_AVARIE': 'Avarié',
+        'adj_reason_USAGE_INT': 'Usage interne',
+        'adj_reason_PERIME': 'Périmé',
+        'adj_reason_REAPPRO': 'Réapprovisionnement',
+        'hv_col_ventes': 'Ventes',
+        'hv_col_ca_ht': 'CA HT',
+        'hv_col_ca_ttc': 'CA TTC',
+
+        # ── compta_exports.py / compta_liasse.py (libellés structurels) ──────
+        'cpta_title_balance': 'Balance des comptes',
+        'cpta_title_resultat': 'Compte de résultat',
+        'cpta_title_bilan': 'Bilan',
+        'cpta_title_tva': 'Rapport TVA',
+        'cpta_title_ecritures': 'Journal des écritures',
+        'cpta_title_grand_livre': 'Grand livre général',
+        'cpta_title_fec': 'Fichier des écritures comptables (FEC)',
+        'cpta_title_liasse': 'Liasse OHADA',
+        'cpta_period': 'Période : {d} → {f}',
+        'cpta_section': 'Section',
+        'cpta_col_compte': 'Compte',
+        'cpta_col_num_compte': 'N° Compte',
+        'cpta_col_ouv_debit': 'Ouv. Débit',
+        'cpta_col_ouv_credit': 'Ouv. Crédit',
+        'cpta_col_mvt_debit': 'Mvt Débit',
+        'cpta_col_mvt_credit': 'Mvt Crédit',
+        'cpta_col_clot_debit': 'Clôture Débit',
+        'cpta_col_clot_credit': 'Clôture Crédit',
+        'cpta_col_debit': 'Débit',
+        'cpta_col_credit': 'Crédit',
+        'cpta_col_piece': 'N° Pièce',
+        'cpta_col_journal': 'Journal',
+        'cpta_col_solde': 'Solde',
+        'cpta_col_solde_prog': 'Solde progressif',
+        'cpta_col_montant': 'Montant',
+        'cpta_col_mois': 'Mois',
+        'cpta_col_tva_collectee': 'TVA collectée',
+        'cpta_col_tva_deductible': 'TVA déductible',
+        'cpta_col_tva_nette': 'TVA nette',
+        'cpta_col_ref': 'Réf',
+        'cpta_totaux': 'TOTAUX',
+        'cpta_total': 'TOTAL',
+        'cpta_produits': 'Produits',
+        'cpta_charges': 'Charges',
+        'cpta_total_produits': 'Total produits',
+        'cpta_valeur_stock': 'Valeur du stock',
+        'cpta_total_charges': 'Total charges',
+        'cpta_resultat_net': 'RÉSULTAT NET',
+        'cpta_actif': 'Actif',
+        'cpta_passif': 'Passif',
+        'cpta_total_actif': 'TOTAL ACTIF',
+        'cpta_total_passif': 'TOTAL PASSIF',
+        'cpta_total_actif_lc': 'Total actif',
+        'cpta_total_passif_lc': 'Total passif',
+        'cpta_equilibre': 'ÉQUILIBRE',
+        'cpta_section_actif': 'BILAN — ACTIF',
+        'cpta_section_passif': 'BILAN — PASSIF',
+        'cpta_section_resultat': 'COMPTE DE RÉSULTAT',
     },
 
     'en': {
@@ -681,6 +791,35 @@ DOC_STRINGS = {
         'pay_en_compte': 'On account',
         'pay_depot': 'Deposit',
         'pay_recouvrement': 'Recovery',
+        'pay_retenue': 'Payroll deduction',
+
+        # ── livre_caisse_excel (finance.py) ────────────────────────────────
+        'lc_sheet': 'Cash Book',
+        'lc_detail_sheet': 'Operation details',
+        'lc_title': 'Cash Book — Period from {d} to {f}',
+        'lc_detail_title': 'Operation details — Period from {d} to {f}',
+        'lc_period': 'Period: {d} to {f}',
+        'lc_col_invoice_ref': 'Invoice No. / Ref.',
+        'lc_col_operation_type': 'Operation type',
+        'lc_col_category_mode': 'Category / Mode',
+        'lc_col_motif_description': 'Reason / Description',
+        'lc_col_direction': 'Direction',
+        'lc_manual_entries': 'Manual entries',
+        'lc_manual_exits': 'Manual exits',
+        'lc_daily_balance': 'Daily balance',
+        'lc_total_general': 'GRAND TOTAL',
+        'lc_sale': 'Sale',
+        'lc_manual_entry': 'Manual entry',
+        'lc_manual_exit': 'Manual exit',
+        'lc_subtotal': 'Subtotal {d}',
+        'lc_grand_total': 'GRAND TOTAL',
+        'lc_total_credit': 'TOTAL CREDIT',
+        'lc_total_debit': 'TOTAL DEBIT',
+        'lc_net_balance': 'NET BALANCE',
+        'fis_regime_reel': 'Standard tax regime',
+        'fis_regime_simplifie': 'Simplified tax regime',
+        'fis_mode_marge_administree': 'Administered margin (14% on gross margin)',
+        'fis_mode_droit_commun': 'Standard taxation (on total revenue)',
 
         # ── valeur_stock_pdf (inventory.py) ────────────────────────────────
         'stock_type_pharmacie': ' - PHARMACY (excl. misc.)',
@@ -1140,6 +1279,10 @@ DOC_STRINGS = {
         'xe_sheet_promos': 'Promotions',
         'xe_t_promos': 'ACTIVE PROMOTIONS — {mois}',
         'xe_no_promo': 'No active promotions this month',
+        'promo_type_percentage': 'Percentage (%)',
+        'promo_type_fixed_amount': 'Fixed amount (F)',
+        'promo_type_buy_x_get_y': 'Buy X, get Y',
+        'promo_type_bundle': 'Bundle (fixed price)',
         'xe_sheet_clients_pro': 'Business Clients & Insurers',
         'xe_t_clients_pro': 'BUSINESS CLIENTS & INSURERS — {mois}',
         'xe_no_client_pro': 'No active business clients this month',
@@ -1189,6 +1332,83 @@ DOC_STRINGS = {
         'cmd_txt_head': 'Order #{id} - Supplier: {f}',
         'cmd_cip_demande': 'Requested CIP: {c}',
         'cmd_sans_cip_txt': 'PRODUCTS WITHOUT CIP (enter manually):',
+
+        # ── Document statuses (Facture / Promis) ─────────────────────────────
+        'st_brouillon': 'Draft',
+        'st_proforma': 'Proforma',
+        'st_validee': 'Validated',
+        'st_payee': 'Paid',
+        'st_annulee': 'Cancelled',
+        'stp_en_attente': 'Pending',
+        'stp_pret': 'Ready for pickup',
+        'stp_delivre': 'Delivered',
+        'stp_annule': 'Cancelled',
+
+        # ── adjustments.py / historique_ventes.py (Excel exports) ────────────
+        'adj_col_qte_change': 'Qty Change',
+        'adj_col_valorisation': 'Valuation',
+        'adj_reason_INVENTAIRE': 'Inventory adjustment',
+        'adj_reason_CASSE': 'Broken',
+        'adj_reason_VOL': 'Theft',
+        'adj_reason_CONFUSION': 'Mix-up',
+        'adj_reason_ERR_ENTREE': 'Stock entry error',
+        'adj_reason_AVARIE': 'Damaged',
+        'adj_reason_USAGE_INT': 'Internal use',
+        'adj_reason_PERIME': 'Expired',
+        'adj_reason_REAPPRO': 'Restocking',
+        'hv_col_ventes': 'Sales',
+        'hv_col_ca_ht': 'Revenue excl. tax',
+        'hv_col_ca_ttc': 'Revenue incl. tax',
+
+        # ── compta_exports.py / compta_liasse.py (structural labels) ─────────
+        'cpta_title_balance': 'Trial balance',
+        'cpta_title_resultat': 'Income statement',
+        'cpta_title_bilan': 'Balance sheet',
+        'cpta_title_tva': 'VAT report',
+        'cpta_title_ecritures': 'Journal entries',
+        'cpta_title_grand_livre': 'General ledger',
+        'cpta_title_fec': 'Journal entries file (FEC)',
+        'cpta_title_liasse': 'OHADA statements',
+        'cpta_period': 'Period: {d} → {f}',
+        'cpta_section': 'Section',
+        'cpta_col_compte': 'Account',
+        'cpta_col_num_compte': 'Account No.',
+        'cpta_col_ouv_debit': 'Opening Debit',
+        'cpta_col_ouv_credit': 'Opening Credit',
+        'cpta_col_mvt_debit': 'Movement Debit',
+        'cpta_col_mvt_credit': 'Movement Credit',
+        'cpta_col_clot_debit': 'Closing Debit',
+        'cpta_col_clot_credit': 'Closing Credit',
+        'cpta_col_debit': 'Debit',
+        'cpta_col_credit': 'Credit',
+        'cpta_col_piece': 'Entry No.',
+        'cpta_col_journal': 'Journal',
+        'cpta_col_solde': 'Balance',
+        'cpta_col_solde_prog': 'Running balance',
+        'cpta_col_montant': 'Amount',
+        'cpta_col_mois': 'Month',
+        'cpta_col_tva_collectee': 'Collected VAT',
+        'cpta_col_tva_deductible': 'Deductible VAT',
+        'cpta_col_tva_nette': 'Net VAT',
+        'cpta_col_ref': 'Ref',
+        'cpta_totaux': 'TOTALS',
+        'cpta_total': 'TOTAL',
+        'cpta_produits': 'Revenue',
+        'cpta_charges': 'Expenses',
+        'cpta_total_produits': 'Total revenue',
+        'cpta_valeur_stock': 'Stock value',
+        'cpta_total_charges': 'Total expenses',
+        'cpta_resultat_net': 'NET RESULT',
+        'cpta_actif': 'Assets',
+        'cpta_passif': 'Liabilities',
+        'cpta_total_actif': 'TOTAL ASSETS',
+        'cpta_total_passif': 'TOTAL LIABILITIES',
+        'cpta_total_actif_lc': 'Total assets',
+        'cpta_total_passif_lc': 'Total liabilities',
+        'cpta_equilibre': 'BALANCE',
+        'cpta_section_actif': 'BALANCE SHEET — ASSETS',
+        'cpta_section_passif': 'BALANCE SHEET — LIABILITIES',
+        'cpta_section_resultat': 'INCOME STATEMENT',
     },
 }
 
@@ -1208,6 +1428,56 @@ def T(lang: str, key: str, **kwargs) -> str:
         except Exception:
             return s
     return s
+
+
+def payment_mode_label(mode: str, lang: str) -> str:
+    """Mode de paiement traduit pour les documents et exports."""
+    key = f'pay_{mode}'
+    if key in DOC_STRINGS['fr']:
+        return T(lang, key)
+    return mode.replace('_', ' ').title()
+
+
+# Codes statut → clés DOC_STRINGS. Présentation documentaire uniquement :
+# les valeurs en base et le contrat API JSON ne changent pas.
+FACTURE_STATUS_KEYS = {
+    'BROU': 'st_brouillon',
+    'PROF': 'st_proforma',
+    'VAL': 'st_validee',
+    'PAY': 'st_payee',
+    'ANN': 'st_annulee',
+}
+
+PROMIS_STATUS_KEYS = {
+    'ATT': 'stp_en_attente',
+    'PRET': 'stp_pret',
+    'DEL': 'stp_delivre',
+    'ANN': 'stp_annule',
+}
+
+
+def facture_status_label(facture, lang: str) -> str:
+    """Statut d'une facture traduit pour les documents (PDF, exports)."""
+    key = FACTURE_STATUS_KEYS.get(getattr(facture, 'status', ''))
+    if key:
+        return T(lang, key)
+    return facture.get_status_display()
+
+
+def promis_status_label(promis, lang: str) -> str:
+    """Statut d'un promis traduit pour les documents (tickets PDF)."""
+    key = PROMIS_STATUS_KEYS.get(getattr(promis, 'status', ''))
+    if key:
+        return T(lang, key)
+    return promis.get_status_display()
+
+
+def adjustment_reason_label(adjustment, lang: str) -> str:
+    """Motif d'un ajustement de stock traduit pour les exports."""
+    key = f"adj_reason_{getattr(adjustment, 'reason_type', '')}"
+    if key in DOC_STRINGS['fr']:
+        return T(lang, key)
+    return adjustment.get_reason_type_display()
 
 
 def format_doc_date(value, lang: str = 'fr', with_time: bool = False) -> str:

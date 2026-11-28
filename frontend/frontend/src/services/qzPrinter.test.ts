@@ -119,3 +119,36 @@ describe('QZ automatic printer recovery', () => {
     expect(qz.print).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('cash drawer pulse', () => {
+  function printedBinary(): string {
+    const data = qz.print.mock.calls[0][1][0].data as string;
+    return atob(data);
+  }
+
+  it('openCashDrawer sends init + drawer pulse only', async () => {
+    const { openCashDrawer } = await import('./qzPrinter');
+    expect(await openCashDrawer()).toBe(true);
+    const bin = printedBinary();
+    expect(bin).toBe('\x1B@\x1Bt\x10\x1Bp\x00\x19\xFA');
+  });
+
+  it('test ticket includes the drawer pulse before the cut when the option is enabled', async () => {
+    localStorage.setItem('qz_open_drawer', 'true');
+    const { printTestTicket } = await import('./qzPrinter');
+    expect(await printTestTicket()).toBe(true);
+    const bin = printedBinary();
+    const pulseIdx = bin.indexOf('\x1Bp\x00\x19\xFA');
+    const cutIdx = bin.indexOf('\x1DV\x42\x00');
+    expect(pulseIdx).toBeGreaterThan(-1);
+    expect(cutIdx).toBeGreaterThan(-1);
+    expect(pulseIdx).toBeLessThan(cutIdx);
+  });
+
+  it('test ticket has no drawer pulse when the option is disabled', async () => {
+    localStorage.removeItem('qz_open_drawer');
+    const { printTestTicket } = await import('./qzPrinter');
+    expect(await printTestTicket()).toBe(true);
+    expect(printedBinary()).not.toContain('\x1Bp');
+  });
+});

@@ -282,7 +282,7 @@ export const PharmacySettingsProvider = ({ children }: { children: ReactNode }) 
     // loadNamespaces les enregistre ET les charge pour la langue courante ;
     // loadLanguages(docLang) charge ensuite tous les ns connus pour docLang
     // (i18next met en cache — pas de requête si déjà chargées).
-    const docNamespaces = ['printing', 'reports', 'stock', 'cash_journal', 'cash_closings', 'monthly_report', 'common'];
+    const docNamespaces = ['printing', 'reports', 'stock', 'cash_journal', 'cash_closings', 'monthly_report', 'orders', 'products', 'supplier_stats', 'dashboard', 'caisse', 'sales', 'creances', 'common'];
     void i18n.loadNamespaces(docNamespaces).then(() => i18n.loadLanguages(docLang));
   }, [effectiveSettings.locale]);
 

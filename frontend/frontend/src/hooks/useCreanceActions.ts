@@ -3,8 +3,8 @@ import { gooeyToast } from 'goey-toast';
 import { useTranslation } from 'react-i18next';
 import type { Creance } from '../types';
 import { useSudo } from './useSudo';
-import creanceService, { type BulkPaiementPayload } from '../services/creanceService';
-import { usePharmacySettings } from './usePharmacySettings';
+import creanceService, { type BulkPaiementPayload, type CreanceFilters } from '../services/creanceService';
+import { usePharmacySettings, useDocumentLocale } from './usePharmacySettings';
 import { buildRelevePaiementPrintHtml } from '../utils/print/relevePaiementPrintHtml';
 import { printHtmlInIframe } from '../utils/print/printHelpers';
 import { logger } from '../utils/logger'
@@ -53,6 +53,9 @@ export const useCreanceActions = ({
     updateLocalSynthese: _updateLocalSynthese
 }: UseCreanceActionsProps) => {
     const { t } = useTranslation(['creances', 'common']);
+    // Langue des relevés/reçus imprimés (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['creances', 'common'], { lng: docLang });
     const confirm = useConfirm();
     const { sudoState, requireSudo, closeSudo } = useSudo();
     const { settings: pharmacySettings } = usePharmacySettings();
@@ -226,7 +229,7 @@ export const useCreanceActions = ({
             // Ticket de règlement généré côté frontend (impression iframe)
             if (releveId && (await confirm({ title: t('common:confirmation'), message: t('creances:toasts.confirm_print_bulk_receipt'), confirmText: t('common:confirm'), variant: 'warning' }))) {
                 const firstCreance = filteredCreances.find(c => c.id === selectedIds[0]);
-                const clientName = firstCreance?.client_name || t('common:passerby_client');
+                const clientName = firstCreance?.client_name || docT('common:passerby_client');
                 handlePrintBulkReceipt(data, clientName, modePaiement);
             }
         } catch (err: unknown) {
@@ -236,7 +239,7 @@ export const useCreanceActions = ({
             throw err;
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedIds, modePaiement, referencePaiement, montantTotalBulk, setSelectedIds, refresh, handlePrintBulkReceipt, filteredCreances, pharmacySettings, confirm]);
+    }, [selectedIds, modePaiement, referencePaiement, montantTotalBulk, setSelectedIds, refresh, handlePrintBulkReceipt, filteredCreances, pharmacySettings, confirm, docT]);
 
     const confirmBulkPayment = () => {
         requireSudo(performBulkPayment, { permission: 'can_cash_out' });
@@ -275,11 +278,7 @@ export const useCreanceActions = ({
         }
     }, [t, pharmacySettings]);
 
-    const handleExportExcel = useCallback(async (params: {
-        client_id?: string;
-        date_debut?: string;
-        date_fin?: string;
-    }) => {
+    const handleExportExcel = useCallback(async (params: CreanceFilters) => {
         const loadingToast = gooeyToast.info(t('creances:toasts.excel_loading'), { duration: Infinity });
         try {
             const blob = await creanceService.exportExcel(params);

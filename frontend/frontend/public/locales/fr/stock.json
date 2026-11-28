@@ -206,6 +206,7 @@
         "col_forme": "Forme",
         "col_shelf": "Étagère",
         "export_excel": "Excel",
+        "excel_sheet": "Périmés",
         "show_expired_only": "Déjà périmés",
         "no_data": "Aucune donnée disponible",
         "history_print_generated": "Document généré le",

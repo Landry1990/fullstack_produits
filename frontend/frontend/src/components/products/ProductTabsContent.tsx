@@ -24,7 +24,7 @@ import SkeletonTable from '../ui/SkeletonTable';
 import ProductPharmaPanel from './ProductPharmaPanel';
 import { useProductPharmaData } from '../../hooks/useProductPharmaData';
 import type { TFunction } from 'i18next';
-import { usePharmacySettings } from '../../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../../hooks/usePharmacySettings';
 import { isLotExpired } from '../../utils/expiry';
 import { exportToExcel } from '../../utils/excelExport';
 import { logger } from '../../utils/logger';
@@ -437,31 +437,34 @@ const StatsTabContent = ({ monthlyStats, t }: { monthlyStats: MonthlyStat[]; t: 
 
 const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, produitName, t }: { stockHistory: StockMovement[]; loadingHistory: boolean; onMovementClick: (item: StockMovement) => void; produitName: string; t: TFunction }) => {
     const { settings } = usePharmacySettings();
+    // Langue du document exporté (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang, locale: docLocale } = useDocumentLocale();
+    const { t: docT } = useTranslation('products', { lng: docLang });
 
     const handleExportExcel = useCallback(() => {
         if (!stockHistory || stockHistory.length === 0) return;
         try {
             const rows = stockHistory.map((item) => ({
-                [t('products:detail.movements.date')]: formatDate(item.date),
-                [t('products:detail.movements.type')]: t(`products:detail.movements.types.${item.type}`, { defaultValue: item.type }),
-                [t('products:detail.movements.label')]: item.libelle || '',
-                [t('products:detail.movements.operator')]: item.user || item.user_nom || '-',
-                [t('products:detail.movements.before')]: item.stock_avant,
-                [t('products:detail.movements.qty')]: item.quantity,
-                [t('products:detail.movements.after')]: item.stock_apres,
+                [docT('products:detail.movements.date')]: formatDate(item.date, docLocale),
+                [docT('products:detail.movements.type')]: docT(`products:detail.movements.types.${item.type}`, { defaultValue: item.type }),
+                [docT('products:detail.movements.label')]: item.libelle || '',
+                [docT('products:detail.movements.operator')]: item.user || item.user_nom || '-',
+                [docT('products:detail.movements.before')]: item.stock_avant,
+                [docT('products:detail.movements.qty')]: item.quantity,
+                [docT('products:detail.movements.after')]: item.stock_apres,
             }));
             const today = new Date().toISOString().slice(0, 10);
             exportToExcel(rows, settings, {
-                sheetName: t('products:detail.movements.export_excel'),
-                filename: `${t('products:detail.movements.export_filename', { product: produitName })}_${today}.xlsx`,
-                title: t('products:detail.movements.export_title', { product: produitName }),
+                sheetName: docT('products:detail.movements.export_excel'),
+                filename: `${docT('products:detail.movements.export_filename', { product: produitName })}_${today}.xlsx`,
+                title: docT('products:detail.movements.export_title', { product: produitName }),
             });
             gooeyToast.success(t('products:messages.export_success', { defaultValue: 'Export généré' }));
         } catch (err) {
             logger.error('Erreur export Excel mouvements:', err);
             gooeyToast.error(t('products:detail.movements.export_error'));
         }
-    }, [stockHistory, settings, produitName, t]);
+    }, [stockHistory, settings, produitName, t, docT, docLocale]);
 
     if (loadingHistory) return (
         <div className="py-4">

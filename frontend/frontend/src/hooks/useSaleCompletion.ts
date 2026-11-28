@@ -18,7 +18,7 @@ import { normalizeNumberInput, formatNumber } from '../utils/formatters';
 import type { PromisItem } from '../utils/print/promisPdfDraft';
 import { buildPaymentsList } from '../utils/finance';
 import { validateSaleData, validateClientCreditLimit } from '../utils/validation';
-import { usePharmacySettings } from './usePharmacySettings';
+import { usePharmacySettings, useDocumentLocale } from './usePharmacySettings';
 import { addRecentProducts } from '../utils/recentProducts';
 import clientService from '../services/clientService';
 import produitService from '../services/produitService';
@@ -66,6 +66,9 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
     const { onSuccess, onError, onReset } = options;
     const { settings: pharmacySettings } = usePharmacySettings();
     const { t } = useTranslation(['sales', 'common']);
+    // Langue des tickets/documents générés (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['sales', 'common'], { lng: docLang });
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -371,7 +374,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                     // Pas d'await : la connexion QZ ne doit pas retarder le ticket de caisse
                     // (la file QZ sérialise de toute façon les deux impressions).
                     void printPromisTicketSmart({
-                        client_name: finalFacture.client_name || params.manualClientName || t('common:passerby_client'),
+                        client_name: finalFacture.client_name || params.manualClientName || docT('common:passerby_client'),
                         client_phone: params.lignesFacture.find(l => l.promisPhone)?.promisPhone,
                         items: promisLines.map(l => ({
                             id: 0,
@@ -399,7 +402,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                 // L'impression A4 pour le flux normal est gérée par le callback onSuccess
                 // (qui utilise pendingPrintWindowRef ouvert par handlePaymentClick)
                 const ticketCaisse = buildTicketCaisse(finalFacture, {
-                    fallbackClientName: t('common:passerby_client'),
+                    fallbackClientName: docT('common:passerby_client'),
                     extraClientNames: [params.manualClientName],
                     enteredPayments: paiementsList,
                     fallbackMontantVerse: totalVerse,
@@ -458,7 +461,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
         }
     }, [
         resolveAyantDroit, handleModificationMode,
-        pharmacySettings, t, onSuccess, onError, onReset
+        pharmacySettings, t, docT, onSuccess, onError, onReset
     ]);
 
     /**
@@ -566,7 +569,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                         
                         const { printPromisTicketSmart } = await import('../utils/print/promisPdfDraft');
                         await printPromisTicketSmart({
-                            client_name: params.promisClientName || updatedFacture.client_name || params.manualClientName || t('common:passerby_client'),
+                            client_name: params.promisClientName || updatedFacture.client_name || params.manualClientName || docT('common:passerby_client'),
                             client_phone: params.promisPhone || params.lignesFacture.find(l => l.promisPhone)?.promisPhone,
                             items: promisLines.map(l => ({
                                 id: 0,
@@ -621,7 +624,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
             // 7. Ticket UI
             // Priorité: client_name_override > client_name > nom du client > 'Client de passage'
             const ticketCaisse = buildTicketCaisse(updatedFacture, {
-                fallbackClientName: t('common:passerby_client'),
+                fallbackClientName: docT('common:passerby_client'),
                 enteredPayments: paiementsList,
                 fallbackMontantVerse: totalVerse,
                 fallbackRendu: rendu,
@@ -646,7 +649,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
             inFlightRef.current = false;
             setLoading(false);
         }
-    }, [pharmacySettings, t, onSuccess, onError, onReset]);
+    }, [pharmacySettings, t, docT, onSuccess, onError, onReset]);
 
     return {
         completeSale,

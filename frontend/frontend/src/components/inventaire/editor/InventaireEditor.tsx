@@ -14,7 +14,7 @@ import { useInventaireEditor } from '../../../hooks/inventaire/useInventaireEdit
 import { usePermissions } from '../../../hooks/usePermissions';
 import { useProductSearch } from '../../../hooks/inventaire/useProductSearch';
 import { useInventairePDF } from '../../../hooks/inventaire/useInventairePDF';
-import { usePharmacySettings } from '../../../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../../../hooks/usePharmacySettings';
 import { exportToExcel } from '../../../utils/excelExport';
 import { LocalizedDateInput } from '../../LocalizedDateInput';
 
@@ -36,6 +36,9 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
     editorLogic
 }) => {
     const { t } = useTranslation(['stock', 'common']);
+    // Langue des documents exportés (PharmacySettings.locale), découplée de l'UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['stock', 'common'], { lng: docLang });
     const { hasPerm } = usePermissions();
     const { settings } = usePharmacySettings();
     // Validation de l'inventaire (ajustement de stock) : sudo can_adjust_stock.
@@ -94,21 +97,21 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
         if (!activeInventaire || lignes.length === 0) return;
         try {
             const data = lignes.map(ligne => ({
-                [t('inventaire.detail.col_product')]: ligne.produit_nom,
-                [t('inventaire.detail.col_cip')]: ligne.produit_cip ?? '',
-                [t('inventaire.detail.col_lot')]: ligne.lot_numero ?? '',
-                [t('inventaire.detail.col_expiration')]: ligne.lot_expiration ?? '',
-                [t('inventaire.detail.col_rayon')]: ligne.produit_rayon ?? '',
-                [t('inventaire.detail.col_cmp')]: Number(ligne.pmp_snapshot || ligne.produit_pmp || 0),
-                [t('inventaire.detail.col_theo')]: Number(ligne.stock_theorique ?? 0),
-                [t('inventaire.detail.col_phys')]: Number(ligne.quantite_physique ?? 0),
-                [t('inventaire.detail.col_gap')]: Number(ligne.quantite_physique ?? 0) - Number(ligne.stock_theorique ?? 0),
-                [t('inventaire.detail.col_counted')]: dirtyLineIds.has(ligne.id) || ligne.isLocalOnly === true || ligne.is_counted !== false,
+                [docT('inventaire.detail.col_product')]: ligne.produit_nom,
+                [docT('inventaire.detail.col_cip')]: ligne.produit_cip ?? '',
+                [docT('inventaire.detail.col_lot')]: ligne.lot_numero ?? '',
+                [docT('inventaire.detail.col_expiration')]: ligne.lot_expiration ?? '',
+                [docT('inventaire.detail.col_rayon')]: ligne.produit_rayon ?? '',
+                [docT('inventaire.detail.col_cmp')]: Number(ligne.pmp_snapshot || ligne.produit_pmp || 0),
+                [docT('inventaire.detail.col_theo')]: Number(ligne.stock_theorique ?? 0),
+                [docT('inventaire.detail.col_phys')]: Number(ligne.quantite_physique ?? 0),
+                [docT('inventaire.detail.col_gap')]: Number(ligne.quantite_physique ?? 0) - Number(ligne.stock_theorique ?? 0),
+                [docT('inventaire.detail.col_counted')]: dirtyLineIds.has(ligne.id) || ligne.isLocalOnly === true || ligne.is_counted !== false,
             }));
             exportToExcel(data, settings, {
                 filename: `Inventaire_${activeInventaire.id}.xlsx`,
-                sheetName: t('inventaire.detail.excel_sheet'),
-                title: t('inventaire.detail.title_edit', { id: activeInventaire.id }),
+                sheetName: docT('inventaire.detail.excel_sheet'),
+                title: docT('inventaire.detail.title_edit', { id: activeInventaire.id }),
             });
         } catch {
             gooeyToast.error(t('inventaire.detail.export_error'));

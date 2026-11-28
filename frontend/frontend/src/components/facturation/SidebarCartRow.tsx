@@ -1,6 +1,7 @@
 import React from 'react'
 import { formatCurrency, normalizeNumberInput } from '../../utils/formatters'
 import type { LigneFacture, ProduitModel, LotAllocation } from '../../types'
+import type { TFunction } from 'i18next'
 import { Button } from '../shadcn/button'
 import { Badge } from '../shadcn/badge'
 import { Tag, X } from 'lucide-react'
@@ -22,7 +23,7 @@ export interface SidebarCartRowProps {
   canModifyPrice: boolean
   canDoRemise: boolean
   maxDiscount: number
-  t: (key: string, options?: Record<string, unknown>) => string
+  t: TFunction
   refreshTrigger?: number
   flashId?: string | null
 }

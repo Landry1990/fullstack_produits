@@ -10,7 +10,7 @@ interface FaqItem {
   a: string;
 }
 
-function getItems(t: (key: string, options?: Record<string, unknown>) => string): FaqItem[] {
+function getItems(t: (key: string, options?: Record<string, unknown>) => unknown): FaqItem[] {
   const items = t('faq.items', { returnObjects: true }) as Record<string, { q: string; a: string }>;
   return Object.entries(items).map(([id, item]) => ({ id, q: item.q, a: item.a }));
 }

@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { Calendar, RefreshCw, Package, TrendingUp, FileDown, Printer, Truck } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
-import { usePharmacySettings } from '../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../hooks/usePharmacySettings';
 import { exportToExcel } from '../utils/excelExport';
 import { logger } from '../utils/logger'
 import { LocalizedDateInput } from './LocalizedDateInput';
@@ -60,6 +60,9 @@ const handlePrint = () => {
 
 const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
   const { t } = useTranslation('orders');
+  // Langue du document exporté (PharmacySettings.locale), distincte de l'UI.
+  const { lang: docLang, locale: docLocale } = useDocumentLocale();
+  const { t: docT } = useTranslation('orders', { lng: docLang });
   const { user } = useAuth();
   const { settings: pharmacySettings } = usePharmacySettings();
   const [data, setData] = useState<PurchaseRow[]>([]);
@@ -169,29 +172,29 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
         let dataToExport: Record<string, string | number>[] = [];
         if (activeTab === 'summary') {
             dataToExport = (exportData as DailyPurchase[]).map((row) => ({
-                [t('history.columns.date')]: formatDate(row.date),
-                [t('history.columns.supplier')]: row.fournisseur_name || '-',
-                [t('history.columns.invoice_number')]: row.numeros_facture || '-',
-                [t('history.columns.nb_orders')]: row.nb_commandes,
-                [t('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
+                [docT('history.columns.date')]: formatDate(row.date, docLocale),
+                [docT('history.columns.supplier')]: row.fournisseur_name || '-',
+                [docT('history.columns.invoice_number')]: row.numeros_facture || '-',
+                [docT('history.columns.nb_orders')]: row.nb_commandes,
+                [docT('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
             }));
         } else {
             dataToExport = (exportData as DetailedPurchase[]).map((row) => ({
-                [t('history.columns.product')]: row.produit__name,
-                [t('history.columns.cip')]: row.produit__cip1,
-                [t('history.columns.supplier')]: row.commande__fournisseur__name || '-',
-                [t('history.columns.invoice_number')]: row.numeros_facture || '-',
-                [t('history.columns.quantity')]: row.total_quantite,
-                [t('history.columns.nb_purchases')]: row.nb_commandes,
-                [t('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
+                [docT('history.columns.product')]: row.produit__name,
+                [docT('history.columns.cip')]: row.produit__cip1,
+                [docT('history.columns.supplier')]: row.commande__fournisseur__name || '-',
+                [docT('history.columns.invoice_number')]: row.numeros_facture || '-',
+                [docT('history.columns.quantity')]: row.total_quantite,
+                [docT('history.columns.nb_purchases')]: row.nb_commandes,
+                [docT('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
             }));
         }
 
         const filename = `historique_achats_${activeTab}_${getLocalDateString()}.xlsx`;
         exportToExcel(dataToExport, pharmacySettings, {
-            sheetName: activeTab === 'summary' ? t('tabs.purchase_summary') : t('tabs.purchase_details'),
+            sheetName: activeTab === 'summary' ? docT('tabs.purchase_summary') : docT('tabs.purchase_details'),
             filename,
-            title: activeTab === 'summary' ? t('tabs.purchase_summary') : t('tabs.purchase_details'),
+            title: activeTab === 'summary' ? docT('tabs.purchase_summary') : docT('tabs.purchase_details'),
         });
     } catch (error) {
         logger.error('Error exporting history:', error);

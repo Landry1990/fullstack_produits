@@ -239,7 +239,7 @@ export default function Perimes() {
           page_size: 100
         }
       })
-      const data: unknown = response.data
+      const data = response.data as StockAdjustment[] | { results?: StockAdjustment[] }
       setAdjustments(Array.isArray(data) ? data : (data.results || []))
     } catch (err) {
       logger.error('Erreur chargement historiques:', err)
@@ -267,7 +267,7 @@ export default function Perimes() {
         }
       })
       
-      const data: unknown = response.data
+      const data = response.data as StockLot[] | { results?: StockLot[] }
       let fetchedLots: StockLot[] = Array.isArray(data) ? data : (data.results || [])
       
       if (showExpiredOnly) {
@@ -290,7 +290,7 @@ export default function Perimes() {
       const response = await api.get<StockLot[]>('stock-lots/', {
         params: { en_rayon_peremption: 'true', page_size: 500 }
       })
-      const data: unknown = response.data
+      const data = response.data as StockLot[] | { results?: StockLot[] }
       setShelfLots(Array.isArray(data) ? data : (data.results || []))
     } catch (err) {
       logger.error('Erreur chargement étagère péremption:', err)
@@ -478,7 +478,7 @@ export default function Perimes() {
         [docT('stock:perimes.table.value_cost')]: Math.round(Number(lot.price_cost || 0) * lot.quantity_remaining),
       }))
     exportToExcel(rows, pharmacySettings, {
-      sheetName: 'Périmés',
+      sheetName: docT('stock:perimes.excel_sheet'),
       filename: `perimes_${toLocalISODate(new Date())}.xlsx`,
       title: docT('stock:perimes.risk_lots'),
     })

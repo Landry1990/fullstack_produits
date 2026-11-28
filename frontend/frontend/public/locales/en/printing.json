@@ -221,7 +221,11 @@
     "status_to_pay": "STATUS: TO PAY",
     "keep_for_pickup": "Keep for pickup",
     "promis_no": "Promise No.: {{ids}}",
-    "cut_here": "- - - Cut here - - -"
+    "cut_here": "- - - Cut here - - -",
+    "status_att": "Pending",
+    "status_pret": "Ready for pickup",
+    "status_del": "Delivered",
+    "status_ann": "Cancelled"
   },
   "stock_rayon": {
     "title": "Stock Status",
@@ -256,7 +260,11 @@
     "origin_invoice": "Origin invoice",
     "notes": "Notes",
     "validity": "This coupon is only valid in this pharmacy",
-    "pharmacy_fallback": "PHARMACY"
+    "pharmacy_fallback": "PHARMACY",
+    "status_actif": "Active",
+    "status_utilise": "Used",
+    "status_expire": "Expired",
+    "status_annule": "Cancelled"
   },
   "document": {
     "ticket_title": "Cash Receipt"

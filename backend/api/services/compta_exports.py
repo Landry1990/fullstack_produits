@@ -16,21 +16,28 @@ from django.http import HttpResponse
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
+from api.utils_doclang import T, get_document_language
+
 DOC_TYPES = ('balance', 'resultat', 'bilan', 'tva', 'ecritures', 'grand_livre',
              'fec', 'liasse', 'ebe')
 FORMATS = ('excel', 'pdf', 'txt')
 
-TITLES = {
-    'balance': "Balance des comptes",
-    'resultat': "Compte de résultat",
-    'bilan': "Bilan",
-    'tva': "Rapport TVA",
-    'ecritures': "Journal des écritures",
-    'grand_livre': "Grand livre général",
-    'fec': "Fichier des écritures comptables (FEC)",
-    'liasse': "Liasse OHADA",
-    'ebe': "EBE SYSCOHADA révisé — PROVISOIRE",
+# Clés DOC_STRINGS des titres — libellés structurels traduits (la nomenclature
+# SYSCOHADA stockée en base, noms de comptes inclus, reste telle quelle).
+TITLE_KEYS = {
+    'balance': 'cpta_title_balance',
+    'resultat': 'cpta_title_resultat',
+    'bilan': 'cpta_title_bilan',
+    'tva': 'cpta_title_tva',
+    'ecritures': 'cpta_title_ecritures',
+    'grand_livre': 'cpta_title_grand_livre',
+    'fec': 'cpta_title_fec',
+    'liasse': 'cpta_title_liasse',
 }
+
+# Mots-clés des en-têtes numériques (alignement/format nombre) — fr + en.
+_NUM_HEADER_KEYWORDS = ('débit', 'crédit', 'montant', 'solde', 'tva',
+                        'debit', 'credit', 'amount', 'balance', 'vat')
 
 # Ordre des colonnes du FEC (norme de la DGFIP, adaptée OHADA — les comptes
 # auxiliaires et la devise sont vides, non gérés par le modèle).
@@ -49,24 +56,26 @@ def _num(value):
     return value
 
 
-def _spec(doc_type, data):
+def _spec(doc_type, data, lang='fr'):
     """Retourne (headers, rows, total_row|None) pour un type de document."""
     if doc_type == 'balance':
-        headers = ['N° Compte', 'Libellé', 'Ouv. Débit', 'Ouv. Crédit',
-                   'Mvt Débit', 'Mvt Crédit', 'Clôture Débit', 'Clôture Crédit']
+        headers = [T(lang, 'cpta_col_num_compte'), T(lang, 'col_libelle'),
+                   T(lang, 'cpta_col_ouv_debit'), T(lang, 'cpta_col_ouv_credit'),
+                   T(lang, 'cpta_col_mvt_debit'), T(lang, 'cpta_col_mvt_credit'),
+                   T(lang, 'cpta_col_clot_debit'), T(lang, 'cpta_col_clot_credit')]
         rows = [[c['numero'], c['libelle'],
                  _num(c['ouverture_debit']), _num(c['ouverture_credit']),
                  _num(c['mouvement_debit']), _num(c['mouvement_credit']),
                  _num(c['cloture_debit']), _num(c['cloture_credit'])]
                 for c in data['comptes']]
         t = data['totaux']
-        total = ['', 'TOTAUX', _num(t['ouverture_debit']), _num(t['ouverture_credit']),
+        total = ['', T(lang, 'cpta_totaux'), _num(t['ouverture_debit']), _num(t['ouverture_credit']),
                  _num(t['mouvement_debit']), _num(t['mouvement_credit']),
                  _num(t['cloture_debit']), _num(t['cloture_credit'])]
         return headers, rows, total
 
     if doc_type == 'ebe':
-        headers = (['Ref', 'Item', 'Accounts', 'Signed amount'] if data.get('lang') == 'en'
+        headers = (['Ref', 'Item', 'Accounts', 'Signed amount'] if lang == 'en'
                    else ['Réf', 'Libellé', 'Comptes', 'Montant signé'])
         rows = [[l['ref'], l['libelle'], ', '.join(l['comptes']), _num(l['montant'])]
                 for l in data['lignes']]
@@ -74,76 +83,87 @@ def _spec(doc_type, data):
         return headers, rows, None
 
     if doc_type == 'resultat':
-        headers = ['Section', 'Compte', 'Libellé', 'Montant']
-        rows = [['Produits', d['compte__numero'], d['compte__libelle'], _num(d['montant'])]
+        headers = [T(lang, 'cpta_section'), T(lang, 'cpta_col_compte'),
+                   T(lang, 'col_libelle'), T(lang, 'cpta_col_montant')]
+        rows = [[T(lang, 'cpta_produits'), d['compte__numero'], d['compte__libelle'], _num(d['montant'])]
                 for d in data['details_produits']]
-        rows += [['Charges', d['compte__numero'], d['compte__libelle'], _num(d['montant'])]
+        rows += [[T(lang, 'cpta_charges'), d['compte__numero'], d['compte__libelle'], _num(d['montant'])]
                  for d in data['details_charges']]
         rows += [
-            ['', '', 'Total produits', _num(data['total_produits'])],
-            ['', '', 'Valeur du stock', _num(data['valeur_stock'])],
-            ['', '', 'Total charges', _num(data['total_charges'])],
+            ['', '', T(lang, 'cpta_total_produits'), _num(data['total_produits'])],
+            ['', '', T(lang, 'cpta_valeur_stock'), _num(data['valeur_stock'])],
+            ['', '', T(lang, 'cpta_total_charges'), _num(data['total_charges'])],
         ]
-        total = ['', '', 'RÉSULTAT NET', _num(data['resultat_net'])]
+        total = ['', '', T(lang, 'cpta_resultat_net'), _num(data['resultat_net'])]
         return headers, rows, total
 
     if doc_type == 'bilan':
-        headers = ['Section', 'Compte', 'Libellé', 'Solde']
-        rows = [['Actif', d['numero'], d['libelle'], _num(d['solde'])]
+        headers = [T(lang, 'cpta_section'), T(lang, 'cpta_col_compte'),
+                   T(lang, 'col_libelle'), T(lang, 'cpta_col_solde')]
+        rows = [[T(lang, 'cpta_actif'), d['numero'], d['libelle'], _num(d['solde'])]
                 for d in data['details_actif']]
-        rows += [['Passif', d['numero'], d['libelle'], _num(d['solde'])]
+        rows += [[T(lang, 'cpta_passif'), d['numero'], d['libelle'], _num(d['solde'])]
                  for d in data['details_passif']]
         rows += [
-            ['', '', 'Total actif', _num(data['total_actif'])],
-            ['', '', 'Total passif', _num(data['total_passif'])],
+            ['', '', T(lang, 'cpta_total_actif_lc'), _num(data['total_actif'])],
+            ['', '', T(lang, 'cpta_total_passif_lc'), _num(data['total_passif'])],
         ]
-        total = ['', '', 'ÉQUILIBRE', _num(data['equilibre'])]
+        total = ['', '', T(lang, 'cpta_equilibre'), _num(data['equilibre'])]
         return headers, rows, total
 
     if doc_type == 'tva':
-        headers = ['Mois', 'TVA collectée', 'TVA déductible', 'TVA nette']
+        headers = [T(lang, 'cpta_col_mois'), T(lang, 'cpta_col_tva_collectee'),
+                   T(lang, 'cpta_col_tva_deductible'), T(lang, 'cpta_col_tva_nette')]
         rows = [[d['mois'], _num(d['tva_collectee']), _num(d['tva_deductible']),
                  _num(d['tva_nette'])] for d in data['details']]
-        total = ['TOTAL', _num(data['total_tva_collectee']),
+        total = [T(lang, 'cpta_total'), _num(data['total_tva_collectee']),
                  _num(data['total_tva_deductible']), _num(data['tva_nette_a_payer'])]
         return headers, rows, total
 
     if doc_type == 'ecritures':
-        headers = ['Date', 'N° Pièce', 'Journal', 'Compte', 'Libellé', 'Débit', 'Crédit']
+        headers = [T(lang, 'col_date'), T(lang, 'cpta_col_piece'), T(lang, 'cpta_col_journal'),
+                   T(lang, 'cpta_col_compte'), T(lang, 'col_libelle'),
+                   T(lang, 'cpta_col_debit'), T(lang, 'cpta_col_credit')]
         rows = [[l['date'], l['numero_piece'], l['journal'], l['compte'],
                  l['libelle'], _num(l['debit']), _num(l['credit'])]
                 for l in data['lignes']]
-        total = ['', '', '', '', 'TOTAUX', _num(data['total_debit']), _num(data['total_credit'])]
+        total = ['', '', '', '', T(lang, 'cpta_totaux'), _num(data['total_debit']), _num(data['total_credit'])]
         return headers, rows, total
 
     if doc_type == 'grand_livre':
-        headers = ['Compte', 'Date', 'N° Pièce', 'Journal', 'Libellé',
-                   'Débit', 'Crédit', 'Solde progressif']
+        headers = [T(lang, 'cpta_col_compte'), T(lang, 'col_date'), T(lang, 'cpta_col_piece'),
+                   T(lang, 'cpta_col_journal'), T(lang, 'col_libelle'),
+                   T(lang, 'cpta_col_debit'), T(lang, 'cpta_col_credit'),
+                   T(lang, 'cpta_col_solde_prog')]
         rows = [[l['compte'], l['date'], l['numero_piece'], l['journal'],
                  l['libelle'], _num(l['debit']), _num(l['credit']),
                  _num(l['solde_progressif'])]
                 for l in data['lignes']]
-        total = ['', '', '', '', 'TOTAUX', _num(data['total_debit']),
+        total = ['', '', '', '', T(lang, 'cpta_totaux'), _num(data['total_debit']),
                  _num(data['total_credit']), '']
         return headers, rows, total
 
     raise ValueError(f"Type de document inconnu : {doc_type}")
 
 
-def _pharmacy_header(doc_type, date_debut, date_fin):
+def _pharmacy_header(doc_type, date_debut, date_fin, lang='fr'):
     from api.utils.currency import get_pharmacy_name
     name = get_pharmacy_name()
-    period = f"Période : {date_debut or '…'} → {date_fin or '…'}"
-    return name, TITLES[doc_type], period
+    period = T(lang, 'cpta_period', d=date_debut or '…', f=date_fin or '…')
+    if doc_type == 'ebe':
+        title = ('EBE revised SYSCOHADA — PROVISIONAL' if lang == 'en'
+                 else 'EBE SYSCOHADA révisé — PROVISOIRE')
+    else:
+        title = T(lang, TITLE_KEYS.get(doc_type, 'cpta_title_balance'))
+    return name, title, period
 
 
 def build_compta_export(doc_type, fmt, data, date_debut, date_fin):
     """Point d'entrée : rend la spec en HttpResponse Excel, PDF ou TXT (FEC)."""
-    name, title, period = _pharmacy_header(doc_type, date_debut, date_fin)
+    # Langue du document : celle portée par les données (EBE) sinon PharmacySettings.
+    lang = data.get('lang') or get_document_language()
+    name, title, period = _pharmacy_header(doc_type, date_debut, date_fin, lang)
     filename = f"compta_{doc_type}_{date_debut or 'debut'}_{date_fin or 'fin'}"
-    if doc_type == 'ebe' and data.get('lang') == 'en':
-        title = 'EBE revised SYSCOHADA — PROVISIONAL'
-        period = f"Period: {date_debut or '…'} → {date_fin or '…'}"
 
     if doc_type == 'fec':
         # Le FEC impose son format : texte plat, colonnes à '|', dates AAAAMMJJ,
@@ -153,13 +173,13 @@ def build_compta_export(doc_type, fmt, data, date_debut, date_fin):
         ext = 'txt'
     elif doc_type == 'liasse':
         if fmt == 'pdf':
-            response = _build_liasse_pdf(name, title, period, data)
+            response = _build_liasse_pdf(name, title, period, data, lang)
             ext = 'pdf'
         else:
-            response = _build_liasse_excel(name, title, period, data)
+            response = _build_liasse_excel(name, title, period, data, lang)
             ext = 'xlsx'
     else:
-        headers, rows, total_row = _spec(doc_type, data)
+        headers, rows, total_row = _spec(doc_type, data, lang)
         if fmt == 'pdf':
             response = _build_pdf(name, title, period, headers, rows, total_row,
                                   wrap=doc_type == 'ebe')
@@ -211,7 +231,7 @@ def _build_excel(name, title, period, headers, rows, total_row, wrap=False):
     thin = Side(style='thin', color='CBD5E1')
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
     num_cols = {i + 1 for i, h in enumerate(headers)
-                if any(k in h.lower() for k in ('débit', 'crédit', 'montant', 'solde', 'tva'))}
+                if any(k in h.lower() for k in _NUM_HEADER_KEYWORDS)}
 
     ws.append([name])
     ws.cell(row=1, column=1).font = Font(bold=True, size=14)
@@ -269,12 +289,16 @@ def _build_excel(name, title, period, headers, rows, total_row, wrap=False):
 
 # ── Liasse OHADA (multi-sections) ────────────────────────────
 
-_LIASSE_HEADERS = ['Réf', 'Libellé', 'Montant']
-_LIASSE_SECTIONS = (
-    ('actif', 'BILAN — ACTIF'),
-    ('passif', 'BILAN — PASSIF'),
-    ('resultat', 'COMPTE DE RÉSULTAT'),
-)
+def _liasse_headers(lang):
+    return [T(lang, 'cpta_col_ref'), T(lang, 'col_libelle'), T(lang, 'cpta_col_montant')]
+
+
+def _liasse_sections(lang):
+    return (
+        ('actif', T(lang, 'cpta_section_actif')),
+        ('passif', T(lang, 'cpta_section_passif')),
+        ('resultat', T(lang, 'cpta_section_resultat')),
+    )
 
 
 def _liasse_sheet_rows(lignes, total_label, total_montant):
@@ -282,7 +306,7 @@ def _liasse_sheet_rows(lignes, total_label, total_montant):
     return rows, ['', total_label, _num(total_montant)]
 
 
-def _build_liasse_excel(name, title, period, data):
+def _build_liasse_excel(name, title, period, data, lang='fr'):
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
     header_font = Font(bold=True, color='FFFFFF')
@@ -290,11 +314,11 @@ def _build_liasse_excel(name, title, period, data):
     thin = Side(style='thin', color='CBD5E1')
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
-    totals = {'actif': ('TOTAL ACTIF', data['totaux']['total_actif']),
-              'passif': ('TOTAL PASSIF', data['totaux']['total_passif']),
-              'resultat': ('RÉSULTAT NET', data['totaux']['resultat_net'])}
+    totals = {'actif': (T(lang, 'cpta_total_actif'), data['totaux']['total_actif']),
+              'passif': (T(lang, 'cpta_total_passif'), data['totaux']['total_passif']),
+              'resultat': (T(lang, 'cpta_resultat_net'), data['totaux']['resultat_net'])}
 
-    for key, sheet_name in _LIASSE_SECTIONS:
+    for key, sheet_name in _liasse_sections(lang):
         ws = wb.create_sheet(title[:31] if key == 'actif' else sheet_name[:31])
         ws.title = sheet_name[:31]
         ws.append([name])
@@ -303,7 +327,7 @@ def _build_liasse_excel(name, title, period, data):
         ws.cell(row=2, column=1).font = Font(bold=True)
         ws.append([period])
         ws.append([])
-        ws.append(_LIASSE_HEADERS)
+        ws.append(_liasse_headers(lang))
         for cell in ws[5]:
             cell.font = header_font
             cell.fill = header_fill
@@ -333,7 +357,7 @@ def _build_liasse_excel(name, title, period, data):
     return response
 
 
-def _build_liasse_pdf(name, title, period, data):
+def _build_liasse_pdf(name, title, period, data, lang='fr'):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import getSampleStyleSheet
@@ -353,16 +377,16 @@ def _build_liasse_pdf(name, title, period, data):
         Spacer(1, 0.4 * cm),
     ]
 
-    totals = {'actif': ('TOTAL ACTIF', data['totaux']['total_actif']),
-              'passif': ('TOTAL PASSIF', data['totaux']['total_passif']),
-              'resultat': ('RÉSULTAT NET', data['totaux']['resultat_net'])}
+    totals = {'actif': (T(lang, 'cpta_total_actif'), data['totaux']['total_actif']),
+              'passif': (T(lang, 'cpta_total_passif'), data['totaux']['total_passif']),
+              'resultat': (T(lang, 'cpta_resultat_net'), data['totaux']['resultat_net'])}
 
     def fmt(v):
         return f"{v:,.2f}".replace(',', ' ') if isinstance(v, (int, float)) else str(v)
 
-    for key, section_title in _LIASSE_SECTIONS:
+    for key, section_title in _liasse_sections(lang):
         story.append(Paragraph(f"<b>{section_title}</b>", styles['Heading3']))
-        table_data = [[Paragraph(f"<b>{h}</b>", styles['Normal']) for h in _LIASSE_HEADERS]]
+        table_data = [[Paragraph(f"<b>{h}</b>", styles['Normal']) for h in _liasse_headers(lang)]]
         rows, total_row = _liasse_sheet_rows(data[key], *totals[key])
         table_data += [[fmt(v) for v in r] for r in rows]
         table_data.append([Paragraph(f"<b>{fmt(v)}</b>", styles['Normal']) for v in total_row])
@@ -418,7 +442,7 @@ def _build_pdf(name, title, period, headers, rows, total_row, wrap=False):
         table_data.append([Paragraph(f"<b>{fmt(v)}</b>", styles['Normal']) for v in total_row])
 
     num_style_cols = {i for i, h in enumerate(headers)
-                      if any(k in h.lower() for k in ('débit', 'crédit', 'montant', 'solde', 'tva'))}
+                      if any(k in h.lower() for k in _NUM_HEADER_KEYWORDS)}
     style = [
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1E3A8A')),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),

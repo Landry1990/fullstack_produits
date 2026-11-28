@@ -364,6 +364,7 @@
         "valeur": "Value",
         "pmp": "PMP",
         "vendeur": "Seller",
+        "operateur": "Operator",
         "nbre_ventes": "Nb Sales",
         "total": "Total",
         "status": "Status",
@@ -380,6 +381,7 @@
         "remise_lignes": "Line Disc.",
         "remise_fidelite": "Loyalty",
         "total_remise": "Total Disc.",
+        "remise": "Discount (F)",
         "ratio_remise_pct": "% / Revenue",
         "ratio_pct": "%",
         "numero": "Invoice",
@@ -419,7 +421,8 @@
         "quantite_ug": "incl. Free",
         "montant_vente": "Revenue incl. VAT (F)",
         "montant_vente_ht": "Revenue excl. VAT (F)",
-        "montant_achat": "Purchase Cost (F)"
+        "montant_achat": "Purchase Cost (F)",
+        "montant": "Amount (F)"
     },
     "preset_saved": "Configuration saved!",
     "preset_loaded": "Loading: {{name}}",
@@ -439,6 +442,11 @@
     "close_menu": "Close menu",
     "open_menu": "Open menu",
     "export_excel": "Export to Excel",
+    "excel": {
+        "sheet_name": "Report",
+        "indicator": "Indicator",
+        "value": "Value"
+    },
     "supplier_lots": {
         "total": "Total {{name}} ({{count}} lots)",
         "grand_total": "GRAND TOTAL ({{count}} lots)",

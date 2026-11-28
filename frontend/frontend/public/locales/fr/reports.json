@@ -364,6 +364,7 @@
         "valeur": "Valeur",
         "pmp": "PMP",
         "vendeur": "Vendeur",
+        "operateur": "Opérateur",
         "nbre_ventes": "Nb Ventes",
         "total": "Total",
         "status": "Statut",
@@ -380,6 +381,7 @@
         "remise_lignes": "Remise Lignes",
         "remise_fidelite": "Fidélité",
         "total_remise": "Total Remise",
+        "remise": "Remise (F)",
         "ratio_remise_pct": "% / CA",
         "ratio_pct": "%",
         "numero": "Facture",
@@ -419,7 +421,8 @@
         "quantite_ug": "dont UG",
         "montant_vente": "CA TTC (F)",
         "montant_vente_ht": "CA HT (F)",
-        "montant_achat": "Coût Achat (F)"
+        "montant_achat": "Coût Achat (F)",
+        "montant": "Montant (F)"
     },
     "preset_saved": "Configuration enregistrée !",
     "preset_loaded": "Chargement de : {{name}}",
@@ -439,6 +442,11 @@
     "close_menu": "Fermer le menu",
     "open_menu": "Ouvrir le menu",
     "export_excel": "Exporter Excel",
+    "excel": {
+        "sheet_name": "Rapport",
+        "indicator": "Indicateur",
+        "value": "Valeur"
+    },
     "supplier_lots": {
         "total": "Total {{name}} ({{count}} lots)",
         "grand_total": "TOTAL GÉNÉRAL ({{count}} lots)",

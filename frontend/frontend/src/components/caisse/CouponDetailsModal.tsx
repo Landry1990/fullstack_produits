@@ -4,6 +4,7 @@ import { gooeyToast } from 'goey-toast'
 import { escHtml, printHtmlInIframe } from '../../utils/print/printHelpers'
 import { printCouponSmart } from '../../utils/print/printTicketSmart'
 import { useDocumentLocale } from '../../hooks/usePharmacySettings'
+import { translateCouponStatus } from '../../utils/documentStatus'
 import PremiumModal from '../common/PremiumModal'
 import type { CouponMonnaie, Facture, PharmacySettings } from '../../types'
 
@@ -167,7 +168,7 @@ export function CouponDetailsModal({
   <div class="info-section">
     <div class="info-row">
       <span class="info-label">${docT('coupon.status')}:</span>
-      <span>${escHtml(coupon.status_display || coupon.status)}<span class="status-badge">${escHtml(coupon.status)}</span></span>
+      <span>${escHtml(translateCouponStatus(coupon.status, docT, coupon.status_display))}<span class="status-badge">${escHtml(coupon.status)}</span></span>
     </div>
     <div class="info-row">
       <span class="info-label">${docT('coupon.generated_by')}:</span>

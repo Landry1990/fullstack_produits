@@ -17,7 +17,10 @@ vi.mock('../../hooks/useCart')
 vi.mock('../../hooks/useFacturationClients')
 vi.mock('../../hooks/useProductSearch')
 vi.mock('../../context/AuthContext')
-vi.mock('../../hooks/usePharmacySettings')
+vi.mock('../../hooks/usePharmacySettings', () => ({
+  usePharmacySettings: vi.fn(),
+  useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' }),
+}))
 vi.mock('../../hooks/usePendingSales')
 
 vi.mock('@tanstack/react-query', () => ({

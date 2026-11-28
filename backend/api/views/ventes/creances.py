@@ -825,7 +825,7 @@ class CreanceViewSet(viewsets.ReadOnlyModelViewSet):
             used_titles.add(title.lower())
             return title
 
-        from ...pdf_utils import number_to_french
+        from ...pdf_utils import number_to_words
 
         def write_releve_sheet(ws, client, factures, releve_num):
             from api.utils.excel import fit_excel_columns
@@ -947,7 +947,7 @@ class CreanceViewSet(viewsets.ReadOnlyModelViewSet):
             c.font = Font(name='Calibri', italic=True, size=10)
             row += 1
             ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=nb_cols)
-            c = ws.cell(row=row, column=1, value=number_to_french(int(total_reste)))
+            c = ws.cell(row=row, column=1, value=number_to_words(int(total_reste), lang))
             c.font = Font(name='Calibri', bold=True, size=11)
 
             # ── Encadrés façon facture (bordures moyennes sur les blocs,
@@ -1237,7 +1237,7 @@ class CreanceViewSet(viewsets.ReadOnlyModelViewSet):
 
         settings, _ = InvoiceSettings.objects.get_or_create(pk=1)
 
-        from ...utils_doclang import T, format_doc_date, get_document_language
+        from ...utils_doclang import T, format_doc_date, get_document_language, payment_mode_label
         lang = get_document_language()
 
         response = HttpResponse(content_type='application/pdf')
@@ -1275,7 +1275,7 @@ class CreanceViewSet(viewsets.ReadOnlyModelViewSet):
         info_data.extend([
             [Paragraph(f"<b>{T(lang, 'recu_lbl_facture')}</b>", style_normal), Paragraph(facture.numero_facture or str(facture.id), style_normal)],
             [Paragraph(f"<b>{T(lang, 'recu_lbl_date_paiement')}</b>", style_normal), Paragraph(date_paiement, style_normal)],
-            [Paragraph(f"<b>{T(lang, 'recu_lbl_mode')}</b>", style_normal), Paragraph(paiement.get_mode_paiement_display(), style_normal)],
+            [Paragraph(f"<b>{T(lang, 'recu_lbl_mode')}</b>", style_normal), Paragraph(payment_mode_label(paiement.mode_paiement, lang), style_normal)],
         ])
         
         info_table = Table(info_data, colWidths=[4*cm, 10*cm])
@@ -1539,8 +1539,9 @@ class CreanceViewSet(viewsets.ReadOnlyModelViewSet):
              return Response({'detail': 'Client non trouvé'}, status=status.HTTP_404_NOT_FOUND)
 
         try:
-            from ...pdf_utils import number_to_french
-            total_lettres = number_to_french(int(total_reste))
+            from ...pdf_utils import number_to_words
+            from ...utils_doclang import get_document_language
+            total_lettres = number_to_words(int(total_reste), get_document_language())
         except Exception:
             total_lettres = ''
 

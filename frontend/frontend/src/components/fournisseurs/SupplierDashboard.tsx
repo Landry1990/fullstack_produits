@@ -229,7 +229,6 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                     outerRadius={80}
                     dataKey="value"
                     nameKey="name"
-                    animationDuration={1500}
                     {...chartPieProps}
                   >
                     {stats.repartition_dette.map((entry, index) => (

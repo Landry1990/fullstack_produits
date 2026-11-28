@@ -1048,6 +1048,7 @@
         "col_forme": "Form",
         "col_shelf": "Shelf",
         "export_excel": "Excel",
+        "excel_sheet": "Expired",
         "show_expired_only": "Already expired",
         "no_data": "No data available",
         "history_print_generated": "Document generated on",

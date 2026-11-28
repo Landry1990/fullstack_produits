@@ -89,14 +89,16 @@ vi.mock('../../context/PharmacySettingsContext', () => ({
     usePharmacySettings: () => ({
         settings: { pharmacy_name: 'Test', currency_symbol: 'F', low_stock_threshold_days: 15, dormant_stock_days: 90, locale: 'fr-FR' },
         loading: false, error: null, updateSettings: vi.fn(), refetch: vi.fn()
-    })
+    }),
+    useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 vi.mock('../../hooks/usePharmacySettings', () => ({
     usePharmacySettings: () => ({
         pharmacy_name: 'Test', currency_symbol: 'F', low_stock_threshold_days: 15,
         dormant_stock_days: 90, locale: 'fr-FR', telegram_enabled: false, telegram_chat_id: null
-    })
+    }),
+    useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 vi.mock('../../context/LicenceContext', () => ({
@@ -123,7 +125,7 @@ describe('Dashboard Component', () => {
         discount: { value: 2000, change: 0 },
         receivables: { value: 45000, count: 3 },
         stock_value: { value: 2500000, count: 342 },
-        low_stock: { value: 2 },
+        low_stock: { value: 2, change: 0 },
         user_stats: {
             sales: 80000,
             count: 5,

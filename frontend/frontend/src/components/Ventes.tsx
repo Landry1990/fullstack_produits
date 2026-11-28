@@ -50,7 +50,7 @@ const Ventes: React.FC = () => {
     useEffect(() => {
         if (location.state?.selectedFactureId && filteredFactures.length > 0) {
             const fid = location.state.selectedFactureId;
-            const found = filteredFactures.find((f: unknown) => f.id === fid);
+            const found = filteredFactures.find((f) => f.id === fid);
             if (found) {
                 actions.handleViewProducts(found);
                 navigate(location.pathname, { replace: true, state: {} });

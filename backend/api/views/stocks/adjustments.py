@@ -167,12 +167,20 @@ class StockAdjustmentViewSet(MultiTermSearchMixin, viewsets.ReadOnlyModelViewSet
         from django.utils import timezone as tz
 
         from ...models import PharmacySettings
+        from ...utils_doclang import (
+            T,
+            adjustment_reason_label,
+            format_doc_date,
+            get_document_language,
+        )
+
+        lang = get_document_language()
 
         wb = Workbook()
         sheet = wb.active
         if sheet is None:
             sheet = wb.worksheets[0] if wb.worksheets else wb.create_sheet()
-        sheet.title = "Ajustements Stock"
+        sheet.title = T(lang, 'adj_sheet')
 
         # En-tête pharmacie
         try:
@@ -180,20 +188,22 @@ class StockAdjustmentViewSet(MultiTermSearchMixin, viewsets.ReadOnlyModelViewSet
             from ...utils.currency import get_pharmacy_name
             pharma_name = get_pharmacy_name()
             pharma_address = f"{pharmacy.address} - {pharmacy.city}".strip(" -") if pharmacy.address or pharmacy.city else ""
-            pharma_phone = f"Tél : {pharmacy.phone}" if pharmacy.phone else ""
+            pharma_phone = T(lang, 'doc_tel', v=pharmacy.phone) if pharmacy.phone else ""
         except PharmacySettings.DoesNotExist:
             from ...utils.currency import get_pharmacy_name
             pharma_name = get_pharmacy_name()
             pharma_address, pharma_phone = "", ""
 
-        now_str = tz.localtime(tz.now()).strftime("%d/%m/%Y à %H:%M")
-        for line in [pharma_name, pharma_address, pharma_phone, f"Édité le : {now_str}", "", "Journal des Ajustements de Stock"]:
+        now_str = format_doc_date(tz.localtime(tz.now()), lang, with_time=True)
+        for line in [pharma_name, pharma_address, pharma_phone, T(lang, 'doc_edited', d=now_str), "", T(lang, 'adj_title')]:
             sheet.append([line])
         sheet.append([])  # ligne vide avant le tableau
 
         # Ligne d'en-tête du tableau
         columns = [
-            "Date", "Produit", "CIP", "Type", "Lot", "Qté Change", "Valorisation", "Utilisateur"
+            T(lang, 'col_date'), T(lang, 'col_produit'), "CIP", T(lang, 'col_type'),
+            T(lang, 'col_lot_simple'), T(lang, 'adj_col_qte_change'),
+            T(lang, 'adj_col_valorisation'), T(lang, 'col_utilisateur'),
         ]
         sheet.append(columns)
         header_row = sheet.max_row
@@ -206,14 +216,14 @@ class StockAdjustmentViewSet(MultiTermSearchMixin, viewsets.ReadOnlyModelViewSet
         # Données
         for adj in queryset:
             row = [
-                adj.created_at.strftime("%d/%m/%Y %H:%M") if adj.created_at else "",
+                format_doc_date(adj.created_at, lang, with_time=True) if adj.created_at else "",
                 adj.produit_name if hasattr(adj, 'produit_name') else (adj.produit.name if adj.produit else "-"),
                 adj.produit_cip if hasattr(adj, 'produit_cip') else (adj.produit.cip1 if adj.produit else "-"),
-                adj.get_reason_type_display(),
+                adjustment_reason_label(adj, lang),
                 adj.lot_number if hasattr(adj, 'lot_number') else (adj.stock_lot.lot if adj.stock_lot else "-"),
                 adj.quantity_change,
                 adj.valorisation_calcul,
-                adj.username if hasattr(adj, 'username') else (adj.user.username if adj.user else "Système")
+                adj.username if hasattr(adj, 'username') else (adj.user.username if adj.user else T(lang, 'user_systeme'))
             ]
             sheet.append(row)
 

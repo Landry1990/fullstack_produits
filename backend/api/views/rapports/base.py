@@ -18,6 +18,7 @@ from api.models import (
     Facture,
     MouvementCaisse,
 )
+from api.utils_doclang import T, get_document_language, payment_mode_label
 
 
 class RapportBaseMixin:
@@ -109,20 +110,20 @@ class RapportBaseMixin:
         results_map = {enc['mode_paiement']: enc['total'] for enc in encaissements_qs}
         modes_a_afficher = ['especes', 'momo', 'om', 'carte', 'virement', 'cheque']
         encaissements_data = []
-        caisse_modes_dict = dict(Caisse.MODES_PAIEMENT)
-        
+        lang = get_document_language()
+
         for m in modes_a_afficher:
             encaissements_data.append({
                 'mode': m,
-                'mode_label': caisse_modes_dict.get(m, m.replace('_', ' ').title()),
+                'mode_label': payment_mode_label(m, lang),
                 'montant': results_map.get(m, Decimal('0.00'))
             })
-            
+
         for m_code, m_total in results_map.items():
             if m_code not in modes_a_afficher:
                 encaissements_data.append({
                     'mode': m_code,
-                    'mode_label': caisse_modes_dict.get(m_code, m_code),
+                    'mode_label': payment_mode_label(m_code, lang),
                     'montant': m_total
                 })
 
@@ -293,7 +294,8 @@ class RapportBaseMixin:
         mvts = MouvementCaisse.objects.filter(date__gte=date_debut, date__lt=date_fin).select_related('user')
         total_e = sum(m.montant for m in mvts if m.type == 'ENTREE')
         total_s = sum(m.montant for m in mvts if m.type == 'SORTIE')
-        return {'total_entrees': total_e, 'total_sorties': total_s, 'solde': total_e - total_s, 'liste': [{'id': m.id, 'date': m.date, 'type': m.type, 'montant': m.montant, 'motif': m.motif, 'user': m.user.get_full_name() if m.user else 'Inconnu'} for m in mvts]}
+        lang = get_document_language()
+        return {'total_entrees': total_e, 'total_sorties': total_s, 'solde': total_e - total_s, 'liste': [{'id': m.id, 'date': m.date, 'type': m.type, 'montant': m.montant, 'motif': m.motif, 'user': m.user.get_full_name() if m.user else T(lang, 'user_unknown')} for m in mvts]}
 
     def _get_rapport_data(self, date_debut, date_fin, mois_str):
         """

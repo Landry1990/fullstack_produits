@@ -16,9 +16,14 @@ l'inverse), invisible jusqu'au prochain recalcul — exactement le bug corrigé
 sur les imports produits.
 
 Les violations historiques connues sont consignées dans
-``api/checks/stock_writes_baseline.txt`` (format ``chemin:ligne``). Le check
-n'échoue que sur les violations **nouvelles** ; régénérer la baseline avec
-``--write-baseline`` uniquement après revue explicite.
+``api/checks/stock_writes_baseline.txt`` (format ``chemin :: contenu de la
+ligne``). La clé est basée sur le **contenu** et non sur le numéro de ligne :
+ajouter un import ou déplacer du code ne casse pas la baseline. En revanche,
+modifier la ligne incriminée la fait ressortir comme nouvelle violation —
+ce qui force une re-revue, comportement voulu. Limite connue : dupliquer à
+l'identique une ligne déjà en baseline dans le même fichier est masqué.
+Le check n'échoue que sur les violations **nouvelles** ; régénérer la
+baseline avec ``--write-baseline`` uniquement après revue explicite.
 
 Usage :
     python manage.py check_stock_boundaries            # exit 1 si nouvelle violation
@@ -100,7 +105,9 @@ class Command(BaseCommand):
             if violations:
                 findings[rel] = violations
 
-        current = {f'{rel}:{lineno}' for rel, v in findings.items() for lineno, _ in v}
+        # Clé stable aux déplacements : chemin + contenu de la ligne (sans le
+        # numéro de ligne, qui change dès qu'on ajoute un import en tête).
+        current = {f'{rel} :: {line}' for rel, v in findings.items() for _, line in v}
 
         baseline = set()
         if BASELINE_FILE.exists():
@@ -142,8 +149,8 @@ class Command(BaseCommand):
             f'\n✗ {len(new_violations)} NOUVELLE(S) écriture(s) directe(s) de compteurs de stock :\n'
         ))
         for key in new_violations:
-            rel, lineno = key.rsplit(':', 1)
-            line = next(l for n, l in findings[rel] if str(n) == lineno)
+            rel, line = key.split(' :: ', 1)
+            lineno = next(n for n, l in findings[rel] if l == line)
             self.stdout.write(f'  api/{rel}:{lineno}  →  {line}')
         self.stdout.write(self.style.ERROR(
             '\nLes compteurs Produit.stock / StockLot.quantity_* doivent être '

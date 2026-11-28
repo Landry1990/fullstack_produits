@@ -163,3 +163,88 @@ class ClotureSalesTests(APITestCase):
         self.assertEqual(self.client.get(reverse('cloturecaisse-ventes', args=[999999])).status_code, 404)
         self.client.force_authenticate(user=None)
         self.assertIn(self.client.get(self.url).status_code, (401, 403))
+
+
+class ClotureSnapshotImmutabilityTests(APITestCase):
+    """Une clôture créée via l'endpoint fige son relevé : modifier ensuite les
+    factures, lignes ou vendeurs ne doit plus altérer les réimpressions."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = F.create_superuser(username='snapshot-admin')
+        cls.cashier = F.create_user(username='snapshot-cashier')
+        cls.seller = F.create_user(username='snapshot-seller')
+
+    def setUp(self):
+        self.client.force_authenticate(self.admin)
+
+    def _close_cashier_register(self):
+        response = self.client.post(reverse('caisse-cloturer'), {
+            'user_id': self.cashier.pk, 'montant_reel': 0,
+        }, format='json')
+        self.assertEqual(response.status_code, 200, response.data)
+        return ClotureCaisse.objects.latest('pk')
+
+    def _make_sale(self):
+        invoice = F.create_facture(
+            status='VAL', total_ttc=Decimal('1000'),
+            created_by=self.seller,
+        )
+        FactureProduit.objects.create(
+            facture=invoice, produit_nom='Doliprane', quantity=2, selling_price=500,
+        )
+        F.create_caisse(facture=invoice, montant=1000, mode_paiement='especes', user=self.cashier)
+        return invoice
+
+    def test_closure_created_via_endpoint_freezes_its_sales_report(self):
+        invoice = self._make_sale()
+        closure = self._close_cashier_register()
+
+        self.assertIsInstance(closure.ventes_snapshot, dict)
+        self.assertEqual(len(closure.ventes_snapshot['ventes']), 1)
+
+        url = reverse('cloturecaisse-ventes', args=[closure.pk])
+        before = self.client.get(url).data
+        before_detail = self.client.get(url, {'detail': 'produits'}).data
+        self.assertEqual(before['ventes'][0]['montant'], '1000.00')
+        self.assertEqual(before_detail['produits']['lignes'][0]['produit'], 'Doliprane')
+
+        # Modifications ultérieures des données sources : montant de la facture,
+        # lignes produits, identité du vendeur.
+        type(invoice).objects.filter(pk=invoice.pk).update(total_ttc=Decimal('999999'))
+        FactureProduit.objects.filter(facture=invoice).update(produit_nom='Produit renommé', selling_price=1)
+        self.seller.first_name = 'Vendeur'
+        self.seller.last_name = 'Modifié'
+        self.seller.save(update_fields=['first_name', 'last_name'])
+
+        self.assertEqual(self.client.get(url).data, before)
+        self.assertEqual(self.client.get(url, {'detail': 'produits'}).data, before_detail)
+
+    def test_snapshot_creation_never_blocks_the_closure(self):
+        # Aucune vente dans la période (seulement un mouvement manuel pour
+        # satisfaire la règle « aucun mouvement détecté ») : le snapshot doit
+        # quand même être figé avec des listes vides et la clôture réussir.
+        response = self.client.post(reverse('caisse-cloturer'), {
+            'user_id': self.cashier.pk, 'montant_reel': 100,
+            'mouvements_manuels': [{'type': 'ENTREE', 'montant': 100, 'motif': 'Fond de caisse'}],
+        }, format='json')
+        self.assertEqual(response.status_code, 200, response.data)
+        closure = ClotureCaisse.objects.latest('pk')
+        self.assertIsNotNone(closure.ventes_snapshot)
+        self.assertEqual(closure.ventes_snapshot['ventes'], [])
+
+    def test_legacy_closure_without_snapshot_still_computes_live(self):
+        invoice = self._make_sale()
+        legacy = ClotureCaisse.objects.create(
+            user=self.cashier, montant_reel=0, montant_theorique=0,
+            date_debut=timezone.now() - timedelta(hours=1), date_fin=timezone.now(),
+        )
+        self.assertIsNone(legacy.ventes_snapshot)
+        url = reverse('cloturecaisse-ventes', args=[legacy.pk])
+        before = self.client.get(url).data
+        self.assertEqual(before['ventes'][0]['montant'], '1000.00')
+        type(invoice).objects.filter(pk=invoice.pk).update(total_ttc=Decimal('777'))
+        after = self.client.get(url).data
+        # Sans archive, le calcul en direct reflète la modification (comportement historique).
+        self.assertEqual(after['ventes'][0]['montant'], '777.00')
+        self.assertNotEqual(before, after)

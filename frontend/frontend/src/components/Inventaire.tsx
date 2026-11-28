@@ -33,7 +33,13 @@ export default function InventaireComponent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const handleConfirmCreate = async (options: unknown) => {
+    const handleConfirmCreate = async (options: {
+        action: 'VERIFY' | 'ENTRY';
+        stockType: 'GLOBAL' | 'RAYON' | 'RESERVE';
+        rayonId?: number;
+        groupeId?: number;
+        formeId?: number;
+    }) => {
         const newInv = await editorLogic.handleCreateWithOptions(options);
         if (newInv) {
             setShowCreateModal(false);

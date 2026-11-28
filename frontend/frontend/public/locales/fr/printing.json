@@ -221,7 +221,11 @@
     "status_to_pay": "STATUT : À RÉGLER",
     "keep_for_pickup": "À conserver pour le retrait",
     "promis_no": "N° Promis : {{ids}}",
-    "cut_here": "- - - Découper ici - - -"
+    "cut_here": "- - - Découper ici - - -",
+    "status_att": "En attente",
+    "status_pret": "Prêt à retirer",
+    "status_del": "Délivré",
+    "status_ann": "Annulé"
   },
   "stock_rayon": {
     "title": "État de Stock",
@@ -256,7 +260,11 @@
     "origin_invoice": "Facture origine",
     "notes": "Notes",
     "validity": "Ce coupon est valable uniquement dans cette pharmacie",
-    "pharmacy_fallback": "PHARMACIE"
+    "pharmacy_fallback": "PHARMACIE",
+    "status_actif": "Actif",
+    "status_utilise": "Utilisé",
+    "status_expire": "Expiré",
+    "status_annule": "Annulé"
   },
   "document": {
     "ticket_title": "Ticket de Caisse"

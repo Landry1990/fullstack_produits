@@ -2,6 +2,9 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import StockAnalysis from '../StockAnalysis';
+import { buildExportRecords } from '../stock/stockAnalysisExport';
+import enStock from '../../../public/locales/en/stock.json';
+import type { TFunction } from 'i18next';
 
 vi.mock('../stock/StockHealthDashboard', () => ({
     default: () => <div data-testid="stock-health-dashboard" />
@@ -20,6 +23,15 @@ const mockFournisseurs = [
     { id: 1, name: 'Fournisseur A' },
     { id: 2, name: 'Fournisseur B' }
 ];
+
+const fixedResourceT = (resource: unknown): TFunction => ((key: string) => {
+    const path = key.includes(':') ? key.split(':')[1] : key;
+    const value = path.split('.').reduce<unknown>((current, part) => (
+        current && typeof current === 'object' ? (current as Record<string, unknown>)[part] : undefined
+    ), resource);
+    if (typeof value !== 'string') throw new Error(`Missing test translation: ${key}`);
+    return value;
+}) as unknown as TFunction;
 
 const mockAnalysisData: import('../../hooks/useStockAnalysis').StockAnalysisResponse = {
     type: 'shortage',
@@ -262,6 +274,31 @@ describe('StockAnalysis', () => {
         });
         const records = (exportToExcel as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][0] as Record<string, unknown>[];
         expect(records).toHaveLength(allItems.length);
+    });
+
+    it('construit les en-têtes documentaires en anglais avec la locale documentaire', () => {
+        const rows = buildExportRecords([{
+            id: 1,
+            name: 'Produit A',
+            cip: '1234567',
+            stock: 10,
+            value: 1000,
+            cost_price: 80,
+            selling_price: 100,
+            fournisseur_name: 'Fournisseur A',
+            dernier_achat: '2026-01-15',
+            derniere_vente: '2026-02-20',
+            days_since_sale: 12,
+        }], 'unsold', fixedResourceT(enStock), 'en-US');
+
+        expect(Object.keys(rows[0])).toEqual([
+            'Product', 'CIP', 'Current Stock', 'Last Purchase', 'Last Sale',
+            'Inactive since', 'Cost Price', 'Stock Value',
+        ]);
+        expect(rows[0]['Last Purchase']).toBe('01/15/2026');
+        expect(rows[0]['Inactive since']).toBe('12 d');
+        expect(Object.keys(rows[0])).not.toContain('Produit');
+        expect(Object.keys(rows[0])).not.toContain('Stock actuel');
     });
 });
 

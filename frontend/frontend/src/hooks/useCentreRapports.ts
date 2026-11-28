@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import { gooeyToast } from 'goey-toast';
 import { getApiErrorDetail } from '../utils/errorHandling';
-import { usePharmacySettings } from './usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from './usePharmacySettings';
 import { exportToExcel, downloadBlob } from '../utils/excelExport';
 
 // Re-export types and constants from modular files
@@ -31,7 +31,10 @@ import type {
 } from './reports/types';
 
 export function useCentreRapports() {
-    const { t, i18n } = useTranslation(['reports', 'common']);
+    const { t } = useTranslation(['reports', 'common']);
+    // Langue documentaire (PharmacySettings.locale), distincte de la langue UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['reports', 'common'], { lng: docLang });
     const [searchParams] = useSearchParams();
     const { settings: pharmacySettings } = usePharmacySettings();
 
@@ -276,7 +279,7 @@ export function useCentreRapports() {
             
             if (selectedQuery.id === 'balance_stock' && !urlOverride) {
                 const response = await api.get(endpoint, {
-                    params: { ...params, lang: i18n.language },
+                    params: { ...params, lang: docLang },
                     responseType: 'blob'
                 });
                 
@@ -344,7 +347,7 @@ export function useCentreRapports() {
         } finally {
             setLoading(false);
         }
-    }, [selectedQuery, params, extractPath, i18n.language, t]);
+    }, [selectedQuery, params, extractPath, docLang, t]);
 
     const handlePageChange = useCallback((url: string | null) => {
         if (url) executeQuery(url);
@@ -383,7 +386,7 @@ export function useCentreRapports() {
             // Même structure que l'écran : lots du fournisseur, puis Total et Moyenne par lot.
             const columns = Object.keys(results[0]).filter(k => !k.startsWith('_'));
             const toRow = (src: Record<string, unknown>) => Object.fromEntries(
-                columns.map(col => [formatColumnHeader(col, t), (src[col] ?? '') as string | number])
+                columns.map(col => [formatColumnHeader(col, docT), (src[col] ?? '') as string | number])
             );
             const aggRow = (label: string, values: Record<string, number>) => toRow({
                 fournisseur: label,
@@ -392,17 +395,17 @@ export function useCentreRapports() {
             const { groups, grand } = groupBySupplier(results);
             for (const g of groups) {
                 g.rows.forEach(r => data.push(toRow(r)));
-                data.push(aggRow(t('reports:supplier_lots.total', { name: g.fournisseur, count: g.count }), g.totals));
-                data.push(aggRow(t('reports:supplier_lots.average'), g.averages));
+                data.push(aggRow(docT('reports:supplier_lots.total', { name: g.fournisseur, count: g.count }), g.totals));
+                data.push(aggRow(docT('reports:supplier_lots.average'), g.averages));
             }
-            data.push(aggRow(t('reports:supplier_lots.grand_total', { count: grand.count }), grand.totals));
-            data.push(aggRow(t('reports:supplier_lots.average'), grand.averages));
+            data.push(aggRow(docT('reports:supplier_lots.grand_total', { count: grand.count }), grand.totals));
+            data.push(aggRow(docT('reports:supplier_lots.average'), grand.averages));
         } else if (Array.isArray(results) && results.length > 0) {
             const columns = Object.keys(results[0]).filter(k => !k.startsWith('_') && k !== 'id').slice(0, 20);
             data = (results as Record<string, unknown>[]).map(row => {
                 const obj: Record<string, string | number | boolean> = {};
                 columns.forEach(col => {
-                    const header = formatColumnHeader(col, t);
+                    const header = formatColumnHeader(col, docT);
                     const val = row[col];
                     if (val === null || val === undefined) {
                         obj[header] = '';
@@ -412,7 +415,7 @@ export function useCentreRapports() {
                         obj[header] = Math.round(val);
                     } else {
                         if (col === 'Mois') {
-                            obj[header] = t(`common:months.${val}`, { defaultValue: String(val) });
+                            obj[header] = docT(`common:months.${val}`, { defaultValue: String(val) });
                         } else {
                             obj[header] = val as string | boolean;
                         }
@@ -424,13 +427,13 @@ export function useCentreRapports() {
             // Summary Footer Logic
             const footerRow: Record<string, string | number | boolean> = {};
             columns.forEach((col, idx) => {
-                const header = formatColumnHeader(col, t);
+                const header = formatColumnHeader(col, docT);
                 if (idx === 0) {
-                    footerRow[header] = t('reports:footer_total_avg');
+                    footerRow[header] = docT('reports:footer_total_avg');
                 } else if (isAverageColumn(col)) {
                     const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
                     const avg = results.length > 0 ? total / results.length : 0;
-                    footerRow[header] = `${Math.round(avg)} ${t('reports:footer_avg_suffix')}`;
+                    footerRow[header] = `${Math.round(avg)} ${docT('reports:footer_avg_suffix')}`;
                 } else if (isSummableColumn(col)) {
                     const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
                     footerRow[header] = Math.round(total);
@@ -440,13 +443,13 @@ export function useCentreRapports() {
                         const totalMtVente = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['mt_vente']) || 0), 0);
                         const totalMarge   = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['marge']) || 0), 0);
                         if (totalMtVente > 0) {
-                            finalVal = ((totalMarge / totalMtVente) * 100).toFixed(1) + t('reports:footer_pct_global', { defaultValue: ' % (Global)' });
+                            finalVal = ((totalMarge / totalMtVente) * 100).toFixed(1) + docT('reports:footer_pct_global');
                         }
                     }
                     if (!finalVal) {
                         const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
                         const avg = results.length > 0 ? (total / results.length) : 0;
-                        finalVal = avg.toFixed(1) + t('reports:footer_pct_avg', { defaultValue: ' % (Moy)' });
+                        finalVal = avg.toFixed(1) + docT('reports:footer_pct_avg');
                     }
                     footerRow[header] = finalVal;
                 } else {
@@ -456,14 +459,17 @@ export function useCentreRapports() {
             data.push(footerRow);
         } else if (typeof results === 'object' && results !== null && !Array.isArray(results)) {
             Object.entries(results).forEach(([key, value]) => {
-                const formattedKey = formatColumnHeader(key);
+                const formattedKey = formatColumnHeader(key, docT);
                 let formattedValue = '';
                 if (typeof value === 'object' && value !== null) {
                     formattedValue = Object.entries(value).map(([k, v]) => `${k}: ${v}`).join(', ');
                 } else {
                     formattedValue = String(value ?? '');
                 }
-                const row: Record<string, string | number | boolean> = { 'Indicateur': formattedKey, 'Valeur': formattedValue };
+                const row: Record<string, string | number | boolean> = {
+                    [docT('reports:excel.indicator')]: formattedKey,
+                    [docT('reports:excel.value')]: formattedValue,
+                };
                 data.push(row);
             });
         } else {
@@ -474,12 +480,12 @@ export function useCentreRapports() {
         const today = getTodayDate();
         const filename = `${selectedQuery.id}_${today}.xlsx`;
         exportToExcel(data, pharmacySettings, {
-            sheetName: 'Rapport',
+            sheetName: docT('reports:excel.sheet_name'),
             filename,
-            title: selectedQuery.name,
+            title: docT(`reports:queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name }),
         });
         gooeyToast.success(t('results.export_success', { filename }));
-    }, [results, selectedQuery, t, params, pharmacySettings, getTodayDate]);
+    }, [results, selectedQuery, t, docT, params, pharmacySettings, getTodayDate]);
 
     useEffect(() => {
         const reportId = searchParams.get('report');

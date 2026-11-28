@@ -12,7 +12,7 @@ interface TroubleshootingItem {
 }
 
 function getItems(t: (key: string, options?: Record<string, unknown>) => string): TroubleshootingItem[] {
-  const items = t('troubleshooting.items', { returnObjects: true }) as Record<string, { title: string; steps: string[] }>;
+  const items = t('troubleshooting.items', { returnObjects: true }) as unknown as Record<string, { title: string; steps: string[] }>;
   return Object.entries(items).map(([id, item]) => ({
     id,
     title: item.title,

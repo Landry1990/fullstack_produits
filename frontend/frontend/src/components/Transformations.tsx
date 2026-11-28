@@ -175,7 +175,7 @@ const ProductAutocomplete: React.FC<ProductAutocompleteProps> = ({
                   key={p.id}
                   product={p as unknown as SearchResult}
                   active={isActive}
-                  itemProps={itemProps}
+                  itemProps={{ ...itemProps } as Record<string, unknown>}
                   onClick={() => handleSelect(p)}
                   right={
                     <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-colors ${isActive ? 'text-white' : 'text-slate-300 group-hover:text-emerald-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -407,7 +407,7 @@ const Transformations: React.FC = () => {
       setPreview(res.data);
       // Initialiser les lots manuels depuis la sélection FEFO
       const initialManual: Record<number, number> = {};
-      res.data.lots?.forEach((lot: unknown) => {
+      (res.data.lots as { lot_id: number; quantity_consumed: number }[] | undefined)?.forEach((lot) => {
         if (lot.quantity_consumed > 0) {
           initialManual[lot.lot_id] = lot.quantity_consumed;
         }

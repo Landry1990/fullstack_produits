@@ -87,7 +87,8 @@ vi.mock('../../context/PharmacySettingsContext', () => ({
     usePharmacySettings: () => ({
         settings: { pharmacy_name: 'Test', currency_symbol: 'F', locale: 'fr-FR' },
         loading: false, error: null, updateSettings: vi.fn(), refetch: vi.fn()
-    })
+    }),
+    useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 // Mocks for the real-hook tests (useInventaireEditor / useInventaireMerge loaded via importActual)

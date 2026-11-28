@@ -29,7 +29,7 @@ from api.models import (
     StockLot,
 )
 from api.utils.validation import parse_id, parse_int
-from api.utils_doclang import T, format_doc_date, get_document_language
+from api.utils_doclang import T, format_doc_date, get_document_language, payment_mode_label
 from api.views.rapports.pdf_builders import build_rapport_pdf
 from api.views.rapports.tz_utils import parse_api_datetime
 
@@ -448,7 +448,6 @@ class RapportFinanceMixin:
             )
             .iterator(chunk_size=100)  # Streaming pour grandes exportations
         )
-        modes_dict = dict(Caisse.MODES_PAIEMENT)
         status_keys = {
             Facture.Status.BROUILLON: 'st_brouillon',
             Facture.Status.VALIDEE:   'st_validee',
@@ -458,7 +457,7 @@ class RapportFinanceMixin:
         for f in factures:
             # Utilise les paiements préchargés
             modes = ", ".join(
-                str(modes_dict.get(m, m))
+                payment_mode_label(m, lang)
                 for m in {p.mode_paiement for p in f.completed_paiements}
             )
             status_key = status_keys.get(f.status)
@@ -757,24 +756,27 @@ class RapportFinanceMixin:
         # ── Liste des jours de la période ──
         all_days = sorted(set(paiements_map.keys()) | set(mvt_map.keys()))
 
-        db_label = date_debut.strftime('%d/%m/%Y')
-        df_label = date_fin.strftime('%d/%m/%Y')
+        lang = get_document_language()
+        db_label = format_doc_date(date_debut, lang)
+        df_label = format_doc_date(date_fin, lang)
 
         wb = openpyxl.Workbook()
         ws = wb.active
         assert ws is not None
-        ws.title = "Livre de Caisse"
+        ws.title = T(lang, 'lc_sheet')
         _write_pharma_header(
             ws, PharmacySettings,
-            f"Livre de Caisse — Période du {db_label} au {df_label}",
+            T(lang, 'lc_title', d=db_label, f=df_label),
         )
-        ws.append([f"Période : {db_label} au {df_label}"])
+        ws.append([T(lang, 'lc_period', d=db_label, f=df_label)])
         ws.append([])
 
-        headers = ["Date", "Espèces", "Chèque", "Carte", "Virement",
-                   "Orange Money", "Mobile Money", "Coupon", "En compte",
-                   "Dépôt", "Recouvrement", "Entrées manuelles",
-                   "Sorties manuelles", "Solde jour"]
+        headers = [T(lang, 'col_date'), payment_mode_label('especes', lang), payment_mode_label('cheque', lang),
+                   payment_mode_label('carte', lang), payment_mode_label('virement', lang),
+                   payment_mode_label('om', lang), payment_mode_label('momo', lang), payment_mode_label('coupon', lang),
+                   payment_mode_label('en_compte', lang), payment_mode_label('depot', lang),
+                   payment_mode_label('recouvrement', lang), T(lang, 'lc_manual_entries'),
+                   T(lang, 'lc_manual_exits'), T(lang, 'lc_daily_balance')]
         ws.append(headers)
         for cell in ws[ws.max_row]:
             cell.font = Font(bold=True)
@@ -792,7 +794,7 @@ class RapportFinanceMixin:
             sorties = day_mvt.get('SORTIE', 0.0)
             solde = sum(valeurs) + entrees - sorties
             ws.append([
-                day.strftime('%d/%m/%Y'),
+                format_doc_date(day, lang),
                 *valeurs,
                 entrees,
                 sorties,
@@ -805,7 +807,7 @@ class RapportFinanceMixin:
             total_solde += solde
 
         ws.append([
-            "TOTAL GÉNÉRAL",
+            T(lang, 'lc_total_general'),
             *[totaux[m] for m in modes],
             total_entrees,
             total_sorties,
@@ -817,23 +819,40 @@ class RapportFinanceMixin:
         _apply_auto_width(ws, min_row=10)
 
         # ── Feuille 2 : Détail des opérations (journal complet) ──
-        ws2 = wb.create_sheet("Détail des opérations")
+        ws2 = wb.create_sheet(T(lang, 'lc_detail_sheet'))
         _write_pharma_header(
             ws2, PharmacySettings,
-            f"Détail des opérations — Période du {db_label} au {df_label}",
+            T(lang, 'lc_detail_title', d=db_label, f=df_label),
         )
-        ws2.append([f"Période : {db_label} au {df_label}"])
+        ws2.append([T(lang, 'lc_period', d=db_label, f=df_label)])
         ws2.append([])
         ws2.append([
-            "Date", "Heure", "N° Facture / Réf.", "Caissier",
-            "Type opération", "Rubrique / Mode", "Motif / Description",
-            "Sens", "Montant",
+            T(lang, 'col_date'), T(lang, 'col_heure'), T(lang, 'lc_col_invoice_ref'), T(lang, 'col_caissier'),
+            T(lang, 'lc_col_operation_type'), T(lang, 'lc_col_category_mode'), T(lang, 'lc_col_motif_description'),
+            T(lang, 'lc_col_direction'), T(lang, 'col_montant'),
         ])
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)
 
         # Construire une liste chronologique unifiée des opérations
         operations: list = []
+
+        def operation_type_label(type_op):
+            if type_op == 'Vente':
+                return T(lang, 'lc_sale')
+            if type_op == 'Entrée manuelle':
+                return T(lang, 'lc_manual_entry')
+            return T(lang, 'lc_manual_exit')
+
+        def rubrique_label(rubrique, plural=False):
+            if rubrique == 'ENTREE':
+                return T(lang, 'lc_manual_entries' if plural else 'lc_manual_entry')
+            if rubrique == 'SORTIE':
+                return T(lang, 'lc_manual_exits' if plural else 'lc_manual_exit')
+            return payment_mode_label(rubrique, lang)
+
+        def sens_label(sens):
+            return T(lang, 'cpta_col_credit') if sens == 'Crédit' else T(lang, 'cpta_col_debit')
 
         # Paiements Caisse (ventes)
         for p in paiements_qs.select_related('user', 'facture').order_by('date_paiement'):
@@ -887,20 +906,20 @@ class RapportFinanceMixin:
             # Sous-total du jour précédent quand on change de jour
             if current_day is not None and op_day != current_day:
                 ws2.append([
-                    f"Sous-total {current_day.strftime('%d/%m/%Y')}", "", "", "", "", "",
-                    "Crédit", "", day_credit,
+                    T(lang, 'lc_subtotal', d=format_doc_date(current_day, lang)), "", "", "", "", "",
+                    T(lang, 'cpta_col_credit'), "", day_credit,
                 ])
                 for cell in ws2[ws2.max_row]:
                     cell.font = Font(bold=True, italic=True)
                 ws2.append([
                     "", "", "", "", "", "",
-                    "Débit", "", day_debit,
+                    T(lang, 'cpta_col_debit'), "", day_debit,
                 ])
                 for cell in ws2[ws2.max_row]:
                     cell.font = Font(bold=True, italic=True)
                 ws2.append([
                     "", "", "", "", "", "",
-                    "Solde jour", "", day_credit - day_debit,
+                    T(lang, 'lc_daily_balance'), "", day_credit - day_debit,
                 ])
                 for cell in ws2[ws2.max_row]:
                     cell.font = Font(bold=True, italic=True)
@@ -909,14 +928,14 @@ class RapportFinanceMixin:
                 day_debit = 0.0
             current_day = op_day
             ws2.append([
-                op['dt'].strftime('%d/%m/%Y'),
+                format_doc_date(op['dt'], lang),
                 op['dt'].strftime('%H:%M:%S'),
                 op['ref'],
                 op['user'],
-                op['type_op'],
-                op['rubrique'],
+                operation_type_label(op['type_op']),
+                rubrique_label(op['rubrique']),
                 op['motif'],
-                op['sens'],
+                sens_label(op['sens']),
                 op['montant'],
             ])
             totaux_rubrique[op['rubrique']] = totaux_rubrique.get(op['rubrique'], 0.0) + op['montant']
@@ -930,44 +949,37 @@ class RapportFinanceMixin:
         # Sous-total du dernier jour
         if current_day is not None:
             ws2.append([
-                f"Sous-total {current_day.strftime('%d/%m/%Y')}", "", "", "", "", "",
-                "Crédit", "", day_credit,
+                T(lang, 'lc_subtotal', d=format_doc_date(current_day, lang)), "", "", "", "", "",
+                T(lang, 'cpta_col_credit'), "", day_credit,
             ])
             for cell in ws2[ws2.max_row]:
                 cell.font = Font(bold=True, italic=True)
             ws2.append([
                 "", "", "", "", "", "",
-                "Débit", "", day_debit,
+                T(lang, 'cpta_col_debit'), "", day_debit,
             ])
             for cell in ws2[ws2.max_row]:
                 cell.font = Font(bold=True, italic=True)
             ws2.append([
                 "", "", "", "", "", "",
-                "Solde jour", "", day_credit - day_debit,
+                T(lang, 'lc_daily_balance'), "", day_credit - day_debit,
             ])
             for cell in ws2[ws2.max_row]:
                 cell.font = Font(bold=True, italic=True)
             ws2.append([])
 
         # ── Grand total par rubrique ──
-        rubrique_labels = {
-            'especes': 'Espèces', 'cheque': 'Chèque', 'carte': 'Carte',
-            'virement': 'Virement', 'om': 'Orange Money', 'momo': 'Mobile Money',
-            'coupon': 'Coupon', 'en_compte': 'En compte', 'depot': 'Dépôt',
-            'recouvrement': 'Recouvrement', 'ENTREE': 'Entrées manuelles',
-            'SORTIE': 'Sorties manuelles',
-        }
         # Ordre canonique des rubriques
         ordre_rubriques = ['especes', 'cheque', 'carte', 'virement', 'om', 'momo',
                            'coupon', 'en_compte', 'depot', 'recouvrement',
                            'ENTREE', 'SORTIE']
-        ws2.append(["GRAND TOTAL", "", "", "", "", "", "", "", ""])
+        ws2.append([T(lang, 'lc_grand_total'), "", "", "", "", "", "", "", ""])
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)
         for rub in ordre_rubriques:
             if rub in totaux_rubrique:
                 ws2.append([
-                    "", "", "", "", "", rubrique_labels.get(rub, rub), "", "", totaux_rubrique[rub],
+                    "", "", "", "", "", rubrique_label(rub, plural=True), "", "", totaux_rubrique[rub],
                 ])
                 for cell in ws2[ws2.max_row]:
                     cell.font = Font(bold=True)
@@ -975,22 +987,22 @@ class RapportFinanceMixin:
         for rub, montant in totaux_rubrique.items():
             if rub not in ordre_rubriques:
                 ws2.append([
-                    "", "", "", "", "", rubrique_labels.get(rub, rub), "", "", montant,
+                    "", "", "", "", "", rubrique_label(rub, plural=True), "", "", montant,
                 ])
                 for cell in ws2[ws2.max_row]:
                     cell.font = Font(bold=True)
         ws2.append([
-            "", "", "", "", "", "TOTAL CRÉDIT", "", "", total_credit,
+            "", "", "", "", "", T(lang, 'lc_total_credit'), "", "", total_credit,
         ])
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)
         ws2.append([
-            "", "", "", "", "", "TOTAL DÉBIT", "", "", total_debit,
+            "", "", "", "", "", T(lang, 'lc_total_debit'), "", "", total_debit,
         ])
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)
         ws2.append([
-            "", "", "", "", "", "SOLDE NET", "", "", total_credit - total_debit,
+            "", "", "", "", "", T(lang, 'lc_net_balance'), "", "", total_credit - total_debit,
         ])
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)

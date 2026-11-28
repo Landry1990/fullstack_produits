@@ -3,6 +3,7 @@ import type { CouponMonnaie, PharmacySettings } from '../../types';
 import { formatCurrency } from '../formatters';
 import { getDocumentLocale, getDocumentLanguage } from '../documentLang';
 import { COMPACT_LINE_SPACING, getTicketCols } from './ticketEscpos';
+import { translateCouponStatus } from '../documentStatus';
 import * as esc from './encoder';
 
 /** Coupon de monnaie en ESC/POS natif (QZ Tray), même contenu que la version HTML. */
@@ -48,7 +49,7 @@ export function buildCouponEscpos(coupon: CouponMonnaie, settings: PharmacySetti
 
   // INFOS
   parts.push(esc.left());
-  parts.push(esc.columns(t('coupon.status'), coupon.status_display || coupon.status, cols));
+  parts.push(esc.columns(t('coupon.status'), translateCouponStatus(coupon.status, t, coupon.status_display), cols));
   parts.push(esc.columns(t('coupon.generated_by'), coupon.cree_par_nom || t('coupon.system'), cols));
   parts.push(esc.columns(t('coupon.date'), dateStr, cols));
   if (coupon.facture_origine) {

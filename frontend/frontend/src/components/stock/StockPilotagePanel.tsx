@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useStockPilotage } from '../../hooks/useStockPilotage';
 import type { PilotageOrderItem } from '../../hooks/useStockPilotage';
-import { usePharmacySettings } from '../../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../../hooks/usePharmacySettings';
 import { formatCurrency } from '../../utils/formatters';
 import { formatDate } from '../../utils/dateUtils';
 import { exportToExcel } from '../../utils/excelExport';
@@ -35,6 +35,9 @@ const URGENCE_ICON: Record<PilotageOrderItem['urgence'], React.ComponentType<{ c
 
 const StockPilotagePanel: React.FC = () => {
     const { t } = useTranslation(['stock', 'common']);
+    // Langue du document exporté (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang, locale: docLocale } = useDocumentLocale();
+    const { t: docT } = useTranslation(['stock', 'common'], { lng: docLang });
     const { data, loading, error, refresh } = useStockPilotage(30);
     const { settings } = usePharmacySettings();
     const navigate = useNavigate();
@@ -113,35 +116,36 @@ const StockPilotagePanel: React.FC = () => {
         let records: Record<string, string | number>[] = [];
         if (isOrderSection) {
             records = orderItems.map(i => ({
-                [t('stock:pilotage.columns.product')]: i.produit_nom,
+                [docT('stock:pilotage.columns.product')]: i.produit_nom,
                 CIP: i.produit_ref || '-',
-                [t('stock:pilotage.columns.stock')]: i.stock,
-                [t('stock:pilotage.columns.rotation_mois')]: i.rotation_mois ?? '-',
-                [t('stock:pilotage.columns.stock_min')]: i.stock_minimum ?? '-',
-                [t('stock:pilotage.columns.stock_max')]: i.stock_maximum ?? '-',
-                [t('stock:pilotage.columns.coverage')]: i.couverture_jours,
-                [t('stock:pilotage.columns.urgency')]: t(`stock:pilotage.urgence.${i.urgence}`),
-                [t('stock:pilotage.columns.qty')]: i.quantite_suggeree,
-                [t('stock:pilotage.columns.amount')]: i.montant_ht,
-                [t('stock:pilotage.columns.order_by')]: formatDate(i.date_limite),
+                [docT('stock:pilotage.columns.stock')]: i.stock,
+                [docT('stock:pilotage.columns.rotation_mois')]: i.rotation_mois ?? '-',
+                [docT('stock:pilotage.columns.stock_min')]: i.stock_minimum ?? '-',
+                [docT('stock:pilotage.columns.stock_max')]: i.stock_maximum ?? '-',
+                [docT('stock:pilotage.columns.coverage')]: i.couverture_jours,
+                [docT('stock:pilotage.columns.urgency')]: docT(`stock:pilotage.urgence.${i.urgence}`),
+                [docT('stock:pilotage.columns.qty')]: i.quantite_suggeree,
+                [docT('stock:pilotage.columns.amount')]: i.montant_ht,
+                [docT('stock:pilotage.columns.order_by')]: formatDate(i.date_limite, docLocale),
             }));
         } else {
             records = noOrderItems.map(i => ({
-                [t('stock:pilotage.columns.product')]: i.produit_nom,
+                [docT('stock:pilotage.columns.product')]: i.produit_nom,
                 CIP: i.produit_ref || '-',
-                [t('stock:pilotage.columns.supplier')]: i.fournisseur_nom,
-                [t('stock:pilotage.columns.stock')]: i.stock,
-                [t('stock:pilotage.columns.value')]: i.valeur_stock,
-                [t('stock:pilotage.columns.no_sale_since')]: i.jours_sans_vente,
-                [t('stock:pilotage.columns.reason')]: i.en_rupture
-                    ? t('stock:pilotage.dormant_reason_rupture')
-                    : t('stock:pilotage.dormant_reason_stock'),
+                [docT('stock:pilotage.columns.supplier')]: i.fournisseur_nom,
+                [docT('stock:pilotage.columns.stock')]: i.stock,
+                [docT('stock:pilotage.columns.value')]: i.valeur_stock,
+                [docT('stock:pilotage.columns.no_sale_since')]: i.jours_sans_vente,
+                [docT('stock:pilotage.columns.reason')]: i.en_rupture
+                    ? docT('stock:pilotage.dormant_reason_rupture')
+                    : docT('stock:pilotage.dormant_reason_stock'),
             }));
         }
+        const tabLabel = docT(`stock:pilotage.tabs.${section}`);
         exportToExcel(records, settings, {
             filename: `pilotage_${section}_${dateStr}.xlsx`,
-            title: `${t('stock:pilotage.title')} — ${t(`stock:pilotage.tabs.${section}`)}`,
-            sheetName: section,
+            title: `${docT('stock:pilotage.title')} — ${tabLabel}`,
+            sheetName: tabLabel,
         });
     };
 

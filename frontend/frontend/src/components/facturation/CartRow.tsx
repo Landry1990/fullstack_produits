@@ -1,5 +1,6 @@
 import React from 'react'
 import type { LigneFacture, ProduitModel, LotAllocation } from '../../types'
+import type { TFunction } from 'i18next'
 import SidebarCartRow from './SidebarCartRow'
 import TableCartRow from './TableCartRow'
 
@@ -19,7 +20,7 @@ export interface CartRowProps {
   canModifyPrice: boolean
   canDoRemise: boolean
   maxDiscount: number
-  t: (key: string, options?: Record<string, unknown>) => string
+  t: TFunction
   refreshTrigger?: number
   isSidebarStyle?: boolean
   flashId?: string | null

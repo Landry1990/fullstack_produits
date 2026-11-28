@@ -61,7 +61,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                 <ProductSearch
                     searchQuery={searchQuery}
                     setSearchQuery={setSearchQuery}
-                    results={searchResults as SearchResult[]}
+                    results={searchResults as unknown as SearchResult[]}
                     loading={loadingSearch}
                     placeholder={t('inventaire.detail.search_placeholder')}
                     compact

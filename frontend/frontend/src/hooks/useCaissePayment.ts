@@ -8,7 +8,7 @@ import { getApiErrorDetail } from '../utils/errorHandling'
 import { logger } from '../utils/logger'
 import { generateUUID } from '../utils/uuid'
 import { buildTicketCaisse } from '../utils/ticketCaisse'
-import { usePharmacySettings } from './usePharmacySettings'
+import { usePharmacySettings, useDocumentLocale } from './usePharmacySettings'
 import { useInvoiceSettings } from './useInvoiceSettings'
 import { printTicketSmart } from '../utils/print/printTicketSmart'
 
@@ -87,6 +87,9 @@ export const useCaissePayment = ({
   fetchCoupons
 }: PaymentState) => {
   const { t } = useTranslation('caisse')
+  // Langue du ticket imprimé (PharmacySettings.locale), distincte de l'UI.
+  const { lang: docLang } = useDocumentLocale()
+  const { t: docT } = useTranslation('caisse', { lng: docLang })
   const queryClient = useQueryClient()
   const { settings: pharmacySettings } = usePharmacySettings()
   const { settings: invoiceSettings } = useInvoiceSettings()
@@ -175,7 +178,7 @@ export const useCaissePayment = ({
 
       // 7. Créer le ticket
       const ticketData = buildTicketCaisse(factureFinale, {
-        fallbackClientName: t('table.passerby_client'),
+        fallbackClientName: docT('table.passerby_client'),
         enteredPayments: paiementsValides,
         paiementsDetailsSource: 'facture',
         fallbackMontantVerse: montantTotal,
@@ -233,7 +236,8 @@ export const useCaissePayment = ({
     fetchSessionRecap,
     fetchCoupons,
     setCouponsParFacture,
-    queryClient
+    queryClient,
+    docT
   ])
 
   return {

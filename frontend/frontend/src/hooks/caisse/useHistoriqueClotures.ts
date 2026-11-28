@@ -223,7 +223,7 @@ export function useHistoriqueClotures() {
   const dailyData = useMemo(() => buildDailyData(clotures), [clotures])
 
   const exportExcel = async () => {
-    await exportCloturesExcel({ viewMode, clotures, dailyData, t })
+    await exportCloturesExcel({ viewMode, clotures, dailyData, t: docT })
   }
 
   const handlePrint = async (cloture: ClotureCaisse) => {

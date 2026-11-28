@@ -173,7 +173,9 @@
         "regime_fiscal": "Real: 2% deposit + 1% prepayment. Simplified: 5% deposit + 3-5% prepayment.",
         "mode_imposition": "Administered margin: specific to drug distributors.",
         "disabled_marge": "Disabled in Administered Margin",
-        "disabled_common": "Disabled in Common Law"
+        "disabled_common": "Disabled in Common Law",
+        "test_drawer": "Sends only the open pulse, without printing",
+        "test_print_drawer": "With the drawer option enabled, the test ticket also sends the open pulse before the cut — just like a real receipt."
     },
     "status": {
         "enabled": "Enabled",
@@ -241,7 +243,8 @@
         "qz_not_found": "QZ Tray could not be found or could not connect. Make sure it is installed and running, then try again.",
         "qz_printers_found": "{{count}} printer(s) detected.",
         "print_test_sent": "Test ticket sent to the QZ Tray printer.",
-        "label_print_test_sent": "Test label sent to the QZ Tray printer."
+        "label_print_test_sent": "Test label sent to the QZ Tray printer.",
+        "drawer_test_sent": "Open pulse sent to the cash drawer."
     },
     "postes_vente": {
         "title": "Sales points",
@@ -276,7 +279,8 @@
         "get_chat_id": "🔍 Retrieve Chat ID",
         "test": "Test",
         "detect": "Detect",
-        "test_print": "Test print"
+        "test_print": "Test print",
+        "test_drawer": "Test drawer"
     },
     "options": {
         "regime_reel": "Real Regime",

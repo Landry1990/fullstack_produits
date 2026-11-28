@@ -32,7 +32,8 @@ vi.mock('../hooks/usePharmacySettings', () => ({
             address: '123 Rue Test',
             phone: '0102030405'
         }
-    })
+    }),
+    useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 describe('Ventes Component', () => {

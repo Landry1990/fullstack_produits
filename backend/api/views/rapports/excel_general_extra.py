@@ -302,13 +302,20 @@ def collect_extra_data(date_debut, date_fin, lang: str | None = None):
         })
 
     # ── Promotions actives sur la période ───────────────────────────────────
+    promo_type_keys = {
+        "PERCENTAGE": "promo_type_percentage",
+        "FIXED_AMOUNT": "promo_type_fixed_amount",
+        "BUY_X_GET_Y": "promo_type_buy_x_get_y",
+        "BUNDLE": "promo_type_bundle",
+    }
     promos_rows = []
     for promo in Promotion.objects.filter(
         start_date__lt=date_fin, active=True,
     ).prefetch_related("products"):
+        promo_type_key = promo_type_keys.get(promo.discount_type)
         promos_rows.append({
             "nom":        promo.name,
-            "type":       promo.get_discount_type_display(),
+            "type":       T(lang, promo_type_key) if promo_type_key else promo.get_discount_type_display(),
             "valeur":     float(promo.value or 0),
             "date_debut": format_doc_date(promo.start_date, lang) if promo.start_date else "—",
             "date_fin":   format_doc_date(promo.end_date, lang) if promo.end_date else "—",

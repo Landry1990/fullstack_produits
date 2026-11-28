@@ -2,7 +2,7 @@ import * as XLSX from 'xlsx';
 import i18next from 'i18next';
 import type { PharmacySettings } from '../context/PharmacySettingsContext';
 import { formatDate, formatTime } from './dateUtils';
-import { getDocumentLanguage } from './documentLang';
+import { getDocumentLanguage, getDocumentLocale } from './documentLang';
 
 /** Largeur maximale d'une colonne (en caractères). */
 const MAX_COL_WIDTH = 50;
@@ -66,8 +66,9 @@ export function exportToExcel(
     const { sheetName = 'Export', filename, title } = options;
     const docT = i18next.getFixedT(getDocumentLanguage(), 'printing');
     const now = new Date();
-    const dateStr = formatDate(now.toISOString());
-    const timeStr = formatTime(now.toISOString());
+    const docLocale = getDocumentLocale();
+    const dateStr = formatDate(now.toISOString(), docLocale);
+    const timeStr = formatTime(now.toISOString(), docLocale);
 
     const wb = XLSX.utils.book_new();
 

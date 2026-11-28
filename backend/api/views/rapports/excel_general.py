@@ -566,8 +566,8 @@ def _sheet_fiscal(wb, data: dict, pharmacy: dict, mois_label: str, logo_path, la
 
     regime = ps.regime_fiscal
     mode = ps.mode_imposition
-    regime_label = ps.get_regime_fiscal_display()
-    mode_label = ps.get_mode_imposition_display()
+    regime_label = T(lang, 'fis_regime_reel' if regime == 'REEL' else 'fis_regime_simplifie')
+    mode_label = T(lang, 'fis_mode_marge_administree' if mode == 'MARGE_ADMINISTREE' else 'fis_mode_droit_commun')
 
     r = start + 1
     # Section : Configuration

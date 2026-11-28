@@ -27,7 +27,8 @@ vi.mock('../../context/AuthContext', () => ({
 }))
 
 vi.mock('../../hooks/usePharmacySettings', () => ({
-  usePharmacySettings: () => ({ settings: { theme: 'light' } })
+  usePharmacySettings: () => ({ settings: { theme: 'light' } }),
+  useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }))
 
 vi.mock('../../hooks/useProduits', () => ({

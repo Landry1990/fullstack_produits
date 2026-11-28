@@ -16,7 +16,8 @@ vi.mock('../../hooks/usePharmacySettings', () => ({
   usePharmacySettings: () => ({ 
     settings: { pharmacy_name: 'Test Pharma', billetage_obligatoire: false },
     loading: false
-  })
+  }),
+  useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 // react-datepicker, axios and react-i18next are mocked globally in setup.ts
@@ -28,7 +29,8 @@ vi.mock('../../hooks/usePharmacySettings', () => ({
   usePharmacySettings: () => ({ 
     settings: { pharmacy_name: 'Test Pharma', billetage_obligatoire: false },
     loading: false
-  })
+  }),
+  useDocumentLocale: () => ({ lang: 'fr', locale: 'fr-FR' })
 }));
 
 function mockClosingUser(canCloseCash: boolean, isSuperuser = false) {

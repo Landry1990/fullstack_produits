@@ -264,7 +264,11 @@ class HistoriqueVentesViewSet(viewsets.ViewSet):
         import openpyxl
         from django.http import HttpResponse
         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-        
+
+        from ..utils_doclang import T, format_doc_date, get_document_language
+
+        lang = get_document_language()
+
         # Récupérer les données filtrées (sans pagination)
         date_debut = request.query_params.get('date_debut')
         date_fin = request.query_params.get('date_fin')
@@ -303,17 +307,18 @@ class HistoriqueVentesViewSet(viewsets.ViewSet):
         wb = openpyxl.Workbook()
         ws = wb.active
         assert ws is not None  # un Workbook() neuf a toujours une feuille
-        ws.title = "Historique Ventes"
-        
+        ws.title = T(lang, 'hv_sheet')
+
         # Styles
         header_font = Font(bold=True, color="FFFFFF")
         header_fill = PatternFill(start_color="4F81BD", end_color="4F81BD", fill_type="solid")
         alignment = Alignment(horizontal="center", vertical="center")
         border = Border(left=Side(style='thin'), right=Side(style='thin'), top=Side(style='thin'), bottom=Side(style='thin'))
-        
+
         headers = [
-            "Date", "Ventes", "CA HT", "TVA", "CA TTC", 
-            "Espèces", "Carte", "Chèque", "Virement", "OM", "MOMO", "Coupon", "En Compte", "Panier Moyen"
+            T(lang, 'col_date'), T(lang, 'hv_col_ventes'), T(lang, 'hv_col_ca_ht'), "TVA", T(lang, 'hv_col_ca_ttc'),
+            T(lang, 'pay_especes'), T(lang, 'pay_carte'), T(lang, 'pay_cheque'), T(lang, 'pay_virement'),
+            "OM", "MOMO", T(lang, 'pay_coupon'), T(lang, 'pay_en_compte'), T(lang, 'col_panier_moyen')
         ]
         
         for col, header in enumerate(headers, 1):
@@ -348,7 +353,7 @@ class HistoriqueVentesViewSet(viewsets.ViewSet):
                     modes[p['mode_paiement']] = float(p['total'] or 0)
                     
             data_row = [
-                jour.strftime('%d/%m/%Y'),
+                format_doc_date(jour, lang),
                 nb_ventes,
                 round(float(day['ca_ht'] or 0), 0),
                 round(float(day['tva'] or 0), 0),

@@ -369,10 +369,13 @@ class FacturePrintSerializer(serializers.ModelSerializer):
 
     def get_total_lettres(self, obj):
         try:
-            from ..pdf_utils import number_to_french
+            from ..pdf_utils import number_to_words
+            from ..utils_doclang import get_document_language
+            lang = get_document_language()
             entier = int(obj.total_ttc)
             fraction = round((obj.total_ttc - entier) * 100)
-            return number_to_french(entier) + (f' et {fraction:02d}/100' if obj.arrondi_5f and fraction else '')
+            joiner = ' and ' if lang == 'en' else ' et '
+            return number_to_words(entier, lang) + (f'{joiner}{fraction:02d}/100' if obj.arrondi_5f and fraction else '')
         except Exception:
             return ''
 

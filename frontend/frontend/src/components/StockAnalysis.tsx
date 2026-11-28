@@ -9,14 +9,13 @@ import {
 } from 'lucide-react';
 import { gooeyToast } from 'goey-toast';
 import { formatCurrency } from '../utils/formatters';
-import { formatDate } from '../utils/dateUtils';
 import { exportToExcel } from '../utils/excelExport';
 import { logger } from '../utils/logger';
-import { usePharmacySettings } from '../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../hooks/usePharmacySettings';
 import { useStockAnalysis } from '../hooks/useStockAnalysis';
-import type { StockAnalysisItem } from '../hooks/useStockAnalysis';
 import { StockAnalysisFilters } from './stock/StockAnalysisFilters';
 import { StockAnalysisTable } from './stock/StockAnalysisTable';
+import { buildExportRecords } from './stock/stockAnalysisExport';
 import StockHealthDashboard from './stock/StockHealthDashboard';
 import {
     Card, CardContent, CardHeader, CardTitle, CardDescription
@@ -36,49 +35,11 @@ const tabs = [
 
 const FILTERS_COLLAPSED_KEY = 'stock-analysis-filters-collapsed';
 
-type AnalysisTab = 'pilotage' | 'unsold' | 'overstock' | 'shortage';
-
-const buildExportRecords = (
-    items: StockAnalysisItem[],
-    activeTab: AnalysisTab,
-    t: (key: string, fallback: string) => string
-): Record<string, string | number>[] => {
-    if (activeTab === 'unsold') {
-        return items.map(item => ({
-            [t('stock:analyse.columns.product', 'Produit')]: item.name,
-            CIP: item.cip || '-',
-            [t('stock:analyse.columns.current_stock', 'Stock actuel')]: item.stock,
-            [t('stock:analyse.columns.last_purchase', 'Dernier achat')]: formatDate(item.dernier_achat),
-            [t('stock:analyse.columns.last_sale', 'Dernière vente')]: formatDate(item.derniere_vente),
-            [t('stock:analyse.columns.inactive_since', 'Inactif depuis')]: item.days_since_sale != null ? `${item.days_since_sale} ${t('stock:analyse.day_short', 'j')}` : '-',
-            [t('stock:analyse.columns.cost_price', "Prix d'achat")]: item.cost_price,
-            [t('stock:analyse.columns.stock_value', 'Valeur stock')]: item.value,
-        }));
-    }
-    if (activeTab === 'overstock') {
-        return items.map(item => ({
-            [t('stock:analyse.columns.product', 'Produit')]: item.name,
-            CIP: item.cip || '-',
-            [t('stock:analyse.columns.current_stock', 'Stock actuel')]: item.stock,
-            [t('stock:analyse.columns.avg_rotation', 'Rotation moyenne')]: item.rotation ?? '-',
-            [t('stock:analyse.columns.threshold', 'Seuil')]: item.threshold ?? '-',
-            [t('stock:analyse.columns.excess_qty', 'Excès quantité')]: item.excess_qty ?? '-',
-            [t('stock:analyse.columns.excess_value', 'Valeur excès')]: item.value,
-        }));
-    }
-    return items.map(item => ({
-        [t('stock:analyse.columns.product', 'Produit')]: item.name,
-        CIP: item.cip || '-',
-        [t('stock:analyse.columns.current_stock', 'Stock actuel')]: item.stock,
-        [t('stock:analyse.columns.avg_rotation', 'Rotation moyenne')]: item.rotation_moyenne ?? '-',
-        [t('stock:analyse.columns.days_until_stockout', 'Jours avant rupture')]: item.days_until_stockout ?? '-',
-        [t('stock:analyse.columns.urgency', 'Urgence')]: item.urgency ?? '-',
-        [t('stock:analyse.columns.value_at_risk', 'Valeur à risque')]: item.value,
-    }));
-};
-
 const StockAnalysis = () => {
     const { t } = useTranslation(['stock', 'common']);
+    // Langue des documents exportés (PharmacySettings.locale), découplée de l'UI.
+    const { lang: docLang, locale: docLocale } = useDocumentLocale();
+    const { t: docT } = useTranslation(['stock', 'common'], { lng: docLang });
     const [filtersCollapsed, setFiltersCollapsed] = useState(
         () => localStorage.getItem(FILTERS_COLLAPSED_KEY) === '1'
     );
@@ -117,13 +78,13 @@ const StockAnalysis = () => {
         setExporting(true);
         try {
             const items = await actions.fetchAllItems();
-            const records = buildExportRecords(items, activeTab, t);
-            const tabLabel = t(`stock:analyse.tabs.${activeTab}`);
+            const records = buildExportRecords(items, activeTab, docT, docLocale);
+            const tabLabel = docT(`stock:analyse.tabs.${activeTab}`);
             const dateStr = new Date().toISOString().slice(0, 10);
             exportToExcel(records, settings, {
                 filename: `analyse_stock_${activeTab}_${dateStr}.xlsx`,
-                title: `${t('stock:analyse.title', 'Analyse de stock')} - ${tabLabel}`,
-                sheetName: activeTab,
+                title: `${docT('stock:analyse.title')} - ${tabLabel}`,
+                sheetName: tabLabel,
             });
         } catch (err) {
             logger.error('Export analyse stock:', err);

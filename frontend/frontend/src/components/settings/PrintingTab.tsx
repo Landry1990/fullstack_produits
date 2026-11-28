@@ -13,6 +13,7 @@ import {
   listPrinters,
   printTestTicket,
   printTestLabel,
+  openCashDrawer,
 } from '../../services/qzPrinter'
 import { logger } from '../../utils/logger'
 import type { PrintingTabProps } from './types'
@@ -25,6 +26,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
   const [detecting, setDetecting] = useState(false)
   const [testingPrint, setTestingPrint] = useState(false)
   const [testingLabelPrint, setTestingLabelPrint] = useState(false)
+  const [testingDrawer, setTestingDrawer] = useState(false)
 
   useEffect(() => {
     setPrinterName(getSavedPrinterName() || '')
@@ -71,6 +73,23 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       gooeyToast.error(t('messages.qz_not_found') + detail)
     } finally {
       setTestingPrint(false)
+    }
+  }
+
+  const handleTestDrawer = async () => {
+    setTestingDrawer(true)
+    try {
+      if (await openCashDrawer()) {
+        gooeyToast.success(t('messages.drawer_test_sent', { defaultValue: 'Impulsion d\'ouverture envoyée au tiroir-caisse.' }))
+      } else {
+        gooeyToast.error(t('messages.qz_not_found'))
+      }
+    } catch (err) {
+      logger.warn('Erreur test tiroir-caisse QZ Tray', err)
+      const detail = err instanceof Error ? ` (${err.message})` : ''
+      gooeyToast.error(t('messages.qz_not_found') + detail)
+    } finally {
+      setTestingDrawer(false)
     }
   }
 
@@ -368,10 +387,21 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
 
           <div className="mt-5 flex items-center justify-between">
             <span className="text-sm font-bold text-slate-500">{t('labels.open_drawer')}</span>
-            <Checkbox
-              checked={openDrawer}
-              onCheckedChange={(checked) => handleOpenDrawerChange(!!checked)}
-            />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleTestDrawer}
+                disabled={testingDrawer}
+                title={t('hints.test_drawer', { defaultValue: 'Envoie uniquement l\'impulsion d\'ouverture, sans imprimer' })}
+                className="inline-flex items-center gap-1 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-600 hover:bg-amber-100 disabled:opacity-50"
+              >
+                {t('buttons.test_drawer', { defaultValue: 'Tester le tiroir' })}
+              </button>
+              <Checkbox
+                checked={openDrawer}
+                onCheckedChange={(checked) => handleOpenDrawerChange(!!checked)}
+              />
+            </div>
           </div>
 
           <div className="mt-6">
@@ -383,6 +413,9 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
             >
               {t('buttons.test_print')}
             </button>
+            {openDrawer && (
+              <p className="mt-2 text-xs text-slate-400">{t('hints.test_print_drawer', { defaultValue: 'L\'option tiroir étant active, le ticket de test envoie aussi l\'impulsion d\'ouverture avant la coupe — comme un vrai ticket de caisse.' })}</p>
+            )}
           </div>
         </div>
       </div>

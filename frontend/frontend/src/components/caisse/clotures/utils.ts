@@ -214,7 +214,7 @@ export async function exportCloturesExcel({ viewMode, clotures, dailyData, t }: 
     }
 
     fitExcelColumns(ws)
-    XLSX.utils.book_append_sheet(wb, ws, 'Clotures')
+    XLSX.utils.book_append_sheet(wb, ws, t('tabs.closings'))
     XLSX.writeFile(wb, filename)
   } catch (err) {
     logger.error('Erreur export Excel:', err)

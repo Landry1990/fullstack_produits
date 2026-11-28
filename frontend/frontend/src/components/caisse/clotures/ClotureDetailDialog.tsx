@@ -99,7 +99,7 @@ export default function ClotureDetailDialog({ state }: Props) {
                 <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.mode_details')}</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {Object.entries(selectedCloture.details_paiement).flatMap(([mode, montant]) => mode !== '__meta__' ? [(
-                    <div key={mode} className="flex justify-between p-2 bg-slate-50 rounded text-sm">
+                    <div key={mode} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5 text-sm tabular-nums">
                       <span className="flex items-center gap-2">
                         {mode === 'especes' && '💵'}
                         {mode === 'carte' && '💳'}

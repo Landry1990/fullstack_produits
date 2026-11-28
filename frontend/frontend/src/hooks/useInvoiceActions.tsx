@@ -7,6 +7,7 @@ import type { Facture, TicketCaisse, Client, FactureProduit, Paiement } from '..
 import { safeStorage } from '../utils/storage';
 import { buildTicketCaisse } from '../utils/ticketCaisse';
 import { logger } from '../utils/logger'
+import { useDocumentLocale } from './usePharmacySettings';
 
 interface UseInvoiceActionsProps {
     setFacturesLocal?: React.Dispatch<React.SetStateAction<Facture[]>>; // For optimistic updates
@@ -42,6 +43,9 @@ const isGenericClient = (facture: Facture): boolean => {
 
 export const useInvoiceActions = ({ setFacturesLocal }: UseInvoiceActionsProps) => {
     const { t } = useTranslation(['sales', 'common']);
+    // Langue des tickets/documents générés (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['sales', 'common'], { lng: docLang });
     const navigate = useNavigate();
     // States for Modals
     const [selectedFacture, setSelectedFacture] = useState<Facture | null>(null);
@@ -171,7 +175,7 @@ export const useInvoiceActions = ({ setFacturesLocal }: UseInvoiceActionsProps) 
 
         const ticket = buildTicketCaisse(fullFacture, {
             ticketId: fullFacture.session_ticket_number || fullFacture.id,
-            fallbackClientName: t('common:passerby_client'),
+            fallbackClientName: docT('common:passerby_client'),
             // Priorité: client_name_override > client_name > nom du client > 'Client de passage'
             extraClientNames: [typeof fullFacture.client === 'object' ? (fullFacture.client as Client).name : undefined],
             datePaiement: paiements?.[0]?.date_paiement || fullFacture.date,

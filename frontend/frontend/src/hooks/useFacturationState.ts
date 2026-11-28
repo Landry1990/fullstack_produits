@@ -908,6 +908,7 @@ export function useFacturationState() {
     handlePaymentClickWithSudo,
     ouvrirModalPaiement: actions.ouvrirModalPaiement,
     handleSendWhatsApp: actions.handleSendWhatsApp,
+    handleSendTelegram: actions.handleSendTelegram,
     handleImprimerFacture: actions.handleImprimerFacture,
     handleConfirmPrintClientName: actions.handleConfirmPrintClientName,
     handleOrdonnanceSave: actions.handleOrdonnanceSave,

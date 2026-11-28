@@ -12,7 +12,7 @@ interface ShortcutItem {
 }
 
 function getShortcuts(t: (key: string, options?: Record<string, unknown>) => string): ShortcutItem[] {
-  const items = t('shortcuts.items', { returnObjects: true }) as Record<string, { key: string; label: string }>;
+  const items = t('shortcuts.items', { returnObjects: true }) as unknown as Record<string, { key: string; label: string }>;
   const groups: Record<string, string> = {
     slash: t('shortcuts.global'),
     esc: t('shortcuts.global'),

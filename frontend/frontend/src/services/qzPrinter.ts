@@ -319,7 +319,9 @@ export async function openCashDrawer(): Promise<boolean> {
   return printEscpos(esc.init() + esc.drawerPulse());
 }
 
-/** Imprime un ticket de test minimal (texte + accents + coupe). */
+/** Imprime un ticket de test minimal (texte + accents + coupe).
+ * Si l'option « ouvrir le tiroir » est active, l'impulsion tiroir est envoyée
+ * avant la coupe — même ordre que sur un vrai ticket de caisse. */
 export async function printTestTicket(pharmacyName?: string): Promise<boolean> {
   const commands =
     esc.init() +
@@ -332,6 +334,7 @@ export async function printTestTicket(pharmacyName?: string): Promise<boolean> {
     esc.line('0123456789 ABC abc') +
     esc.line('Accents : é è à ç ï ô') +
     esc.feed(3) +
+    (shouldOpenDrawer() ? esc.drawerPulse() : '') +
     esc.cut(true);
   return printEscpos(commands);
 }

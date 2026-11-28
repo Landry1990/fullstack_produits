@@ -2,12 +2,13 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { gooeyToast } from 'goey-toast';
 import { useTranslation } from 'react-i18next';
 import { useConfirm } from './useConfirm';
-import { usePharmacySettings } from './usePharmacySettings';
+import { usePharmacySettings, useDocumentLocale } from './usePharmacySettings';
 import promisService from '../services/promisService';
 import clientService from '../services/clientService';
 import produitService from '../services/produitService';
 import type { Promis, ProduitModel, Client, PaginatedResponse } from '../types';
 import { logger } from '../utils/logger'
+import { translatePromisStatus } from '../utils/documentStatus';
 
 export interface UsePromisDataReturn {
     // Data
@@ -59,6 +60,10 @@ export interface UsePromisDataReturn {
 
 export function usePromisData(): UsePromisDataReturn {
     const { t } = useTranslation(['stock', 'common']);
+    // Langue des tickets imprimés (PharmacySettings.locale), distincte de l'UI.
+    const { lang: docLang } = useDocumentLocale();
+    const { t: docT } = useTranslation(['stock', 'common'], { lng: docLang });
+    const { t: printingDocT } = useTranslation('printing', { lng: docLang });
     const confirm = useConfirm();
     const { settings: pharmacySettings } = usePharmacySettings();
 
@@ -237,7 +242,7 @@ export function usePromisData(): UsePromisDataReturn {
         }
         const { printPromisTicketSmart } = await import('../utils/print/promisPdfDraft');
         await printPromisTicketSmart({
-            client_name: promis.client_display || promis.client_name || t('common:passerby_client'),
+            client_name: promis.client_display || promis.client_name || docT('common:passerby_client'),
             client_phone: promis.client_phone_display || promis.client_phone,
             items: [{
                 id: promis.id,
@@ -249,7 +254,7 @@ export function usePromisData(): UsePromisDataReturn {
             }],
             pharmacy: pharmacySettings,
             is_paid: true,
-            status_label: promis.status_display,
+            status_label: translatePromisStatus(promis.status, printingDocT, promis.status_display),
             date: promis.date_promis,
         }, () => printTicketPdf(id));
     };

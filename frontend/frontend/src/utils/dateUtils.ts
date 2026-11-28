@@ -163,12 +163,12 @@ export function formatDateTime(date: string | Date | null | undefined, locale?: 
  * Formate une date en format court (numérique)
  * NOTE : anciennement format long, normalisé en court pour gagner de la place en UI.
  */
-export function formatDateLong(date: string | Date | null | undefined): string {
+export function formatDateLong(date: string | Date | null | undefined, locale?: string): string {
     if (!date) return '-';
     try {
         const d = typeof date === 'string' ? new Date(date) : date;
         if (isNaN(d.getTime())) return '-';
-        return d.toLocaleDateString(getLocale(), {
+        return d.toLocaleDateString(locale || getLocale(), {
             day: '2-digit',
             month: '2-digit',
             year: 'numeric'
@@ -181,12 +181,12 @@ export function formatDateLong(date: string | Date | null | undefined): string {
 /**
  * Formate une date en format court (ex: 30 mars)
  */
-export function formatDateShort(date: string | Date | null | undefined): string {
+export function formatDateShort(date: string | Date | null | undefined, locale?: string): string {
     if (!date) return '-';
     try {
         const d = typeof date === 'string' ? new Date(date) : date;
         if (isNaN(d.getTime())) return '-';
-        return d.toLocaleDateString(getLocale(), { day: 'numeric', month: 'short' });
+        return d.toLocaleDateString(locale || getLocale(), { day: 'numeric', month: 'short' });
     } catch {
         return '-';
     }
@@ -211,12 +211,12 @@ function _formatExpirationDate(date: string | Date | null | undefined): string {
 /**
  * Formate uniquement l'heure
  */
-export function formatTime(date: string | Date | null | undefined): string {
+export function formatTime(date: string | Date | null | undefined, locale?: string): string {
     if (!date) return '-';
     try {
         const d = typeof date === 'string' ? new Date(date) : date;
         if (isNaN(d.getTime())) return '-';
-        return d.toLocaleTimeString(getLocale(), {
+        return d.toLocaleTimeString(locale || getLocale(), {
             hour: '2-digit',
             minute: '2-digit'
         });

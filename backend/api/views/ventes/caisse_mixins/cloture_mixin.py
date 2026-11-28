@@ -281,6 +281,18 @@ class CaisseClotureMixin:
             billetage=billetage if billetage is not None else {}
         )
 
+        # Archive immuable du relevé des ventes : figée maintenant pour que les
+        # réimpressions restent identiques même si les factures/produits sont
+        # modifiés ensuite. Ne doit jamais bloquer la clôture (build_snapshot
+        # retourne None en cas d'échec — repli sur le calcul en direct).
+        from ..cloture_ventes_report import build_snapshot
+        snapshot = build_snapshot(cloture)
+        if snapshot is not None:
+            cloture.ventes_snapshot = snapshot
+            cloture.save(update_fields=['ventes_snapshot'])
+        else:
+            logger.warning('[CLOTURE] Snapshot des ventes non construit pour la clôture %s', cloture.pk)
+
         # Fermer le poste de vente s'il est encore actif
         if last_poste and not last_poste.date_fermeture:
             last_poste.date_fermeture = timezone.now()

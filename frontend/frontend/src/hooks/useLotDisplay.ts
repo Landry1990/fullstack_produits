@@ -2,10 +2,11 @@ import { useMemo } from 'react'
 import { formatCurrency } from '../utils/formatters'
 import { getFEFOPreview } from '../utils/fefo'
 import type { LigneFacture } from '../types'
+import type { TFunction } from 'i18next'
 
 interface UseLotDisplayParams {
   ligne: LigneFacture
-  t: (key: string, options?: unknown) => string
+  t: TFunction
 }
 
 export function useLotDisplay({ ligne, t }: UseLotDisplayParams) {

@@ -12,9 +12,31 @@ interface OrganisationProps {
 
 export default function Organisation({ defaultTab = 'rayons' }: OrganisationProps) {
   const { t } = useTranslation('stock');
-  const [activeTab, setActiveTab] = useState<'rayons' | 'formes' | 'groupes' | 'motifs'>(defaultTab as unknown);
+  const [activeTab, setActiveTab] = useState<'rayons' | 'formes' | 'groupes' | 'motifs'>(defaultTab);
 
-  const tabs = [
+  type CategoryConfig = {
+    type: 'rayon' | 'forme' | 'groupe';
+    title: string;
+    icon: React.ReactNode;
+    apiPath: string;
+    hasHierarchy?: boolean;
+    hasDescription?: boolean;
+    isConfigOption?: false;
+  };
+  type ConfigOptionConfig = {
+    type: string;
+    title: string;
+    subtitle?: string;
+    icon?: React.ReactNode;
+    isConfigOption: true;
+  };
+  const tabs: {
+    id: 'rayons' | 'formes' | 'groupes' | 'motifs';
+    label: string;
+    icon: React.ReactNode;
+    color: string;
+    config: CategoryConfig | ConfigOptionConfig;
+  }[] = [
     { 
       id: 'rayons', 
       label: t('organisation.tabs.rayons'), 
@@ -92,7 +114,7 @@ export default function Organisation({ defaultTab = 'rayons' }: OrganisationProp
               {tabs.map(tab => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as unknown)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-5 py-2 rounded-lg font-bold text-sm transition-all ${
                     activeTab === tab.id
                     ? 'bg-white text-slate-800 shadow-sm'
@@ -108,17 +130,17 @@ export default function Organisation({ defaultTab = 'rayons' }: OrganisationProp
       </m.div>
 
       <m.div variants={fadeInUp} className="w-full flex-1 min-h-0">
-         {(currentTab.config as unknown).isConfigOption ? (
-            <ConfigOptionManager 
+         {currentTab.config.isConfigOption ? (
+            <ConfigOptionManager
                key={activeTab}
-               type={(currentTab.config as unknown).type}
-               title={(currentTab.config as unknown).title}
-               icon={(currentTab.config as unknown).icon}
+               type={currentTab.config.type}
+               title={currentTab.config.title}
+               icon={currentTab.config.icon}
             />
          ) : (
-            <CategoryManager 
+            <CategoryManager
               key={activeTab} // Force remount on tab change to reset states
-              {...(currentTab.config as unknown)}
+              {...currentTab.config}
             />
          )}
       </m.div>

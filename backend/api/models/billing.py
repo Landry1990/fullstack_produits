@@ -718,6 +718,10 @@ class ClotureCaisse(models.Model):
         help_text="L'utilisateur (admin) ayant effectué la clôture"
     )
     observation = models.TextField(blank=True, null=True, help_text="Notes ou observations sur la clôture")
+    ventes_snapshot = models.JSONField(
+        null=True, blank=True, default=None,
+        help_text="Archive figée du relevé des ventes à la clôture (ventes, lignes produits, totaux) — réimpressions fidèles"
+    )
     poste_caisse = models.ForeignKey(
         'PosteCaisse', on_delete=models.SET_NULL, null=True, blank=True, 
         related_name='clotures',

@@ -1,6 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
+import i18next from 'i18next';
 import { downloadBlob, exportToExcel, fitExcelColumns } from '../excelExport';
 import * as XLSX from 'xlsx';
+import frPrinting from '../../../public/locales/fr/printing.json';
+import enPrinting from '../../../public/locales/en/printing.json';
+import { setDocumentLanguage } from '../documentLang';
 
 vi.mock('xlsx', async importOriginal => {
     const actual = await importOriginal<typeof import('xlsx')>();
@@ -15,8 +19,24 @@ vi.mock('xlsx', async importOriginal => {
 });
 
 describe('excelExport utilities', () => {
+    beforeAll(async () => {
+        await i18next.init({
+            lng: 'fr',
+            fallbackLng: 'fr',
+            resources: {
+                fr: { printing: frPrinting },
+                en: { printing: enPrinting },
+            },
+        });
+    });
+
     beforeEach(() => {
         vi.clearAllMocks();
+    });
+
+    afterEach(() => {
+        setDocumentLanguage('fr-FR');
+        vi.useRealTimers();
     });
 
     describe('fitExcelColumns', () => {
@@ -129,6 +149,29 @@ describe('excelExport utilities', () => {
                 expect.anything(),
                 'MySheet'
             );
+        });
+
+        it('uses the document language and locale in the export header', () => {
+            vi.useFakeTimers();
+            vi.setSystemTime(new Date('2026-03-04T12:30:00Z'));
+            setDocumentLanguage('en-US');
+
+            exportToExcel([{ col1: 'val1' }], mockSettings, { filename: 'en.xlsx' });
+            let workbook = vi.mocked(XLSX.writeFile).mock.calls[0][0];
+            let ws = workbook.Sheets[workbook.SheetNames[0]];
+            expect(ws.A3.v).toBe('Tel: 690000000');
+            expect(ws.A4.v).toContain('Generated on: 03/04/2026');
+            expect(ws.A4.v).toMatch(/PM/);
+            expect(ws.A4.v).not.toContain('Édité le');
+
+            vi.clearAllMocks();
+            setDocumentLanguage('fr-FR');
+            exportToExcel([{ col1: 'val1' }], mockSettings, { filename: 'fr.xlsx' });
+            workbook = vi.mocked(XLSX.writeFile).mock.calls[0][0];
+            ws = workbook.Sheets[workbook.SheetNames[0]];
+            expect(ws.A3.v).toBe('Tél : 690000000');
+            expect(ws.A4.v).toContain('Édité le : 04/03/2026');
+            expect(ws.A4.v).not.toMatch(/PM/);
         });
 
         it('sizes the exported table independently of pharmacy metadata', () => {

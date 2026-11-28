@@ -22,10 +22,12 @@ declare module 'qz-tray' {
         delay?: number;
       }): Promise<void>;
       disconnect(): Promise<void>;
+      setClosedCallbacks(callbacks: ((event: unknown) => void) | Array<(event: unknown) => void>): void;
+      setErrorCallbacks(callbacks: ((event: unknown) => void) | Array<(event: unknown) => void>): void;
     };
     printers: {
       /** Recherche une ou plusieurs imprimantes par nom, ou toutes si aucun nom. */
-      find(name?: string): Promise<string[] | string>;
+      find(name?: string | string[]): Promise<string[]>;
       /** Retourne l'imprimante par défaut. */
       getDefault(): Promise<string>;
     };

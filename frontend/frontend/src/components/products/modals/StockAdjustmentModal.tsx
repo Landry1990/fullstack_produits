@@ -216,12 +216,17 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                     placeholder={t('products:adjustment.lot_placeholder')}
                     required
                   />
-                  <LocalizedDateInput
-                    label={t('products:adjustment.expiry_date')}
-                    value={form.new_lot_expiration || ''}
-                    onChange={(e) => setForm((prev) => ({ ...prev, new_lot_expiration: e.target.value }))}
-                    size="md"
-                  />
+                  <div>
+                    <label htmlFor="stock-adjust-new-lot-expiry" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                      {t('products:adjustment.expiry_date')}
+                    </label>
+                    <LocalizedDateInput
+                      id="stock-adjust-new-lot-expiry"
+                      value={form.new_lot_expiration || ''}
+                      onChange={(e) => setForm((prev) => ({ ...prev, new_lot_expiration: e.target.value }))}
+                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white"
+                    />
+                  </div>
                 </div>
               )}
             </div>

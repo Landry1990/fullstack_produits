@@ -13,11 +13,17 @@ import { FileText, RefreshCw, CalendarDays, Pill, User, Stethoscope, ClipboardLi
 import { logger } from '../utils/logger'
 import { LocalizedDateInput } from './LocalizedDateInput';
 
+interface OrdonnancierStats {
+    total_entries: number;
+    total_medicaments: number;
+    surveillance_count: number;
+}
+
 const OrdonnancierPage: React.FC = () => {
     const { t } = useTranslation(['prescriptions', 'common']);
     
     const [ordonnancier, setOrdonnancier] = useState<Ordonnancier[]>([]);
-    const [stats, setStats] = useState<unknown>(null);
+    const [stats, setStats] = useState<OrdonnancierStats | null>(null);
     const [loading, setLoading] = useState(true);
     
     // Filtres

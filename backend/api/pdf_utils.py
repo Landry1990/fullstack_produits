@@ -444,3 +444,56 @@ def number_to_french(number):
         
     final = res.strip().capitalize()
     return f"{final} Francs CFA"
+
+
+def number_to_english(number):
+    """
+    Convertit un nombre en toutes lettres (Anglais) pour les factures.
+    Homologue de ``number_to_french`` — même forme de sortie.
+    """
+    if number == 0:
+        return "Zero"
+
+    units = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    teens = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+             "sixteen", "seventeen", "eighteen", "nineteen"]
+    tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+    def _convert_group(n):
+        if n == 0:
+            return ""
+        res = ""
+        h = n // 100
+        r = n % 100
+        if h > 0:
+            res += units[h] + " hundred"
+            if r > 0:
+                res += " "
+        if r >= 20:
+            res += tens[r // 10]
+            if r % 10:
+                res += "-" + units[r % 10]
+        elif r >= 10:
+            res += teens[r - 10]
+        elif r > 0:
+            res += units[r]
+        return res.strip()
+
+    parts = []
+    for scale, label in ((10**9, "billion"), (10**6, "million"), (10**3, "thousand")):
+        if number >= scale:
+            group = number // scale
+            parts.append(_convert_group(group) + " " + label)
+            number %= scale
+    if number > 0:
+        parts.append(_convert_group(number))
+
+    final = " ".join(p for p in parts if p).strip().capitalize()
+    return f"{final} CFA Francs"
+
+
+def number_to_words(number, lang='fr'):
+    """Montant en toutes lettres dans la langue du document ('fr' ou 'en')."""
+    if lang == 'en':
+        return number_to_english(number)
+    return number_to_french(number)

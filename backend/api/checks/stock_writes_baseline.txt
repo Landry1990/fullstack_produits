@@ -1,85 +1,77 @@
 # Baseline des écritures directes de compteurs de stock (revue du
 # code). Ne régénérer qu'après revue : chaque ligne est une
 # écriture hors services/ acceptée au moment de la baseline.
-management/commands/clean_transactional_data.py:126
-management/commands/import_excel_csv.py:349
-transaction_utils.py:97
-views/commandes/avoirs.py:302
-views/commandes/avoirs.py:304
-views/commandes/avoirs.py:317
-views/commandes/avoirs.py:319
-views/commandes/avoirs.py:332
-views/commandes/avoirs.py:435
-views/commandes/avoirs.py:436
-views/commandes/avoirs.py:469
-views/commandes/cloture_mixin.py:233
-views/commandes/cloture_mixin.py:235
-views/commandes/cloture_mixin.py:258
-views/commandes/cloture_mixin.py:260
-views/commandes/cloture_mixin.py:326
-views/commandes/cloture_mixin.py:328
-views/commandes/cloture_mixin.py:330
-views/commandes/cloture_mixin.py:372
-views/commandes/cloture_mixin.py:695
-views/commandes/cloture_mixin.py:713
-views/commandes/cloture_mixin.py:843
-views/commandes/cloture_mixin.py:860
-views/commandes/cloture_mixin.py:863
-views/commandes/cloture_mixin.py:865
-views/commandes/cloture_mixin.py:883
-views/commandes/cloture_mixin.py:885
-views/commandes/cloture_mixin.py:907
-views/commandes/cloture_mixin.py:924
-views/commandes/cloture_mixin.py:927
-views/commandes/cloture_mixin.py:929
-views/commandes/cloture_mixin.py:945
-views/commandes/cloture_mixin.py:947
-views/commandes/promis.py:160
-views/commandes/promis.py:162
-views/commandes/promis.py:194
-views/commandes/promis.py:202
-views/import_views.py:238
-views/import_views.py:254
-views/produit_actions/stock.py:350
-views/produit_actions/stock.py:352
-views/produit_actions/stock.py:373
-views/produit_actions/stock.py:403
-views/produit_actions/stock.py:414
-views/produit_actions/stock.py:428
-views/produit_actions/stock.py:446
-views/produit_actions/stock.py:447
-views/produit_actions/stock.py:514
-views/produit_actions/stock.py:515
-views/produit_actions/stock.py:527
-views/produit_actions/stock.py:528
-views/produit_actions/stock.py:614
-views/produit_actions/stock.py:615
-views/produit_actions/stock.py:633
-views/produit_actions/stock.py:634
-views/produit_actions/stock.py:701
-views/produit_actions/stock.py:705
-views/produit_import.py:176
-views/produit_import.py:208
-views/stocks/adjustments.py:115
-views/stocks/adjustments.py:121
-views/stocks/inventaire/validation.py:150
-views/stocks/inventaire/validation.py:151
-views/stocks/inventaire/validation.py:153
-views/stocks/inventaire/validation.py:156
-views/stocks/inventaire/validation.py:268
-views/stocks/inventaire/validation.py:269
-views/stocks/stock_lots.py:348
-views/stocks/stock_lots.py:359
-views/stocks/stock_lots.py:472
-views/stocks/stock_lots.py:482
-views/stocks/transformations.py:152
-views/stocks/transformations.py:181
-views/stocks/transformations.py:209
-views/stocks/transformations.py:233
-views/stocks/transformations.py:275
-views/stocks/transformations.py:332
-views/stocks/transformations.py:620
-views/stocks/transformations.py:644
-views/stocks/transformations.py:676
-views/ventes/client_credit.py:219
-views/ventes/client_credit.py:222
+management/commands/clean_transactional_data.py :: models.Produit.objects.all().update(stock=0, pmp=0)
+management/commands/import_excel_csv.py :: produit.stock = stock
+transaction_utils.py :: produit.stock = new_value
+views/commandes/avoirs.py :: lot.quantity_free_remaining -= min(ligne.quantity, lot.quantity_free_remaining)
+views/commandes/avoirs.py :: lot.quantity_free_remaining -= min(qty_from_lot, lot.quantity_free_remaining)
+views/commandes/avoirs.py :: lot.quantity_free_remaining = min(
+views/commandes/avoirs.py :: lot.quantity_remaining += ligne.quantity
+views/commandes/avoirs.py :: lot.quantity_remaining -= ligne.quantity
+views/commandes/avoirs.py :: lot.quantity_remaining -= qty_from_lot
+views/commandes/avoirs.py :: produit.stock = F('stock') + ligne.quantity
+views/commandes/avoirs.py :: produit.stock = F('stock') - ligne.quantity
+views/commandes/cloture_mixin.py :: Produit.objects.filter(pk=produit.pk).update(stock=F('stock') + alloc.quantity)
+views/commandes/cloture_mixin.py :: Produit.objects.filter(pk=produit.pk).update(stock=F('stock') + resolution.quantity)
+views/commandes/cloture_mixin.py :: Produit.objects.filter(pk=produit.pk).update(stock_reserve=F('stock_reserve') + alloc.quantity)
+views/commandes/cloture_mixin.py :: Produit.objects.filter(pk=produit.pk).update(stock_reserve=F('stock_reserve') + resolution.quantity)
+views/commandes/cloture_mixin.py :: existing_produit.stock += Decimal(total_qty)
+views/commandes/cloture_mixin.py :: existing_produit.stock_reserve = Decimal(existing_produit.stock_reserve or 0) + Decimal(total_qty)
+views/commandes/cloture_mixin.py :: lot.quantity_free_remaining -= min(
+views/commandes/cloture_mixin.py :: lot.quantity_free_remaining = min(
+views/commandes/cloture_mixin.py :: lot.quantity_remaining += alloc.quantity
+views/commandes/cloture_mixin.py :: lot.quantity_remaining += resolution.quantity
+views/commandes/cloture_mixin.py :: lot.quantity_remaining -= absorbed
+views/commandes/cloture_mixin.py :: lot.quantity_remaining -= taken
+views/commandes/cloture_mixin.py :: lot.quantity_reserved += alloc.quantity
+views/commandes/cloture_mixin.py :: lot.quantity_reserved += resolution.quantity
+views/commandes/cloture_mixin.py :: lot.quantity_reserved -= absorbed
+views/commandes/cloture_mixin.py :: obligation.quantity_remaining += alloc.quantity
+views/commandes/cloture_mixin.py :: obligation.quantity_remaining += resolution.quantity
+views/commandes/cloture_mixin.py :: p.stock, p.stock_reserve = final_stock_values[p.id]
+views/commandes/cloture_mixin.py :: produit.stock = Decimal(produit.stock) + qty_received
+views/commandes/cloture_mixin.py :: produit.stock = old_stock - qty_to_remove
+views/commandes/cloture_mixin.py :: produit.stock_reserve = res_stock + qty_received
+views/commandes/promis.py :: produit.stock -= from_rayon
+views/commandes/promis.py :: produit.stock -= promis.quantite
+views/commandes/promis.py :: produit.stock_reserve = (produit.stock_reserve or 0) - from_reserve
+views/commandes/promis.py :: produit.stock_reserve = (produit.stock_reserve or 0) - promis.quantite
+views/import_views.py :: product.stock = stock_val
+views/produit_actions/stock.py :: ).update(quantity_remaining=0, quantity_reserved=0, quantity_free_remaining=0)
+views/produit_actions/stock.py :: lot.quantity_remaining += can_take
+views/produit_actions/stock.py :: lot.quantity_remaining += transfer_qty
+views/produit_actions/stock.py :: lot.quantity_remaining -= taken
+views/produit_actions/stock.py :: lot.quantity_reserved -= can_take
+views/produit_actions/stock.py :: lot.quantity_reserved -= taken
+views/produit_actions/stock.py :: lot.quantity_reserved -= transfer_qty
+views/produit_actions/stock.py :: produit.stock += quantity
+views/produit_actions/stock.py :: produit.stock = new_quantity
+views/produit_actions/stock.py :: produit.stock_reserve -= quantity
+views/produit_actions/stock.py :: produit.stock_reserve = new_reserve_quantity
+views/produit_actions/stock.py :: produits_qs.update(stock=0, stock_reserve=0, version=F('version') + 1)
+views/produit_actions/stock.py :: stock_lot.quantity_remaining += rayon_lot_change
+views/produit_actions/stock.py :: stock_lot.quantity_reserved += reserve_lot_change
+views/produit_actions/stock.py :: target_lot.quantity_remaining += rayon_lot_change
+views/produit_actions/stock.py :: target_lot.quantity_reserved += reserve_lot_change
+views/produit_import.py :: new_produit.stock = quantite_int
+views/produit_import.py :: produit.stock = (produit.stock or 0) + quantite_int
+views/stocks/adjustments.py :: lot.quantity_remaining = F('quantity_remaining') + quantity
+views/stocks/adjustments.py :: produit.stock = F('stock') + quantity
+views/stocks/inventaire/validation.py :: prod.stock = totals.get('total_remaining') or 0
+views/stocks/inventaire/validation.py :: prod.stock_reserve = totals.get('total_reserved') or 0
+views/stocks/inventaire/validation.py :: target_lot.quantity_remaining = ligne.quantite_physique
+views/stocks/inventaire/validation.py :: target_lot.quantity_remaining = qty_rayon
+views/stocks/inventaire/validation.py :: target_lot.quantity_reserved = ligne.quantite_physique
+views/stocks/inventaire/validation.py :: target_lot.quantity_reserved = qty_reserve
+views/stocks/stock_lots.py :: lot.quantity_remaining -= quantity_to_remove
+views/stocks/stock_lots.py :: lot.quantity_remaining = 0
+views/stocks/stock_lots.py :: produit.stock = F('stock') - quantity_to_remove
+views/stocks/transformations.py :: dest_lot.quantity_remaining += quantite_dest_lot
+views/stocks/transformations.py :: destination.stock += quantite_dest_total
+views/stocks/transformations.py :: destination.stock -= qty_dest
+views/stocks/transformations.py :: lot.quantity_remaining -= taken
+views/stocks/transformations.py :: source.stock += qty_src
+views/stocks/transformations.py :: source.stock -= quantite
+views/ventes/client_credit.py :: Produit.objects.filter(pk=produit.pk).update(stock=F('stock') + ligne.quantity)
+views/ventes/client_credit.py :: produit.stock = (produit.stock or 0) + ligne.quantity

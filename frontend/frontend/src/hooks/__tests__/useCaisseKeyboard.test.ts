@@ -29,7 +29,8 @@ describe('useCaisseKeyboard Hook', () => {
     isDetailsCouponModalOpen: false,
     isSudoModalOpen: false,
     showTicketPreview: false,
-    isCouponPanelOpen: false
+    isCouponPanelOpen: false,
+    showCaisseHelp: false
   }
 
   const mockSetSelectedRowIndex = vi.fn()

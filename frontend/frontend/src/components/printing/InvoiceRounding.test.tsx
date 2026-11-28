@@ -13,7 +13,7 @@ vi.mock('../../utils/documentLang', () => ({ getDocumentLocale: () => 'fr-FR', g
 vi.mock('react-barcode', () => ({ default: () => null }));
 
 const settings = { pharmacy_name: 'Test', address: '', phone: '', ticket_footer_message: '', ticket_paper_width: 80 };
-const facture = { id: 1, numero_facture: 'T1', total_ht: '15226', total_tva: '0', total_ttc: '15228.20', part_client: '4570', ecart_arrondi: '2.20', arrondi_5f: true, client_type: 'PROFESSIONNEL', produits: [], remise: '0' } as Facture;
+const facture = { id: 1, numero_facture: 'T1', client: 1, date: '2026-11-23', status: 'VALIDEE', status_display: 'Validée', tva: '0', montant_paye: '0', total_ht: '15226', total_tva: '0', total_ttc: '15228.20', part_client: '4570', ecart_arrondi: '2.20', arrondi_5f: true, client_type: 'PROFESSIONNEL', produits: [], remise: '0' } as Facture;
 const ticket = { id: 1, facture, montant: facture.total_ttc, date_paiement: '2026-11-23T12:00:00', mode_paiement: 'especes', paiements_details: [{ mode: 'especes', montant: 4570, part_patient: 4570 }, { mode: 'en_compte', montant: 10658.20, part_assurance: 10658.20 }] } as TicketCaisse;
 
 beforeAll(async () => { await i18next.init({ lng: 'fr', resources: { fr: { printing, common } } }); });

@@ -576,7 +576,7 @@ class PromisViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         """
         Génère un ticket PDF 80mm x 80mm en double (pharmacie + client).
         """
-        from ...utils_doclang import T, format_doc_date, get_document_language
+        from ...utils_doclang import T, format_doc_date, get_document_language, promis_status_label
 
         lang = get_document_language()
         promis = self.get_object()
@@ -642,7 +642,7 @@ class PromisViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
 
             # Statut
             c.setFont("Helvetica-Bold", 8)
-            c.drawCentredString(ticket_width / 2, y_offset + ticket_height - 210, T(lang, 'prm_statut', s=promis.get_status_display()))
+            c.drawCentredString(ticket_width / 2, y_offset + ticket_height - 210, T(lang, 'prm_statut', s=promis_status_label(promis, lang)))
 
             # Cadre
             c.rect(5, y_offset + 5, ticket_width - 10, ticket_height - 10)

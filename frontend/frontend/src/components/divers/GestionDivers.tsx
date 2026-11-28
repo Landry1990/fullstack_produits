@@ -31,7 +31,7 @@ import {
 import { Skeleton } from '../shadcn/skeleton';
 import PaginationControls from '../ui/PaginationControls';
 import { logger } from '../../utils/logger'
-import { usePharmacySettings } from '../../hooks/usePharmacySettings';
+import { useDocumentLocale, usePharmacySettings } from '../../hooks/usePharmacySettings';
 import { exportToExcel } from '../../utils/excelExport';
 import { m } from 'framer-motion';
 import { staggerContainer, fadeInUp } from '../../lib/motion';
@@ -106,6 +106,9 @@ type DiversTab = 'ca' | 'commandes' | 'stock';
 
 const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca' }) => {
   const { t, i18n } = useTranslation('orders');
+  // Langue des documents exportés (PharmacySettings.locale), découplée de l'UI.
+  const { lang: docLang, locale: docLocale } = useDocumentLocale();
+  const { t: docT } = useTranslation('orders', { lng: docLang });
   const { settings: pharmacySettings } = usePharmacySettings();
   const numberLocale = i18n.resolvedLanguage?.startsWith('en') ? 'en-US' : 'fr-FR';
   const formatAmount = (value: number) => formatNumber(Number(value || 0), 0, numberLocale);
@@ -380,35 +383,35 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                   className="border-emerald-200 text-emerald-700 hover:border-emerald-500 hover:bg-emerald-50"
                   disabled={viewMode === 'daily' ? dailyVentes.length === 0 : ventes.length === 0}
                   onClick={() => {
-                    const currency = t('divers.currency');
+                    const currency = docT('divers.currency');
                     if (viewMode === 'daily') {
                       const rows = dailyVentes.map((day) => ({
-                        [t('divers.table.date')]: formatDateLong(day.date),
-                        [t('divers.daily_products')]: day.nb_produits,
-                        [t('divers.daily_qty')]: day.total_quantity,
-                        [t('divers.daily_invoices')]: day.nb_factures,
-                        [`${t('divers.daily_total_ca')} (${currency})`]: day.total_ca,
+                        [docT('divers.table.date')]: formatDateLong(day.date, docLocale),
+                        [docT('divers.daily_products')]: day.nb_produits,
+                        [docT('divers.daily_qty')]: day.total_quantity,
+                        [docT('divers.daily_invoices')]: day.nb_factures,
+                        [`${docT('divers.daily_total_ca')} (${currency})`]: day.total_ca,
                       }));
                       exportToExcel(rows, pharmacySettings, {
-                        sheetName: t('divers.sheet_ca'),
+                        sheetName: docT('divers.sheet_ca'),
                         filename: `ca_divers_${dateRange.debut}_${dateRange.fin}.xlsx`,
-                        title: `${t('divers.daily_sales_title')} — ${formatDateShort(dateRange.debut)} → ${formatDateShort(dateRange.fin)}`,
+                        title: `${docT('divers.daily_sales_title')} — ${formatDateShort(dateRange.debut, docLocale)} → ${formatDateShort(dateRange.fin, docLocale)}`,
                         printA4Portrait: true,
                       });
                     } else {
                       const rows = ventes.map((v) => ({
-                        [t('divers.table.date')]: v.date ? formatDateTime(v.date) : '',
-                        [t('divers.table.invoice')]: v.facture_numero,
-                        [t('divers.table.product')]: v.produit_name,
-                        [t('divers.table.lot')]: v.lot,
-                        [t('divers.table.qty')]: v.quantity,
-                        [t('divers.table.unit_price')]: v.selling_price,
-                        [`${t('divers.table.total')} (${currency})`]: v.total,
+                        [docT('divers.table.date')]: v.date ? formatDateTime(v.date, docLocale) : '',
+                        [docT('divers.table.invoice')]: v.facture_numero,
+                        [docT('divers.table.product')]: v.produit_name,
+                        [docT('divers.table.lot')]: v.lot,
+                        [docT('divers.table.qty')]: v.quantity,
+                        [docT('divers.table.unit_price')]: v.selling_price,
+                        [`${docT('divers.table.total')} (${currency})`]: v.total,
                       }));
                       exportToExcel(rows, pharmacySettings, {
-                        sheetName: t('divers.sheet_sales'),
+                        sheetName: docT('divers.sheet_sales'),
                         filename: `ventes_divers_${selectedDate ?? getLocalDateString()}.xlsx`,
-                        title: `${t('divers.detail_sales')} — ${selectedDate ? formatDate(selectedDate) : ''}`,
+                        title: `${docT('divers.detail_sales')} — ${selectedDate ? formatDate(selectedDate, docLocale) : ''}`,
                         printA4Portrait: true,
                       });
                     }
@@ -661,21 +664,21 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                       className="border-emerald-200 text-emerald-700 hover:border-emerald-500 hover:bg-emerald-50"
                       onClick={() => {
                         const rows = (stockData.details ?? []).map((item) => ({
-                          [t('divers.table.product')]: item.produit,
-                          [t('divers.table.lot')]: item.lot,
-                          [t('divers.table.section')]: item.rayon || t('divers.unclassified'),
-                          [t('divers.table.remaining_qty')]: item.quantity,
-                          [t('divers.table.unit_price')]: item.unit_price,
-                          [`${t('divers.table.vat_rate')} (%)`]: item.tva_rate,
-                          [t('divers.table.base_ht')]: item.ht,
-                          [t('divers.table.vat_amount')]: item.tva,
-                          [t('divers.table.expiry')]: item.date_expiration ? formatDate(item.date_expiration) : '',
-                          [t('divers.table.total_ttc')]: item.ttc,
+                          [docT('divers.table.product')]: item.produit,
+                          [docT('divers.table.lot')]: item.lot,
+                          [docT('divers.table.section')]: item.rayon || docT('divers.unclassified'),
+                          [docT('divers.table.remaining_qty')]: item.quantity,
+                          [docT('divers.table.unit_price')]: item.unit_price,
+                          [`${docT('divers.table.vat_rate')} (%)`]: item.tva_rate,
+                          [docT('divers.table.base_ht')]: item.ht,
+                          [docT('divers.table.vat_amount')]: item.tva,
+                          [docT('divers.table.expiry')]: item.date_expiration ? formatDate(item.date_expiration, docLocale) : '',
+                          [docT('divers.table.total_ttc')]: item.ttc,
                         }));
                         exportToExcel(rows, pharmacySettings, {
-                          sheetName: t('divers.sheet_lots'),
+                          sheetName: docT('divers.sheet_lots'),
                           filename: `lots_divers_${valorisation.toLowerCase()}_${getLocalDateString()}.xlsx`,
-                          title: `${t('divers.lot_details')} — ${stockData.type_valorisation === 'PMP' ? t('divers.purchase_cost') : t('divers.selling_price')}`,
+                          title: `${docT('divers.lot_details')} — ${stockData.type_valorisation === 'PMP' ? docT('divers.purchase_cost') : docT('divers.selling_price')}`,
                           printA4Portrait: true,
                         });
                       }}
