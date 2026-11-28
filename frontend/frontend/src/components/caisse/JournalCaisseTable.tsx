@@ -86,7 +86,7 @@ export default function JournalCaisseTable({ state }: Props) {
           <>
             {/* Vue Mobile */}
             <div className="md:hidden divide-y divide-slate-200 overflow-y-auto">
-              {groupedItems.map((item: unknown) => {
+              {groupedItems.map((item) => {
                 const isMouvement = item._kind === 'mouvement';
                 const transaction = item as CaisseTransaction & { isReleveGroup?: boolean, items?: CaisseTransaction[] };
                 const info = isMouvement ? {
@@ -146,7 +146,7 @@ export default function JournalCaisseTable({ state }: Props) {
                 </tr>
               </TableHeader>
               <TableBody className="divide-y divide-slate-100 bg-white">
-                {groupedItems.map((item: unknown) => {
+                {groupedItems.map((item) => {
                   if (item._kind === 'mouvement') {
                     const mouv = item as MouvementCaisse;
                     return (

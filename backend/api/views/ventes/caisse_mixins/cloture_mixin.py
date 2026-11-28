@@ -26,6 +26,8 @@ class CaisseClotureMixin:
     @action(detail=False, methods=['post'], url_path='cloturer')
     @transaction.atomic
     def cloturer(self, request):
+        if not request.user.is_superuser and not getattr(getattr(request.user, 'profile', None), 'can_close_cash', False):
+            return Response({'detail': 'Seul le superuser ou un utilisateur disposant d’une délégation nominative peut clôturer une caisse.'}, status=status.HTTP_403_FORBIDDEN)
         montant_reel = request.data.get('montant_reel')
         if montant_reel is None:
             return Response({'detail': 'Le montant réel est requis.'}, status=status.HTTP_400_BAD_REQUEST)

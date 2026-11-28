@@ -147,7 +147,7 @@ export const useUpdateProduit = () => {
 
             const previousProduit = queryClient.getQueryData(['produit', newProduit.id]);
 
-            queryClient.setQueryData<ProduitModel>(['produit', newProduit.id], (old) => ({ ...old, ...newProduit.data }));
+            queryClient.setQueryData<ProduitModel | null>(['produit', newProduit.id], (old) => old ? { ...old, ...newProduit.data } : old);
 
             queryClient.setQueriesData<ProduitsResponse>({ queryKey: ['produits'] }, (old) => {
                 if (!old) return old;
@@ -213,7 +213,7 @@ export const useAdjustStock = () => {
             const previousProduit = queryClient.getQueryData(['produit', vars.id]);
 
             if (vars.quantity !== undefined) {
-                queryClient.setQueryData<ProduitModel>(['produit', vars.id], (old) => ({ ...old, stock: (old?.stock || 0) + vars.quantity! }));
+                queryClient.setQueryData<ProduitModel | null>(['produit', vars.id], (old) => old ? { ...old, stock: (old.stock || 0) + vars.quantity! } : old);
                 queryClient.setQueriesData<ProduitsResponse>({ queryKey: ['produits'] }, (old) => {
                     if (!old) return old;
                     return {

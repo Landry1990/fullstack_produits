@@ -131,7 +131,8 @@ export const OpenCashSessionModal: React.FC<OpenCashSessionModalProps> = ({
       onClose()
       setFondCaisse('')
     } catch (err: unknown) {
-      gooeyToast.error(err.response?.data?.detail || t('messages.error_opening'))
+      const apiErr = err as { response?: { data?: { detail?: string } } }
+      gooeyToast.error(apiErr?.response?.data?.detail || t('messages.error_opening'))
     } finally {
       setIsLoading(false)
     }

@@ -52,7 +52,7 @@ interface CaMois {
   ca: number;
 }
 
-interface PurchaseHistoryData {
+export interface PurchaseHistoryData {
   client_id: number;
   client_name: string;
   client_type?: string;

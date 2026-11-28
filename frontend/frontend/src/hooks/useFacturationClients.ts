@@ -196,7 +196,8 @@ export function useFacturationClients({ onClientCreated }: UseFacturationClients
                         {
                             duration: 6000,
                             id: `limit-reached-${selectedClient}`,
-                            style: { background: '#dc2626', color: 'white', fontWeight: 'bold' }
+                            fillColor: '#dc2626',
+                            borderColor: '#dc2626'
                         }
                     )
                 } else if (debt > 0 && debt > plafond * 0.8) {

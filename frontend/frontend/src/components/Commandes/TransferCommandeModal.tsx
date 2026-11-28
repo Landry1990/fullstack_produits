@@ -184,7 +184,7 @@ export default function TransferCommandeModal({
                             aria-label={t('orders:transfer_modal.supplier_label')}
                         >
                             <option value="">{t('orders:transfer_modal.select_supplier')}</option>
-                            {fournisseurs.reduce<JSX.Element[]>((acc, f) => {
+                            {fournisseurs.reduce<React.ReactElement[]>((acc, f) => {
                                 if (f.id !== parseInt(currentSupplierId || '0')) {
                                     acc.push(<option key={f.id} value={String(f.id)}>{f.name}</option>);
                                 }

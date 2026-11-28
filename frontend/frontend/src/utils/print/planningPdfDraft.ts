@@ -107,14 +107,14 @@ export function generatePlanningPdfDraft(
 
   // ── Tableau ──
   const isWeekend = data.days.map(d => d.getDay() === 0 || d.getDay() === 6);
-  const weekdayRow: RowInput[] = [
+  const weekdayRow: RowInput = [
     { content: docT('planning.operator'), rowSpan: 2 },
     ...data.days.map(d => ({
       content: d.toLocaleDateString(docLocale, { weekday: 'narrow' }),
       styles: { halign: 'center' as const },
     })),
   ];
-  const dayRow: RowInput[] = data.days.map(d => ({
+  const dayRow: RowInput = data.days.map(d => ({
     content: `${d.getDate()}`,
     styles: { halign: 'center' as const },
   }));

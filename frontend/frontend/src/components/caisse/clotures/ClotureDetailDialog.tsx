@@ -25,7 +25,7 @@ export default function ClotureDetailDialog({ state }: Props) {
   return (
     <Dialog open={!!selectedCloture} onOpenChange={(open) => !open && setSelectedCloture(null)}>
     {selectedCloture && (
-        <DialogContent hideCloseButton size="lg" className="p-0 gap-0 overflow-hidden rounded-2xl bg-white shadow-2xl max-h-[90vh] flex flex-col">
+        <DialogContent hideCloseButton size="lg" className="flex max-h-[92dvh] w-[calc(100%-2rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl bg-white p-0 text-slate-900 shadow-2xl">
           <div className="bg-emerald-600 p-6 text-white shrink-0">
             <DialogTitle className="font-bold text-xl flex items-center gap-3">
               <Banknote className="size-6" />
@@ -37,15 +37,14 @@ export default function ClotureDetailDialog({ state }: Props) {
             </DialogDescription>
           </div>
 
-          <div className="p-6 space-y-6 overflow-y-auto">
+          <div className="min-h-0 space-y-5 overflow-y-auto p-4 sm:p-6">
             {/* En-tête Date / Période */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex items-center gap-4">
+            <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 sm:items-center">
                <div className="flex-1">
                  <p className="text-xs uppercase font-bold text-slate-500">{t('modal.date_label')}</p>
                  <p className="font-mono text-lg">{formatDate(selectedCloture.date)}</p>
                </div>
-               <div className="w-px h-10 bg-slate-200"></div>
-               <div className="flex-1 text-right">
+               <div className="border-t border-slate-200 pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
                  <p className="text-xs uppercase font-bold text-slate-500">{t('modal.period_label')}</p>
                  <p className="text-sm">{t('modal.period_from', { date: selectedCloture.date_debut ? formatDate(selectedCloture.date_debut) : '...' })}</p>
                  <p className="text-sm">{t('modal.period_to', { date: selectedCloture.date_fin ? formatDate(selectedCloture.date_fin) : '...' })}</p>
@@ -53,22 +52,22 @@ export default function ClotureDetailDialog({ state }: Props) {
             </div>
 
             {/* Stats principales */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 [&>div]:min-w-0 [&>div]:p-4 [&>div]:rounded-xl [&>div]:border [&>div]:tabular-nums">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <div className="text-xs uppercase font-bold text-slate-500 mb-1">{t('modal.theoretical_label')}</div>
-                <div className="text-2xl font-bold">{formatMoney(selectedCloture.montant_theorique)}</div>
+                <div className="break-words text-xl font-bold tabular-nums">{formatMoney(selectedCloture.montant_theorique)}</div>
               </div>
               <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
                 <div className="text-xs uppercase font-bold text-emerald-600 mb-1">{t('modal.real_label')}</div>
-                <div className="text-2xl font-bold text-emerald-600">{formatMoney(selectedCloture.montant_reel)}</div>
+                <div className="break-words text-xl font-bold tabular-nums text-emerald-600">{formatMoney(selectedCloture.montant_reel)}</div>
               </div>
-            </div>
 
             {/* Écart */}
-            <div className={cn("p-4 rounded-xl flex items-center justify-between", normalizeNumberInput(selectedCloture.ecart_caisse) === 0 ? 'bg-emerald-50 text-emerald-600' : normalizeNumberInput(selectedCloture.ecart_caisse) > 0 ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600')}>
-              <div className="font-bold uppercase tracking-wider text-sm">{t('modal.gap_label')}</div>
-              <div className="font-bold text-xl">
-                {normalizeNumberInput(selectedCloture.ecart_caisse) > 0 ? '+' : ''}{formatMoney(selectedCloture.ecart_caisse)}
+              <div className={cn('flex flex-col justify-between gap-1', normalizeNumberInput(selectedCloture.ecart_caisse) >= 0 ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-red-200 bg-red-50 text-red-700')}>
+                <div className="text-xs font-bold uppercase">{t('modal.gap_label')}</div>
+                <div className="break-words text-xl font-bold tabular-nums">
+                  {normalizeNumberInput(selectedCloture.ecart_caisse) > 0 ? '+' : ''}{formatMoney(selectedCloture.ecart_caisse)}
+                </div>
               </div>
             </div>
 
@@ -77,18 +76,18 @@ export default function ClotureDetailDialog({ state }: Props) {
               <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.flows_summary')}</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white border border-slate-200 p-3 rounded-lg text-center flex flex-col justify-center relative">
-                  <div className="text-xs opacity-60 font-bold">{t('modal.ventes')} : {formatMoney(selectedCloture.total_ventes)}</div>
+                  <div className="text-sm text-slate-700 font-semibold">{t('modal.ventes')} : {formatMoney(selectedCloture.total_ventes)}</div>
                   <div className="text-caption mt-1 text-slate-500">{t('modal.pharmacy', { amount: formatMoney((selectedCloture.details_paiement?.__meta__ as DetailsMeta | undefined)?.total_ca_pharmacie ?? selectedCloture.total_ventes) })}</div>
                   {((selectedCloture.details_paiement?.__meta__ as DetailsMeta | undefined)?.total_ca_divers ?? 0) > 0 && (
                     <div className="text-caption text-slate-500">{t('modal.misc', { amount: formatMoney((selectedCloture.details_paiement?.__meta__ as DetailsMeta | undefined)?.total_ca_divers || 0) })}</div>
                   )}
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-lg text-center">
-                  <div className="text-xs opacity-60 text-emerald-600 uppercase">{t('modal.entries')}</div>
+                  <div className="text-xs font-semibold text-emerald-700 uppercase">{t('modal.entries')}</div>
                   <div className="font-bold text-emerald-600">{formatMoney(selectedCloture.total_entrees)}</div>
                 </div>
                 <div className="bg-red-50 border border-red-200 p-3 rounded-lg text-center">
-                  <div className="text-xs opacity-60 text-red-600 uppercase">{t('modal.exits')}</div>
+                  <div className="text-xs font-semibold text-red-700 uppercase">{t('modal.exits')}</div>
                   <div className="font-bold text-red-600">{formatMoney(selectedCloture.total_sorties)}</div>
                 </div>
               </div>
@@ -194,31 +193,34 @@ export default function ClotureDetailDialog({ state }: Props) {
                 <p className="text-sm bg-slate-50 p-3 rounded-lg border border-slate-200 italic">"{selectedCloture.observation}"</p>
               </div>
             )}
-          </div>
-
-          <div className="border-t border-slate-200 p-4 bg-slate-50 shrink-0 flex flex-wrap gap-2">
-            <div className="w-full flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-              <label htmlFor="cloture-sales-detail" className="text-sm font-medium text-slate-700 shrink-0">{t('sales.content')}</label>
-              <Select id="cloture-sales-detail" value={salesDetail} onChange={event => setSalesDetail(event.target.value === 'produits' ? 'produits' : 'ventes')} disabled={salesAction !== null} className="w-full sm:flex-1">
+            <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="cloture-sales-label">
+              <label id="cloture-sales-label" htmlFor="cloture-sales-detail" className="block text-xs font-bold uppercase tracking-wide text-slate-600">{t('sales.content')}</label>
+              <Select id="cloture-sales-detail" value={salesDetail} onChange={event => setSalesDetail(event.target.value === 'produits' ? 'produits' : 'ventes')} disabled={salesAction !== null} className="w-full bg-white">
                 <option value="ventes">{t('sales.by_sale')}</option>
                 <option value="produits">{t('sales.by_product')}</option>
               </Select>
-            </div>
-            <Button variant="outline" onClick={() => handlePrint(selectedCloture)} className="gap-2 border-emerald-300 text-emerald-600 hover:bg-emerald-50">
-              <Printer className="size-5" />
+              <div className="grid gap-2 sm:grid-cols-2" aria-busy={salesAction !== null}>
+                <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'print')} disabled={salesAction !== null} className="h-auto min-h-11 gap-2 whitespace-normal px-3 py-2 text-center">
+                  {salesAction === 'print' ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <Printer className="size-4 shrink-0" />}
+                  {t(salesDetail === 'produits' ? 'sales.print_products' : 'sales.print')}
+                </Button>
+                <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'excel')} disabled={salesAction !== null} className="h-auto min-h-11 gap-2 whitespace-normal px-3 py-2 text-center">
+                  {salesAction === 'excel' ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <FileSpreadsheet className="size-4 shrink-0" />}
+                  {t(salesDetail === 'produits' ? 'sales.export_products' : 'sales.export_excel')}
+                </Button>
+              </div>
+            </section>
+          </div>
+
+          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white p-4 sm:px-6">
+            <Button variant="outline" onClick={() => handlePrint(selectedCloture)} className="h-auto min-h-11 gap-2 whitespace-normal border-emerald-300 py-2 text-emerald-700 hover:bg-emerald-50">
+              <Printer className="size-4 shrink-0" />
               {t('modal.print')}
-            </Button>
-            <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'print')} disabled={salesAction !== null} className="gap-2">
-              {salesAction === 'print' ? <Loader2 className="size-4 animate-spin" /> : <Printer className="size-4" />}
-              {t(salesDetail === 'produits' ? 'sales.print_products' : 'sales.print')}
-            </Button>
-            <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'excel')} disabled={salesAction !== null} className="gap-2 mr-auto">
-              {salesAction === 'excel' ? <Loader2 className="size-4 animate-spin" /> : <FileSpreadsheet className="size-4" />}
-              {t(salesDetail === 'produits' ? 'sales.export_products' : 'sales.export_excel')}
             </Button>
             <Button
               variant="ghost"
               onClick={() => setSelectedCloture(null)}
+              className="min-h-11 shrink-0"
             >
               {t('modal.close')}
             </Button>

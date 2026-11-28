@@ -105,6 +105,7 @@ export function useUserForm(menuHierarchy: MenuItem[], adminOnlyKeys?: string[])
       allowed_menus: cleanedMenus,
       max_discount_rate: Number(user.profile?.max_discount_rate || 0),
       groupe: user.profile?.groupe ?? null,
+      can_close_cash: user.profile?.can_close_cash === true,
       ...buildInitialPermissions('VENDEUR'),
     };
     if (user.is_superuser) {

@@ -53,6 +53,7 @@ export function useJournalCaisse() {
   const { settings: pharmacySettings } = usePharmacySettings();
   const { user } = useAuth();
   const canViewCashTotals = user?.is_superuser || user?.can_view_cash_totals !== false;
+  const canCloseCash = user?.is_superuser === true || user?.can_close_cash === true || user?.profile?.can_close_cash === true;
   const { getServerDate } = useAuth();
 
   const [dateDebut, setDateDebut] = useState<Date | null>(() => {
@@ -457,6 +458,7 @@ export function useJournalCaisse() {
     groupedItems,
     totauxParMode,
     canViewCashTotals,
+    canCloseCash,
 
     // Actions
     fetchData,

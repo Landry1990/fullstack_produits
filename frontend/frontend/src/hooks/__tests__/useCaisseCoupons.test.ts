@@ -26,11 +26,12 @@ vi.mock('react-hot-toast', () => {
 
 // Mock de goey-toast (utilise par le hook source)
 vi.mock('goey-toast', () => {
-  const mockFn = vi.fn()
-  mockFn.success = vi.fn()
-  mockFn.error = vi.fn()
-  mockFn.info = vi.fn()
-  mockFn.warning = vi.fn()
+  const mockFn = Object.assign(vi.fn(), {
+    success: vi.fn(),
+    error: vi.fn(),
+    info: vi.fn(),
+    warning: vi.fn()
+  })
   return { gooeyToast: mockFn }
 })
 

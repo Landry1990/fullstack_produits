@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '../../tests/utils/test-utils';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import * as AuthContext from '../../context/AuthContext';
 import JournalCaisse from '../JournalCaisse';
 import axios from 'axios';
 import mockPageInit from '../../tests/fixtures/journal.json';
@@ -30,7 +31,17 @@ vi.mock('../../hooks/usePharmacySettings', () => ({
   })
 }));
 
+function mockClosingUser(canCloseCash: boolean, isSuperuser = false) {
+  vi.spyOn(AuthContext, 'useAuth').mockReturnValue({
+    user: { username: 'closure-user', is_superuser: isSuperuser, can_close_cash: canCloseCash },
+    loading: false, isAuthenticated: true, login: vi.fn(), logout: vi.fn(),
+    getServerDate: () => new Date(), syncTime: vi.fn(),
+  });
+}
+
 describe('JournalCaisse Component', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(axios.get).mockResolvedValue({ data: mockPageInit });
@@ -132,7 +143,24 @@ describe('JournalCaisse Component', () => {
     expect(screen.getAllByText(/Client Beta/i).length).toBeGreaterThan(0);
   });
 
+  it('disables closure for a user without named delegation', async () => {
+    mockClosingUser(false);
+    render(<JournalCaisse />);
+    await screen.findByText('Ali Baba');
+    fireEvent.change(screen.getAllByRole('combobox')[1], { target: { value: '1' } });
+    expect(screen.getByRole('button', { name: /Clôturer/i })).toBeDisabled();
+  });
+
+  it('allows the superuser to close without an explicit delegation flag', async () => {
+    mockClosingUser(false, true);
+    render(<JournalCaisse />);
+    await screen.findByText('Ali Baba');
+    fireEvent.change(screen.getAllByRole('combobox')[1], { target: { value: '1' } });
+    await waitFor(() => expect(screen.getByRole('button', { name: /Clôturer/i })).not.toBeDisabled());
+  });
+
   it('affiche l\'ecart caisse entre total theorique et montant reel dans le modal de cloture', async () => {
+    mockClosingUser(true);
     render(<JournalCaisse />);
 
     // Attendre que les donnees soient chargees

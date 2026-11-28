@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { InventaireDataTab } from '../inventaire/editor/InventaireDataTab';
 import InventaireCreateModal from '../inventaire/modals/InventaireCreateModal';
 import { InventaireMergeModal } from '../inventaire/modals/InventaireMergeModal';
-import type { LigneInventaire } from '../../types';
+import type { Inventaire, LigneInventaire } from '../../types';
 
 // Use vi.hoisted to define mock data that can be used in vi.mock
 const mocks = vi.hoisted(() => ({
@@ -28,10 +28,10 @@ const mocks = vi.hoisted(() => ({
 // Mock api instance used by the real hooks (loaded via vi.importActual below).
 const { apiMock } = vi.hoisted(() => ({
     apiMock: {
-        get: vi.fn(() => Promise.resolve({ data: {} })),
-        post: vi.fn(() => Promise.resolve({ data: {} })),
-        patch: vi.fn(() => Promise.resolve({ data: {} })),
-        delete: vi.fn(() => Promise.resolve({ data: {} })),
+        get: vi.fn<(url: string, ...args: unknown[]) => Promise<{ data: unknown }>>(() => Promise.resolve({ data: {} })),
+        post: vi.fn<(url: string, ...args: unknown[]) => Promise<{ data: unknown }>>(() => Promise.resolve({ data: {} })),
+        patch: vi.fn<(url: string, ...args: unknown[]) => Promise<{ data: unknown }>>(() => Promise.resolve({ data: {} })),
+        delete: vi.fn<(url: string, ...args: unknown[]) => Promise<{ data: unknown }>>(() => Promise.resolve({ data: {} })),
     }
 }));
 
@@ -453,9 +453,9 @@ describe('Inventaire - fusion des doublons (hook reel useInventaireMerge)', () =
     it('appelle l\'endpoint de fusion pour chaque inventaire source selectionne', async () => {
         apiMock.post.mockResolvedValue({ data: {} });
 
-        const inventaires = [
-            { id: 1, date: '2025-01-01', status: 'EN_COURS', description: 'Inv 1' },
-            { id: 2, date: '2025-01-02', status: 'EN_COURS', description: 'Inv 2' },
+        const inventaires: Inventaire[] = [
+            { id: 1, date: '2025-01-01', status: 'EN_COURS', description: 'Inv 1', inventory_type: 'GLOBAL', lignes: [], created_at: '2025-01-01' },
+            { id: 2, date: '2025-01-02', status: 'EN_COURS', description: 'Inv 2', inventory_type: 'GLOBAL', lignes: [], created_at: '2025-01-02' },
         ];
 
         const { result } = renderHook(
@@ -507,8 +507,8 @@ describe('InventaireMergeModal - declenchement', () => {
                     handleMerge={handleMerge}
                     selectedInventaireIds={new Set([1, 2])}
                     inventaires={[
-                        { id: 1, date: '2025-01-01', status: 'EN_COURS', description: 'Inv 1' },
-                        { id: 2, date: '2025-01-02', status: 'EN_COURS', description: 'Inv 2' },
+                        { id: 1, date: '2025-01-01', status: 'EN_COURS', description: 'Inv 1', inventory_type: 'GLOBAL', lignes: [], created_at: '2025-01-01' },
+                        { id: 2, date: '2025-01-02', status: 'EN_COURS', description: 'Inv 2', inventory_type: 'GLOBAL', lignes: [], created_at: '2025-01-02' },
                     ]}
                 />
             </MemoryRouter>

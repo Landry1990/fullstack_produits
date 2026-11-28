@@ -109,7 +109,9 @@
         "validate_zero_amount": "Autoriser ventes à 0F",
         "can_validate_sales": "Valider les ventes",
         "view_cash_sessions": "Voir les sessions de caisse",
-        "view_cash_totals": "Voir les totaux du journal de caisse"
+        "view_cash_totals": "Voir les totaux du journal de caisse",
+        "close_cash": "Peut clôturer une caisse",
+        "close_cash_help": "Délégation nominative, indépendante du groupe et du rôle. Seul le superuser peut l’accorder ou la retirer. Elle n’est ni copiée ni appliquée à tout un rôle."
     },
     "messages": {
         "load_error": "Erreur lors du chargement des utilisateurs",

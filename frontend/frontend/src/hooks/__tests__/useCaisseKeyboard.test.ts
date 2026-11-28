@@ -4,11 +4,11 @@ import { useCaisseKeyboard } from '../useCaisseKeyboard'
 import type { Facture } from '../../types'
 
 describe('useCaisseKeyboard Hook', () => {
-  const mockFactures: Facture[] = [
-    { id: 1, numero_facture: 'FAC-001', total_ttc: 10000 } as unknown as Facture,
-    { id: 2, numero_facture: 'FAC-002', total_ttc: 15000 } as unknown as Facture,
-    { id: 3, numero_facture: 'FAC-003', total_ttc: 20000 } as unknown as Facture,
-  ]
+  const mockFactures: Facture[] = [10000, 15000, 20000].map((total, index) => ({
+    id: index + 1, numero_facture: `FAC-00${index + 1}`, total_ttc: String(total),
+    client: 1, date: '2025-01-01', status: 'VALIDEE', status_display: 'Validée',
+    total_ht: String(total), remise: '0', tva: '0', total_tva: '0', montant_paye: '0', produits: []
+  }))
 
   const mockHandlers = {
     onEncaisser: vi.fn(),
@@ -17,6 +17,7 @@ describe('useCaisseKeyboard Hook', () => {
     onRefresh: vi.fn(),
     onToggleCouponPanel: vi.fn(),
     onCloseModal: vi.fn(),
+    onToggleShowHelp: vi.fn(),
     canCashOut: true
   }
 

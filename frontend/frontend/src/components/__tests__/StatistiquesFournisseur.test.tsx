@@ -11,15 +11,15 @@ import { MemoryRouter } from 'react-router-dom';
 // Mock useRecharts so the component renders synchronously with all chart components
 vi.mock('../../hooks/useRecharts', () => ({
     useRecharts: () => ({
-        ResponsiveContainer: ({ children }: unknown) => <div className="recharts-responsive-container">{children}</div>,
-        BarChart: ({ children }: unknown) => <div data-testid="bar-chart">{children}</div>,
+        ResponsiveContainer: ({ children }: { children?: React.ReactNode }) => <div className="recharts-responsive-container">{children}</div>,
+        BarChart: ({ children }: { children?: React.ReactNode }) => <div data-testid="bar-chart">{children}</div>,
         Bar: () => <div data-testid="bar" />,
         XAxis: () => <div data-testid="x-axis" />,
         YAxis: () => <div data-testid="y-axis" />,
         CartesianGrid: () => <div data-testid="grid" />,
         Tooltip: () => <div data-testid="tooltip" />,
         Legend: () => <div data-testid="legend" />,
-        PieChart: ({ children }: unknown) => <div data-testid="pie-chart">{children}</div>,
+        PieChart: ({ children }: { children?: React.ReactNode }) => <div data-testid="pie-chart">{children}</div>,
         Pie: () => <div data-testid="pie" />,
         Cell: () => <div data-testid="cell" />,
     }),
@@ -63,7 +63,7 @@ describe('StatistiquesFournisseur', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
-        (axios.get as unknown).mockResolvedValue({ data: mockStats });
+        vi.mocked(axios.get).mockResolvedValue({ data: mockStats });
     });
 
     it('renders the title and initial components', async () => {
@@ -100,7 +100,7 @@ describe('StatistiquesFournisseur', () => {
     });
 
     it('renders empty state correctly', async () => {
-        (axios.get as unknown).mockResolvedValueOnce({ data: [] });
+        vi.mocked(axios.get).mockResolvedValueOnce({ data: [] });
         renderWithContext(<StatistiquesFournisseur />);
         
         await waitFor(() => {

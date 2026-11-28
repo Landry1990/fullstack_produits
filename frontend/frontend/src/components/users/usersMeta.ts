@@ -64,6 +64,7 @@ export interface ManagedUser {
     groupe?: number | null;
     groupe_detail?: GroupePerm | null;
     derogations?: Record<string, unknown>;
+    can_close_cash?: boolean;
   } & Partial<Record<PermissionKey, boolean>>;
 }
 
@@ -79,6 +80,7 @@ export type UserFormData = {
   allowed_menus: string[];
   max_discount_rate: number;
   groupe: number | null;
+  can_close_cash: boolean;
 } & Record<PermissionKey, boolean>;
 
 export const ROLES = [
@@ -117,6 +119,7 @@ export const buildInitialFormData = (): UserFormData => ({
   can_view_cash_totals: true,
   max_discount_rate: 0,
   groupe: null,
+  can_close_cash: false,
 });
 
 export const permissionClass = (color?: 'emerald' | 'warning' | 'error') => {

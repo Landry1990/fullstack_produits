@@ -76,11 +76,17 @@ export interface Paiement {
     mode_paiement: string
     mode_paiement_display?: string
     montant: string
+    reference?: string | null
+    statut?: string
     date?: string
     date_paiement?: string
     created_at?: string
-    user_details?: PaiementUserDetails
+    user_details?: PaiementUserDetails | null
     created_by_name?: string
+    releve_id?: number
+    releve_reference?: string
+    part_patient?: number | string | null
+    part_assurance?: number | string | null
 }
 
 export interface Facture {
@@ -158,25 +164,6 @@ export interface TicketCaisse {
     total_lettres?: string
     client_solde_depot?: string
     client_points_fidelite?: number
-}
-
-export interface Paiement {
-    id: number
-    mode_paiement: string
-    mode_paiement_display: string
-    montant: string
-    reference?: string | null
-    statut: string
-    date_paiement: string
-    user_details?: {
-        id: number
-        username: string
-        full_name: string
-    } | null
-    releve_id?: number
-    releve_reference?: string
-    part_patient?: number | string | null
-    part_assurance?: number | string | null
 }
 
 export interface CaisseTransaction {

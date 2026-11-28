@@ -12,7 +12,7 @@ import {
 } from '../shadcn/dialog';
 
 interface CashForceClosePanelProps {
-  t: (key: string) => string;
+  t: (key: string, options?: Record<string, unknown>) => string;
 }
 
 export default function CashForceClosePanel({ t }: CashForceClosePanelProps) {

@@ -86,7 +86,8 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
       const { data } = await api.get('fournisseurs/echeancier/');
       setEcheances(data);
     } catch (err: unknown) {
-      setError(err.response?.data?.message || err.message || t('suppliers:errors.load'));
+      const apiErr = err as { response?: { data?: { message?: string } }; message?: string };
+      setError(apiErr?.response?.data?.message || apiErr?.message || t('suppliers:errors.load'));
     } finally {
       setLoading(false);
     }

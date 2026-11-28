@@ -480,9 +480,9 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
                     </h3>
                 </div>
                 <span className={`mt-1 px-2 py-0.5 rounded-full text-caption font-bold w-fit ${
-                    resultat?.resultat_net >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
+                    (resultat?.resultat_net ?? 0) >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
                 }`}>
-                    {resultat?.resultat_net >= 0 ? t('dashboard.profit') : t('dashboard.loss')}
+                    {(resultat?.resultat_net ?? 0) >= 0 ? t('dashboard.profit') : t('dashboard.loss')}
                 </span>
             </div>
 
@@ -832,7 +832,7 @@ const TYPE_STYLES: Record<string, string> = {
     PASSIF:  'bg-amber-50 text-amber-600 border-amber-200',
 };
 
-const EMPTY_FORM = { numero: '', libelle: '', type: 'ACTIF' as const, is_active: true };
+const EMPTY_FORM: { numero: string; libelle: string; type: Compte['type']; is_active: boolean } = { numero: '', libelle: '', type: 'ACTIF' as const, is_active: true };
 
 interface PlanTabProps {
     comptes: Compte[] | undefined;

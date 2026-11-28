@@ -9,6 +9,9 @@ type ClientForm = {
   address: string
   plafond: string
   taux_couverture: string
+  remise_automatique: string
+  majoration_pro_pourcentage: string
+  is_loyalty_member: boolean
 }
 
 interface ClientCreateModalProps {

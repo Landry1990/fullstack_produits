@@ -118,7 +118,7 @@ describe('Dashboard Component', () => {
     
     // Default mock data
     const mockStats = {
-        role: 'PHARMACIEN',
+        role: 'PHARMACIEN' as const,
         revenue: { value: 150000, change: 5.2 },
         discount: { value: 2000, change: 0 },
         receivables: { value: 45000, count: 3 },
@@ -143,7 +143,7 @@ describe('Dashboard Component', () => {
 
     const mockUgStats = {
         results: [
-            { fournisseur_nom: 'Fournisseur A', valeur_acquise: 1000, valeur_vendue: 500, valeur_restante: 500 }
+            { fournisseur_id: 1, fournisseur_nom: 'Fournisseur A', valeur_acquise: 1000, valeur_vendue: 500, valeur_restante: 500 }
         ]
     };
 

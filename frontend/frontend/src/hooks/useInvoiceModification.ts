@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { gooeyToast } from 'goey-toast'
 import api from '../services/api'
 import type { Facture } from '../types'
+import { getProduitId } from '../types/inventory'
 import { getApiErrorDetail } from '../utils/errorHandling'
 import { logger } from '../utils/logger'
 import { useConfirm } from './useConfirm'
@@ -41,17 +42,18 @@ export const useInvoiceModification = ({
       }
 
       // 2. Récupérer les détails complets de tous les produits (1 seule requête bulk)
-      const productIds = fullFacture.produits.map((p: { produit: number }) => p.produit)
+      const productIds = fullFacture.produits.map((p) => getProduitId(p.produit))
       let productMap = new Map<number, { id: number; name: string; stock: number; cip?: string; tva?: string }>()
       try {
-        const { data: fullProducts } = await api.post('produits/bulk-detail/', { ids: productIds })
-        productMap = new Map(fullProducts.map((prod: { id: number }) => [prod.id, prod]))
+        const { data: fullProducts } = await api.post<{ id: number; name: string; stock: number; cip?: string; tva?: string }[]>('produits/bulk-detail/', { ids: productIds })
+        productMap = new Map(fullProducts.map((prod) => [prod.id, prod]))
       } catch (err) {
         logger.error('Failed to bulk-fetch products:', err)
       }
 
-      const cartItems = fullFacture.produits.map((p: { produit: number; produit_nom?: string; selling_price: number; quantity: number; discount?: number }) => {
-        const prod = productMap.get(p.produit)
+      const cartItems = fullFacture.produits.map((p) => {
+        const produitId = getProduitId(p.produit)
+        const prod = productMap.get(produitId)
         if (prod) {
           return {
             id: prod.id,
@@ -66,7 +68,7 @@ export const useInvoiceModification = ({
         }
         // Fallback avec données minimales
         return {
-          id: p.produit,
+          id: produitId,
           name: p.produit_nom || 'Produit',
           price: p.selling_price,
           quantity: p.quantity,
@@ -110,8 +112,8 @@ export const useInvoiceModification = ({
       const facture = facturesEnAttente.find(f => f.id === factureId)
       if (!facture) return
 
-      const updatedProducts = (facture.produits || []).map((p: unknown) => {
-        if (p.produit === produitId) {
+      const updatedProducts = (facture.produits || []).map((p) => {
+        if (getProduitId(p.produit) === produitId) {
           return { ...p, quantity: newQty }
         }
         return p
@@ -149,7 +151,7 @@ const _response = await api.post(`factures/${factureId}/modifier/`, {
       const facture = facturesEnAttente.find(f => f.id === factureId)
       if (!facture) return
 
-      const updatedProducts = (facture.produits || []).filter((p: unknown) => p.produit !== produitId)
+      const updatedProducts = (facture.produits || []).filter((p) => getProduitId(p.produit) !== produitId)
 
       // Si plus de produits, proposer d'annuler la facture
       if (updatedProducts.length === 0) {

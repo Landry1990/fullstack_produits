@@ -88,15 +88,16 @@ export function useFacturationImport({ cart, t }: UseFacturationImportOptions) {
                 gooeyToast.error(t('facturation:messages.csv_no_valid_data'), { id: toastId });
                 return;
             }
+            type MatchedProduit = ProduitModel & { _matched_identifier?: string };
             let fetchedProducts: ProduitModel[] = [];
             try {
-                const res = await api.post('produits/bulk_search/', { identifiers: params.identifiers });
+                const res = await api.post<ProduitModel[]>('produits/bulk_search/', { identifiers: params.identifiers });
                 fetchedProducts = res.data;
             } catch {
                 const productPromises = params.identifiers.map(async (ident) => {
                     try {
-                        const res = await api.get('produits/', { params: { search: ident } });
-                        const results = res.data.results || res.data;
+                        const res = await api.get<{ results?: ProduitModel[] } | ProduitModel[]>('produits/', { params: { search: ident } });
+                        const results = Array.isArray(res.data) ? res.data : (res.data.results || []);
                         if (results && results.length > 0) {
                             const match = results.find((p: ProduitModel) => p.cip1 === ident || String(p.id) === ident) || results[0];
                             return { identifier: ident, product: match };
@@ -107,7 +108,7 @@ export function useFacturationImport({ cart, t }: UseFacturationImportOptions) {
                 const results = await Promise.all(productPromises);
                 const items = results.filter(i => i !== null) as { identifier: string; product: ProduitModel }[];
                 fetchedProducts = items.map(i => {
-                    (i.product as unknown)._matched_identifier = i.identifier;
+                    (i.product as MatchedProduit)._matched_identifier = i.identifier;
                     return i.product;
                 });
             }
@@ -116,7 +117,7 @@ export function useFacturationImport({ cart, t }: UseFacturationImportOptions) {
                 return;
             }
             const itemsToBulkAdd = fetchedProducts.map(product => {
-                const identifier = (product as unknown)._matched_identifier || product.cip1 || String(product.id);
+                const identifier = (product as MatchedProduit)._matched_identifier || product.cip1 || String(product.id);
                 const qty = params.quantities[identifier] || 1;
                 return {
                     product,

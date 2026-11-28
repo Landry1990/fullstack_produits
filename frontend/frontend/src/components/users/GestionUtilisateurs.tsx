@@ -151,6 +151,7 @@ export default function GestionUtilisateurs() {
     e.preventDefault();
     try {
       const profilePayload = buildProfilePayload();
+      if (currentUser?.is_superuser) profilePayload.can_close_cash = formData.can_close_cash;
 
       const payload: Record<string, unknown> & { profile: Record<string, unknown> } = {
         username: formData.username,

@@ -502,7 +502,7 @@ export default function CommandeForm({
                       searchQuery={searchProduitQuery}
                       setSearchQuery={smartSetSearchQuery}
                       results={filteredProduits as unknown as SearchResult[]}
-                      loading={searchLoading}
+                      loading={searchLoading ?? false}
                       modes={['products']}
                       compact
                       skipStockCheck

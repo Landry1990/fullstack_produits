@@ -53,7 +53,8 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
       onClose()
     } catch (err: unknown) {
       logger.error('Erreur creation mouvement:', err)
-      setError(err.response?.data?.detail || err.message || t('movement_modal.save_error'))
+      const apiErr = err as { response?: { data?: { detail?: string } }; message?: string }
+      setError(apiErr?.response?.data?.detail || apiErr?.message || t('movement_modal.save_error'))
     } finally {
       setLoading(false)
     }

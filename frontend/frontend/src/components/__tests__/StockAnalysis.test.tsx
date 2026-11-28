@@ -21,7 +21,7 @@ const mockFournisseurs = [
     { id: 2, name: 'Fournisseur B' }
 ];
 
-const mockAnalysisData = {
+const mockAnalysisData: import('../../hooks/useStockAnalysis').StockAnalysisResponse = {
     type: 'shortage',
     fournisseur: '',
     total_items: 2,
@@ -84,7 +84,7 @@ const renderWithContext = (ui: React.ReactElement) => {
 const mockSetSelectedFournisseur = vi.fn();
 const mockFetchData = vi.fn();
 
-const defaultHookValue = {
+const defaultHookValue: ReturnType<typeof useStockAnalysis> = {
     activeTab: 'unsold',
     setActiveTab: vi.fn(),
     fournisseurs: mockFournisseurs,
@@ -111,7 +111,7 @@ describe('StockAnalysis', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         localStorage.clear();
-        (useStockAnalysis as unknown).mockReturnValue(defaultHookValue);
+        vi.mocked(useStockAnalysis).mockReturnValue(defaultHookValue);
     });
 
     it('affiche le titre et charge les données au montage', async () => {
@@ -136,7 +136,7 @@ describe('StockAnalysis', () => {
     });
 
     it('identifie les produits avec stock faible', async () => {
-        (useStockAnalysis as unknown).mockReturnValue({ ...defaultHookValue, activeTab: 'shortage' });
+        vi.mocked(useStockAnalysis).mockReturnValue({ ...defaultHookValue, activeTab: 'shortage' });
         renderWithContext(<StockAnalysis />);
         await waitFor(() => {
             expect(screen.getByText('Produit A')).toBeInTheDocument();
@@ -144,7 +144,7 @@ describe('StockAnalysis', () => {
     });
 
     it('gère les erreurs d\'API avec élégance', async () => {
-        (useStockAnalysis as unknown).mockReturnValue({ ...defaultHookValue, data: null, error: 'Erreur de chargement' });
+        vi.mocked(useStockAnalysis).mockReturnValue({ ...defaultHookValue, data: null, error: 'Erreur de chargement' });
         renderWithContext(<StockAnalysis />);
         await waitFor(() => {
             expect(screen.getByText(/Erreur de chargement/i)).toBeInTheDocument();
@@ -171,7 +171,7 @@ describe('StockAnalysis', () => {
             total_value: 1000,
             items: [mockAnalysisData.items[0]],
         };
-        (useStockAnalysis as unknown).mockReturnValue({ ...defaultHookValue, data: filteredData });
+        vi.mocked(useStockAnalysis).mockReturnValue({ ...defaultHookValue, data: filteredData });
         renderWithContext(<StockAnalysis />);
         await waitFor(() => {
             expect(screen.getByText('Produit A')).toBeInTheDocument();
@@ -193,7 +193,7 @@ describe('StockAnalysis', () => {
             current_page: 1,
             total_pages: 1,
         };
-        (useStockAnalysis as unknown).mockReturnValue({ ...defaultHookValue, activeTab: 'unsold', data: sortedData });
+        vi.mocked(useStockAnalysis).mockReturnValue({ ...defaultHookValue, activeTab: 'unsold', data: sortedData });
         const { container } = renderWithContext(<StockAnalysis />);
         await waitFor(() => {
             expect(screen.getByText('Doliprane')).toBeInTheDocument();
@@ -244,7 +244,7 @@ describe('StockAnalysis', () => {
             { id: 3, name: 'Produit C', stock: 5, selling_price: 50, urgency: 'caution', avg_daily_sales: 1, days_until_stockout: 20, value: 150, cost_price: 30, fournisseur_name: 'Fournisseur A' }
         ];
         const fetchAllItems = vi.fn().mockResolvedValue(allItems);
-        (useStockAnalysis as unknown).mockReturnValue({
+        vi.mocked(useStockAnalysis).mockReturnValue({
             ...defaultHookValue,
             actions: { ...defaultHookValue.actions, fetchAllItems }
         });

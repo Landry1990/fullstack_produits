@@ -149,7 +149,7 @@ export const useUpdateCommandeStatus = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async ({ commandeId, status }: { commandeId: number; status: string }) => {
+        mutationFn: async ({ commandeId, status }: { commandeId: number; status: Commande['status'] }) => {
             return await commandeService.update(commandeId, { status });
         },
         onSuccess: (updated) => {

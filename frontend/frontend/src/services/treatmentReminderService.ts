@@ -35,6 +35,7 @@ export interface TreatmentReminderPayload {
 interface PaginatedResponse<T> {
     results: T[];
     count: number;
+    next?: string | null;
 }
 
 export interface DuePromis {

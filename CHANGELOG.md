@@ -2,6 +2,27 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-28 — Sécurité caisse : délégation nominative de clôture
+
+- `models/users.py`, `serializers/users.py`, `views/users.py` et migration
+  `0310_profile_can_close_cash` : droit individuel `can_close_cash`, désactivé
+  par défaut, accordé/révoqué uniquement par un superuser. Indépendant des groupes
+  et rôles ; refus dans les dérogations et l'application en masse à un rôle.
+  Attribution et révocation tracées dans l'audit utilisateur.
+- `caisse_mixins/cloture_mixin.py` : contrôle serveur avant toute écriture ; seuls
+  le superuser et les délégataires peuvent clôturer. Auteur réel conservé dans
+  `cloture_par`. Aucun calcul de clôture modifié.
+- `views/ventes/caisse.py` : lecture des clôtures, relevés et performances soumise
+  au droit de voir les totaux ; périmètre limité à soi sans droit de voir les
+  autres sessions. Filtres de requête non utilisables pour élargir ce périmètre.
+- Interface utilisateurs : case nominative FR/EN réservée au superuser, exclue
+  des copies de droits et des préréglages de groupe/rôle. Connexion/session et
+  bouton de clôture prennent en charge le nouveau droit ; masquage des totaux
+  transmis correctement à la connexion.
+- Vérifications : 80 tests backend ciblés et 28 tests frontend réussis, ESLint
+  ciblé et build Vite réussis ; cohérence modèles/migrations vérifiée. Migration
+  appliquée uniquement à la base de tests à ce stade ; aucun déploiement lancé.
+
 ## 2026-11-28 — Revue de code : corrections post-review
 
 - `compta_exports._build_excel(wrap=True)` : la note fusionnée (B:D) est exclue

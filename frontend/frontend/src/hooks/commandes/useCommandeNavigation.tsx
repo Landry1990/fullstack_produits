@@ -298,7 +298,7 @@ export function useCommandeNavigation({
 
     const enrichedProducts = commande.produits.map((p) => {
       const produitObj = getProduitObject(p.produit);
-      const produitId = produitObj ? produitObj.id : p.produit;
+      const produitId = produitObj ? produitObj.id : getProduitId(p.produit);
       const fullProduct = produitId ? productById.get(produitId) : null;
 
       let tauxMarge = p.taux_marge;

@@ -303,7 +303,7 @@ export default function FacturationModals({ hook, showOpenPosteModal, setShowOpe
          onSuccess={(newTarget) => {
              hook.ui.setAlertTarget(newTarget);
              if (newTarget?.type === 'product') {
-                const refreshedLignes = hook.cart.lignesFacture.map((l: unknown) => {
+                const refreshedLignes = hook.cart.lignesFacture.map((l) => {
                    if (l.produit.id === newTarget.id) {
                       return { ...l, produit: { ...l.produit, message_alerte: newTarget.currentMessage }};
                    }

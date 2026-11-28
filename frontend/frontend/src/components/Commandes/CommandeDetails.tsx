@@ -219,8 +219,8 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
     onUpdateReceptionQty?.(p, qty);
   }, [editQtyValue, onUpdateReceptionQty, t]);
 
-  const startLotEdit = useCallback((p: unknown) => {
-    setEditingLotId(p.id);
+  const startLotEdit = useCallback((p: CommandeProduit) => {
+    setEditingLotId(p.id ?? null);
     const produitId = getProduitId(p.produit);
     setEditLotValues({
       lot: p.lot || '',
@@ -270,8 +270,8 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
     return [...(localProduits || [])]
       .flatMap((p, originalIndex) => {
         const produitData = getProduitObject(p.produit) ?? produitsList.find(prod => prod.id === p.produit);
-        const produitName = (p as unknown).produit_nom || (produitData?.name || t('orders:product_table.unknown_product_id', { id: p.produit }));
-        const cip = (p as unknown).produit_cip || produitData?.cip1 || '-';
+        const produitName = p.produit_nom || (produitData?.name || t('orders:product_table.unknown_product_id', { id: p.produit }));
+        const cip = p.produit_cip || produitData?.cip1 || '-';
         const enriched = { ...p, produitName, cip, originalIndex };
         if (!searchDetailQuery) return [enriched];
         return (produitName.toLowerCase().includes(q) || cip.toLowerCase().includes(q)) ? [enriched] : [];
@@ -670,11 +670,11 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
 
                     const produitData = getProduitObject(p.produit) ?? produitsList.find(prod => prod.id === p.produit);
 
-                    const stock = produitData?.stock ?? ((p as unknown).produit_stock ?? '-');
+                    const stock = produitData?.stock ?? (p.produit_stock ?? '-');
 
                     const stockNum = typeof stock === 'number' ? stock : 0;
 
-                    const rotation = produitData?.rotation_moyenne ?? (p as unknown).produit_rotation_moyenne;
+                    const rotation = produitData?.rotation_moyenne ?? p.produit_rotation_moyenne;
 
                     const rotationDisplay = rotation ? normalizeNumberInput(String(rotation)).toFixed(1) : '-';
 

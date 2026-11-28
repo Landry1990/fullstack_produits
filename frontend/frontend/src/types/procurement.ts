@@ -30,7 +30,7 @@ export interface AchatProduit {
 }
 
 export interface CommandeProduit {
-    id: number
+    id?: number
     produit: number | ProduitModel
     produit_nom?: string
     quantity: number

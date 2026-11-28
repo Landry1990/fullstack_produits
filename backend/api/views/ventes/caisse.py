@@ -10,7 +10,7 @@ from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
 from ...audit_helpers import log_audit
@@ -353,11 +353,17 @@ class ClotureCaisseViewSet(BaseViewSetConfig, viewsets.ReadOnlyModelViewSet):
     serializer_class = ClotureCaisseSerializer
 
     def get_queryset(self):
+        user = self.request.user
+        profile = getattr(user, 'profile', None)
+        if not user.is_superuser and not getattr(profile, 'can_view_cash_totals', False):
+            raise PermissionDenied('Vous ne disposez pas du droit de consulter les montants des clôtures de caisse.')
         # cloture_par / poste_caisse : lus par ClotureCaisseSerializer
         # (get_cloture_par_name, poste_caisse_nom) — N+1 sans select_related.
         queryset = ClotureCaisse.objects.select_related(
             'user', 'cloture_par', 'poste_caisse'
         ).order_by('-date')
+        if not user.is_superuser and not getattr(profile, 'can_view_cash_sessions', False):
+            queryset = queryset.filter(user_id=user.pk)
         # DRF Request type - ignore Pyright not recognizing DRF's Request
         drf_request = self.request  # type: ignore[attr-defined]
         date_debut = drf_request.query_params.get('date_debut')  # type: ignore[attr-defined]
@@ -514,7 +520,7 @@ class ClotureCaisseViewSet(BaseViewSetConfig, viewsets.ReadOnlyModelViewSet):
 
         user_id = request.query_params.get('user_id')
 
-        qs = ClotureCaisse.objects.filter(date__month=month, date__year=year)
+        qs = self.get_queryset().filter(date__month=month, date__year=year)
         if user_id:
             qs = qs.filter(user_id=parse_id(user_id, field='user_id'))
 

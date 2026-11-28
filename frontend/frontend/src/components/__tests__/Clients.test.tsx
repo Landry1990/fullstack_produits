@@ -18,16 +18,16 @@ vi.mock('../../context/AuthContext', () => ({
     })
 }));
 
-const mockClients = [
-  { id: 1, name: 'Jean Dupont', phone: '0102030405', email: 'jean@test.com', client_type: 'PARTICULIER', is_active: true },
-  { id: 2, name: 'Pharmacie Centrale', phone: '0504030201', email: 'contact@centrale.com', client_type: 'PROFESSIONNEL', is_active: true }
+const mockClients: import('../../types').Client[] = [
+  { id: 1, name: 'Jean Dupont', phone: '0102030405', email: 'jean@test.com', client_type: 'PARTICULIER', is_active: true, address: '' },
+  { id: 2, name: 'Pharmacie Centrale', phone: '0504030201', email: 'contact@centrale.com', client_type: 'PROFESSIONNEL', is_active: true, address: '' }
 ];
 
 describe('Clients Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(clientService.getAll).mockResolvedValue({ results: mockClients, count: 2 } as unknown);
-    vi.mocked(clientService.getPurchaseHistory).mockResolvedValue({ total_spent: 0, items: [] } as unknown);
+    vi.mocked(clientService.getAll).mockResolvedValue({ results: mockClients, count: 2 });
+    vi.mocked(clientService.getPurchaseHistory).mockResolvedValue({ client_id: 1, client_name: 'Jean Dupont', total_factures: 0, total_ca: 0, factures: [] });
   });
 
   it('renders correctly and displays client list', async () => {
@@ -46,13 +46,13 @@ describe('Clients Component', () => {
   });
 
   it('filters clients on search', async () => {
-    vi.mocked(clientService.getAll).mockImplementation((params: { search?: string }) => {
+    vi.mocked(clientService.getAll).mockImplementation((params) => {
       const search = params?.search?.toLowerCase() || '';
       const filtered = mockClients.filter(c => 
         c.name.toLowerCase().includes(search) || 
         c.phone.includes(search)
       );
-      return Promise.resolve({ results: filtered, count: filtered.length } as unknown);
+      return Promise.resolve({ results: filtered, count: filtered.length });
     });
 
     render(

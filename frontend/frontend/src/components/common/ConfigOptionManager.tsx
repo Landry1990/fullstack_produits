@@ -94,7 +94,8 @@ export default function ConfigOptionManager({
       }
       setIsModalOpen(false);
     } catch (err: unknown) {
-      const errorMsg = err.response?.data?.non_field_errors?.[0] || err.response?.data?.detail || t('common:messages.error_saving');
+      const apiErr = err as { response?: { data?: { non_field_errors?: string[]; detail?: string } } };
+      const errorMsg = apiErr?.response?.data?.non_field_errors?.[0] || apiErr?.response?.data?.detail || t('common:messages.error_saving');
       gooeyToast.error(errorMsg);
     } finally {
       setSaving(false);
@@ -276,7 +277,7 @@ export default function ConfigOptionManager({
                    value={formData.order}
                    onChange={e => {
                      const parsed = e.target.value ? parseInt(e.target.value, 10) : undefined;
-                     setFormData({...formData, order: parsed !== undefined && !Number.isNaN(parsed) ? parsed : undefined});
+                     setFormData({...formData, order: parsed !== undefined && !Number.isNaN(parsed) ? parsed : 0});
                    }}
                    required
                  />

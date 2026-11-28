@@ -109,7 +109,9 @@
         "validate_zero_amount": "Allow 0F sales",
         "can_validate_sales": "Validate sales",
         "view_cash_sessions": "View cash sessions",
-        "view_cash_totals": "View cash journal totals"
+        "view_cash_totals": "View cash journal totals",
+        "close_cash": "May close a cash register",
+        "close_cash_help": "Named delegation, independent of groups and roles. Only the superuser may grant or revoke it. It is neither copied nor applied to an entire role."
     },
     "messages": {
         "load_error": "Error loading users",

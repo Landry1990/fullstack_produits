@@ -257,6 +257,7 @@ class CustomAuthToken(ObtainAuthToken):
             'can_sell_negative_stock': can_sell_negative_stock,
             'can_cash_out': can_cash_out,
             'can_view_cash_totals': can_view_cash_totals,
+            'can_close_cash': bool(user.is_superuser or (profile and profile.can_close_cash)),
             'is_terminal_account': is_terminal_account,
             'server_time': timezone.now().isoformat(),
             'permissions': {
@@ -391,12 +392,14 @@ class UserViewSet(BaseViewSetConfig, viewsets.ModelViewSet):
                 'username': user.username,
                 'email': user.email,
                 'is_staff': user.is_staff,
-                'is_superuser': user.is_superuser
+                'is_superuser': user.is_superuser,
+                'can_close_cash': user.profile.can_close_cash,
             },
             request=self.request
         )
 
     def perform_update(self, serializer):
+        previous_delegation = getattr(getattr(serializer.instance, 'profile', None), 'can_close_cash', False)
         try:
             user = serializer.save()
         except Exception:
@@ -412,7 +415,11 @@ class UserViewSet(BaseViewSetConfig, viewsets.ModelViewSet):
                 'username': user.username,
                 'email': user.email,
                 'is_staff': user.is_staff,
-                'is_superuser': user.is_superuser
+                'is_superuser': user.is_superuser,
+                'cash_closure_delegation': {
+                    'before': previous_delegation,
+                    'after': user.profile.can_close_cash,
+                },
             },
             request=self.request
         )
@@ -456,7 +463,10 @@ class UserViewSet(BaseViewSetConfig, viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        serializer = UserProfileSerializer(data=request.data.get('profile') or {}, partial=True)
+        profile_data = request.data.get('profile') or {}
+        if isinstance(profile_data, dict) and 'can_close_cash' in profile_data:
+            return Response({'detail': 'La délégation de clôture doit être attribuée ou retirée individuellement.'}, status=status.HTTP_400_BAD_REQUEST)
+        serializer = UserProfileSerializer(data=profile_data, partial=True)
         serializer.is_valid(raise_exception=True)
         updates = dict(serializer.validated_data)
         updates.pop('role', None)

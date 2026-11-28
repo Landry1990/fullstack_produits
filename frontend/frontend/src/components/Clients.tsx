@@ -39,7 +39,7 @@ import { useAuth } from '../context/AuthContext';
 // Components
 import LoyaltyConfigModal from './LoyaltyConfigModal';
 import ClientFormModal from './clients/ClientFormModal';
-import PurchaseHistoryDrawer from './clients/PurchaseHistoryDrawer';
+import PurchaseHistoryDrawer, { type PurchaseHistoryData } from './clients/PurchaseHistoryDrawer';
 import SelectionHeader from './ui/SelectionHeader';
 import { DropdownMenuItem } from './shadcn/dropdown-menu';
 import PaginationControls from './ui/PaginationControls';
@@ -124,7 +124,7 @@ export default function Clients() {
   const restoringIdRef = useRef<number | null>(null);
 
   // Purchase History State
-  const [purchaseHistory, setPurchaseHistory] = useState<unknown | null>(null);
+  const [purchaseHistory, setPurchaseHistory] = useState<PurchaseHistoryData | null>(null);
   const [loadingHistory, setLoadingHistory] = useState(false);
 
   // Debounce search
@@ -143,7 +143,6 @@ export default function Clients() {
         search: debouncedSearch,
         page: currentPage,
         page_size: itemsPerPage,
-        // @ts-expect-error - Backend supports include_inactive / is_active
         ...(statusFilter === 'masques' ? { is_active: false } : {}),
         ...(statusFilter === 'tous' ? { include_inactive: true } : {}),
         ...(clientTypeFilter !== 'all' ? { client_type: clientTypeFilter } : {})
@@ -218,7 +217,7 @@ export default function Clients() {
         clientService.getAyantsDroit(client.id)
       ]);
       
-      setPurchaseHistory(history);
+      setPurchaseHistory(history as PurchaseHistoryData);
       setSelectedClient({
         ...client,
         ayants_droit: ayantsDroit
@@ -292,8 +291,8 @@ export default function Clients() {
     try {
         const validation = clientSchema.safeParse(formData);
         if (!validation.success) {
-            const errorMsg = (validation.error as { errors: Array<{ path: (string | number)[]; message: string }> }).errors
-                .map((err) => `${t(`clients:fields.${err.path[0]}`)}: ${err.message}`)
+            const errorMsg = validation.error.issues
+                .map((err) => `${t(`clients:fields.${String(err.path[0])}`)}: ${err.message}`)
                 .join('\n');
             gooeyToast.error(errorMsg, { duration: 5000 });
             setIsSubmitting(false);
@@ -311,7 +310,10 @@ export default function Clients() {
 
         if (candidates && candidates.length > 0) {
             setPendingFormData({ data: cleanData, mode: formMode });
-            setMergeCandidates(candidates);
+            setMergeCandidates(candidates.map((c) => ({
+                ...c,
+                client_type: c.client_type as 'PARTICULIER' | 'PROFESSIONNEL',
+            })));
             setIsMergeModalOpen(true);
             setIsSubmitting(false);
             return;

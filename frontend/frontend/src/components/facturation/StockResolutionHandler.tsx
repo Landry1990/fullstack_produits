@@ -1,7 +1,7 @@
 import React, { type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import StockResolutionModal from './StockResolutionModal'
-import type { LigneFacture, Client, ProduitModel } from '../../types'
+import type { LigneFacture, Client, ProduitModel, SudoOptions } from '../../types'
 
 interface StockResolutionHandlerProps {
     isOpen: boolean
@@ -30,7 +30,7 @@ interface StockResolutionHandlerProps {
     
     // Completion Callback
     onComplete: (updatedLignes?: LigneFacture[], sudoCredentials?: { validatorId: number, password: string }) => void
-    requireSudo: (onSuccess: (validatorId: number, password: string) => void | Promise<void>, options?: unknown) => void
+    requireSudo: (onSuccess: (validatorId: number, password: string) => void | Promise<void>, options?: SudoOptions) => void
 }
 
 export const StockResolutionHandler: React.FC<StockResolutionHandlerProps> = ({

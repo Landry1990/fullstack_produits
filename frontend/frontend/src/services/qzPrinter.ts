@@ -15,7 +15,7 @@ const STORAGE_PRINTER_KEY = 'qz_printer_name';
 export const STORAGE_LABEL_PRINTER_KEY = 'qz_label_printer_name';
 const STORAGE_DRAWER_KEY = 'qz_open_drawer';
 
-type QzApi = import('qz-tray').default;
+type QzApi = import('qz-tray').QzApi;
 
 let qzLoadPromise: Promise<QzApi> | null = null;
 let connectionPromise: Promise<void> | null = null;

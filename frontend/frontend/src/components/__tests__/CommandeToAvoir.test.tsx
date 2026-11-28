@@ -19,12 +19,13 @@ const mockProps = {
     selectedCommande: {
         id: 123,
         numero_facture: 'FAC-123',
-        status: 'CLOT',
+        status: 'CLOT' as const,
         fournisseur: 1,
         date: '2024-01-01',
-        total: '1000'
-    } as unknown,
-    fournisseurs: [{ id: 1, name: 'Grossiste Test' }] as unknown,
+        total: '1000',
+        status_display: 'Clôturée', produits: []
+    },
+    fournisseurs: [{ id: 1, name: 'Grossiste Test', phone: '' }],
     newCommandeFournisseurId: '1',
     setNewCommandeFournisseurId: vi.fn(),
     numeroFacture: 'FAC-123',
@@ -44,16 +45,16 @@ const mockProps = {
     handleSaveCommande: vi.fn(),
     handleCsvExport: vi.fn(),
     handleCsvImport: vi.fn(),
-    fileInputRef: { current: null } as unknown,
+    fileInputRef: { current: document.createElement('input') },
     setIsCreateProduitModalOpen: vi.fn(),
-    searchInputRef: { current: null } as unknown,
-    fournisseurSelectRef: { current: null } as unknown,
+    searchInputRef: { current: document.createElement('input') },
+    fournisseurSelectRef: { current: null },
     searchProduitQuery: '',
     setSearchProduitQuery: vi.fn(),
     handleSearchKeyDown: vi.fn(),
     filteredProduits: [],
     selectProduct: vi.fn(),
-    getItemProps: () => ({}),
+    getItemProps: (index: number) => ({ 'data-search-index': index, className: '', style: {} }),
     
     commandeProduits: [],
     produitsList: [],
@@ -81,7 +82,7 @@ describe('CommandeForm Avoir Button', () => {
     it('n\'affiche pas le bouton si la commande n\'est pas cloturée', () => {
         const props = { 
             ...mockProps, 
-            selectedCommande: { ...mockProps.selectedCommande, status: 'PREP' } 
+            selectedCommande: { ...mockProps.selectedCommande, status: 'PREP' as const } 
         };
         render(<CommandeForm {...props} />);
         expect(screen.queryByTitle(/Créer un avoir \/ retour fournisseur/)).not.toBeInTheDocument();

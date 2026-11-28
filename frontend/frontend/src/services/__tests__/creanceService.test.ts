@@ -182,7 +182,7 @@ describe('creanceService - Bulk Payment with Partial Amount', () => {
 
             expect(api.post).toHaveBeenCalledWith('creances/1/ajouter_paiement/', payload, expect.objectContaining({ headers: expect.objectContaining({ 'Idempotency-Key': expect.any(String) }) }))
             expect(result.paiement_id).toBe(456)
-            expect(result.creance.id).toBe(1)
+            expect(result.creance).toHaveProperty('id', 1)
         })
     })
 

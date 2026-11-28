@@ -1,5 +1,6 @@
 export interface User {
     id?: number;
+    user_id?: number;
     username: string;
     email?: string;
     first_name?: string;
@@ -16,6 +17,7 @@ export interface User {
         can_do_returns?: boolean;
         can_sell_negative_stock?: boolean;
         can_cash_out?: boolean;
+        can_close_cash?: boolean;
         can_delete_product?: boolean;
         can_adjust_stock?: boolean;
         can_delete_fournisseur?: boolean;
@@ -36,6 +38,7 @@ export interface User {
     can_do_returns?: boolean;
     can_sell_negative_stock?: boolean;
     can_cash_out?: boolean;
+    can_close_cash?: boolean;
     can_delete_product?: boolean;
     can_adjust_stock?: boolean;
     can_delete_commande?: boolean;

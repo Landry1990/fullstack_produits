@@ -40,7 +40,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
         setLoadingHistory(true)
         try {
             const data = await clientService.getDepotHistory(client.id) as { results?: DepotClient[] } | DepotClient[]
-            setHistory(data.results || data)
+            setHistory(Array.isArray(data) ? data : (data.results || []))
         } catch (err) {
             logger.error(err)
             gooeyToast.error(t('common:messages.error_loading'))

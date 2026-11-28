@@ -27,8 +27,8 @@ describe('Commande Calculations', () => {
         })
 
         it('should return 0 for invalid inputs', () => {
-            expect(normalizeNumberInput(null as unknown)).toBe(0)
-            expect(normalizeNumberInput(undefined as unknown)).toBe(0)
+            expect(normalizeNumberInput(null)).toBe(0)
+            expect(normalizeNumberInput(undefined)).toBe(0)
             expect(normalizeNumberInput('invalid')).toBe(0)
         })
     })
@@ -83,7 +83,7 @@ describe('Commande Calculations', () => {
             ]
 
             const montantARepartir = 13000
-            const paiements: unknown[] = []
+            const paiements: { facture_id: number; numero_facture: string; montant_paye: number; reste_apres: number; est_soldee: boolean }[] = []
             let montantRestant = montantARepartir
 
             for (const facture of factures) {

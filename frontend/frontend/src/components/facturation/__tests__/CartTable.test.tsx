@@ -74,7 +74,7 @@ vi.mock('../../../context/AuthContext', () => ({
         },
         isAuthenticated: true
     }),
-    AuthProvider: ({ children }: unknown) => <>{children}</>
+    AuthProvider: ({ children }: { children?: React.ReactNode }) => <>{children}</>
 }));
 
 describe('CartTable', () => {

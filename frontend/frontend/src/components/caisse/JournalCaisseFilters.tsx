@@ -17,11 +17,13 @@ export default function JournalCaisseFilters({ state }: Props) {
     users, selectedUser, setSelectedUser, dateDebut, setDateDebut,
     dateFin, setDateFin, detectedShift, setTodayDateRange,
     fetchData, loading, setIsMovementModalOpen, openClosingModal,
-    filterType, setFilterType
+    filterType, setFilterType, canCloseCash
   } = state;
 
-  const closingBlocked = !selectedUser || !!detectedShift?.hasActiveSession;
-  const closingStatusText = !selectedUser
+  const closingBlocked = !canCloseCash || !selectedUser || !!detectedShift?.hasActiveSession;
+  const closingStatusText = !canCloseCash
+    ? t('closing.permission_required')
+    : !selectedUser
     ? t('messages.no_cashier_selected')
     : detectedShift?.hasActiveSession
       ? t('closing.active_session_blocked')
@@ -74,7 +76,7 @@ export default function JournalCaisseFilters({ state }: Props) {
           <Button
             size="sm"
             onClick={openClosingModal}
-            disabled={loading || !selectedUser || detectedShift?.hasActiveSession}
+            disabled={loading || closingBlocked}
             className="h-8 px-2.5 bg-emerald-600 hover:bg-emerald-700 shadow-md gap-1.5"
             title={closingStatusText}
           >

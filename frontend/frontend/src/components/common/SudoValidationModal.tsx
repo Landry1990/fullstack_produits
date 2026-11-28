@@ -8,7 +8,7 @@ import { Button } from '../shadcn/button';
 interface SudoValidationModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onValidate: (validatorId: number, password: string) => void | Promise<void>;
+    onValidate: ((validatorId: number, password: string) => void | Promise<void>) | null;
     saving: boolean;
     title?: string;
     message?: string;
@@ -77,7 +77,7 @@ export default function SudoValidationModal({
                 setTimeout(() => passwordInputRef.current?.focus(), 50);
                 return;
             }
-            if (!verifiedUser) return;
+            if (!verifiedUser || !onValidate) return;
             try {
                 await onValidate(verifiedUser.id, password);
             } catch (error: unknown) {

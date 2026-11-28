@@ -6,6 +6,16 @@ import { useAuth } from '../../context/AuthContext'
 import { safeStorage } from '../../utils/storage'
 import { generateUUID } from '../../utils/uuid'
 import api from '../../services/api'
+import type { User, ProduitModel } from '../../types'
+
+const authContext = (user: Pick<User, 'id'> | null): ReturnType<typeof useAuth> => ({
+    user: user ? { username: 'testuser', is_superuser: false, ...user } : null,
+    login: vi.fn(), logout: vi.fn(), isAuthenticated: user !== null, loading: false,
+    getServerDate: () => new Date(), syncTime: vi.fn()
+})
+const produitFixture = (overrides: Partial<ProduitModel> = {}): ProduitModel => ({
+    id: 1, name: 'Test', description: '', stock: 20, cost_price: '0', selling_price: '100', ...overrides
+})
 
 // 1. Mocks
 vi.mock('../../context/AuthContext', () => ({
@@ -77,7 +87,7 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
     })
 
     it('devrait être vide initialement sans utilisateur', () => {
-        vi.mocked(useAuth).mockReturnValue({ user: null } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext(null))
         const { result } = renderHook(() => useCart())
         expect(result.current.lignesFacture).toEqual([])
     })
@@ -92,7 +102,7 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
             return null
         })
         
-        vi.mocked(useAuth).mockReturnValue({ user: { id: userId } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: userId }))
         
         const { result } = renderHook(() => useCart())
         
@@ -118,12 +128,12 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
         vi.mocked(safeStorage.getItem).mockImplementation((key) => store[key] || null)
 
         // Test avec User 1
-        vi.mocked(useAuth).mockReturnValue({ user: { id: userId1 } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: userId1 }))
         const { result: res1 } = renderHook(() => useCart())
         expect(res1.current.lignesFacture).toEqual(cart1)
 
         // Test avec User 2
-        vi.mocked(useAuth).mockReturnValue({ user: { id: userId2 } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: userId2 }))
         const { result: res2 } = renderHook(() => useCart())
         expect(res2.current.lignesFacture).toEqual(cart2)
         
@@ -131,7 +141,7 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
     })
 
     it('devrait nettoyer l\'ancienne clé globale lors de la première connexion', () => {
-        vi.mocked(useAuth).mockReturnValue({ user: { id: 99 } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: 99 }))
         
         renderHook(() => useCart())
         
@@ -140,13 +150,13 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
 
     it('devrait sauvegarder les changements dans la clé spécifique utilisateur', () => {
         const userId = 456
-        vi.mocked(useAuth).mockReturnValue({ user: { id: userId } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: userId }))
         
         const { result } = renderHook(() => useCart())
 
         // Simuler l'ajout d'un produit (on utilise setLignesFacture directement pour simplifier le test unitaire du hook)
         act(() => {
-            result.current.setLignesFacture([{ produit: { id: 1 } } as unknown])
+            result.current.setLignesFacture([{ lineId: 'saved-line', produit: produitFixture(), quantite: 1, prix_unitaire: '100', remise_produit: '0', total_ligne: 100 }])
         })
 
         expect(safeStorage.setItem).toHaveBeenCalledWith(
@@ -158,11 +168,11 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
 
     it('devrait gerer le multi-lot : 2 allocations creent 2 lignes distinctes avec lineId differents', () => {
         const userId = 789
-        vi.mocked(useAuth).mockReturnValue({ user: { id: userId } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: userId }))
 
         const { result } = renderHook(() => useCart())
 
-        const produit = { id: 5, name: 'Cifran 500mg', selling_price: '7000', cost_price: '3000', tva: 0 }
+        const produit = produitFixture({ id: 5, name: 'Cifran 500mg', selling_price: '7000', cost_price: '3000', tva: 0 })
 
         // Simule le comportement de handleLotSelect multi-lot : une ligne par allocation
         const lineId1 = generateUUID()
@@ -182,7 +192,7 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
                     lotSellingPrice: '5100',
                     lotAllocations: [{ lotId: 'lot-1', lotText: 'LOT-A', lotExpiration: '2025-06-01', quantity: 3, sellingPrice: '5100' }],
                     lotMaxQuantity: 3,
-                } as unknown,
+                },
                 {
                     lineId: lineId2,
                     produit,
@@ -196,7 +206,7 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
                     lotSellingPrice: '7000',
                     lotAllocations: [{ lotId: 'lot-2', lotText: 'LOT-B', lotExpiration: '2026-06-01', quantity: 2, sellingPrice: '7000' }],
                     lotMaxQuantity: 10,
-                } as unknown,
+                },
             ])
         })
 
@@ -221,13 +231,13 @@ describe('useCart Hook - Persistance Multi-Utilisateur', () => {
 })
 
 describe('useCart - addProduit : fusion intelligente des scans répétés', () => {
-    const produit = { id: 5, name: 'Cifran 500mg', selling_price: '7000', cost_price: '3000', stock: 20, tva: 0 }
+    const produit = produitFixture({ id: 5, name: 'Cifran 500mg', selling_price: '7000', cost_price: '3000', stock: 20, tva: 0 })
     const lotA = { id: 11, lot: 'LOT-A', date_expiration: '2030-01-01', quantity_remaining: 2, selling_price: '5100' }
     const lotB = { id: 12, lot: 'LOT-B', date_expiration: '2031-01-01', quantity_remaining: 10, selling_price: '5200' }
 
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(useAuth).mockReturnValue({ user: { id: 1 } } as unknown)
+        vi.mocked(useAuth).mockReturnValue(authContext({ id: 1 }))
         // Store localStorage frais par test — sinon le panier persisté du test
         // précédent est réhydraté au renderHook (clé activeCartLignes_1).
         const store: Record<string, string> = {}
@@ -248,8 +258,8 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
         mockApiGet(produit, [lotA, lotB])
         const { result } = renderHook(() => useCart())
 
-        await act(async () => { await result.current.addProduit(produit as never) })
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
+        await act(async () => { await result.current.addProduit(produit) })
 
         const lignes = result.current.lignesFacture
         expect(lignes).toHaveLength(1)
@@ -265,9 +275,9 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
         const { result } = renderHook(() => useCart())
 
         // lotA capacité 2 : scan1→A×1, scan2→A×2, scan3→B×1
-        await act(async () => { await result.current.addProduit(produit as never) })
-        await act(async () => { await result.current.addProduit(produit as never) })
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
+        await act(async () => { await result.current.addProduit(produit) })
+        await act(async () => { await result.current.addProduit(produit) })
 
         const lignes = result.current.lignesFacture
         expect(lignes).toHaveLength(2)
@@ -278,7 +288,7 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
         expect(lignes[1].prix_unitaire).toBe('5200')
 
         // scan4 → le lot B a encore de la capacité → fusion dans sa ligne
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
         const lignes2 = result.current.lignesFacture
         expect(lignes2).toHaveLength(2)
         expect(lignes2[1].lotId).toBe('12')
@@ -292,8 +302,8 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
         mockApiGet(produit, lotsSansPrix)
         const { result } = renderHook(() => useCart())
 
-        await act(async () => { await result.current.addProduit(produit as never) })
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
+        await act(async () => { await result.current.addProduit(produit) })
 
         const lignes = result.current.lignesFacture
         expect(lignes).toHaveLength(1)
@@ -318,10 +328,10 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
                 lotExpiration: null,
                 lotSellingPrice: '6000',
                 lotAllocations: [{ lotId: '99', lotText: 'LOT-MANUEL', quantity: 1, sellingPrice: '6000' }],
-            } as unknown])
+            }])
         })
 
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
 
         const lignes = result.current.lignesFacture
         expect(lignes).toHaveLength(1)
@@ -348,10 +358,10 @@ describe('useCart - addProduit : fusion intelligente des scans répétés', () =
                 lotId: null,
                 isPromis: true,
                 promisQuantity: 3,
-            } as unknown])
+            }])
         })
 
-        await act(async () => { await result.current.addProduit(produit as never) })
+        await act(async () => { await result.current.addProduit(produit) })
 
         const lignes = result.current.lignesFacture
         expect(lignes).toHaveLength(2)

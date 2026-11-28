@@ -118,7 +118,12 @@ describe('PaymentModal', () => {
     const props = {
         ...defaultProps,
         isNewSale: false,
-        facturePourPaiement: { id: 1, total_ttc: 5000 } as unknown
+        facturePourPaiement: {
+          id: 1, client: 1, numero_facture: 'FAC-001', date: '2025-01-01',
+          status: 'VALIDEE', status_display: 'Validée', total_ht: '5000',
+          remise: '0', tva: '0', total_tva: '0', total_ttc: '5000',
+          montant_paye: '0', produits: []
+        }
     }
     renderWithContext(<PaymentModal {...props} />)
     const submitButton = screen.getByRole('button', { name: /Enregistrer|Payer/i })

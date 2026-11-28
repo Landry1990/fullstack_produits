@@ -41,8 +41,8 @@ export default function Creances() {
         selectedIds: data.selectedIds,
         setSelectedIds: data.setSelectedIds,
         filteredCreances: data.filteredCreances,
-        updateLocalCreance: (data as unknown).updateLocalCreance,
-        updateLocalSynthese: (data as unknown).updateLocalSynthese
+        updateLocalCreance: data.updateLocalCreance,
+        updateLocalSynthese: data.updateLocalSynthese
     });
 
     // Contrôle physique → règlement : crée un relevé émis limité aux factures

@@ -40,9 +40,22 @@ class ProfileSerializer(serializers.ModelSerializer):
             'can_delete_product', 'can_adjust_stock', 'can_delete_fournisseur', 'can_delete_commande', 'can_close_commande',
             'can_generate_coupon', 'can_modify_price', 'can_do_remise', 'max_discount_rate', 'can_cancel_invoice', 'can_modify_invoice',
             'can_cancel_promis', 'can_manage_perimes', 'can_manage_avoirs', 'can_create_client_credit', 'can_validate_zero_amount', 'can_validate_sales', 'can_view_cash_sessions', 'can_view_cash_totals',
-            'is_terminal_account', 'can_manage_challenges',
+            'is_terminal_account', 'can_manage_challenges', 'can_close_cash',
             'groupe', 'groupe_detail', 'derogations',
         ]
+
+    def validate_can_close_cash(self, value):
+        request = self.context.get('request')
+        profile = self.instance or getattr(getattr(self.parent, 'instance', None), 'profile', None)
+        current = getattr(profile, 'can_close_cash', False)
+        if value != current and not (request and request.user.is_superuser):
+            raise serializers.ValidationError('Seul le superuser peut accorder ou retirer la délégation de clôture de caisse.')
+        return value
+
+    def validate_derogations(self, value):
+        if value and 'can_close_cash' in value:
+            raise serializers.ValidationError('La délégation de clôture est nominative et ne peut pas être une dérogation de groupe.')
+        return value
 
 
 def _apply_groupe_and_derogations(profile, profile_data):
@@ -149,6 +162,7 @@ class UserSerializer(serializers.ModelSerializer):
             profile.can_do_returns = profile_data.get('can_do_returns', False)
             profile.can_sell_negative_stock = profile_data.get('can_sell_negative_stock', False)
             profile.can_cash_out = profile_data.get('can_cash_out', True)
+            profile.can_close_cash = profile_data.get('can_close_cash', False)
             profile.can_delete_product = profile_data.get('can_delete_product', False)
             profile.can_adjust_stock = profile_data.get('can_adjust_stock', False)
             profile.can_delete_fournisseur = profile_data.get('can_delete_fournisseur', False)
@@ -211,6 +225,7 @@ class UserSerializer(serializers.ModelSerializer):
             profile.can_do_returns = profile_data.get('can_do_returns', profile.can_do_returns)
             profile.can_sell_negative_stock = profile_data.get('can_sell_negative_stock', profile.can_sell_negative_stock)
             profile.can_cash_out = profile_data.get('can_cash_out', profile.can_cash_out)
+            profile.can_close_cash = profile_data.get('can_close_cash', profile.can_close_cash)
             profile.can_delete_product = profile_data.get('can_delete_product', profile.can_delete_product)
             profile.can_adjust_stock = profile_data.get('can_adjust_stock', profile.can_adjust_stock)
             profile.can_delete_fournisseur = profile_data.get('can_delete_fournisseur', profile.can_delete_fournisseur)

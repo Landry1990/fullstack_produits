@@ -19,7 +19,7 @@ interface PendingSale {
   lignes: { total_ligne: string | number; produit?: { name?: string }; quantite?: number }[]
   remiseMode: string
   remise: string | number
-  clientName: string
+  clientName: string | null
   manualClientName: string
   timestamp: number | string
   vendeurId?: number | null
@@ -77,7 +77,7 @@ interface PendingSalesDrawerProps {
   onRestore: (id: number) => void
   onMerge: (id: number) => void
   onDelete: (id: number) => void
-  onUpdateNote: (id: number, note: string) => void
+  onUpdateNote: (id: number, patch: { note?: string | null }) => void
   cartEmpty?: boolean
 }
 
@@ -257,7 +257,7 @@ export default function PendingSalesDrawer({
                       <div className="mb-3">
                         <Input
                           value={vente.note || ''}
-                          onChange={(e) => onUpdateNote(vente.id, e.target.value)}
+                          onChange={(e) => onUpdateNote(vente.id, { note: e.target.value })}
                           placeholder={t('facturation:pending_sales.note_placeholder')}
                           className="h-8 text-xs"
                         />

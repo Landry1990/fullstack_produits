@@ -115,7 +115,7 @@ export default function EtatsInventaire() {
       try {
         const res = await api.get(endpointMap[groupBy], { params: { page_size: 300 } });
         const data = res.data.results || res.data;
-        setEntities(data.map((i: unknown) => ({ id: i.id, name: i.name || i.nom })));
+        setEntities(data.map((i: { id: number; name?: string; nom?: string }) => ({ id: i.id, name: i.name || i.nom || '' })));
       } catch { setEntities([]); }
       finally { setLoadingEntities(false); }
     };

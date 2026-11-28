@@ -1,5 +1,5 @@
 import { useEffect, useId, isValidElement, cloneElement } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode, FormEvent } from 'react';
 import { X, Plus, Save, Building2, Loader2 } from 'lucide-react';
 import type { useFournisseurs } from '../../hooks/useFournisseurs';
 import type { Fournisseur } from '../../types';
@@ -69,7 +69,7 @@ export default function FournisseurFormModals({ hook }: Props) {
       if (isEdit) {
         state.setEditingFournisseur(prev => prev ? updater(prev) : prev);
       } else {
-        state.setNewFournisseur(prev => updater(prev) as Omit<Fournisseur, 'id'>);
+        state.setNewFournisseur(prev => updater(prev as Fournisseur));
       }
     };
 
@@ -242,7 +242,7 @@ export default function FournisseurFormModals({ hook }: Props) {
             </button>
             <button
               type="submit"
-              onClick={(e) => { e.preventDefault(); handleSubmit(e as unknown); }}
+              onClick={(e) => { e.preventDefault(); handleSubmit(e as unknown as FormEvent<HTMLFormElement>); }}
               disabled={isSubmitting}
               className="inline-flex items-center px-6 py-2 text-sm font-medium rounded-lg text-white bg-primary hover:bg-primary-focus disabled:opacity-60 transition-colors gap-2"
             >

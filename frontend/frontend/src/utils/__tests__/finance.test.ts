@@ -24,20 +24,20 @@ describe('finance utilities', () => {
         const mockLignes: LigneFacture[] = [
             {
                 lineId: 'test-line-1',
-                produit: { id: 1, name: 'P1', selling_price: '1000', tva: 18 } as unknown,
+                produit: { id: 1, name: 'P1', selling_price: '1000', tva: 18, description: '', stock: 10, cost_price: '0' },
                 quantite: 1,
-                prix_unitaire: 1000,
-                remise_produit: 0,
+                prix_unitaire: '1000',
+                remise_produit: '0',
                 total_ligne: 1000
-            } as unknown,
+            },
             {
                 lineId: 'test-line-2',
-                produit: { id: 2, name: 'P2', selling_price: '2000', tva: 0 } as unknown,
+                produit: { id: 2, name: 'P2', selling_price: '2000', tva: 0, description: '', stock: 10, cost_price: '0' },
                 quantite: 2,
-                prix_unitaire: 2000,
-                remise_produit: 10,
+                prix_unitaire: '2000',
+                remise_produit: '10',
                 total_ligne: 3600
-            } as unknown
+            }
         ];
 
         it('should calculate aggregate stats for multiple items', () => {
@@ -57,14 +57,14 @@ describe('finance utilities', () => {
             const lignesWithLotPrice: LigneFacture[] = [
                 {
                     lineId: 'lot-line-1',
-                    produit: { id: 1, name: 'Cifran', selling_price: '7000', tva: 0, cost_price: '3000' } as unknown,
+                    produit: { id: 1, name: 'Cifran', selling_price: '7000', tva: 0, cost_price: '3000', description: '', stock: 10 },
                     quantite: 2,
                     prix_unitaire: '5100',
                     remise_produit: '0',
                     total_ligne: 10200,
                     lotSellingPrice: '5100',
                     lotId: 'lot-1',
-                } as unknown,
+                },
             ];
             const stats = calculateCartStats(lignesWithLotPrice);
             // 2 * 5100 = 10200 TTC, 0% TVA -> HT = 10200
@@ -85,7 +85,7 @@ describe('finance utilities', () => {
         });
 
         it('should apply coverage (tiers-payant)', () => {
-            const client: Client = { id: 1, name: 'C1', taux_couverture: '80' } as unknown;
+            const client: Client = { id: 1, name: 'C1', taux_couverture: '80', address: '', phone: '', email: '' };
             const totals = calculateFactureTotals(stats, client, '0', 'montant');
 
             expect(totals.totalTtc).toBe(11800);

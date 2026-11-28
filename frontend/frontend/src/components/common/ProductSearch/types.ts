@@ -19,6 +19,7 @@ export interface SearchResult {
   cip1?: string | null
   /** Nom du rayon, affiché en sous-titre si présent (ex: écran inventaire) */
   rayon_name?: string | null
+  rayon_path?: string | null
   [key: string]: unknown
 }
 

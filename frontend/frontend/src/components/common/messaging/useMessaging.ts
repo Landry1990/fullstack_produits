@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { AxiosResponse } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { gooeyToast } from 'goey-toast';
 import communicationService, {
@@ -155,7 +156,7 @@ export function useSendMessageMutation() {
   const { t } = useTranslation(['messaging', 'common']);
 
   return useMutation({
-    mutationFn: (data: SendMessagePayload) => communicationService.sendMessage(data),
+    mutationFn: (data: SendMessagePayload): Promise<AxiosResponse> => communicationService.sendMessage(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [MESSAGES_QUERY_KEY] });
       gooeyToast.success(t('new.success_sent'));

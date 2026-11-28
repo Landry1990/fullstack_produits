@@ -44,7 +44,7 @@ interface CreancesTableProps {
     /** Encaissement : boutons masqués si l'utilisateur n'a pas can_cash_out. */
     canPay?: boolean;
     sortConfig: { key: string, direction: 'asc' | 'desc' };
-    onSort: (key: unknown) => void;
+    onSort: (key: keyof Creance | 'client_name' | 'age') => void;
     /** Délai de règlement (jours) du client sélectionné — 0 = pas d'échéance */
     clientDelai?: number;
 }
@@ -140,7 +140,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                                                 {t('creances:client_list.overdue_badge')}
                                                             </span>
                                                         )}
-                                                        {overLimit && (
+                                                        {overLimit && groupe.plafond !== null && (
                                                             <span
                                                                 className="w-fit px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-200 rounded text-[9px] font-bold uppercase tracking-widest"
                                                                 title={`${t('creances:client_list.credit_limit')} : ${formatCurrency(groupe.plafond)}`}

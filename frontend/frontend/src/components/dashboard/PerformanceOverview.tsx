@@ -113,7 +113,7 @@ export default function PerformanceOverview({
         title: t('stats.margin_today'),
         value: money(stats.margin_today),
         sub: `${((stats.margin_today_pct ?? (stats.margin_today / (stats.revenue?.value || 1)) * 100)).toFixed(1)}% ${t('stats.margin_rate')}`,
-        icon: Target, tone: 'indigo', isPositive: true,
+        icon: Target, tone: 'indigo' as const, isPositive: true,
       }] : []),
       {
         title: t('stats.receivables'),

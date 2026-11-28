@@ -88,15 +88,14 @@ export const useUpdateClientCredit = () => {
 
 type CreditsListData = ClientCreditsListResponse | undefined;
 
-const snapshotCreditLists = (queryClient: ReturnType<typeof useQueryClient>): [readonly unknown[][], CreditsListData][] => {
+const snapshotCreditLists = (queryClient: ReturnType<typeof useQueryClient>): [readonly unknown[], CreditsListData][] => {
     return queryClient.getQueriesData<CreditsListData>({ queryKey: [QUERY_KEY] })
-        .filter((entry): entry is [readonly unknown[], CreditsListData] => Array.isArray(entry) && entry.length === 2)
-        .map(([key, data]) => [key as readonly unknown[], data]);
+        .filter((entry): entry is [readonly unknown[], CreditsListData] => Array.isArray(entry) && entry.length === 2);
 };
 
 const restoreCreditLists = (
     queryClient: ReturnType<typeof useQueryClient>,
-    snapshot: [readonly unknown[][], CreditsListData][]
+    snapshot: [readonly unknown[], CreditsListData][]
 ) => {
     snapshot.forEach(([key, data]) => {
         queryClient.setQueryData(key, data);

@@ -11,6 +11,7 @@ import { Select } from '../../shadcn/select';
 import { PERMISSIONS_META, permissionClass, type GroupePerm } from '../usersMeta';
 import type { UserForm } from '../../../hooks/useUserForm';
 import { logger } from '../../../utils/logger';
+import { useAuth } from '../../../context/AuthContext';
 
 interface Props {
   form: UserForm;
@@ -20,6 +21,7 @@ interface Props {
 export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
   const { t } = useTranslation(['users', 'sidebar', 'common']);
   const { formData, setFormData } = form;
+  const { user: currentUser } = useAuth();
   const [isApplying, setIsApplying] = useState(false);
   const [groupes, setGroupes] = useState<GroupePerm[]>([]);
 
@@ -83,7 +85,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
       );
     }
     return (
-      <div key={p.key} className={`flex items-center gap-2 ${permissionClass(p.color)}`}>
+      <div key={p.key} className={`flex items-center gap-2 ${permissionClass('color' in p ? p.color : undefined)}`}>
         <Checkbox
           checked={formData[p.key]}
           onCheckedChange={checked => setFormData({ ...formData, [p.key]: checked === true })}
@@ -121,6 +123,19 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
               {t('groupes.hint', { defaultValue: 'les écarts au groupe sont marqués « dérogation »' })}
             </span>
           )}
+        </div>
+      </Card>
+      <Card className="p-4">
+        <div className="flex items-start gap-3">
+          <Checkbox id="can-close-cash" aria-describedby="can-close-cash-help"
+            checked={formData.is_superuser || formData.can_close_cash}
+            disabled={!currentUser?.is_superuser || formData.is_superuser}
+            onCheckedChange={checked => setFormData({ ...formData, can_close_cash: checked === true })}
+          />
+          <div className="space-y-1">
+            <Label htmlFor="can-close-cash">{t('permissions.close_cash')}</Label>
+            <p id="can-close-cash-help" className="text-xs text-slate-600 dark:text-slate-300">{t('permissions.close_cash_help')}</p>
+          </div>
         </div>
       </Card>
       {formData.is_superuser && (

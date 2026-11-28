@@ -1,4 +1,7 @@
 import { gooeyToast } from 'goey-toast';
+import type { QueryClient } from '@tanstack/react-query';
+import type { NavigateFunction } from 'react-router-dom';
+import type { TFunction } from 'i18next';
 import type { Commande, CommandeProduit } from '../../types';
 import { getProduitId, getProduitObject, getProduitName } from '../../types/inventory';
 import type { AnnulerReceptionPayload } from '../../services/commandeService';
@@ -25,7 +28,7 @@ interface UseCommandeHandlersParams {
     viewMode: string;
     newCommandeFournisseurId: string;
     numeroFacture: string;
-    commandeType: string;
+    commandeType: 'LOC' | 'DIR' | 'DIV';
     tauxChange: string;
     fraisCoefficient: string;
     commandes: Commande[];
@@ -40,11 +43,11 @@ interface UseCommandeHandlersParams {
     handleAnnulerReception: (cmd: Commande, opts: SudoOpts & AnnulerReceptionPayload) => Promise<void>;
     handleImprimerReception: (cmd: Commande, fournisseurName: string, groupBy?: ReceptionGroupBy) => void;
     handleBulkDelete: (ids: number[], opts: { validated_by_id: number; sudo_password: string }) => Promise<void>;
-    queryClient: { invalidateQueries: (opts: { queryKey: string[] }) => void };
+    queryClient: QueryClient;
     confirm: (opts: ConfirmOptions) => Promise<boolean>;
     requireSudo: (cb: (validatorId: number, password: string) => void, opts: { permission: string; title: string; message: string }) => void;
-    navigate: (path: string, opts?: { state?: unknown }) => void;
-    t: (key: string, options?: unknown) => string;
+    navigate: NavigateFunction;
+    t: TFunction;
 }
 
 export function useCommandeHandlers(params: UseCommandeHandlersParams) {

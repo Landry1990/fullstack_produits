@@ -44,6 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const can_do_returns = safeStorage.getItem('can_do_returns') === 'true';
     const can_sell_negative_stock = safeStorage.getItem('can_sell_negative_stock') === 'true';
     const can_cash_out = safeStorage.getItem('can_cash_out') === 'true';
+    const can_close_cash = safeStorage.getItem('can_close_cash') === 'true';
     const can_delete_product = safeStorage.getItem('can_delete_product') === 'true';
     const can_adjust_stock = safeStorage.getItem('can_adjust_stock') === 'true';
     const can_delete_fournisseur = safeStorage.getItem('can_delete_fournisseur') === 'true';
@@ -71,6 +72,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         can_do_returns,
         can_sell_negative_stock,
         can_cash_out,
+        can_close_cash,
         can_delete_product,
         can_adjust_stock,
         can_delete_fournisseur,
@@ -122,6 +124,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     safeStorage.setItem('can_do_returns', String(userData.can_do_returns || false));
     safeStorage.setItem('can_sell_negative_stock', String(userData.can_sell_negative_stock || false));
     safeStorage.setItem('can_cash_out', String(userData.can_cash_out ?? true));
+    safeStorage.setItem('can_close_cash', String(userData.can_close_cash ?? userData.profile?.can_close_cash ?? false));
     safeStorage.setItem('can_delete_product', String(userData.can_delete_product || false));
     safeStorage.setItem('can_adjust_stock', String(userData.can_adjust_stock || false));
     safeStorage.setItem('can_delete_fournisseur', String(userData.can_delete_fournisseur || false));
@@ -136,7 +139,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     
     // Support either id or user_id from backend
-    const userId = userData.id || (userData as unknown).user_id;
+    const userId = userData.id ?? userData.user_id;
     if (userId) {
       safeStorage.setItem('userId', String(userId));
       userData.id = userId;

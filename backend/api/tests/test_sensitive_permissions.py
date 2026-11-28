@@ -3,9 +3,135 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from api.models import PharmacySettings, PosteCaisse, PosteVente
+from api.models import ClotureCaisse, PharmacySettings, PosteCaisse, PosteVente
 
 from .factories import TestDataFactory
+
+
+class CashClosurePermissionTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.viewer = TestDataFactory.create_user(username='closure-viewer')
+        cls.other = TestDataFactory.create_user(username='closure-other')
+        cls.admin = TestDataFactory.create_superuser(username='closure-admin')
+        cls.own_closure = ClotureCaisse.objects.create(user=cls.viewer, montant_reel=0, montant_theorique=0)
+        cls.other_closure = ClotureCaisse.objects.create(user=cls.other, montant_reel=0, montant_theorique=0)
+
+    def setUp(self):
+        self.client.force_authenticate(user=self.viewer)
+
+    def test_cash_and_staff_permissions_do_not_grant_closure_delegation(self):
+        self.viewer.is_staff = True
+        self.viewer.save(update_fields=['is_staff'])
+        profile = self.viewer.profile
+        profile.can_cash_out = profile.can_view_cash_sessions = profile.can_view_cash_totals = True
+        profile.save(update_fields=['can_cash_out', 'can_view_cash_sessions', 'can_view_cash_totals'])
+        for target in (self.viewer, self.other):
+            with self.subTest(target=target.pk):
+                response = self.client.post(reverse('caisse-cloturer'), {
+                    'user_id': target.pk, 'montant_reel': 0, 'is_superuser': True,
+                    'validated_by_id': self.admin.pk,
+                }, format='json')
+                self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(ClotureCaisse.objects.count(), 2)
+
+    def closing_payload(self):
+        return {
+            'user_id': self.other.pk, 'montant_reel': 100,
+            'mouvements_manuels': [{'type': 'ENTREE', 'montant': 100, 'motif': 'Fond de caisse test'}],
+        }
+
+    def test_superuser_can_close_another_users_cash_register(self):
+        self.client.force_authenticate(user=self.admin)
+        response = self.client.post(reverse('caisse-cloturer'), self.closing_payload(), format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        self.assertEqual(ClotureCaisse.objects.count(), 3)
+        self.assertEqual(ClotureCaisse.objects.latest('pk').cloture_par_id, self.admin.pk)
+
+    def test_named_delegate_can_close_and_revocation_takes_effect_immediately(self):
+        profile = self.viewer.profile
+        profile.can_close_cash = True
+        profile.save(update_fields=['can_close_cash'])
+        response = self.client.post(reverse('caisse-cloturer'), self.closing_payload(), format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        closure = ClotureCaisse.objects.latest('pk')
+        self.assertEqual(closure.cloture_par_id, self.viewer.pk)
+        self.assertEqual(closure.user_id, self.other.pk)
+        profile.can_close_cash = False
+        profile.save(update_fields=['can_close_cash'])
+        self.assertEqual(self.client.post(reverse('caisse-cloturer'), self.closing_payload(), format='json').status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(ClotureCaisse.objects.count(), 3)
+
+    def test_only_superuser_can_grant_and_revoke_delegation_via_user_api(self):
+        self.client.force_authenticate(user=self.admin)
+        url = reverse('user-detail', args=[self.viewer.pk])
+        response = self.client.patch(url, {'profile': {'can_close_cash': True}}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        self.viewer.refresh_from_db()
+        self.assertTrue(self.viewer.profile.can_close_cash)
+        self.viewer.is_staff = True
+        self.viewer.save(update_fields=['is_staff'])
+        self.client.force_authenticate(user=self.viewer)
+        response = self.client.patch(url, {'profile': {'can_close_cash': False}}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.viewer.refresh_from_db()
+        self.assertTrue(self.viewer.profile.can_close_cash)
+        self.client.force_authenticate(user=self.admin)
+        self.assertEqual(self.client.patch(url, {'profile': {'can_close_cash': False}}, format='json').status_code, status.HTTP_200_OK)
+        self.viewer.refresh_from_db()
+        self.assertFalse(self.viewer.profile.can_close_cash)
+        self.client.force_authenticate(user=self.viewer)
+        self.assertEqual(self.client.patch(url, {'profile': {'can_close_cash': True}}, format='json').status_code, status.HTTP_400_BAD_REQUEST)
+        self.viewer.refresh_from_db()
+        self.assertFalse(self.viewer.profile.can_close_cash)
+
+    def test_delegation_cannot_be_applied_to_a_role_or_smuggled_in_derogations(self):
+        self.client.force_authenticate(user=self.admin)
+        response = self.client.post(reverse('user-apply-to-role'), {
+            'role': 'VENDEUR', 'profile': {'can_close_cash': True},
+        }, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        response = self.client.patch(reverse('user-detail', args=[self.viewer.pk]), {
+            'profile': {'derogations': {'can_close_cash': True}},
+        }, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.viewer.refresh_from_db()
+        self.assertFalse(self.viewer.profile.can_close_cash)
+
+    def test_user_only_sees_own_closures_and_cannot_request_anothers_report(self):
+        response = self.client.get(reverse('cloturecaisse-list'))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['count'], 1)
+        for route in ('cloturecaisse-detail', 'cloturecaisse-ventes'):
+            with self.subTest(route=route):
+                self.assertEqual(self.client.get(reverse(route, args=[self.other_closure.pk])).status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(self.client.get(reverse('cloturecaisse-ventes', args=[self.own_closure.pk])).status_code, status.HTTP_200_OK)
+        self.assertEqual(self.client.get(reverse('cloturecaisse-list'), {'user_id': self.other.pk}).data['count'], 0)
+
+    def test_totals_permission_is_required_for_all_closure_read_routes(self):
+        profile = self.viewer.profile
+        profile.can_view_cash_totals = False
+        profile.can_view_cash_sessions = True
+        profile.save(update_fields=['can_view_cash_totals', 'can_view_cash_sessions'])
+        urls = [reverse('cloturecaisse-list'), reverse('cloturecaisse-performances-caissiers')]
+        urls.extend(reverse(route, args=[self.own_closure.pk]) for route in ('cloturecaisse-detail', 'cloturecaisse-ventes'))
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_session_permission_allows_cross_cashier_read_but_not_closure(self):
+        profile = self.viewer.profile
+        profile.can_view_cash_sessions = True
+        profile.save(update_fields=['can_view_cash_sessions'])
+        self.assertEqual(self.client.get(reverse('cloturecaisse-list')).data['count'], 2)
+        self.assertEqual(self.client.get(reverse('cloturecaisse-ventes', args=[self.other_closure.pk])).status_code, status.HTTP_200_OK)
+        self.assertEqual(self.client.post(reverse('caisse-cloturer'), {'user_id': self.other.pk, 'montant_reel': 0}, format='json').status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_performance_aggregation_obeys_the_same_cashier_scope(self):
+        response = self.client.get(reverse('cloturecaisse-performances-caissiers'))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([row['user_id'] for row in response.data], [self.viewer.pk])
+        self.assertEqual(self.client.get(reverse('cloturecaisse-performances-caissiers'), {'user_id': self.other.pk}).data, [])
 
 
 class SettingsPermissionTests(APITestCase):

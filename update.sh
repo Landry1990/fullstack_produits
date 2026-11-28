@@ -55,8 +55,18 @@ echo "$CHANGED_FILES" | grep -Eq 'middleware_licence|utils_licence|entrypoint\.s
     && NEEDS_REBUILD="yes"
 # Le frontend n'est plus hot-deployé (dist/ non versionné) : si des sources
 # frontend ont changé, on rebuild l'image à l'étape 6.
-FRONTEND_CHANGED=""
-echo "$CHANGED_FILES" | grep -Eq '^frontend/' && FRONTEND_CHANGED="yes"
+FRONTEND_STATE_FILE=$(git rev-parse --git-path zenith-frontend-deployed)
+DEPLOYED_FRONTEND_COMMIT=""
+if [ -f "$FRONTEND_STATE_FILE" ]; then
+    IFS= read -r DEPLOYED_FRONTEND_COMMIT < "$FRONTEND_STATE_FILE" || true
+fi
+CURRENT_COMMIT=$(git rev-parse HEAD)
+FRONTEND_CHANGED="yes"
+if [ -n "$DEPLOYED_FRONTEND_COMMIT" ] &&
+    git cat-file -e "${DEPLOYED_FRONTEND_COMMIT}^{commit}" 2>/dev/null &&
+    git diff --quiet "$DEPLOYED_FRONTEND_COMMIT" "$CURRENT_COMMIT" -- frontend/ docker-compose.prod.yml; then
+    FRONTEND_CHANGED=""
+fi
 
 # 2. Backend : copier le code api/ dans le conteneur
 echo ""
@@ -84,10 +94,16 @@ docker restart zenith-pharma-backend
 # Node du Dockerfile.prod (npm install/build à l'intérieur de Docker).
 if [ "$FRONTEND_CHANGED" = "yes" ]; then
     echo ""
-    echo ">> Sources frontend modifiées — rebuild de l'image..."
-    export GIT_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
-    docker compose -f docker-compose.prod.yml build frontend
-    docker compose -f docker-compose.prod.yml up -d frontend
+    echo ">> Frontend modifié ou déploiement non confirmé — rebuild de l'image..."
+    GIT_COMMIT=$(git rev-parse --short HEAD)
+    export GIT_COMMIT
+    if docker compose -f docker-compose.prod.yml build frontend &&
+        docker compose -f docker-compose.prod.yml up -d --no-deps frontend; then
+        printf '%s\n' "$CURRENT_COMMIT" > "$FRONTEND_STATE_FILE"
+    else
+        echo ">> Échec du déploiement frontend. Relancez ./update.sh pour réessayer automatiquement."
+        exit 1
+    fi
 else
     echo ""
     echo ">> Frontend inchangé — skip rebuild"

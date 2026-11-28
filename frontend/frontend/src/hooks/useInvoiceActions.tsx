@@ -12,7 +12,7 @@ interface UseInvoiceActionsProps {
     setFacturesLocal?: React.Dispatch<React.SetStateAction<Facture[]>>; // For optimistic updates
 }
 
-const printInvoicePDF = (factureId: number, clientName?: string | null, type?: string, t?: (key: string) => string) => {
+const printInvoicePDF = (factureId: number, clientName: string | null | undefined, type: string | undefined, t: (key: string) => string) => {
     let url = `/app/print-invoice/${factureId}`;
     const params = new URLSearchParams();
     if (clientName) params.append('client_name', clientName);

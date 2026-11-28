@@ -200,7 +200,8 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                     onError?.(clientError);
                     gooeyToast.error(t('messages.credit_limit_exceeded'), {
                         duration: 6000,
-                        style: { background: '#dc2626', color: 'white', fontWeight: 'bold' }
+                        fillColor: '#dc2626',
+                        borderColor: '#dc2626'
                     });
                     return { success: false, error: clientError };
                 }
@@ -244,7 +245,8 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                             onError?.(errorMsg);
                             gooeyToast.error(errorMsg, {
                                 duration: 8000,
-                                style: { background: '#dc2626', color: 'white', fontWeight: 'bold' }
+                                fillColor: '#dc2626',
+                                borderColor: '#dc2626'
                             });
                             return { success: false, error: errorMsg };
                         }
@@ -445,7 +447,8 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
             onError?.(errorMessage);
             gooeyToast.error(errorMessage, {
                 duration: 5000,
-                style: { background: '#ef4444', color: '#fff' }
+                fillColor: '#ef4444',
+                borderColor: '#ef4444'
             });
             if (printWindow) printWindow.close()
             return { success: false, error: errorMessage };

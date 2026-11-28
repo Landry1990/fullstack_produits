@@ -25,7 +25,7 @@ export interface TableCartRowProps {
   canModifyPrice: boolean
   canDoRemise: boolean
   maxDiscount: number
-  t: (key: string, options?: unknown) => string
+  t: (key: string, options?: Record<string, unknown>) => string
   refreshTrigger?: number
   flashId?: string | null
 }

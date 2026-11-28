@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Facture, TicketCaisse, CouponMonnaie, PosteVente } from '../../types'
+import type { Facture, TicketCaisse, CouponMonnaie, PosteVente, PharmacySettings } from '../../types'
 import PasswordConfirmModal from '../PasswordConfirmModal'
 import SudoValidationModal from '../common/SudoValidationModal'
 import { LoadingScreen } from '../common/LoadingScreen'
@@ -25,7 +25,7 @@ interface CaisseModalsProps {
   // Ticket preview
   showTicketPreview: boolean
   ticketCaisse: TicketCaisse | null
-  pharmacySettings: unknown
+  pharmacySettings: PharmacySettings
   onSendWhatsApp: () => Promise<void>
   onSendTelegram: () => Promise<void>
   onCloseTicketPreview: () => void

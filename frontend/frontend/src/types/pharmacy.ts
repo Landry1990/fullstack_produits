@@ -16,6 +16,14 @@ export interface PharmacySettings {
     show_pharmacist_on_documents?: boolean
     logo?: string
     coefficient_direct_commande?: string
+    taux_change_actif?: string
+    show_order_sale_margin?: boolean
+    expiry_cutoff?: string
+    min_margin_threshold?: number
+    rappel_traitement_actif?: boolean
+    rappel_traitement_jours_avant?: number
+    availability_weight?: number
+    rotation_weight?: number
     niu?: string
     registre_commerce?: string
     primary_color?: string
@@ -34,6 +42,9 @@ export interface PharmacySettings {
     whatsapp_phone_id?: string
     whatsapp_business_id?: string
     pharmacist_whatsapp_number?: string
+    telegram_enabled?: boolean
+    telegram_bot_token?: string
+    telegram_chat_id?: string
     auto_logout_timeout?: number
     hide_cash_totals?: boolean
     billetage_obligatoire?: boolean

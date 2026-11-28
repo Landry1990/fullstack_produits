@@ -41,7 +41,7 @@ type AnalysisTab = 'pilotage' | 'unsold' | 'overstock' | 'shortage';
 const buildExportRecords = (
     items: StockAnalysisItem[],
     activeTab: AnalysisTab,
-    t: (key: string, fallback?: string) => string
+    t: (key: string, fallback: string) => string
 ): Record<string, string | number>[] => {
     if (activeTab === 'unsold') {
         return items.map(item => ({

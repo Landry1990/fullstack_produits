@@ -105,6 +105,7 @@ class Profile(models.Model):
     can_do_returns = models.BooleanField(default=False)
     can_sell_negative_stock = models.BooleanField(default=False)
     can_cash_out = models.BooleanField(default=True, help_text="Autorisé à encaisser (si mode centralisé actif)")
+    can_close_cash = models.BooleanField(default=False, verbose_name="Délégation nominative de clôture de caisse")
     
     # Granular Permissions
     can_delete_product = models.BooleanField(default=False, verbose_name="Supprimer des produits")

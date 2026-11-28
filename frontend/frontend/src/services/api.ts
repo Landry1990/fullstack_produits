@@ -62,15 +62,8 @@ window.addEventListener('online', () => {
     gooeyToast.success(t('messages.connection_restored', 'Connexion serveur rétablie.'), {
         id: 'back-online',
         duration: 3000,
-        style: {
-            background: '#059669',
-            color: '#fff',
-            fontWeight: '600',
-            padding: '12px 20px',
-            borderRadius: '12px',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-        },
-        iconTheme: { primary: '#fff', secondary: '#059669' },
+        fillColor: '#059669',
+        borderColor: '#059669',
     });
 });
 
@@ -78,15 +71,8 @@ window.addEventListener('offline', () => {
     gooeyToast.error(t('messages.network_offline', 'Connexion réseau perdue. Vérifiez votre réseau.'), {
         id: 'offline-warning',
         duration: Infinity,
-        style: {
-            background: '#dc2626',
-            color: '#fff',
-            fontWeight: '600',
-            padding: '12px 20px',
-            borderRadius: '12px',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-        },
-        iconTheme: { primary: '#fff', secondary: '#dc2626' },
+        fillColor: '#dc2626',
+        borderColor: '#dc2626',
     });
 });
 
@@ -130,15 +116,8 @@ api.interceptors.response.use(
             gooeyToast.success(t('messages.connection_restored', 'Connexion serveur rétablie.'), {
                 id: 'back-online',
                 duration: 3000,
-                style: {
-                    background: '#059669',
-                    color: '#fff',
-                    fontWeight: '600',
-                    padding: '12px 20px',
-                    borderRadius: '12px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                },
-                iconTheme: { primary: '#fff', secondary: '#059669' },
+                fillColor: '#059669',
+                borderColor: '#059669',
             });
         }
         return response;
@@ -165,15 +144,8 @@ api.interceptors.response.use(
             gooeyToast.error(t('messages.server_unreachable', 'Impossible de joindre le serveur. Vérifiez la connexion.'), {
                 id: 'network-error',
                 duration: Infinity,
-                style: {
-                    background: '#dc2626',
-                    color: '#fff',
-                    fontWeight: '600',
-                    padding: '12px 20px',
-                    borderRadius: '12px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                },
-                iconTheme: { primary: '#fff', secondary: '#dc2626' },
+                fillColor: '#dc2626',
+                borderColor: '#dc2626',
             });
             return Promise.reject(err);
         }

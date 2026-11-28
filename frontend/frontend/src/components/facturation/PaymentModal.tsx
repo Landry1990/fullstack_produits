@@ -31,7 +31,7 @@ type PaymentModalProps = {
     montantPaye: string
     setMontantPaye: (val: string) => void
     modePaiement: string
-    setModePaiement: (val: unknown) => void
+    setModePaiement: (val: string) => void
     paiements: PaymentItem[]
     setPaiements: (items: PaymentItem[] | ((prev: PaymentItem[]) => PaymentItem[])) => void
     onCompleteSale: (sudoCredentials?: { validatorId: number, password: string }) => void
