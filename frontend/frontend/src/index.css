@@ -36,10 +36,11 @@
   --font-sans: "Zenith Numeric", "Inter", "Roboto", "Segoe UI", sans-serif;
   --font-heading: "Zenith Numeric", "Inter", "Roboto", sans-serif;
 
-  /* Échelle typographique compacte (remplace text-[9/10/11px]) */
-  --text-micro: 0.5625rem;    /* 9px — légendes, timestamps */
-  --text-caption: 0.625rem;   /* 10px — labels tableau, badges */
-  --text-label: 0.6875rem;    /* 11px — labels formulaire denses */
+  /* Échelle typographique compacte (remplace text-[9/10/11px]).
+     Attention : :root = 14px, les rem ci-dessous donnent les px réels. */
+  --text-micro: 0.7857rem;    /* 11px réels — légendes, timestamps */
+  --text-caption: 0.857rem;   /* 12px réels — labels tableau, badges */
+  --text-label: 0.9286rem;    /* 13px réels — labels formulaire denses */
 
   /* Pharmacy Green (Croix verte) — plus profond pour meilleur contraste */
   --color-primary: #059669;
@@ -402,11 +403,14 @@ textarea:focus {
 }
 
 .pos-sidebar-scroll::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 .pos-sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--color-base-content), transparent 75%);
   border-radius: 10px;
+}
+.pos-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-base-content), transparent 55%);
 }
 /* --- Expert Dashboard Sharpening --- */
 
@@ -1782,4 +1786,19 @@ div[style*="overflow-y: auto"]::-webkit-scrollbar {
 [data-theme="light"] .divide-slate-100 > * + *,
 [data-theme="light"] .divide-slate-200 > * + * {
   border-color: #e2e8f0 !important;
+}
+
+/* === REDUCED MOTION ===
+   L'utilisateur demande moins d'animations : on neutralise les animations
+   CSS (ping/pulse/spin décoratifs, entrées fade/zoom, hover transforms).
+   Les skeletons gardent leur apparence (contenu affiché) sans bouger. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -23,7 +23,12 @@ import {
   RotateCcw,
   ExternalLink,
   Pin,
-  PinOff
+  PinOff,
+  Banknote,
+  TrendingDown,
+  BarChart3,
+  ScrollText,
+  Clock
 } from 'lucide-react'
 import type { StockLot } from '../types'
 import { formatCurrency } from '../utils/formatters'
@@ -685,7 +690,7 @@ export default function Perimes() {
                   <Card className="bg-gradient-to-br from-red-50 to-red-50/40 border-red-200">
                     <CardContent className="p-3 lg:p-5">
                       <div className="flex items-center gap-2 lg:gap-3">
-                        <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center text-xl lg:text-2xl">💸</div>
+                        <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center"><Banknote className="size-5 lg:size-6 text-red-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.valeur_perimes')}</p>
                           <p className="text-lg lg:text-2xl font-bold text-red-600">{formatCurrency(stats.perimes.valeur_cout)}</p>
@@ -698,7 +703,7 @@ export default function Perimes() {
                   <Card className="bg-gradient-to-br from-amber-50 to-amber-50/40 border-amber-200">
                     <CardContent className="p-3 lg:p-5">
                       <div className="flex items-center gap-2 lg:gap-3">
-                        <div className="size-10 lg:size-12 rounded-full bg-amber-100 flex items-center justify-center text-xl lg:text-2xl">📉</div>
+                        <div className="size-10 lg:size-12 rounded-full bg-amber-100 flex items-center justify-center"><TrendingDown className="size-5 lg:size-6 text-amber-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.manque_gagner')}</p>
                           <p className="text-lg lg:text-2xl font-bold text-amber-600">{formatCurrency(stats.perimes.valeur_vente_perdue)}</p>
@@ -711,7 +716,7 @@ export default function Perimes() {
                   <Card className="bg-gradient-to-br from-blue-50 to-blue-50/40 border-blue-200">
                     <CardContent className="p-3 lg:p-5">
                       <div className="flex items-center gap-2 lg:gap-3">
-                        <div className="size-10 lg:size-12 rounded-full bg-blue-100 flex items-center justify-center text-xl lg:text-2xl">📊</div>
+                        <div className="size-10 lg:size-12 rounded-full bg-blue-100 flex items-center justify-center"><BarChart3 className="size-5 lg:size-6 text-blue-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.taux_perte')}</p>
                           <p className="text-lg lg:text-2xl font-bold text-blue-600">{stats.indicateurs.taux_perte_pct}%</p>
@@ -725,7 +730,7 @@ export default function Perimes() {
                 {/* Prévisions Section */}
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">⏰ {t('perimes.prevision.title')}</CardTitle>
+                    <CardTitle className="text-lg flex items-center gap-2"><Clock className="size-5 text-slate-500" /> {t('perimes.prevision.title')}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 lg:gap-4">
@@ -747,7 +752,7 @@ export default function Perimes() {
                 {stats.perimes.details.length > 0 && (
                   <Card className="overflow-hidden">
                     <CardHeader>
-                      <CardTitle className="text-lg">🚨 {t('perimes.top_perimes')}</CardTitle>
+                      <CardTitle className="text-lg flex items-center gap-2"><AlertTriangle className="size-5 text-red-500" /> {t('perimes.top_perimes')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="overflow-x-auto">
@@ -1244,7 +1249,7 @@ export default function Perimes() {
                <Card className="bg-gradient-to-br from-red-50 to-red-50/40 border-red-200">
                  <CardContent className="p-3 lg:p-5">
                    <div className="flex items-center gap-2 lg:gap-3">
-                     <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center text-xl lg:text-2xl">💸</div>
+                     <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center"><Banknote className="size-5 lg:size-6 text-red-600" /></div>
                      <div>
                        <p className="text-xs lg:text-sm text-slate-500">{t('perimes.history.total_valorization')}</p>
                        <p className="text-lg lg:text-2xl font-bold text-red-600">
@@ -1267,7 +1272,7 @@ export default function Perimes() {
              ) : (
                <Card className="overflow-hidden">
                  <CardHeader>
-                   <CardTitle className="text-lg">📜 {t('perimes.history.title')}</CardTitle>
+                   <CardTitle className="text-lg flex items-center gap-2"><ScrollText className="size-5 text-slate-500" /> {t('perimes.history.title')}</CardTitle>
                  </CardHeader>
                  <CardContent>
                  <div className="overflow-x-auto">

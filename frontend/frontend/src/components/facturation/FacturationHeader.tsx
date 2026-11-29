@@ -47,16 +47,29 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
             <Button
               variant="ghost"
               size="icon"
-              onClick={hook.toggleMidnightTheme}
+              onClick={() => hook.setThemePreference(
+                hook.themePreference === 'light' ? 'dark'
+                  : hook.themePreference === 'dark' ? 'system'
+                  : 'light'
+              )}
               className={cn(
                 "size-8 rounded-lg transition-all",
                 hook.isMidnightTheme
                   ? 'bg-slate-800 text-amber-400 hover:bg-slate-900'
                   : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
               )}
-              aria-label={hook.isMidnightTheme ? hook.t('facturation:theme_light') : hook.t('facturation:theme_dark')}
+              aria-label={
+                hook.themePreference === 'light' ? hook.t('facturation:theme_light')
+                  : hook.themePreference === 'dark' ? hook.t('facturation:theme_dark')
+                  : hook.t('facturation:theme_system')
+              }
+              title={
+                hook.themePreference === 'light' ? hook.t('facturation:theme_light')
+                  : hook.themePreference === 'dark' ? hook.t('facturation:theme_dark')
+                  : hook.t('facturation:theme_system')
+              }
             >
-              {hook.isMidnightTheme ? <Sun size={16} /> : <Moon size={16} />}
+              {hook.themePreference === 'system' ? <Monitor size={16} /> : hook.isMidnightTheme ? <Sun size={16} /> : <Moon size={16} />}
             </Button>
           </div>
 

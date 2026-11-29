@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useAjustementsData } from '../hooks/useAjustementsData';
 import { AjustementsFilters } from './adjustments/AjustementsFilters';
 import { AjustementsTable } from './adjustments/AjustementsTable';
+import { ClipboardList } from 'lucide-react';
 
 export default function JournalAjustements() {
     const { t } = useTranslation(['stock', 'common']);
@@ -35,7 +36,7 @@ export default function JournalAjustements() {
                     <div>
                         <div className="flex items-center gap-2 lg:gap-3 mb-1 lg:mb-2">
                             <div className="size-8 lg:size-10 rounded-xl lg:rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-200">
-                                <span className="text-base lg:text-xl">📋</span>
+                                <ClipboardList className="size-4 lg:size-5" />
                             </div>
                             <div>
                                 <h1 className="text-lg lg:text-2xl font-black tracking-tight text-slate-800">

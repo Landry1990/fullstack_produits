@@ -45,7 +45,7 @@ export interface NavItem {
 const iconClass = 'size-full';
 
 export const NAV_ITEMS: NavItem[] = [
-    { path: '/app', labelKey: 'dashboard', key: 'dashboard', category: 'accueil', icon: <LayoutDashboard className={iconClass} />, loader: () => import('../components/DashboardShadcn') },
+    { path: '/app/dashboard', labelKey: 'dashboard', key: 'dashboard', category: 'accueil', icon: <LayoutDashboard className={iconClass} />, loader: () => import('../components/DashboardShadcn') },
     { path: '/app/manager-dashboard', labelKey: 'manager_sidebar', key: 'manager_sidebar', category: 'accueil', icon: <Gauge className={iconClass} />, loader: () => import('../components/DashboardManagerShadcn') },
     { path: '/app/rapport-equipes', labelKey: 'teams_report_sidebar', labelFallback: 'Rapport Équipes', key: 'manager_sidebar', category: 'accueil', icon: <UsersRound className={iconClass} /> },
     {

@@ -2,8 +2,9 @@
     "title": "Vente & Facturation",
     "zenith_mode_on": "Désactiver le mode Zenith",
     "zenith_mode_off": "Activer le mode Zenith",
-    "theme_light": "Passer en thème clair",
-    "theme_dark": "Passer en thème sombre",
+    "theme_light": "Thème : clair",
+    "theme_dark": "Thème : sombre",
+    "theme_system": "Thème : système",
     "shortcuts": {
         "search": "Rechercher (F2)",
         "pay": "Valider (F9)",

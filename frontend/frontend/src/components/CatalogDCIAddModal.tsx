@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { gooeyToast } from 'goey-toast';
 import api from '../services/api';
 import PremiumModal from './common/PremiumModal';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Search } from 'lucide-react';
 import { Button } from './shadcn/button';
 import { Badge } from './shadcn/badge';
 import { useProductSearch } from '../hooks/useProductSearch';
@@ -104,7 +104,7 @@ export default function CatalogDCIAddModal({
       onClose={onClose}
       title={`${t('products:actions.add')} — ${substance?.nom || ''}`}
       maxWidth="max-w-2xl"
-      icon={<span>🔍</span>}
+      icon={<Search className="size-5 text-slate-500" />}
       gradientFrom="secondary/20"
       gradientTo="primary/20"
     >

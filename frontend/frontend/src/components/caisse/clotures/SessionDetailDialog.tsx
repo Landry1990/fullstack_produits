@@ -2,7 +2,7 @@
  * Modale "Détail de session de caisse" : dates ouverture/fermeture,
  * fond de caisse, ventilation des paiements par mode.
  */
-import { Banknote, Clock } from 'lucide-react'
+import { Banknote, Clock, CreditCard, FileText, Landmark, Smartphone, Ticket } from 'lucide-react'
 import { Button } from '../../shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../shadcn/dialog'
 import { cn } from '../../../lib/utils'
@@ -63,12 +63,12 @@ export default function SessionDetailDialog({ state }: Props) {
                   {Object.entries(selectedSession.ventilation_paiements).map(([mode, montant]) => (
                     <div key={mode} className="flex justify-between items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-emerald-300 transition-colors">
                       <span className="flex items-center gap-2 font-medium text-sm">
-                        {mode === 'especes' && '💵'}
-                        {mode === 'carte' && '💳'}
-                        {mode === 'cheque' && '📝'}
-                        {mode === 'virement' && '🏦'}
-                        {mode === 'coupon' && '🎟️'}
-                        {(mode === 'om' || mode === 'momo') && '📱'}
+                        {mode === 'especes' && <Banknote className="size-4 text-slate-500" />}
+                        {mode === 'carte' && <CreditCard className="size-4 text-slate-500" />}
+                        {mode === 'cheque' && <FileText className="size-4 text-slate-500" />}
+                        {mode === 'virement' && <Landmark className="size-4 text-slate-500" />}
+                        {mode === 'coupon' && <Ticket className="size-4 text-slate-500" />}
+                        {(mode === 'om' || mode === 'momo') && <Smartphone className="size-4 text-slate-500" />}
                         {getModeLabel(mode)}
                       </span>
                       <span className="font-bold text-emerald-600">{formatMoney(montant)}</span>

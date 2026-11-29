@@ -1,4 +1,5 @@
-import { Printer, History } from 'lucide-react';
+import { Printer, History, Banknote, FileText, CreditCard, Landmark, Smartphone, HandCoins, Wallet } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Creance } from '../../../types';
 import PremiumModal from '../../common/PremiumModal';
@@ -12,16 +13,16 @@ interface CreanceDetailsModalProps {
     onPrintReceipt: (creanceId: number, paiementId?: number) => void;
 }
 
-const getModeIcon = (mode: string) => {
+const getModeIcon = (mode: string): LucideIcon => {
     switch (mode) {
-        case 'especes': return '💵';
-        case 'cheque': return '📝';
-        case 'carte': return '💳';
-        case 'virement': return '🏦';
-        case 'om': return '🟧';
-        case 'momo': return '📱';
-        case 'recouvrement': return '💸';
-        default: return '💰';
+        case 'especes': return Banknote;
+        case 'cheque': return FileText;
+        case 'carte': return CreditCard;
+        case 'virement': return Landmark;
+        case 'om':
+        case 'momo': return Smartphone;
+        case 'recouvrement': return HandCoins;
+        default: return Wallet;
     }
 };
 
@@ -97,7 +98,7 @@ export const CreanceDetailsModal: React.FC<CreanceDetailsModalProps> = ({
                                             <td className="px-4 py-3 font-mono text-slate-500">{formatDateTime(p.date_paiement || p.created_at)}</td>
                                             <td className="px-4 py-3 font-bold text-slate-700">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-lg leading-none">{getModeIcon(p.mode_paiement)}</span>
+                                                    {(() => { const ModeIcon = getModeIcon(p.mode_paiement); return <ModeIcon className="size-4 text-slate-500" />; })()}
                                                     <span className="capitalize">{t(`common:payment_modes.${p.mode_paiement}`)}</span>
                                                 </div>
                                             </td>

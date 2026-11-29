@@ -89,7 +89,7 @@ export default React.memo(function TableCartRow({
               </Badge>
             )}
             {ligne.isPromis && (
-              <Badge variant="secondary" className="text-caption h-5 bg-amber-100 text-amber-700 border-amber-200 animate-pulse shrink-0">
+              <Badge variant="secondary" className="text-caption h-5 bg-amber-100 text-amber-700 border-amber-200 shrink-0">
                 {t('facturation:cart_extra.promis')}
               </Badge>
             )}

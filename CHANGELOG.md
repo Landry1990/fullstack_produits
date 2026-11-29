@@ -2,6 +2,118 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-29 — Sauvegarde cloud off-site (rclone)
+
+- `backup-cloud.ps1` (racine) + `scripts/backup-cloud.sh` : envoi des dumps
+  `./backups/` vers Google Drive ET OneDrive via rclone (`copy`, jamais
+  `sync`), rétention indépendante par remote = N fichiers les plus récents
+  (`-KeepCount`, défaut 10), option `-DryRun`.
+- `restore-cloud.ps1` + `scripts/restore-cloud.sh` : liste des backups
+  distants, téléchargement (dernier ou `-File`), restauration en une commande
+  via `manage.py restore_database /backups/<f>` avec confirmation « OUI »
+  (destructif). `-Container` pour la prod (`zenith-pharma-backend`).
+- `docs/agent/sauvegarde-cloud.md` : prérequis rclone (`winget install` +
+  `rclone config` remotes `gdrive`/`onedrive`), planification Task Scheduler
+  (midi + fermeture) / cron, limites (pas de chiffrement — choix utilisateur,
+  quotas Drive 15 Go / OneDrive 5 Go).
+
+## 2026-11-29 — UX T8/T10 : icônes Lucide et thème Système
+
+- Emojis-icônes → Lucide dans 18 fichiers (Perimes, SimplePrintLabelsModal,
+  CreanceDetailsModal, ClotureDetailDialog, SessionDetailDialog, AnalyseABC,
+  ClassementVendeurs, ClientCreateModal, CashMovementModal, FacturationModals,
+  App, CouponDetailsModal, CatalogDCIAddModal, SessionsPanel, CloturesHeader,
+  JournalCaisseFilters, JournalAjustements, caisse). Médailles 🥇🥈🥉 → `Medal`
+  colorée. Emojis retirés des `<option>` (ne peuvent pas rendre de SVG).
+  Reste en backlog : `config/paymentModes.ts` (contrat chaîne → ReactNode),
+  ModuleFinancier, RapportMensuel, AnalyseTemporelle et ~8 fichiers mineurs.
+- Thème Clair/Sombre/Système : nouvelle clé `theme-preference`
+  (`light|dark|system`, migration depuis `theme-midnight`), matchMedia écouté
+  en direct, script pre-paint dans `index.html` anti-flash. Segmented control
+  Sun/Moon/Monitor dans `UserHeader`, bouton cyclique dans `FacturationHeader`,
+  init du login alignée. Clés i18n `theme.*` fr/en ajoutées.
+- Typecheck et ESLint OK (1 warning useMemo corrigé dans `SidebarContext`).
+
+## 2026-11-29 — UX T7/T9 : graphiques thématisés et contrastes ciblés
+
+- `lib/chartTheme.ts` : neutres Recharts sur les variables CSS du thème
+  (résolution native SVG/HTML, changement de thème immédiat sans observer JS).
+  Grilles, axes, tooltips, curseurs et textes de légende adaptés ; couleurs
+  métier conservées. Appliqué à `PerformanceOverview`, `StatistiquesFournisseur`,
+  `AnalyseTemporelle`, `ClassementVendeurs` et aux consommateurs du thème partagé.
+- Contrastes : rangs de `PurchaseHistoryDrawer`, répartition CA dans
+  `AnalyseMargesProduit`, badges actifs de `ProductSearch`, compteur de
+  `StockIntelligence`, compteurs de `PosteVenteSettingsSection` et état d'impression
+  de `PrintPage` (texte foncé ou fond 600 à la place de 300/400).
+- Aucun changement de chaîne, de logique métier ni de tokens globaux.
+  Typecheck et contrôle visuel clair/sombre délégués au contrôle final.
+
+## 2026-11-29 — UX T4/T6 : table caisse épurée, reduced-motion global
+
+- `FacturesTable.tsx` : Modifier / Annuler / Coupon regroupés dans un menu
+  DropdownMenu « ⋯ » (MoreHorizontal, permissions et conditions inchangées) ;
+  « Encaisser » reste l'action visible. Table `min-w` 1180→1080px, colonne
+  actions 190→170px. `CaisseStatsCards.tsx` : « en attente » rouge → amber
+  (le rouge est réservé aux anomalies).
+- Reduced motion : règle `@media (prefers-reduced-motion: reduce)` globale
+  dans `index.css` (animations/transitions neutralisées) ; `MotionConfig`
+  ajouté à la branche poste de vente de `Layout.tsx` ; Recharts respecte la
+  préférence via `isAnimationActive={!reducedMotion}` dans
+  `PerformanceOverview.tsx` (4 séries).
+- Typecheck et ESLint OK. À vérifier en 1366×768 : menu ⋯ en bas de table,
+  wraps post-P0 dans les écrans denses.
+
+## 2026-11-29 — UX T5 : repérage dans la sidebar
+
+- Bug lien Dashboard jamais actif : l'entrée pointait `/app` (redirecteur par
+  rôle) avec `end` → jamais actif sur `/app/dashboard`. `navConfig.tsx` pointe
+  désormais directement `/app/dashboard` (route existante, perm `dashboard`) ;
+  `end` ajusté en conséquence. Effet bonus : le prefetch et le clic vont
+  directement à la vraie route au lieu de passer par `HomeRedirector`.
+- « Ouvert » ≠ « actif » : un groupe déplié hors page courante affichait le
+  même accent vert que le parent actif. Désormais parent-d'actif = accent
+  émeraude, groupe simplement ouvert = fond `slate-800/80` + bordure neutre.
+- Mode collapsé : le panneau de sous-menus `absolute left-full` était clippé
+  par le `overflow-y-auto` de la nav (overflow-x forcé à auto) et le gap
+  `ml-3` perdait le hover. Remplacé par `CollapsedFlyoutMenu` : panneau
+  `fixed` via portal `document.body`, hover/focus gérés avec délai de
+  fermeture 150ms, `max-h-[80vh]`, `role="menu"`.
+- Contraste : sous-groupes `text-slate-500` → `slate-400` (modes étendu et
+  flyout), pied de menu `white/40` → `/60` et `white/30` → `/50`. La taille
+  `text-caption` (12px réels) était déjà correcte.
+- Fichiers : `Sidebar.tsx`, `navConfig.tsx`. À vérifier visuellement en
+  1366px : flyout collapsé non clippé, états ouvert/actif distincts.
+
+## 2026-11-29 — UX fatigue : phase P0 (lisibilité) appliquée
+
+- Typographie : `text-micro`/`caption`/`label` revalorisés à **11/12/13px réels**
+  dans `index.css` (affichaient 7,9/8,75/9,6px à cause de la racine 14px) ;
+  `text-[9px]`/`text-[10px]`/`text-[11px]` résiduels migrés vers les tokens
+  (`CreancesTable`, `RelevesReglement`, `PendingSalesDrawer`, `MorningRecapPanel`) ;
+  scrollbar du panier de facturation visible (6px).
+- Panier facturation : `title` = nom complet du produit, noms en `line-clamp-2`,
+  quantité/prix/remise en `text-sm`, total TTC tiers payant lisible
+  (`TotalsSection`), suppression de ligne accessible au clavier
+  (`group-focus-within`), panier `lg` élargi à 360px.
+- Mouvements permanents supprimés : spinner continu du header caisse, pings
+  péremptions/seuil fidélité, pulses échéances/ruptures/promis/alertes —
+  remplacés par signaux statiques (couleur/icône conservées). Conservés : flash
+  600ms ajout panier, skeletons et spins de chargement réel.
+- Suivi : `docs/AUDIT_UX_2026-11-29.md` (T1-T3 cochés). Typecheck, ESLint et
+  build Vite OK. À vérifier visuellement : wraps dans les écrans denses.
+
+## 2026-11-29 — Audit UX fatigue & confort
+
+- `docs/AUDIT_UX_2026-11-29.md` : audit complet de la fatigue visuelle/cognitive
+  (deux audits parallèles, lecture seule). Constat majeur : `text-micro`/
+  `caption`/`label` affichent 7,9/8,75/9,6px réels (racine 14px vs 16px supposée).
+  Autres causes : spinner permanent caisse, pings/pulses d'alertes, table caisse
+  `min-w-[1180px]` + 4 actions colorées/ligne, panier facturation tronqué,
+  lien Dashboard jamais actif, mode sombre maintenu par ~1240 lignes de
+  rattrapages `!important`, 116 emojis comme icônes, `prefers-reduced-motion`
+  non couvert pour CSS/Recharts. Plan d'action T1-T11 en 3 phases avec
+  checklist de suivi dans le fichier.
+
 ## 2026-11-29 — Correctifs de revue (langue documentaire, rétention backups)
 
 - `BackupsTab.tsx` : vider le champ rétention renvoie 30 (défaut backend

@@ -217,17 +217,17 @@ export default function PendingSalesDrawer({
                             <h4 className="font-bold text-sm text-slate-800 truncate">
                               {vente.clientName || vente.manualClientName || t('facturation:pending_sales.unspecified_client')}
                             </h4>
-                            <p className="text-[11px] text-slate-400 truncate">
+                            <p className="text-caption text-slate-400 truncate">
                               #{idx + 1} · {t('facturation:pending_sales.items_count', { count: vente.lignes.length })}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex flex-col items-end gap-1 shrink-0">
-                          <Badge className={`text-[10px] border ${durationColor(diff)}`}>
+                          <Badge className={`text-micro border ${durationColor(diff)}`}>
                             {formatDurationAgo(vente.timestamp, t)}
                           </Badge>
-                          <span className="text-[10px] text-slate-400 tabular-nums">
+                          <span className="text-micro text-slate-400 tabular-nums">
                             {new Date(Number(vente.timestamp)).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -265,7 +265,7 @@ export default function PendingSalesDrawer({
 
                       <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
                         <div className="text-sm">
-                          <span className="text-slate-400 text-[11px] uppercase font-bold tracking-wider">
+                          <span className="text-slate-400 text-caption uppercase font-bold tracking-wider">
                             {t('facturation:pending_sales.total')}
                           </span>
                           <p className="font-black text-emerald-600 tabular-nums">

@@ -2,7 +2,7 @@
  * Modale "Détail de clôture" : date/période, montants, écart,
  * flux financiers, ventilation par mode, billetage repliable, observation.
  */
-import { Banknote, FileSpreadsheet, Loader2, Printer } from 'lucide-react'
+import { Banknote, CreditCard, FileSpreadsheet, FileText, Landmark, Loader2, Printer, Smartphone, Ticket } from 'lucide-react'
 import { Button } from '../../shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../shadcn/dialog'
 import { Select } from '../../shadcn/select'
@@ -101,12 +101,12 @@ export default function ClotureDetailDialog({ state }: Props) {
                   {Object.entries(selectedCloture.details_paiement).flatMap(([mode, montant]) => mode !== '__meta__' ? [(
                     <div key={mode} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5 text-sm tabular-nums">
                       <span className="flex items-center gap-2">
-                        {mode === 'especes' && '💵'}
-                        {mode === 'carte' && '💳'}
-                        {mode === 'cheque' && '📝'}
-                        {mode === 'virement' && '🏦'}
-                        {mode === 'coupon' && '🎟️'}
-                        {(mode === 'om' || mode === 'momo') && '📱'}
+                        {mode === 'especes' && <Banknote className="size-4 text-slate-500" />}
+                        {mode === 'carte' && <CreditCard className="size-4 text-slate-500" />}
+                        {mode === 'cheque' && <FileText className="size-4 text-slate-500" />}
+                        {mode === 'virement' && <Landmark className="size-4 text-slate-500" />}
+                        {mode === 'coupon' && <Ticket className="size-4 text-slate-500" />}
+                        {(mode === 'om' || mode === 'momo') && <Smartphone className="size-4 text-slate-500" />}
                         {getModeLabel(mode)}
                       </span>
                       <span className="font-semibold">{formatMoney(montant ?? 0)}</span>

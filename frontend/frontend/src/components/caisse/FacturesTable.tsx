@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Package, Minus, Plus, Trash2, Pencil, XCircle, Ticket, Banknote, Inbox } from 'lucide-react'
+import { Package, Minus, Plus, Trash2, Pencil, XCircle, Ticket, Banknote, Inbox, MoreHorizontal } from 'lucide-react'
 import type { Facture, FactureProduit, CouponMonnaie } from '../../types'
 import { isProduitObject } from '../../types/inventory'
 import {
@@ -12,6 +12,12 @@ import {
   DialogFooter,
 } from '../shadcn/dialog'
 import { Button } from '../shadcn/button'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '../shadcn/dropdown-menu'
 import { Badge } from '../shadcn/badge'
 import { Checkbox } from '../shadcn/checkbox'
 import {
@@ -181,7 +187,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
   return (
     <>
       <div className="overflow-auto flex-1 min-h-0">
-        <Table className="table-fixed min-w-[1180px]">
+        <Table className="table-fixed min-w-[1080px]">
           <TableHeader className="bg-slate-100 sticky top-0 z-10 border-b border-slate-200">
             <TableRow className="hover:bg-slate-100">
               {onToggleSelect && (
@@ -201,7 +207,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
               <TableHead scope="col" className="hidden xl:table-cell w-[220px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.products')}</TableHead>
               <TableHead scope="col" className="hidden md:table-cell w-[120px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.seller')}</TableHead>
               <TableHead scope="col" className="w-[120px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('table.amount')}</TableHead>
-              <TableHead scope="col" className="w-[190px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('table.actions')}</TableHead>
+              <TableHead scope="col" className="w-[170px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -318,55 +324,50 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   </TableCell>
                   <TableCell className="px-3 py-2 text-center">
                     <div className="flex justify-center items-center gap-2">
-                      <div className="flex gap-1">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 hover:border-amber-300 h-8 w-8 p-0"
-                          onClick={(e) => {
-                             e.stopPropagation()
-                             onModify(facture)
-                          }}
-                          onDoubleClick={(e) => e.stopPropagation()}
-                          title={canModify ? t('table.modify') : t('table.not_authorized')}
-                          disabled={!canModify}
-                          aria-label={canModify ? t('table.modify') : t('table.not_authorized')}
-                        >
-                          <Pencil className="size-4" />
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100 hover:border-red-300 h-8 w-8 p-0"
-                          onClick={(e) => {
-                             e.stopPropagation()
-                             onCancel(facture)
-                          }}
-                          onDoubleClick={(e) => e.stopPropagation()}
-                          title={canCancel ? t('table.cancel') : t('table.not_authorized')}
-                          disabled={!canCancel}
-                          aria-label={canCancel ? t('table.cancel') : t('table.not_authorized')}
-                        >
-                          <Trash2 className="size-4" />
-                        </Button>
-                        {!couponPourCetteFacture && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 hover:bg-fuchsia-100 hover:border-fuchsia-300 h-8 w-8 p-0"
-                            onClick={(e) => {
-                               e.stopPropagation()
-                               onApplyCoupon(facture)
-                            }}
+                            variant="ghost"
+                            size="icon"
+                            className="size-8 shrink-0 text-slate-500 hover:text-slate-800"
+                            onClick={(e) => e.stopPropagation()}
                             onDoubleClick={(e) => e.stopPropagation()}
-                            title={t('table.apply_coupon')}
-                            aria-label={t('table.apply_coupon')}
+                            title={t('table.actions')}
+                            aria-label={t('table.actions')}
                           >
-                            <Ticket className="size-4" />
+                            <MoreHorizontal className="size-4" aria-hidden="true" />
                           </Button>
-                        )}
-                      </div>
-                      <div className="h-5 w-px bg-slate-200" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          onClick={(e) => e.stopPropagation()}
+                          onDoubleClick={(e) => e.stopPropagation()}
+                        >
+                          <DropdownMenuItem
+                            onSelect={() => onModify(facture)}
+                            disabled={!canModify}
+                            title={canModify ? t('table.modify') : t('table.not_authorized')}
+                          >
+                            <Pencil className="mr-2 size-4" aria-hidden="true" />
+                            {t('table.modify')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={() => onCancel(facture)}
+                            disabled={!canCancel}
+                            title={canCancel ? t('table.cancel') : t('table.not_authorized')}
+                            className="text-red-600 focus:bg-red-50 focus:text-red-700 dark:text-red-400 dark:focus:bg-red-950 dark:focus:text-red-300"
+                          >
+                            <Trash2 className="mr-2 size-4" aria-hidden="true" />
+                            {t('table.cancel')}
+                          </DropdownMenuItem>
+                          {!couponPourCetteFacture && (
+                            <DropdownMenuItem onSelect={() => onApplyCoupon(facture)}>
+                              <Ticket className="mr-2 size-4" aria-hidden="true" />
+                              {t('table.apply_coupon')}
+                            </DropdownMenuItem>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                       <Button
                         variant="default"
                         size="sm"

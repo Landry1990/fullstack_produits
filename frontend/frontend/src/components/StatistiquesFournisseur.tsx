@@ -9,6 +9,7 @@ import api from '../services/api';
 import { formatCompact, formatCurrency } from '../utils/formatters';
 import { formatDate as formatDateDisplay } from '../utils/dateUtils';
 import { useRecharts } from '../hooks/useRecharts';
+import { chartColors, chartTooltipProps, chartBarCursor } from '../lib/chartTheme';
 import {
   useAnalyseFournisseurs,
   useComparaisonPrix,
@@ -424,17 +425,17 @@ export default function StatistiquesFournisseur() {
                                 <stop offset="100%" stopColor="#d97706" />
                             </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
                         <XAxis
                             dataKey="nom"
-                            tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }}
+                            tick={{ fontSize: 11, fontWeight: 700, fill: chartColors.muted }}
                             axisLine={false}
                             tickLine={false}
                             dy={8}
                             tickFormatter={(v: string) => v.length > 14 ? `${v.slice(0, 13)}…` : v}
                         />
                         <YAxis
-                            tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }}
+                            tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }}
                             axisLine={false}
                             tickLine={false}
                             width={70}
@@ -442,12 +443,10 @@ export default function StatistiquesFournisseur() {
                         />
                         <Tooltip
                             formatter={(value: number | string, name: string) => [`${formatCurrency(Number(value), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}`, name]}
-                            cursor={{ fill: '#f1f5f9' }}
-                            contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(0,0,0,.2)', padding: '10px 14px' }}
-                            itemStyle={{ fontSize: 12, fontWeight: 700, color: '#334155' }}
-                            labelStyle={{ fontSize: 10, fontWeight: 900, color: '#94a3b8', marginBottom: 4 }}
+                            cursor={chartBarCursor}
+                            {...chartTooltipProps}
                         />
-                        <Legend wrapperStyle={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', paddingTop: 8 }} />
+                        <Legend wrapperStyle={{ color: chartColors.text, fontSize: 10, fontWeight: 800, textTransform: 'uppercase', paddingTop: 8 }} formatter={(value) => <span style={{ color: chartColors.text }}>{value}</span>} />
                         <Bar dataKey="ca_ttc" name={t('sales_tab.chart.ca')} fill="url(#gradCa)" radius={[6, 6, 0, 0]} maxBarSize={42} animationDuration={900} />
                         <Bar dataKey="marge_brute" name={t('sales_tab.chart.margin')} fill="url(#gradMarge)" radius={[6, 6, 0, 0]} maxBarSize={42} animationDuration={900} />
                     </BarChart>
@@ -681,7 +680,7 @@ export default function StatistiquesFournisseur() {
                                             outerRadius={100}
                                             paddingAngle={2}
                                             cornerRadius={6}
-                                            stroke="#ffffff"
+                                            stroke={chartColors.surface}
                                             strokeWidth={2}
                                             dataKey="value"
                                             nameKey="nom"
@@ -693,9 +692,7 @@ export default function StatistiquesFournisseur() {
                                         </Pie>
                                          <Tooltip
                                             formatter={(value: number | string, name: string) => [`${formatCurrency(Number(value), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}`, name]}
-                                            contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(0,0,0,.2)', padding: '10px 14px' }}
-                                            itemStyle={{ fontSize: 12, fontWeight: 700, color: '#334155' }}
-                                            labelStyle={{ fontSize: 10, fontWeight: 900, color: '#94a3b8', marginBottom: 4 }}
+                                            {...chartTooltipProps}
                                          />
                                     </PieChart>
                                 </ResponsiveContainer>

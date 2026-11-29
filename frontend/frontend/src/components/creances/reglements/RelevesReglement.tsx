@@ -328,7 +328,7 @@ export default function RelevesReglement() {
                                                 {t(`creances:reglements.statut_${r.statut.toLowerCase()}`)}
                                             </Badge>
                                             {r.emis && r.statut !== 'SOLDE' && r.jours_retard > 0 && (
-                                                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-[9px] font-bold uppercase tracking-widest">
+                                                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-bold uppercase tracking-widest">
                                                     {t('creances:reglements.retard_days', { count: r.jours_retard })}
                                                 </span>
                                             )}

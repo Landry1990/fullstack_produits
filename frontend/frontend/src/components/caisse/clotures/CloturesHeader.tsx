@@ -6,7 +6,7 @@
 import DatePicker, { registerLocale } from 'react-datepicker'
 import { fr } from 'date-fns/locale'
 import 'react-datepicker/dist/react-datepicker.css'
-import { Banknote, Clock, Download } from 'lucide-react'
+import { Banknote, Clock, Download, X } from 'lucide-react'
 import { Button } from '../../shadcn/button'
 import { Badge } from '../../shadcn/badge'
 import { cn } from '../../../lib/utils'
@@ -126,7 +126,7 @@ export default function CloturesHeader({ state }: Props) {
                   }}
                   className="w-full h-9 px-3 rounded-lg bg-slate-100 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all font-medium"
               >
-                  <option value="">👤 {t('filters.all_cashiers') || 'Tous les caissiers'}</option>
+                  <option value="">{t('filters.all_cashiers') || 'Tous les caissiers'}</option>
                   {users.map((u) => (
                       <option key={u.id} value={u.id}>
                           {u.first_name ? `${u.first_name} ${u.last_name || ''}` : u.username}
@@ -149,7 +149,7 @@ export default function CloturesHeader({ state }: Props) {
                       }}
                       className="w-full h-9 px-3 rounded-lg bg-slate-100 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all font-medium"
                   >
-                      <option value="">🖥️ {t('filters.all_posts')}</option>
+                      <option value="">{t('filters.all_posts')}</option>
                       {postesCaisses.map((p) => (
                           <option key={p.id} value={p.id}>{p.nom}</option>
                       ))}
@@ -175,7 +175,7 @@ export default function CloturesHeader({ state }: Props) {
                 title={t('filters.reset_title')}
                 disabled={loading}
               >
-                ✕ {t('filters.reset_btn')}
+                <X className="size-4" /> {t('filters.reset_btn')}
               </Button>
             )}
 <Button

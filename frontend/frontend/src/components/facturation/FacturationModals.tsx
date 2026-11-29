@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { Button } from '../shadcn/button'
+import { TriangleAlert } from 'lucide-react'
 import ClientCreateModal from './ClientCreateModal'
 import PendingSalesDrawer from './PendingSalesDrawer'
 import SudoValidationModal from '../common/SudoValidationModal'
@@ -144,7 +145,7 @@ export default function FacturationModals({ hook, showOpenPosteModal, setShowOpe
         isOpen={!!hook.confirmModal?.isOpen}
         onClose={() => hook.setConfirmModal(null)}
         title={hook.t('common:confirmation')}
-        icon={<span className="text-amber-500 text-xl">⚠️</span>}
+        icon={<TriangleAlert className="size-5 text-amber-500" />}
         gradientFrom="warning/10"
         gradientTo="warning/5"
         footer={

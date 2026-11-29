@@ -3,7 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { useSidebar } from '../hooks/useSidebar';
 import { useLicence } from '../context/LicenceContext';
 import ZenithLogo from './ZenithLogo';
-import { useState, useEffect, useMemo, Fragment } from 'react';
+import { useState, useEffect, useMemo, useRef, Fragment, type ReactNode, type MouseEvent as ReactMouseEvent, type FocusEvent as ReactFocusEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useReapproStats } from '../hooks/useDashboard';
 import { ChevronLeft, ChevronRight, ChevronDown, Menu, X } from 'lucide-react';
@@ -22,6 +23,119 @@ function handleRoutePrefetch(path: string) {
     prefetchedRoutes.add(path);
     prefetchRoute(loader);
   }
+}
+
+type FlyoutSubGroup = { group?: string; items: { path: string; label: string }[] };
+
+/**
+ * Menu parent en mode collapsé : le panneau est rendu en `position: fixed`
+ * via un portal (document.body) car le conteneur nav est en `overflow-y-auto`,
+ * ce qui clipperait tout panneau `absolute` débordant à droite.
+ * Le survol est géré manuellement avec un petit délai de fermeture pour éviter
+ * que le panneau disparaisse pendant le trajet souris bouton → panneau.
+ */
+function CollapsedFlyoutMenu({
+  item,
+  subGroups,
+  isParentOfActive,
+}: {
+  item: { label: string; icon: ReactNode };
+  subGroups: FlyoutSubGroup[];
+  isParentOfActive: boolean;
+}) {
+  const { t } = useTranslation('sidebar');
+  const { closeSidebar } = useSidebar();
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setPos(null), 150);
+  };
+  const open = (e: ReactMouseEvent<HTMLButtonElement> | ReactFocusEvent<HTMLButtonElement>) => {
+    cancelClose();
+    const r = e.currentTarget.getBoundingClientRect();
+    // Évite que le panneau déborde en bas du viewport
+    const top = Math.min(r.top, Math.max(8, window.innerHeight - 320));
+    setPos({ top, left: r.right + 4 });
+  };
+
+  // Nettoie le timer au démontage
+  useEffect(() => cancelClose, []);
+
+  return (
+    <div className="w-full">
+      <button
+        type="button"
+        className={cn(
+          "flex items-center justify-center w-full h-10 rounded-xl cursor-pointer transition-all border-l-4",
+          isParentOfActive
+            ? 'bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30 border-l-emerald-300'
+            : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-transparent'
+        )}
+        title={item.label}
+        aria-label={item.label}
+        aria-haspopup="menu"
+        aria-expanded={pos !== null}
+        onMouseEnter={open}
+        onMouseLeave={scheduleClose}
+        onFocus={open}
+        onBlur={scheduleClose}
+      >
+        <span className="size-5">{item.icon}</span>
+      </button>
+      {pos && createPortal(
+        <ul
+          role="menu"
+          aria-label={item.label}
+          style={{ top: pos.top, left: pos.left }}
+          className="fixed z-[100] p-2 shadow-2xl shadow-black/20 bg-slate-900 border border-slate-700 rounded-2xl w-52 max-h-[80vh] overflow-y-auto"
+          onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
+          onFocus={cancelClose}
+          onBlur={scheduleClose}
+        >
+          <li className="px-3 py-2 border-b border-slate-800 mb-1">
+            <span className="text-label font-bold text-emerald-400 uppercase tracking-wider">{item.label}</span>
+          </li>
+          {subGroups.map((grp, gi) => (
+            <Fragment key={grp.group ?? gi}>
+              {grp.group && (
+                <li aria-hidden="true" className="px-3 pt-2 pb-0.5">
+                  <span className="text-caption font-bold uppercase tracking-wider text-slate-400">
+                    {t(`menu_groups.${grp.group}`)}
+                  </span>
+                </li>
+              )}
+              {grp.items.map((sub) => (
+                <li key={sub.path}>
+                  <NavLink to={sub.path}
+                    onClick={() => { closeSidebar(); setPos(null); }}
+                    onMouseEnter={() => handleRoutePrefetch(sub.path)}
+                    className={({ isActive }) => cn(
+                      "block rounded-lg text-sm py-2 px-3 transition-all",
+                      isActive
+                        ? 'bg-emerald-500/20 text-emerald-300 font-semibold border-l-2 border-l-emerald-500'
+                        : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-2 border-l-transparent'
+                    )}
+                  >
+                    {sub.label}
+                  </NavLink>
+                </li>
+              ))}
+            </Fragment>
+          ))}
+        </ul>,
+        document.body
+      )}
+    </div>
+  );
 }
 
 
@@ -129,53 +243,11 @@ export default function Sidebar() {
         <m.li variants={fadeInUp} key={item.key}>
           <AnimatePresence initial={false}>
           {effectiveCollapsed ? (
-            <div className="relative group w-full">
-              <button
-                type="button"
-                className={cn(
-                  "flex items-center justify-center w-full h-10 rounded-xl cursor-pointer transition-all border-l-4",
-                  isParentOfActive
-                    ? 'bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30 border-l-emerald-300'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-transparent'
-                )}
-                title={item.label}
-                aria-label={item.label}
-                aria-haspopup="menu"
-              >
-                <span className="size-5">{item.icon}</span>
-              </button>
-              <ul className="absolute left-full top-0 z-[100] p-2 shadow-2xl shadow-black/20 bg-slate-900 border border-slate-700 rounded-2xl w-52 ml-3 invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200">
-                <li className="px-3 py-2 border-b border-slate-800 mb-1">
-                  <span className="text-label font-bold text-emerald-400 uppercase tracking-wider">{item.label}</span>
-                </li>
-                {subGroups.map((grp, gi) => (
-                  <Fragment key={grp.group ?? gi}>
-                    {grp.group && (
-                      <li aria-hidden="true" className="px-3 pt-2 pb-0.5">
-                        <span className="text-caption font-bold uppercase tracking-wider text-slate-500">
-                          {t(`menu_groups.${grp.group}`)}
-                        </span>
-                      </li>
-                    )}
-                    {grp.items.map((sub) => (
-                      <li key={sub.path}>
-                        <NavLink to={sub.path} onClick={closeSidebar}
-                          onMouseEnter={() => handleRoutePrefetch(sub.path)}
-                          className={({ isActive }) => cn(
-                            "block rounded-lg text-sm py-2 px-3 transition-all",
-                            isActive
-                              ? 'bg-emerald-500/20 text-emerald-300 font-semibold border-l-2 border-l-emerald-500'
-                              : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-2 border-l-transparent'
-                          )}
-                        >
-                          {sub.label}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </Fragment>
-                ))}
-              </ul>
-            </div>
+            <CollapsedFlyoutMenu
+              item={item}
+              subGroups={subGroups}
+              isParentOfActive={!!isParentOfActive}
+            />
           ) : (
             <>
               {/* Parent button */}
@@ -185,14 +257,16 @@ export default function Sidebar() {
                 aria-controls={`sidebar-submenu-${item.key}`}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-200 group border-l-4",
-                  isMenuOpen || isParentOfActive
+                  isParentOfActive
                     ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/20 border-l-emerald-300'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-transparent'
+                    : isMenuOpen
+                      ? 'bg-slate-800/80 text-white border-l-slate-600'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-transparent'
                 )}
               >
                 <span className={cn(
                   "size-5 shrink-0 transition-colors",
-                  (isMenuOpen || isParentOfActive) && 'text-emerald-400'
+                  isParentOfActive && 'text-emerald-400'
                 )}>
                   {item.icon}
                 </span>
@@ -217,7 +291,7 @@ export default function Sidebar() {
                     <Fragment key={grp.group ?? gi}>
                       {grp.group && (
                         <li aria-hidden="true" className="px-2 pt-2 pb-0.5">
-                          <span className="text-caption font-bold uppercase tracking-wider text-slate-500">
+                          <span className="text-caption font-bold uppercase tracking-wider text-slate-400">
                             {t(`menu_groups.${grp.group}`)}
                           </span>
                         </li>
@@ -260,7 +334,7 @@ export default function Sidebar() {
       <m.li variants={fadeInUp} key={item.path}>
         <NavLink
           to={item.path!}
-          end={item.path === '/app'}
+          end={item.path === '/app/dashboard'}
           onClick={closeSidebar}
           onMouseEnter={() => item.path && handleRoutePrefetch(item.path)}
           onPointerDown={() => item.path && handleRoutePrefetch(item.path)}
@@ -374,8 +448,8 @@ export default function Sidebar() {
         <div className="shrink-0 px-4 py-4 border-t border-white/10">
           <div className="flex items-center gap-2">
             <div className="size-2 rounded-full bg-primary shadow-[0_0_6px] shadow-primary/50"></div>
-            <span className="text-caption font-semibold text-white/40 uppercase tracking-wider truncate">Zenith OS</span>
-            <span className="text-caption text-white/30 font-mono ml-auto" title={formatVersion()}>{formatVersion().split('.').slice(0,2).join('.')}</span>
+            <span className="text-caption font-semibold text-white/60 uppercase tracking-wider truncate">Zenith OS</span>
+            <span className="text-caption text-white/50 font-mono ml-auto" title={formatVersion()}>{formatVersion().split('.').slice(0,2).join('.')}</span>
           </div>
         </div>
       </aside>

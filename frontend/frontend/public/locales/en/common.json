@@ -611,6 +611,12 @@
     "messages_label": "Messages",
     "light_mode": "Light Mode",
     "dark_mode": "Dark Mode",
+    "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+    },
     "update_license": "Update License",
     "logout": "Logout",
     "command_palette": "Command Palette",

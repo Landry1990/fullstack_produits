@@ -119,7 +119,7 @@ export default function FinancialSummary({
               </div>
               <div className="flex gap-2">
                 {echeances.filter(e => e.status === 'EN RETARD').length > 0 && (
-                  <div className="bg-red-100 text-red-600 px-3 py-1 rounded-full font-black text-xs border border-red-200 animate-pulse">
+                  <div className="bg-red-100 text-red-600 px-3 py-1 rounded-full font-black text-xs border border-red-200">
                     {echeances.filter(e => e.status === 'EN RETARD').length} {t('debts.overdue_status')}
                   </div>
                 )}
@@ -165,7 +165,7 @@ export default function FinancialSummary({
                                 {Math.abs(e.jours_restants)}{t('debts.days_overdue')}
                               </span>
                             ) : isAujourdhui ? (
-                              <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-600 px-2.5 py-1 rounded-full text-caption font-black uppercase tracking-wider border border-amber-200 animate-pulse">
+                              <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-600 px-2.5 py-1 rounded-full text-caption font-black uppercase tracking-wider border border-amber-200">
                                 <AlertTriangle className="size-3" />
                                 {t('debts.today_badge')}
                               </span>

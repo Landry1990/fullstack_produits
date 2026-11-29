@@ -233,7 +233,7 @@ const PrintPage: React.FC = () => {
                     disabled={isPrinting}
                     className={`px-6 py-2 rounded-lg shadow-lg font-bold transition-colors ${
                         isPrinting 
-                        ? 'bg-blue-400 cursor-wait text-white' 
+                        ? 'bg-blue-600 cursor-wait text-white'
                         : 'bg-info hover:bg-info-focus text-white'
                     }`}
                 >

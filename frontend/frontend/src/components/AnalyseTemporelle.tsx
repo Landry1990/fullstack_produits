@@ -6,7 +6,7 @@ import { useRecharts } from '../hooks/useRecharts';
 import { usePeakHours, useDailyComparison, useSeasonality } from '../hooks/useTemporalAnalysis';
 import { formatCurrency, formatNumber } from '../utils/formatters';
 import { ReportTableHead } from './common/ReportTableHead';
-import { chartTooltipContentStyle, chartTooltipItemStyle, chartTooltipLabelStyle, chartBarCursor, chartLineCursor } from '../lib/chartTheme';
+import { chartColors, chartTooltipContentStyle, chartTooltipItemStyle, chartTooltipLabelStyle, chartBarCursor, chartLineCursor } from '../lib/chartTheme';
 
 const TABS = [
   { id: 'hours', labelKey: 'stock:temporal_analysis.peak_hours' },
@@ -150,10 +150,10 @@ export default function AnalyseTemporelle() {
                           <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                      <XAxis dataKey="hour" tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }} axisLine={false} tickLine={false} dy={8} />
-                      <YAxis yAxisId="left" tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000}k`} />
-                      <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
+                      <XAxis dataKey="hour" tick={{ fontSize: 11, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} dy={8} />
+                      <YAxis yAxisId="left" tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000}k`} />
+                      <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} />
                       <Tooltip
                         cursor={chartLineCursor}
                         contentStyle={TOOLTIP_CONTENT_STYLE}
@@ -164,7 +164,7 @@ export default function AnalyseTemporelle() {
                           name === 'revenue' ? t('stock:temporal_analysis.columns.avg_revenue') : name === 'sales_count' ? t('stock:temporal_analysis.columns.avg_sales') : t('stock:temporal_analysis.columns.avg_basket')
                         ]}
                       />
-                      <Legend />
+                      <Legend formatter={(value) => <span style={{ color: chartColors.text }}>{value}</span>} />
                       <Area 
                         yAxisId="left"
                         type="monotone" 
@@ -221,9 +221,9 @@ export default function AnalyseTemporelle() {
                   <div className="h-80 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={dailyData?.data || []} barCategoryGap="25%">
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                        <XAxis dataKey="day" tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }} axisLine={false} tickLine={false} dy={8} />
-                        <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000}k`} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
+                        <XAxis dataKey="day" tick={{ fontSize: 11, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} dy={8} />
+                        <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000}k`} />
                         <Tooltip
                           cursor={chartBarCursor}
                           contentStyle={TOOLTIP_CONTENT_STYLE}
@@ -295,9 +295,9 @@ export default function AnalyseTemporelle() {
                     <h4 className="text-sm font-bold uppercase text-slate-400 mb-2">{t('stock:temporal_analysis.global_revenue_evolution')}</h4>
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={seasonalityData?.monthly_trends || []}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                        <XAxis dataKey="month" tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }} axisLine={false} tickLine={false} dy={8} />
-                        <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000000}M`} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
+                        <XAxis dataKey="month" tick={{ fontSize: 11, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} dy={8} />
+                        <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} tickFormatter={(val: number) => `${val/1000000}M`} />
                         <Tooltip
                           cursor={chartLineCursor}
                           contentStyle={TOOLTIP_CONTENT_STYLE}

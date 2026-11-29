@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { Loader2, Info } from 'lucide-react'
+import { Loader2, Info, Package, MapPin, Barcode, Banknote, Hospital, Truck, Calendar, Hourglass, ClipboardList, Tag, Receipt } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import JsBarcode from 'jsbarcode'
 import { gooeyToast } from 'goey-toast'
 import { getSavedLabelPrinterName } from '../services/qzPrinter'
@@ -24,7 +25,7 @@ interface LabelField {
   key: string
   label: string
   enabled: boolean
-  icon: string
+  icon: LucideIcon
 }
 
 interface LabelData {
@@ -74,18 +75,18 @@ function loadBarcodeType(): 'CODE128' | 'DATAMATRIX' {
 /* ═══════════════════════════════════════════
    DEFAULT FIELDS LOADER (Internal keys)
    ═══════════════════════════════════════════ */
-const FIELD_KEYS = [
-  { key: 'productName', icon: '📦' },
-  { key: 'rayon', icon: '📍' },
-  { key: 'barcode', icon: '▮▯▮▯' },
-  { key: 'sellingPrice', icon: '💰' },
-  { key: 'pharmacyName', icon: '🏥' },
-  { key: 'fournisseur', icon: '🚚' },
-  { key: 'dateEntree', icon: '📅' },
-  { key: 'dateExpiration', icon: '⏳' },
-  { key: 'orderNumber', icon: '📋' },
-  { key: 'lot', icon: '🏷️' },
-  { key: 'invoiceNumber', icon: '🧾' },
+const FIELD_KEYS: { key: string; icon: LucideIcon }[] = [
+  { key: 'productName', icon: Package },
+  { key: 'rayon', icon: MapPin },
+  { key: 'barcode', icon: Barcode },
+  { key: 'sellingPrice', icon: Banknote },
+  { key: 'pharmacyName', icon: Hospital },
+  { key: 'fournisseur', icon: Truck },
+  { key: 'dateEntree', icon: Calendar },
+  { key: 'dateExpiration', icon: Hourglass },
+  { key: 'orderNumber', icon: ClipboardList },
+  { key: 'lot', icon: Tag },
+  { key: 'invoiceNumber', icon: Receipt },
 ]
 
 function loadFieldsConfig(): Partial<LabelField>[] {
@@ -1102,7 +1103,7 @@ ${labelsHTML}
                     onClick={(e) => e.stopPropagation()}
                     aria-label={field.label}
                   />
-                  <span className="text-base select-none shrink-0">{field.icon}</span>
+                  <span className="select-none shrink-0 text-base-content/70"><field.icon className="size-4" /></span>
                   <span className={`text-sm font-medium select-none flex-1 ${field.enabled ? 'text-base-content' : 'text-base-content/50'}`}>
                     {field.label}
                   </span>

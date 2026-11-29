@@ -194,7 +194,7 @@ export default function PaymentModal({
 
                         if (soldeVal > 0 && amountToPay > soldeVal) {
                              return (
-                                <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded text-amber-600 text-caption font-bold uppercase animate-pulse text-center flex items-center justify-center gap-1">
+                                <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded text-amber-600 text-caption font-bold uppercase text-center flex items-center justify-center gap-1">
                                     <AlertTriangle className="size-4" />
                                     {t('facturation:client.insufficient_deposit_warning', { solde: soldeVal })}
                                 </div>

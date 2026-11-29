@@ -267,7 +267,7 @@ export default function PurchaseHistoryDrawer({
                   <div className="space-y-2">
                     {data.top_products.map((p, i) => (
                       <div key={p.nom} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <span className={`size-6 rounded-lg flex items-center justify-center text-caption font-black shrink-0 ${i === 0 ? 'bg-amber-400 text-white' : i === 1 ? 'bg-slate-300 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`size-6 rounded-lg flex items-center justify-center text-caption font-black shrink-0 ${i === 0 ? 'bg-amber-400 text-amber-950' : i === 1 ? 'bg-slate-300 text-slate-900' : 'bg-slate-100 text-slate-500'}`}>
                           {i + 1}
                         </span>
                         <span className="flex-1 text-xs font-semibold text-slate-700 truncate">{p.nom}</span>

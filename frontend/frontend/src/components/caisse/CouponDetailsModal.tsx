@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Ticket } from 'lucide-react'
 import { formatCurrency } from '../../utils/formatters'
 import { gooeyToast } from 'goey-toast'
 import { escHtml, printHtmlInIframe } from '../../utils/print/printHelpers'
@@ -215,7 +216,7 @@ export function CouponDetailsModal({
       isOpen={isOpen && !!coupon}
       onClose={onClose}
       title={t('coupons.details_modal.title')}
-      icon={<span className="text-emerald-600 text-xl">🎫</span>}
+      icon={<Ticket className="size-5 text-emerald-600" />}
       footer={
         <div className="flex justify-between gap-2 w-full">
           <button

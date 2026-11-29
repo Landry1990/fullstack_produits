@@ -78,14 +78,14 @@ export default React.memo(function SidebarCartRow({
       <div className="flex justify-between items-start gap-2">
         <div className="flex-1 min-w-0">
            <div className="flex items-center gap-1.5">
-             <h4 className={`text-sm font-semibold truncate leading-tight ${isReturn ? 'text-red-600' : 'text-slate-800'}`} title={`${t('facturation:cart.headers.total')} ${formatCurrency(normalizeNumberInput(ligne.total_ligne))}`}>
+             <h4 className={`text-sm font-semibold line-clamp-2 leading-tight ${isReturn ? 'text-red-600' : 'text-slate-800'}`} title={ligne.produit.name}>
                {ligne.produit.name}
              </h4>
              {isService && <Badge variant="secondary" className="text-caption h-4 px-1 bg-violet-100 text-violet-700 border-violet-200">{t('products:form.service_badge')}</Badge>}
              {ligne.isPromis && <Badge variant="secondary" className="text-caption h-4 px-1 bg-amber-100 text-amber-700 border-amber-200">{t('facturation:cart_extra.promis')}</Badge>}
            </div>
            {ligne.produit.stock !== undefined && !isService && (
-              <div className={`text-caption leading-none mt-1 ${ligne.produit.stock <= 0 ? 'text-red-500 font-semibold' : 'text-slate-400'}`}>
+              <div className={`text-xs leading-none mt-1 ${ligne.produit.stock <= 0 ? 'text-red-500 font-semibold' : 'text-slate-400'}`}>
                 {t('facturation:cart_extra.stock_label')} {ligne.produit.stock}
               </div>
            )}
@@ -100,7 +100,7 @@ export default React.memo(function SidebarCartRow({
              size="icon"
              onClick={(e) => { e.stopPropagation(); removeLigne(ligne.lineId); }}
              aria-label={t('facturation:cart.actions.remove')}
-             className="size-7 text-slate-300 hover:text-red-500 hover:bg-red-50 lg:opacity-0 lg:group-hover:opacity-100 transition-all"
+             className="size-7 text-slate-300 hover:text-red-500 hover:bg-red-50 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 transition-all"
            >
              <X className="size-4" />
            </Button>
@@ -134,7 +134,7 @@ export default React.memo(function SidebarCartRow({
                 onReturnFocus()
               }
             }}
-             className="w-12 h-9 bg-transparent px-1 text-xs text-center font-semibold text-slate-700 focus:bg-white focus:outline-none"
+             className="w-12 h-9 bg-transparent px-1 text-sm text-center font-semibold text-slate-700 focus:bg-white focus:outline-none"
            />
            <div className="flex items-center h-9 px-1.5 bg-slate-50 border-l border-slate-200 text-caption font-semibold text-slate-400">
               <span className="mr-1">×</span>
@@ -153,7 +153,7 @@ export default React.memo(function SidebarCartRow({
                    }
                  }}
                  disabled={!canModifyPrice}
-                 className={`w-16 bg-transparent text-left font-semibold border-none focus:outline-none focus:text-slate-800 ${!canModifyPrice ? 'text-slate-400 cursor-not-allowed' : 'text-slate-600'}`}
+                 className={`w-16 bg-transparent text-sm text-left font-semibold border-none focus:outline-none focus:text-slate-800 ${!canModifyPrice ? 'text-slate-400 cursor-not-allowed' : 'text-slate-600'}`}
                  title={!canModifyPrice ? t('facturation:messages.price_modification_forbidden') : t('facturation:cart.edit_price')}
               />
            </div>
@@ -175,7 +175,7 @@ export default React.memo(function SidebarCartRow({
                    }
                  }}
                  disabled={!canDoRemise}
-                 className={`w-full bg-transparent text-left font-semibold focus:outline-none placeholder-amber-300 ${!canDoRemise ? 'text-slate-400 cursor-not-allowed' : 'text-amber-600 focus:text-amber-700'}`}
+                 className={`w-full bg-transparent text-sm text-left font-semibold focus:outline-none placeholder-amber-300 ${!canDoRemise ? 'text-slate-400 cursor-not-allowed' : 'text-amber-600 focus:text-amber-700'}`}
                  placeholder={t('facturation:cart_extra.rem_placeholder')}
                  title={!canDoRemise ? t('facturation:messages.discount_modification_forbidden') : t('facturation:cart.discount_amount')}
               />

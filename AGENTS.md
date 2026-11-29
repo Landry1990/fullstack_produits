@@ -107,4 +107,5 @@ Ne jamais (même pour débloquer un build) :
 | `securite-licence.md` | Mots de passe admin, compilation Cython (fichiers protégés, limites), keyday |
 | `import-produits.md` | Import/export Excel-CSV : fichiers, format, normalisations, matching CIP |
 | `operations.md` | Backup/restore DB, erreurs fréquentes et solutions, toasts, i18n |
+| `sauvegarde-cloud.md` | Sauvegarde off-site rclone (Drive/OneDrive), `backup-cloud`, `restore-cloud`, rétention cloud |
 | `parallelisation.md` | Quand/comment déléguer aux sous-agents, agent de contrôle final |

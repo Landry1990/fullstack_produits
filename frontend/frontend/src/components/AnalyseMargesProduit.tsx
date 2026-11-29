@@ -224,13 +224,13 @@ export default function AnalyseMargesProduit() {
                     </div>
                     <div className="flex h-8 rounded-lg overflow-hidden">
                       <div
-                        className="bg-amber-400 flex items-center justify-center text-xs font-bold text-white"
+                        className="bg-amber-400 flex items-center justify-center text-xs font-bold text-amber-950"
                         style={{ width: `${promoData.avec_promotion.pct_ca}%` }}
                       >
                         {promoData.avec_promotion.pct_ca}%
                       </div>
                       <div
-                        className="bg-emerald-500 flex items-center justify-center text-xs font-bold text-white"
+                        className="bg-emerald-500 flex items-center justify-center text-xs font-bold text-emerald-950"
                         style={{ width: `${promoData.sans_promotion.pct_ca}%` }}
                       >
                         {promoData.sans_promotion.pct_ca}%

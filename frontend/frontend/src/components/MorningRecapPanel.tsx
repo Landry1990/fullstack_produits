@@ -107,7 +107,7 @@ export function MorningRecapPanel() {
                             </span>
                             <span className="flex-1 min-w-0">
                                 <span className="block text-xs font-semibold text-slate-700 leading-snug">{item.title}</span>
-                                {item.sub && <span className="block text-[11px] text-slate-400 truncate mt-0.5">{item.sub}</span>}
+                                {item.sub && <span className="block text-caption text-slate-400 truncate mt-0.5">{item.sub}</span>}
                             </span>
                             <ExternalLink className="size-3.5 shrink-0 text-slate-300" />
                         </button>

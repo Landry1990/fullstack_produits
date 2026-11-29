@@ -6,7 +6,8 @@ import api from '../services/api';
 import { gooeyToast } from 'goey-toast';
 import { formatCompact, formatCurrency } from '../utils/formatters';
 import { useRecharts } from '../hooks/useRecharts';
-import { chartGridProps, chartXAxisProps, chartYAxisProps, chartTooltipProps, chartLegendProps, chartBarCursor, chartLineCursor } from '../lib/chartTheme';
+import { Medal, Trophy } from 'lucide-react';
+import { chartColors, chartGridProps, chartXAxisProps, chartYAxisProps, chartTooltipProps, chartLegendProps, chartBarCursor, chartLineCursor } from '../lib/chartTheme';
 import { logger } from '../utils/logger'
 import i18n from '../i18n';
 
@@ -49,11 +50,11 @@ const formatMoney = (value: number, currencySymbol: string) => {
 const compactMoney = (v: number) =>
   formatCompact(v, i18n.language.startsWith('en') ? 'en-GB' : 'fr-FR');
 
-const getMedal = (rang: number) => {
+const getMedal = (rang: number, className = 'size-6') => {
   switch (rang) {
-    case 1: return '🥇';
-    case 2: return '🥈';
-    case 3: return '🥉';
+    case 1: return <Medal className={`${className} text-amber-500`} />;
+    case 2: return <Medal className={`${className} text-slate-400`} />;
+    case 3: return <Medal className={`${className} text-orange-600`} />;
     default: return rang;
   }
 };
@@ -135,7 +136,7 @@ export default function ClassementVendeurs() {
       <m.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-4 py-2.5">
         <div>
           <h1 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-            🏆 {t('sellers:ranking.title')}
+            <Trophy className="size-5 text-amber-500" /> {t('sellers:ranking.title')}
           </h1>
           <p className="hidden xl:block text-slate-500 text-xs">
             {t('sellers:ranking.subtitle')}
@@ -185,7 +186,7 @@ export default function ClassementVendeurs() {
                 }
               }}
             >
-              <span className="text-2xl leading-none shrink-0">{getMedal(v.rang)}</span>
+              <span className="text-2xl leading-none shrink-0 flex items-center">{getMedal(v.rang)}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-800 truncate">{v.vendeur}</h3>
@@ -249,7 +250,7 @@ export default function ClassementVendeurs() {
                         }
                       }}
                     >
-                      <td className="py-2 pl-3 font-bold text-slate-700">{getMedal(v.rang)}</td>
+                      <td className="py-2 pl-3 font-bold text-slate-700">{getMedal(v.rang, 'size-4')}</td>
                       <td className="py-2 text-slate-700">{v.vendeur}</td>
                       <td className="py-2 text-right text-slate-600">{v.nbre_ventes}</td>
                       <td className="py-2 text-right font-mono text-slate-800 font-bold">{formatMoney(v.chiffre_affaires, t('common:currency'))}</td>
@@ -318,9 +319,9 @@ export default function ClassementVendeurs() {
           </h3>
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={ranking.data.slice(0, 5)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke={chartColors.grid} />
                 <XAxis type="number" tickFormatter={compactMoney} domain={[0, 'auto']} {...chartXAxisProps} />
-                <YAxis type="category" dataKey="vendeur" width={100} tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="vendeur" width={100} tick={{ fontSize: 11, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} />
                 <Tooltip cursor={chartBarCursor} {...chartTooltipProps} formatter={(value: number) => formatMoney(value, t('common:currency'))} />
                 <Bar dataKey="chiffre_affaires" name={t('sellers:ranking.revenue')} radius={[0, 6, 6, 0]} maxBarSize={28} animationDuration={900}>
                   {ranking.data.slice(0, 5).map((entry) => (

@@ -51,7 +51,7 @@ export function useFacturationState() {
   const queryClient = useQueryClient()
   const { settings: pharmacySettings } = usePharmacySettings()
   const { settings: invoiceSettings } = useInvoiceSettings()
-  const { isZenithMode, toggleZenithMode, isMidnightTheme, toggleMidnightTheme } = useSidebar()
+  const { isZenithMode, toggleZenithMode, isMidnightTheme, toggleMidnightTheme, themePreference, setThemePreference } = useSidebar()
   const { user } = useAuth()
 
   // --- Core local state ---
@@ -838,6 +838,7 @@ export function useFacturationState() {
     t,
     isZenithMode, toggleZenithMode,
     isMidnightTheme, toggleMidnightTheme,
+    themePreference, setThemePreference,
     loading: loading || saleLoading,
     error, setError,
     successInfo, setSuccessInfo,

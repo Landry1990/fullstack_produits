@@ -22,13 +22,13 @@ export function CaisseStatsCards({
       {/* Pending Invoices */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <div className="text-xs font-bold text-red-500 uppercase tracking-wider mb-1 flex items-center gap-1">
+          <div className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1 flex items-center gap-1">
             <Clock className="size-3" /> {t('stats_pending_title')}
           </div>
           <div className="text-xl font-bold text-slate-800">{facturesCount}</div>
           <div className="text-xs text-slate-500">{t('stats_pending_desc')}</div>
         </div>
-        <div className="p-3 bg-red-50 rounded-lg text-red-500">
+        <div className="p-3 bg-amber-50 rounded-lg text-amber-700">
           <Clock className="size-6" />
         </div>
       </div>

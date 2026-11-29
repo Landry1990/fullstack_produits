@@ -226,7 +226,7 @@ export default function PosteVenteSettingsSection() {
             <div>
               <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                 {t('postes_vente.available')}
-                <Badge className="bg-slate-400 text-white">{definitionsDisponibles.length}</Badge>
+                <Badge className="bg-slate-600 text-white">{definitionsDisponibles.length}</Badge>
               </h4>
               {definitionsDisponibles.length === 0 ? (
                 <EmptyState
@@ -315,7 +315,7 @@ export default function PosteVenteSettingsSection() {
               <div>
                 <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                   {t('postes_vente.caisse_available')}
-                  <Badge className="bg-slate-400 text-white">{caisses.length}</Badge>
+                  <Badge className="bg-slate-600 text-white">{caisses.length}</Badge>
                 </h4>
                 <div className="rounded-xl border border-slate-200 overflow-hidden overflow-x-auto">
                   <table className="w-full text-sm">

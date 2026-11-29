@@ -1,19 +1,50 @@
 import { useState, useEffect, useMemo, useRef, createContext, type ReactNode } from 'react'
 
+export type ThemePreference = 'light' | 'dark' | 'system'
+
 export interface SidebarContextType {
   isOpen: boolean
   isCollapsed: boolean
   isZenithMode: boolean
   isMidnightTheme: boolean
+  themePreference: ThemePreference
   toggleSidebar: () => void
   closeSidebar: () => void
   openSidebar: () => void
   toggleCollapse: () => void
   toggleZenithMode: () => void
   toggleMidnightTheme: () => void
+  setThemePreference: (pref: ThemePreference) => void
 }
 
 export const SidebarContext = createContext<SidebarContextType | undefined>(undefined)
+
+const THEME_PREF_KEY = 'theme-preference'
+const LEGACY_THEME_KEY = 'theme-midnight'
+
+// Lit la préférence persistée, avec migration depuis l'ancienne clé booléenne
+// 'theme-midnight' : 'true' → 'dark', 'false'/absent → 'light'.
+// Choix : absent → 'light' (et non 'system') pour conserver le comportement
+// historique par défaut (l'app démarrait en clair) et éviter un basculement
+// visuel inattendu pour les utilisateurs existants.
+function readInitialThemePreference(): ThemePreference {
+  const saved = localStorage.getItem(THEME_PREF_KEY)
+  if (saved === 'light' || saved === 'dark' || saved === 'system') return saved
+  const legacy = localStorage.getItem(LEGACY_THEME_KEY)
+  if (legacy === 'true') return 'dark'
+  return 'light'
+}
+
+function systemPrefersDark(): boolean {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+// Résolution effective du thème au chargement (utilisé aussi par la page login,
+// qui est montée hors du SidebarProvider mais doit respecter la même préférence).
+export function getResolvedThemeIsDark(): boolean {
+  const pref = readInitialThemePreference()
+  return pref === 'dark' || (pref === 'system' && systemPrefersDark())
+}
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -24,9 +55,18 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   })
   const hasUserCollapsePreference = useRef(localStorage.getItem('sidebar-collapsed') !== null)
   const [isZenithMode, setIsZenithMode] = useState(false)
-  const [isMidnightTheme, setIsMidnightTheme] = useState(() => {
-    return localStorage.getItem('theme-midnight') === 'true'
-  })
+  const [themePreference, setThemePreferenceState] = useState<ThemePreference>(readInitialThemePreference)
+  const [systemDark, setSystemDark] = useState(systemPrefersDark)
+  // isMidnightTheme = résolution effective : 'dark' explicite, ou 'system' + OS en sombre
+  const isMidnightTheme = themePreference === 'dark' || (themePreference === 'system' && systemDark)
+
+  // Suivre prefers-color-scheme en direct (utile en mode 'system')
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   // Appliquer le thème à la racine du document (pour affecter aussi les Modals et SweetAlerts)
   useEffect(() => {
@@ -55,8 +95,10 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    localStorage.setItem('theme-midnight', String(isMidnightTheme))
-  }, [isMidnightTheme])
+    localStorage.setItem(THEME_PREF_KEY, themePreference)
+    // Nettoyer l'ancienne clé booléenne après migration
+    localStorage.removeItem(LEGACY_THEME_KEY)
+  }, [themePreference])
 
   const toggleSidebar = () => setIsOpen(prev => !prev)
   const closeSidebar = () => setIsOpen(false)
@@ -70,7 +112,9 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     })
   }
   const toggleZenithMode = () => setIsZenithMode(prev => !prev)
-  const toggleMidnightTheme = () => setIsMidnightTheme(prev => !prev)
+  // Conservé pour compatibilité : bascule clair/sombre explicite (quitte le mode 'system')
+  const toggleMidnightTheme = () => setThemePreferenceState(isMidnightTheme ? 'light' : 'dark')
+  const setThemePreference = (pref: ThemePreference) => setThemePreferenceState(pref)
 
   // Mémoriser l'objet value pour éviter les re-renders inutiles
   const contextValue = useMemo(() => ({
@@ -78,13 +122,16 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     isCollapsed,
     isZenithMode,
     isMidnightTheme,
+    themePreference,
     toggleSidebar,
     closeSidebar,
     openSidebar,
     toggleCollapse,
     toggleZenithMode,
-    toggleMidnightTheme
-  }), [isOpen, isCollapsed, isZenithMode, isMidnightTheme]);
+    toggleMidnightTheme,
+    setThemePreference
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- les fonctions sont recréées à chaque render comme les autres handlers du contexte
+  }), [isOpen, isCollapsed, isZenithMode, isMidnightTheme, themePreference]);
 
   return (
     <SidebarContext.Provider value={contextValue}>

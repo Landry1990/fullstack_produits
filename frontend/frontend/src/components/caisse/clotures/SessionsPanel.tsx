@@ -3,7 +3,7 @@
  * bannière des sessions actives, table paginée (frontend) des sessions.
  */
 import { useState } from 'react'
-import { Clock, Eye, Monitor, PlayCircle, StopCircle } from 'lucide-react'
+import { Clock, Eye, Monitor, PlayCircle, StopCircle, User, Wallet } from 'lucide-react'
 import { Button } from '../../shadcn/button'
 import { Badge } from '../../shadcn/badge'
 import { cn } from '../../../lib/utils'
@@ -44,9 +44,9 @@ export default function SessionsPanel({ state }: Props) {
                   </Badge>
                 </div>
                 <div className="text-xs text-slate-500 space-y-1">
-                  <div>👤 {session.ouvert_par_name}</div>
-                  <div>🕐 {t('sessions.opened_on', { date: formatDate(session.date_ouverture) })}</div>
-                  {session.fond_de_caisse && <div>💰 {t('sessions.fund_label', { amount: formatMoney(session.fond_de_caisse) })}</div>}
+                  <div className="flex items-center gap-1.5"><User className="size-3.5 text-slate-400" /> {session.ouvert_par_name}</div>
+                  <div className="flex items-center gap-1.5"><Clock className="size-3.5 text-slate-400" /> {t('sessions.opened_on', { date: formatDate(session.date_ouverture) })}</div>
+                  {session.fond_de_caisse && <div className="flex items-center gap-1.5"><Wallet className="size-3.5 text-slate-400" /> {t('sessions.fund_label', { amount: formatMoney(session.fond_de_caisse) })}</div>}
                 </div>
                 <Button
                   variant="ghost"

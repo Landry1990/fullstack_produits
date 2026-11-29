@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import MessagingModal from './MessagingModal';
 import FeedbackModal from './FeedbackModal';
 import { useUnreadMessageCount } from './messaging/useMessaging';
-import { ChevronDown, LogOut, Moon, Sun, MessageSquare, User as UserIcon, MessageCircle, Key, Bell, BellOff } from 'lucide-react';
+import { ChevronDown, LogOut, Moon, Sun, Monitor, MessageSquare, User as UserIcon, MessageCircle, Key, Bell, BellOff } from 'lucide-react';
 import { usePopupAlertsEnabled, setPopupAlertsEnabled } from '../../utils/popupPrefs';
 import { playNotificationSound } from '../../utils/audio';
 import { AnimatePresence, m } from 'framer-motion';
@@ -15,7 +15,7 @@ import { popover } from '../../lib/motion';
 export default function UserHeader() {
   const { t, i18n } = useTranslation(['messaging', 'sidebar', 'common']);
   const { user, logout } = useAuth();
-  const { isMidnightTheme, toggleMidnightTheme } = useSidebar();
+  const { themePreference, setThemePreference } = useSidebar();
   const popupAlertsEnabled = usePopupAlertsEnabled();
   const [isMessagingOpen, setIsMessagingOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
@@ -128,13 +128,34 @@ export default function UserHeader() {
                     {unreadCount > 0 && <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">{unreadCount}</span>}
                   </button>
 
-                  <button 
-                    onClick={toggleMidnightTheme}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-slate-100 hover:text-slate-700 transition-colors text-left"
-                  >
-                    {isMidnightTheme ? <Sun size={18} className="text-amber-500" /> : <Moon size={18} className="text-emerald-600" />}
-                    <span>{isMidnightTheme ? t('common:light_mode') : t('common:dark_mode')}</span>
-                  </button>
+                  {/* Sélecteur de thème : Clair / Sombre / Système */}
+                  <div className="px-3 py-2.5">
+                    <div className="flex items-center gap-3 mb-2">
+                      {themePreference === 'dark'
+                        ? <Moon size={18} className="text-emerald-600" />
+                        : themePreference === 'system'
+                          ? <Monitor size={18} className="text-emerald-600" />
+                          : <Sun size={18} className="text-amber-500" />}
+                      <span className="text-sm">{t('common:theme.label')}</span>
+                    </div>
+                    <div className="flex items-center gap-1" role="group" aria-label={t('common:theme.label')}>
+                      {([
+                        { pref: 'light', icon: Sun, label: t('common:theme.light') },
+                        { pref: 'dark', icon: Moon, label: t('common:theme.dark') },
+                        { pref: 'system', icon: Monitor, label: t('common:theme.system') },
+                      ] as const).map(({ pref, icon: Icon, label }) => (
+                        <button
+                          key={pref}
+                          onClick={() => setThemePreference(pref)}
+                          aria-pressed={themePreference === pref}
+                          className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold transition-all ${themePreference === pref ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                        >
+                          <Icon size={12} />
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
                   <button
                     onClick={() => setPopupAlertsEnabled(!popupAlertsEnabled)}

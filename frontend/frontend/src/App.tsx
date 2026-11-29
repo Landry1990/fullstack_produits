@@ -19,7 +19,7 @@ import { ClockSyncAlert } from './components/ClockSyncAlert'
 import ForcePasswordChangeGuard from './components/auth/ForcePasswordChangeGuard'
 import { useAuth } from './context/AuthContext'
 import { router } from './routes'
-import { Loader2 } from 'lucide-react'
+import { Loader2, TriangleAlert } from 'lucide-react'
 import { LoadingScreen } from './components/common/LoadingScreen'
 
 const MAX_ATTEMPTS = 10; // ~50 secondes d'attente max
@@ -83,7 +83,7 @@ function BackendHealthCheck({ children }: { children: React.ReactNode }) {
     return (
       <div className="h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4 max-w-md px-4">
-          <span className="text-4xl text-red-500">⚠️</span>
+          <TriangleAlert className="size-10 text-red-500" />
           <p className="text-caption font-black uppercase tracking-[0.2em] text-red-500 animate-pulse">
             {t('common:startup.title')}
           </p>

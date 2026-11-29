@@ -148,7 +148,7 @@ export default function JournalCaisseFilters({ state }: Props) {
           onChange={(e) => setSelectedUser(e.target.value)}
           className="h-8 px-2 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all max-w-40"
         >
-          <option value="">👤 {t('all_cashiers')}</option>
+          <option value="">{t('all_cashiers')}</option>
           {users.map((u) => (
             <option key={u.id} value={u.id}>
               {u.first_name ? `${u.first_name} ${u.last_name || ''}` : u.username}

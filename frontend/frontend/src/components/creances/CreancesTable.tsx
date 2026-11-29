@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency, normalizeNumberInput } from '../../utils/formatters';
 import { formatDate, formatTime } from '../../utils/dateUtils';
@@ -41,11 +41,11 @@ interface CreancesTableProps {
     onRelance: (clientId: number) => void;
     onViewDetails: (creance: Creance) => void;
     onPay: (creance: Creance) => void;
-    /** Encaissement : boutons masqués si l'utilisateur n'a pas can_cash_out. */
+    /** Encaissement : boutons masquÃ©s si l'utilisateur n'a pas can_cash_out. */
     canPay?: boolean;
     sortConfig: { key: string, direction: 'asc' | 'desc' };
     onSort: (key: keyof Creance | 'client_name' | 'age') => void;
-    /** Délai de règlement (jours) du client sélectionné — 0 = pas d'échéance */
+    /** DÃ©lai de rÃ¨glement (jours) du client sÃ©lectionnÃ© â€” 0 = pas d'Ã©chÃ©ance */
     clientDelai?: number;
 }
 
@@ -134,7 +134,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                                     <div className="flex flex-wrap gap-1 mt-0.5">
                                                         {isOverdue && (
                                                             <span
-                                                                className="w-fit px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-[9px] font-bold uppercase tracking-widest"
+                                                                className="w-fit px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-bold uppercase tracking-widest"
                                                                 title={`${t('creances:client_list.due_in')} : ${groupe.delaiPaiementJours} j`}
                                                             >
                                                                 {t('creances:client_list.overdue_badge')}
@@ -142,7 +142,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                                         )}
                                                         {overLimit && groupe.plafond !== null && (
                                                             <span
-                                                                className="w-fit px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-200 rounded text-[9px] font-bold uppercase tracking-widest"
+                                                                className="w-fit px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-200 rounded text-micro font-bold uppercase tracking-widest"
                                                                 title={`${t('creances:client_list.credit_limit')} : ${formatCurrency(groupe.plafond)}`}
                                                             >
                                                                 {t('creances:client_list.over_limit')}
@@ -200,7 +200,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                         </button>
                                         <button
                                             className="inline-flex items-center justify-center size-8 rounded-full text-slate-400 transition-all hover:bg-emerald-50 hover:text-emerald-600"
-                                            aria-label={t('common:details', { defaultValue: 'Voir le détail' })}
+                                            aria-label={t('common:details', { defaultValue: 'Voir le dÃ©tail' })}
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 onViewClient(groupe.client.id.toString());
@@ -281,8 +281,8 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                         const remaining = normalizeNumberInput(creance.reste_a_payer);
                         const isPaid = remaining <= 0;
                         const invoiceAge = ageInDays(creance.date);
-                        // Le délai vient du serializer (creance.delai_paiement_jours) ;
-                        // fallback sur le délai du client sélectionné.
+                        // Le dÃ©lai vient du serializer (creance.delai_paiement_jours) ;
+                        // fallback sur le dÃ©lai du client sÃ©lectionnÃ©.
                         const delaiJours = creance.delai_paiement_jours ?? clientDelai;
                         const isOverdue = !isPaid && delaiJours > 0 && invoiceAge !== null && invoiceAge > delaiJours;
 
@@ -318,7 +318,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                         <span className="font-bold text-sm text-emerald-600 tracking-tight">{creance.numero_facture || '-'}</span>
                                         {creance.releve_transmis && (
                                             <span
-                                                className="w-fit px-1.5 py-0.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded text-[9px] font-bold uppercase tracking-widest"
+                                                className="w-fit px-1.5 py-0.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded text-micro font-bold uppercase tracking-widest"
                                                 title={t('creances:invoice_list.transmitted_hint')}
                                             >
                                                 {t('creances:invoice_list.transmitted')} {creance.releve_transmis}
@@ -337,8 +337,8 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                 <td className="py-2 px-3 text-center">
                                     <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold transition-all ${
                                         isPaid ? 'bg-emerald-50 text-emerald-600'
-                                        : isOverdue ? 'bg-red-50 text-red-600 animate-pulse'
-                                        : 'bg-amber-50 text-amber-600 animate-pulse'
+                                        : isOverdue ? 'bg-red-50 text-red-600'
+                                        : 'bg-amber-50 text-amber-600'
                                     }`}>
                                         {isPaid ? t('creances:invoice_list.paid_badge')
                                         : isOverdue ? t('creances:invoice_list.overdue_badge')

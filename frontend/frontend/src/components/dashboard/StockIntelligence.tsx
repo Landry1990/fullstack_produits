@@ -220,7 +220,7 @@ export default function StockIntelligence({
                       className={`flex items-center justify-between p-3 rounded-xl border transition-colors hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${urgencyStyle}`}
                     >
                       <div className="flex items-center gap-3 flex-1 min-w-0">
-                        <div className={`size-1.5 rounded-full shrink-0 ${dotStyle} ${daysUntilExpiry <= 7 ? 'animate-ping' : ''}`}></div>
+                        <div className={`size-1.5 rounded-full shrink-0 ${dotStyle}`}></div>
                         <div className="flex-1 min-w-0">
                           <span className="text-xs font-bold block truncate">{lot.produit_nom}</span>
                           <div className="flex items-center gap-2 mt-0.5">
@@ -521,7 +521,7 @@ export default function StockIntelligence({
                 </div>
               </div>
               {stats && (stats.low_stock?.value || 0) > 0 && (
-                <span className="bg-amber-500 text-white px-2 py-0.5 rounded-lg text-caption font-bold animate-pulse">{stats.low_stock?.value || 0}</span>
+                <span className="bg-amber-500 text-amber-950 px-2 py-0.5 rounded-lg text-caption font-bold">{stats.low_stock?.value || 0}</span>
               )}
             </div>
             <div className="space-y-3 flex-grow overflow-y-auto pr-1 custom-scrollbar h-[300px] 2xl:h-[350px]">

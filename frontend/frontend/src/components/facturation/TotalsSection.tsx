@@ -108,8 +108,8 @@ export default function TotalsSection({
                 <span className="text-sm font-bold text-blue-700">{formatCurrencyPrecise(partAssurance)}</span>
              </div>
              <div className="text-right">
-                <span className="text-micro text-slate-400 uppercase font-semibold">{t('facturation:totals.total_ttc')}</span>
-                <div className="text-caption text-slate-500">{formatCurrencyPrecise(totalTTC)}</div>
+                <span className="text-xs text-slate-400 uppercase font-semibold">{t('facturation:totals.total_ttc')}</span>
+                <div className="text-sm font-semibold text-slate-600">{formatCurrencyPrecise(totalTTC)}</div>
              </div>
           </div>
         )}

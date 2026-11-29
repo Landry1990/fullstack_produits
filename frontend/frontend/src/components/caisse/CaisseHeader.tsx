@@ -170,7 +170,7 @@ export function CaisseHeader({
           <div className="h-5 w-px bg-slate-200 hidden sm:block" />
 
           <div className="inline-flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full font-medium" title={t('auto_refresh')}>
-            <RefreshCw className="size-3.5 animate-spin" />
+            <RefreshCw className="size-3.5" />
             {t('auto_refresh')}
           </div>
         </div>

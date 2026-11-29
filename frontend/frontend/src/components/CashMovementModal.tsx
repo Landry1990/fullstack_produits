@@ -3,6 +3,7 @@ import api from '../services/api'
 import { useTranslation } from 'react-i18next'
 import { normalizeNumberInput } from '../utils/formatters'
 import PremiumModal from './common/PremiumModal'
+import { BanknoteArrowDown, BanknoteArrowUp } from 'lucide-react'
 import { ErrorState } from './ui/ErrorState'
 import { logger } from '../utils/logger'
 
@@ -64,12 +65,12 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
     <PremiumModal
       isOpen={isOpen}
       onClose={onClose}
-      title={type === 'SORTIE' ? `📤 ${t('movement_modal.title_out')}` : `📥 ${t('movement_modal.title_in')}`}
+      title={type === 'SORTIE' ? t('movement_modal.title_out') : t('movement_modal.title_in')}
       subtitle={t('movement_modal.subtitle')}
       icon={
-        <svg xmlns="http://www.w3.org/2000/svg" className={`h-5 w-5 ${type === 'SORTIE' ? 'text-red-600' : 'text-emerald-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
+        type === 'SORTIE'
+          ? <BanknoteArrowUp className="h-5 w-5 text-red-600" />
+          : <BanknoteArrowDown className="h-5 w-5 text-emerald-600" />
       }
       gradientFrom={type === 'SORTIE' ? 'red-50' : 'emerald-50'}
       gradientTo={type === 'SORTIE' ? 'amber-50' : 'emerald-50'}

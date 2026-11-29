@@ -2,8 +2,9 @@
     "title": "Sales & Invoicing",
     "zenith_mode_on": "Disable Zenith mode",
     "zenith_mode_off": "Enable Zenith mode",
-    "theme_light": "Switch to light theme",
-    "theme_dark": "Switch to dark theme",
+    "theme_light": "Theme: light",
+    "theme_dark": "Theme: dark",
+    "theme_system": "Theme: system",
     "shortcuts": {
         "search": "Search (F2)",
         "pay": "Validate (F9)",

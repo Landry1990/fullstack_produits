@@ -238,12 +238,12 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
             </Badge>
           )}
           {(item.active_promis_count ?? 0) > 0 && (
-            <Badge variant="secondary" className={cn("text-caption h-4 px-1 shrink-0", isActive ? 'bg-blue-400 text-white border-blue-300' : 'bg-amber-100 text-amber-700 border-amber-200 animate-pulse')}>
+            <Badge variant="secondary" className={cn("text-caption h-4 px-1 shrink-0", isActive ? 'bg-blue-600 text-white border-blue-500' : 'bg-amber-100 text-amber-700 border-amber-200 animate-pulse')}>
               PROMIS ({item.active_promis_count})
             </Badge>
           )}
           {!!item.has_pending_force && (
-            <Badge variant="secondary" className={cn("text-caption h-4 px-1 shrink-0", isActive ? 'bg-rose-400 text-white border-rose-300' : 'bg-rose-100 text-rose-700 border-rose-200')}>
+            <Badge variant="secondary" className={cn("text-caption h-4 px-1 shrink-0", isActive ? 'bg-rose-600 text-white border-rose-500' : 'bg-rose-100 text-rose-700 border-rose-200')}>
               {t('facturation:search.forced_badge')}
             </Badge>
           )}

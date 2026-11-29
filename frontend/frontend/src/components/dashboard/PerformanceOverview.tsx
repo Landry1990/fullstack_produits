@@ -18,11 +18,12 @@ import { useRecharts } from '../../hooks/useRecharts';
 import { Link } from 'react-router-dom';
 import { formatCurrency } from '../../utils/formatters';
 import { Skeleton } from '../shadcn/skeleton';
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { fadeInUp, staggerContainer, staggerFadeContainer } from '../../lib/motion';
 import type { TFunction } from 'i18next';
 import type { DashboardStats, RevenueChartData, HourlyTrafficData, SupplierDebtsResponse, FrequentStockoutItem } from '../../hooks/useDashboard';
 import { useDashboardPrefs } from '../../hooks/useDashboardPrefs';
+import { chartColors, chartTooltipProps, chartLineCursor } from '../../lib/chartTheme';
 
 interface KpiCard {
   title: string;
@@ -68,6 +69,7 @@ export default function PerformanceOverview({
   const navigate = useNavigate();
   const Recharts = useRecharts();
   const { isVisible } = useDashboardPrefs();
+  const reducedMotion = useReducedMotion();
 
   const isVendeur = stats?.role === 'VENDEUR' || stats?.role === 'CAISSIER';
   const totalDettes = supplierDebts?.total_debt ?? 0;
@@ -240,17 +242,16 @@ export default function PerformanceOverview({
                       <stop offset="100%" stopColor="#059669" />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="jour" tick={{ fontSize: 11, fontWeight: 800, fill: '#64748b' }} axisLine={false} tickLine={false} dy={8} />
-                  <YAxis yAxisId="ca" tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => formatCurrencyLocal(v)} width={80} />
-                  <YAxis yAxisId="ventes" orientation="right" tick={{ fontSize: 10, fontWeight: 700, fill: '#f59e0b' }} axisLine={false} tickLine={false} width={30} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
+                  <XAxis dataKey="jour" tick={{ fontSize: 11, fontWeight: 800, fill: chartColors.muted }} axisLine={false} tickLine={false} dy={8} />
+                  <YAxis yAxisId="ca" tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} tickFormatter={(v: number) => formatCurrencyLocal(v)} width={80} />
+                  <YAxis yAxisId="ventes" orientation="right" tick={{ fontSize: 10, fontWeight: 700, fill: 'var(--color-warning-strong)' }} axisLine={false} tickLine={false} width={30} />
                   <Tooltip
                     formatter={(v: number, name: string) => name === 'montant' ? [formatCurrencyLocal(v), t('charts.ca_label')] : [v, t('charts.sales_label')]}
-                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(0,0,0,.2)', padding: '10px 14px' }}
-                    itemStyle={{ fontSize: 12, fontWeight: 700, color: '#334155' }}
-                    labelStyle={{ fontSize: 10, fontWeight: 900, color: '#94a3b8', marginBottom: 4 }}
+                    {...chartTooltipProps}
+                    cursor={chartLineCursor}
                   />
-                  <Legend wrapperStyle={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', paddingTop: 8 }} />
+                  <Legend wrapperStyle={{ color: chartColors.text, fontSize: 10, fontWeight: 800, textTransform: 'uppercase', paddingTop: 8 }} formatter={(value) => <span style={{ color: chartColors.text }}>{value}</span>} />
                   <Line
                     yAxisId="ca"
                     type="monotone"
@@ -258,8 +259,9 @@ export default function PerformanceOverview({
                     name={t('charts.ca_label')}
                     stroke="url(#revenueGradient)"
                     strokeWidth={3}
-                    dot={{ r: 5, fill: '#10b981', strokeWidth: 2, stroke: '#ffffff' }}
-                    activeDot={{ r: 7, fill: '#10b981', strokeWidth: 2, stroke: '#ffffff' }}
+                    dot={{ r: 5, fill: '#10b981', strokeWidth: 2, stroke: chartColors.surface }}
+                    activeDot={{ r: 7, fill: '#10b981', strokeWidth: 2, stroke: chartColors.surface }}
+                    isAnimationActive={!reducedMotion}
                     animationDuration={1200}
                   />
                   <Line
@@ -270,8 +272,9 @@ export default function PerformanceOverview({
                     stroke="#f59e0b"
                     strokeWidth={2}
                     strokeDasharray="5 3"
-                    dot={{ r: 4, fill: '#f59e0b', strokeWidth: 2, stroke: '#ffffff' }}
+                    dot={{ r: 4, fill: '#f59e0b', strokeWidth: 2, stroke: chartColors.surface }}
                     activeDot={{ r: 6, fill: '#f59e0b' }}
+                    isAnimationActive={!reducedMotion}
                     animationDuration={1200}
                   />
                 </LineChart>
@@ -307,16 +310,15 @@ export default function PerformanceOverview({
                       <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="hour" tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="hour" tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: chartColors.muted }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(0,0,0,.2)', padding: '10px 14px' }}
-                    itemStyle={{ fontSize: 12, fontWeight: 700, color: '#334155' }}
-                    labelStyle={{ fontSize: 10, fontWeight: 900, color: '#94a3b8', marginBottom: 4 }}
+                    {...chartTooltipProps}
+                    cursor={chartLineCursor}
                   />
-                  <Area type="monotone" dataKey="sales_count" stroke="#94a3b8" strokeWidth={2} strokeDasharray="5 5" fillOpacity={0} fill="#94a3b8" name={t('charts.avg_sales_label')} animationDuration={1200} />
-                  <Area type="monotone" dataKey="today_sales_count" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorTraffic)" name={t('charts.today_sales_label')} animationDuration={1200} />
+                  <Area type="monotone" dataKey="sales_count" stroke="#94a3b8" strokeWidth={2} strokeDasharray="5 5" fillOpacity={0} fill="#94a3b8" name={t('charts.avg_sales_label')} isAnimationActive={!reducedMotion} animationDuration={1200} />
+                  <Area type="monotone" dataKey="today_sales_count" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorTraffic)" name={t('charts.today_sales_label')} isAnimationActive={!reducedMotion} animationDuration={1200} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (

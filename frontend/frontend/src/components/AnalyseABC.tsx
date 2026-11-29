@@ -8,6 +8,7 @@ import { formatNumber as utilsFormatNumber } from '../utils/formatters'
 import { logger } from '../utils/logger'
 import { renderRayonOptions } from '../utils/rayon'
 import { SubRayonsBadge } from './common/SubRayonsBadge'
+import { BarChart3, ClipboardList } from 'lucide-react'
 
 interface ProduitABC {
   id: number
@@ -117,7 +118,7 @@ function AbcFilterBar({
         onClick={onCopy}
         disabled={copyDisabled}
       >
-        📋 {t('stock:abc.filters.copy')}
+        <ClipboardList className="size-4" /> {t('stock:abc.filters.copy')}
       </button>
     </div>
   )
@@ -341,7 +342,7 @@ export default function AnalyseABC() {
       <m.div variants={fadeInUp} className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 shrink-0">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            📊 {t('stock:abc.title')}
+            <BarChart3 className="size-6 text-slate-600" /> {t('stock:abc.title')}
           </h1>
           <p className="text-slate-500 text-sm">
             {t('stock:abc.subtitle')}
@@ -386,19 +387,19 @@ export default function AnalyseABC() {
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-red-50 rounded-xl border border-red-200 shadow-sm p-4">
-            <div className="text-xs font-bold text-red-400 uppercase tracking-widest mb-1">🔴 {t('stock:abc.stats.category_a')}</div>
+            <div className="text-xs font-bold text-red-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-500 inline-block" /> {t('stock:abc.stats.category_a')}</div>
             <div className="text-2xl font-black text-red-600">{data.nb_produits_a}</div>
             <div className="text-xs text-red-400 mt-1">{formatNumber(data.ca_categorie_a)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_a / data.ca_total * 100) : 0}%)</div>
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-yellow-50 rounded-xl border border-yellow-200 shadow-sm p-4">
-            <div className="text-xs font-bold text-yellow-600 uppercase tracking-widest mb-1">🟡 {t('stock:abc.stats.category_b')}</div>
+            <div className="text-xs font-bold text-yellow-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-yellow-500 inline-block" /> {t('stock:abc.stats.category_b')}</div>
             <div className="text-2xl font-black text-yellow-600">{data.nb_produits_b}</div>
             <div className="text-xs text-yellow-500 mt-1">{formatNumber(data.ca_categorie_b)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_b / data.ca_total * 100) : 0}%)</div>
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-emerald-50 rounded-xl border border-emerald-200 shadow-sm p-4">
-            <div className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">🟢 {t('stock:abc.stats.category_c')}</div>
+            <div className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-emerald-500 inline-block" /> {t('stock:abc.stats.category_c')}</div>
             <div className="text-2xl font-black text-emerald-600">{data.nb_produits_c}</div>
             <div className="text-xs text-emerald-500 mt-1">{formatNumber(data.ca_categorie_c)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_c / data.ca_total * 100) : 0}%)</div>
           </m.div>
@@ -409,30 +410,30 @@ export default function AnalyseABC() {
       <m.div variants={fadeInUp} className="flex bg-slate-100 p-1 rounded-xl mb-4 shrink-0 w-fit gap-1">
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all ${
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
             activeTab === 'A' ? 'bg-red-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('A')}
         >
-          🔴 {t('stock:abc.tabs.vital')} ({data?.nb_produits_a || 0})
+          <span className={`size-2 rounded-full inline-block ${activeTab === 'A' ? 'bg-white' : 'bg-red-500'}`} /> {t('stock:abc.tabs.vital')} ({data?.nb_produits_a || 0})
         </button>
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all ${
-            activeTab === 'B' ? 'bg-yellow-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
+            activeTab === 'B' ? 'bg-yellow-400 text-slate-900 shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('B')}
         >
-          🟡 {t('stock:abc.tabs.important')} ({data?.nb_produits_b || 0})
+          <span className={`size-2 rounded-full inline-block ${activeTab === 'B' ? 'bg-slate-900' : 'bg-yellow-500'}`} /> {t('stock:abc.tabs.important')} ({data?.nb_produits_b || 0})
         </button>
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all ${
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
             activeTab === 'C' ? 'bg-emerald-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('C')}
         >
-          🟢 {t('stock:abc.tabs.secondary')} ({data?.nb_produits_c || 0})
+          <span className={`size-2 rounded-full inline-block ${activeTab === 'C' ? 'bg-white' : 'bg-emerald-500'}`} /> {t('stock:abc.tabs.secondary')} ({data?.nb_produits_c || 0})
         </button>
       </m.div>
 

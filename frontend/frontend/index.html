@@ -19,7 +19,14 @@
         var lng = localStorage.getItem('i18nextLng') || 'fr';
         document.documentElement.lang = lng.startsWith('en') ? 'en-US' : 'fr-FR';
 
-        var isDark = localStorage.getItem('theme-midnight') === 'true';
+        // Préférence de thème : 'theme-preference' ('light'|'dark'|'system'),
+        // avec fallback sur l'ancienne clé booléenne 'theme-midnight'.
+        var pref = localStorage.getItem('theme-preference');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          pref = localStorage.getItem('theme-midnight') === 'true' ? 'dark' : 'light';
+        }
+        var isDark = pref === 'dark'
+          || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         if (isDark) {
           document.documentElement.classList.add('theme-midnight');
           document.documentElement.setAttribute('data-theme', 'dark');
