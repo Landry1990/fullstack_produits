@@ -60,6 +60,13 @@ class Fournisseur(models.Model):
         validators=[MinValueValidator(0)],
         help_text="Durée en jours d'une tranche de relevé (ex: 10 = du 1-10, 11-20, 21-31). Utilisé uniquement si type_reglement=RELEVE."
     )
+    taux_precompte = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=2.0,
+        validators=[MinValueValidator(Decimal('0')), MaxValueValidator(Decimal('100'))],
+        help_text="Taux de précompte (%) ajouté aux règlements du fournisseur. 0 = aucun précompte."
+    )
     # ── Paramètres logistiques pour le moteur de réapprovisionnement ──
     delai_livraison_jours = models.IntegerField(
         default=7,

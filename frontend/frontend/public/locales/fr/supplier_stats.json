@@ -104,12 +104,14 @@
         },
         "cards": {
             "total_paid": "Total Payé (période filtrée)",
+            "total_precompte": "Total Précompte (période filtrée)",
             "payments_count": "Nombre de Paiements"
         },
         "table": {
             "date": "Date",
             "supplier": "Fournisseur",
             "amount": "Montant",
+            "precompte": "Précompte",
             "mode": "Mode",
             "reference": "Référence",
             "linked_invoices": "Factures liées",
@@ -130,6 +132,7 @@
                 "date": "Date",
                 "supplier": "Fournisseur",
                 "amount": "Montant",
+                "precompte": "Précompte",
                 "mode": "Mode",
                 "reference": "Référence",
                 "invoices": "Factures liées",

@@ -70,6 +70,63 @@ schtasks /create /tn "ZenithBackupCloud-Fermeture" /sc onlogoff `
 
 À l'arrêt : service systemd `ExecStop` ou hook `shutdown.target` équivalent.
 
+## Runbook complet (testé sur Linux Mint — 2026-11-29)
+
+Remote utilisé en test : `zenith` (Google Drive, type `drive`). Adapter le nom
+si le remote s'appelle autrement (`rclone listremotes`).
+
+```bash
+# ── Installation & configuration (une fois) ──────────────────────────────
+sudo apt update && sudo apt install -y rclone
+rclone config
+#   n → nom: gdrive → type: drive → défauts → scope: drive → navigateur → y
+#   (optionnel : idem "onedrive", type onedrive)
+
+# Si le remote existe MAIS en lecture seule (scope drive.readonly) :
+rclone config update zenith scope drive    # ⚠️ SANS les deux-points
+
+# Vérifier
+rclone listremotes                         # zenith: (et/ou gdrive: onedrive:)
+rclone lsd zenith:
+
+# ── Déploiement des scripts (une fois) ───────────────────────────────────
+cd /opt/zenith-pharma
+chmod +x scripts/backup-cloud.sh scripts/restore-cloud.sh
+
+# ── Sauvegarde cloud ─────────────────────────────────────────────────────
+DRY_RUN=1 REMOTES="zenith" ./scripts/backup-cloud.sh     # simulation
+REMOTES="zenith" ./scripts/backup-cloud.sh               # envoi réel (garde 10)
+REMOTES="zenith" KEEP_COUNT=20 ./scripts/backup-cloud.sh
+REMOTES="zenith gdrive" ./scripts/backup-cloud.sh        # plusieurs remotes
+
+# Vérifier côté cloud
+rclone lsf zenith:zenith-backups/
+
+# ── Restauration ─────────────────────────────────────────────────────────
+# 1. Lister (rien ne s'écrase) :
+LIST=1 REMOTE=zenith CONTAINER=zenith-pharma-backend ./scripts/restore-cloud.sh
+# 2. Restaurer le dernier backup (confirmation "OUI") :
+REMOTE=zenith CONTAINER=zenith-pharma-backend ./scripts/restore-cloud.sh
+# 3. Un fichier précis :
+REMOTE=zenith FILE=backup-20261129-203751.sql CONTAINER=zenith-pharma-backend \
+  ./scripts/restore-cloud.sh
+
+# ── Planification (crontab -e) ───────────────────────────────────────────
+30 12 * * * cd /opt/zenith-pharma && REMOTES="zenith" ./scripts/backup-cloud.sh >> /var/log/zenith-backup-cloud.log 2>&1
+30 20 * * * cd /opt/zenith-pharma && REMOTES="zenith" ./scripts/backup-cloud.sh >> /var/log/zenith-backup-cloud.log 2>&1
+```
+
+Envoi « à la fermeture » : service systemd `oneshot` avec
+`ExecStop=/opt/zenith-pharma/scripts/backup-cloud.sh`, activé au boot.
+
+### Pièges rencontrés en test
+
+- `rclone config update` : le nom du remote se donne **sans** les `:` finaux.
+- `rclone config show <remote>` **affiche le token d'accès complet** — ne pas
+  coller cette sortie dans un chat/ticket.
+- Scope `drive.readonly` → tous les uploads échouent silencieusement jusqu'au
+  `copy` : vérifier le scope en amont (`drive` ou `drive.file`).
+
 ## Limites & points d'attention
 
 - **Pas de chiffrement** (choix utilisateur) : les dumps SQL contiennent des

@@ -56,6 +56,8 @@ class PaiementFournisseurSerializer(serializers.ModelSerializer):
     )
     # Afficher les numéros des factures liées
     commandes_liees = serializers.SerializerMethodField()
+    precompte = serializers.SerializerMethodField()
+    taux_precompte = serializers.SerializerMethodField()
 
     class Meta:
         model = PaiementFournisseur
@@ -69,6 +71,13 @@ class PaiementFournisseurSerializer(serializers.ModelSerializer):
     def get_commandes_liees(self, obj):
         # Retourne une liste de numéros de factures pour un affichage facile
         return [c.numero_facture or f"CMD-{c.id}" for c in obj.commandes.all()]
+
+    def get_precompte(self, obj):
+        val = obj.precompte
+        return int(val.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+    def get_taux_precompte(self, obj):
+        return float(obj.taux_precompte)
 
     def create(self, validated_data):
         commande_ids = validated_data.pop('commande_ids', [])

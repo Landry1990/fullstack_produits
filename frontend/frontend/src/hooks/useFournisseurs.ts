@@ -43,6 +43,7 @@ export const emptyForm: Omit<Fournisseur, 'id'> = {
   type_reglement: 'FACTURE',
   delai_paiement_jours: 0,
   periode_releve_jours: 10,
+  taux_precompte: 2,
 };
 
 export function useFournisseurs() {

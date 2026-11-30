@@ -104,12 +104,14 @@
         },
         "cards": {
             "total_paid": "Total Paid (filtered period)",
+            "total_precompte": "Total Withholding (filtered period)",
             "payments_count": "Number of Payments"
         },
         "table": {
             "date": "Date",
             "supplier": "Supplier",
             "amount": "Amount",
+            "precompte": "Withholding",
             "mode": "Mode",
             "reference": "Reference",
             "linked_invoices": "Linked Invoices",
@@ -130,6 +132,7 @@
                 "date": "Date",
                 "supplier": "Supplier",
                 "amount": "Amount",
+                "precompte": "Withholding",
                 "mode": "Mode",
                 "reference": "Reference",
                 "invoices": "Linked Invoices",

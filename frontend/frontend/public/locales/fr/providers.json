@@ -54,6 +54,8 @@
         "payment_type_statement": "Sur relevé (ex: Principal, Secondaire)",
         "delay": "Délai (jours)",
         "delay_hint": "0 (au comptant)",
+        "taux_precompte": "Taux précompte (%)",
+        "taux_precompte_hint": "Ajouté à chaque règlement du fournisseur (0 = aucun)",
         "cancel": "Annuler",
         "saving": "Enregistrement...",
         "add_btn": "Ajouter Fournisseur",

@@ -299,41 +299,41 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
                 <table className="w-full border-collapse text-sm">
                   <thead className="sticky top-0 z-10 bg-slate-50 text-slate-500 text-caption uppercase">
                     <tr>
-                      <th className="w-10 text-center"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" /></svg></th>
-                      <th>{t('providers:pointage_modal.table.date')}</th>
-                      <th>{t('providers:pointage_modal.table.ref')}</th>
-                      <th className="text-right">{t('providers:pointage_modal.table.amount')}</th>
+                      <th className="w-10 text-center px-2 py-2"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" /></svg></th>
+                      <th className="text-left px-3 py-2">{t('providers:pointage_modal.table.date')}</th>
+                      <th className="text-left px-3 py-2">{t('providers:pointage_modal.table.ref')}</th>
+                      <th className="text-right px-3 py-2">{t('providers:pointage_modal.table.amount')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {data.factures.map((f) => {
                       const isPointed = pointedIds.has(f.id);
                       return (
-                        <tr 
-                          key={f.id} 
-                          className={`transition-colors cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 ${isPointed ? 'bg-success/10/50' : 'bg-base-100'}`}
+                        <tr
+                          key={f.id}
+                          className={`transition-colors cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 ${isPointed ? 'bg-success/10' : 'bg-base-100'}`}
                           onClick={() => togglePointage(f.id)}
                         >
-                          <td className="text-center">
-                            <input 
-                              type="checkbox" 
-                              className="size-4 rounded border-slate-300 accent-emerald-600 focus:ring-emerald-500 cursor-pointer" 
+                          <td className="text-center px-2 py-2.5">
+                            <input
+                              type="checkbox"
+                              className="size-4 rounded border-slate-300 accent-emerald-600 focus:ring-emerald-500 cursor-pointer"
                               checked={isPointed}
                               onChange={() => {}} // Handle on TR click
                               aria-label={t('providers:pointage_modal.select_statement_aria', { date: formatDateLong(new Date(f.date_cloture)) })}
                             />
                           </td>
-                          <td>
+                          <td className="px-3 py-2.5">
                             <div className={`font-medium ${isPointed ? 'text-success' : 'text-base-content/80'}`}>
                               {formatDateLong(new Date(f.date_cloture))}
                             </div>
                           </td>
-                          <td>
+                          <td className="px-3 py-2.5">
                             <div className="font-mono text-xs font-bold bg-base-200 text-base-content/90 px-2 py-0.5 rounded inline-block">
                               {f.numero_facture}
                             </div>
                           </td>
-                          <td className="text-right">
+                          <td className="text-right px-3 py-2.5">
                             <div className={`font-black font-mono ${isPointed ? 'text-success' : 'text-base-content/90'}`}>
                               {formatCurrency(f.montant)}
                             </div>

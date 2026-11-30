@@ -79,16 +79,21 @@ class PaiementFournisseurViewSet(viewsets.ModelViewSet):
         """
         from decimal import Decimal
 
-        from django.db.models import Count, DecimalField, Sum, Value
+        from django.db.models import Count, DecimalField, F, Sum, Value
         from django.db.models.functions import Coalesce
 
         qs = self.filter_queryset(self.get_queryset())
         totals = qs.aggregate(
             total_montant=Coalesce(Sum('montant'), Value(Decimal('0'), output_field=DecimalField())),
+            total_precompte=Coalesce(
+                Sum(F('montant') * F('fournisseur__taux_precompte') / Value(Decimal('100'))),
+                Value(Decimal('0'), output_field=DecimalField()),
+            ),
             count=Count('id'),
         )
         return Response({
             'total_montant': float(totals['total_montant']),
+            'total_precompte': float(totals['total_precompte']),
             'count': totals['count'],
         })
 
@@ -107,17 +112,20 @@ class PaiementFournisseurViewSet(viewsets.ModelViewSet):
         if date_fin:
             query = query.filter(date_paiement__lte=date_fin)
             
-        from django.db.models import Sum
+        from decimal import Decimal
+
+        from django.db.models import F, Sum, Value
         from django.db.models.functions import TruncDate
-        
+
         recap = query.annotate(
             jour=TruncDate('date_paiement')
         ).values(
             'jour', 'fournisseur__name', 'mode_paiement', 'reference'
         ).annotate(
-            total_montant=Sum('montant')
+            total_montant=Sum('montant'),
+            total_precompte=Sum(F('montant') * F('fournisseur__taux_precompte') / Value(Decimal('100'))),
         ).order_by('-jour', 'fournisseur__name')
-        
+
         data = []
         for item in recap:
             data.append({
@@ -125,7 +133,8 @@ class PaiementFournisseurViewSet(viewsets.ModelViewSet):
                 'fournisseur': item['fournisseur__name'],
                 'mode_paiement': item['mode_paiement'],
                 'reference': item['reference'] or '-',
-                'total_montant': item['total_montant']
+                'total_montant': item['total_montant'],
+                'total_precompte': item['total_precompte']
             })
 
         return Response(data)

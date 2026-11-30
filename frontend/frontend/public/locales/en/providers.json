@@ -54,6 +54,8 @@
         "payment_type_statement": "Per Statement (e.g., Primary, Secondary)",
         "delay": "Delay (days)",
         "delay_hint": "0 (on delivery)",
+        "taux_precompte": "Withholding rate (%)",
+        "taux_precompte_hint": "Added to each supplier payment (0 = none)",
         "cancel": "Cancel",
         "saving": "Saving...",
         "add_btn": "Add Provider",

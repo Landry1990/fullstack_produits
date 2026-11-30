@@ -14,6 +14,8 @@ export interface Fournisseur {
     is_divers?: boolean
     delai_livraison_jours?: number
     marge_retard_jours?: number
+    /** Taux de précompte (%) ajouté aux règlements — 2% par défaut, modifiable par fournisseur */
+    taux_precompte?: string | number
 }
 
 export interface AchatProduit {
@@ -114,6 +116,10 @@ export interface PaiementFournisseur {
     notes?: string | null;
     created_at: string;
     commandes_liees?: string[];
+    /** Précompte payé en sus du règlement (montant × taux fournisseur, entier arrondi) */
+    precompte?: number;
+    /** Taux de précompte du fournisseur au moment de la lecture (%) */
+    taux_precompte?: number;
 }
 
 export interface LigneAvoir {

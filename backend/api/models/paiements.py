@@ -74,5 +74,19 @@ class PaiementFournisseur(models.Model):
             models.Index(fields=['date_paiement'], name='paiementfour_date_idx'),
         ]
 
+    @property
+    def taux_precompte(self):
+        """Taux de précompte du fournisseur (%)."""
+        return Decimal(str(self.fournisseur.taux_precompte or 0))
+
+    @property
+    def precompte(self):
+        """Montant du précompte payé en sus du règlement (collecté par le fournisseur).
+        Garde la précision Decimal — l'arrondi se fait au niveau de l'affichage/serializer."""
+        taux = self.taux_precompte
+        if taux <= 0:
+            return Decimal(0)
+        return self.montant * taux / Decimal(100)
+
     def __str__(self):
         return f"Paiement {self.montant} F à {self.fournisseur.name} le {self.date_paiement}"

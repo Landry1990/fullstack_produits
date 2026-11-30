@@ -2,6 +2,31 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-30 — Précompte sur les règlements fournisseurs
+
+- `Fournisseur.taux_precompte` (migration `0312`) : taux de précompte (%) propre à
+  chaque fournisseur, **2% par défaut**, 0 = aucun — éditable dans le formulaire
+  fournisseur (section « Conditions de paiement », `FournisseurFormModals`).
+- `PaiementFournisseur.precompte`/`taux_precompte` : propriétés calculées
+  (montant × taux fournisseur) — calcul dynamique choisi (l'historique suit le
+  taux courant du fournisseur), exposées par le serializer
+  (`precompte` en entier arrondi HALF_UP, style `CommandeSerializer`).
+- `views/paiements.py` : `totaux` retourne `total_precompte` agrégé en ORM
+  (`Σ montant × taux / 100`, tous filtres actifs dont période) ;
+  `recap_journalier` ajoute `total_precompte` par ligne.
+- Onglet Paiements (`StatistiquesFournisseur`) : colonne « Précompte » avec le
+  taux en sous-texte, carte « Total Précompte (période filtrée) » (3 cartes),
+  colonne dans l'export Excel. i18n fr/en (`precompte`/`withholding`).
+- Tests : `test_paiement_precompte.py` (6 tests) — taux par défaut/personnalisé/
+  zéro, serializer, total sur période, recap journalier. Gardes-fous stock/index
+  verts, typecheck + ESLint OK. Migration appliquée à la base de dev.
+- À noter : `test_mise_en_place.test_idempotence_pas_de_doublon` échouait déjà
+  avant ce chantier (échec pré-existant, vérifié sans les changements).
+- `PointageReleveModal.tsx` : titres de colonnes désalignés des valeurs — les
+  `<th>` natifs étaient centrés par défaut vs cellules alignées à gauche ;
+  `text-left`/`text-right` + padding explicites par colonne. Correction au
+  passage de la classe invalide `bg-success/10/50` (double opacité, ignorée).
+
 ## 2026-11-29 — Sauvegarde cloud off-site (rclone)
 
 - `backup-cloud.ps1` (racine) + `scripts/backup-cloud.sh` : envoi des dumps
@@ -15,7 +40,9 @@
 - `docs/agent/sauvegarde-cloud.md` : prérequis rclone (`winget install` +
   `rclone config` remotes `gdrive`/`onedrive`), planification Task Scheduler
   (midi + fermeture) / cron, limites (pas de chiffrement — choix utilisateur,
-  quotas Drive 15 Go / OneDrive 5 Go).
+  quotas Drive 15 Go / OneDrive 5 Go), **runbook testé sur Linux Mint**
+  (remote `zenith`, scope corrigé `drive.readonly`→`drive`, pièges : nom
+  remote sans `:` dans `config update`, `config show` expose le token).
 
 ## 2026-11-29 — UX T8/T10 : icônes Lucide et thème Système
 

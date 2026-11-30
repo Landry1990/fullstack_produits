@@ -124,9 +124,9 @@ const financeService = {
         date_debut?: string;
         date_fin?: string;
         search?: string;
-    }): Promise<{ total_montant: number; count: number }> => {
+    }): Promise<{ total_montant: number; total_precompte: number; count: number }> => {
         const response = await api.get('paiements-fournisseurs/totaux/', { params });
-        return response.data as { total_montant: number; count: number };
+        return response.data as { total_montant: number; total_precompte: number; count: number };
     },
 
     getPaiementsHistoryAll: async (params: {

@@ -157,7 +157,7 @@ export default function StatistiquesFournisseur() {
   // ── TAB PAIEMENTS: Historique généralisé des paiements fournisseurs ──
   const [paiements, setPaiements] = useState<PaiementFournisseur[]>([]);
   const [paiementsCount, setPaiementsCount] = useState(0);
-  const [paiementsTotals, setPaiementsTotals] = useState<{ total_montant: number; count: number } | null>(null);
+  const [paiementsTotals, setPaiementsTotals] = useState<{ total_montant: number; total_precompte: number; count: number } | null>(null);
   const [loadingPaiements, setLoadingPaiements] = useState(false);
   const [exportingPaiements, setExportingPaiements] = useState(false);
   const [fournisseursList, setFournisseursList] = useState<Fournisseur[]>([]);
@@ -241,6 +241,7 @@ export default function StatistiquesFournisseur() {
         [docT('payments_tab.export.headers.date')]: formatDateDisplay(p.date_paiement, docLocale),
         [docT('payments_tab.export.headers.supplier')]: p.fournisseur_name,
         [docT('payments_tab.export.headers.amount')]: Number(p.montant),
+        [docT('payments_tab.export.headers.precompte')]: Number(p.precompte ?? 0),
         [docT('payments_tab.export.headers.mode')]: docT(`payments_tab.modes.${p.mode_paiement}`),
         [docT('payments_tab.export.headers.reference')]: p.reference || '',
         [docT('payments_tab.export.headers.invoices')]: p.commandes_liees && p.commandes_liees.length > 0
@@ -827,12 +828,20 @@ export default function StatistiquesFournisseur() {
           </Card>
 
           {/* Cartes Résumé (total serveur, tous filtres appliqués) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card className="shadow-sm border border-slate-200">
               <CardContent className="p-4">
                 <p className="text-sm font-medium text-slate-500">{t('payments_tab.cards.total_paid')}</p>
                 <h3 className="text-2xl font-bold text-success">
                   {formatCurrency(Math.round(paiementsTotals?.total_montant ?? 0), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
+                </h3>
+              </CardContent>
+            </Card>
+            <Card className="shadow-sm border border-slate-200">
+              <CardContent className="p-4">
+                <p className="text-sm font-medium text-slate-500">{t('payments_tab.cards.total_precompte')}</p>
+                <h3 className="text-2xl font-bold text-rose-600">
+                  {formatCurrency(Math.round(paiementsTotals?.total_precompte ?? 0), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                 </h3>
               </CardContent>
             </Card>
@@ -848,12 +857,13 @@ export default function StatistiquesFournisseur() {
           <Card className="shadow-sm border border-slate-200">
             <CardContent className="p-0">
               <div className="overflow-x-auto">
-              <Table className="table-fixed min-w-[720px]">
+              <Table className="table-fixed min-w-[860px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.date')}</TableHead>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.supplier')}</TableHead>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.amount')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.precompte')}</TableHead>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.mode')}</TableHead>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.reference')}</TableHead>
                       <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.linked_invoices')}</TableHead>
@@ -863,7 +873,7 @@ export default function StatistiquesFournisseur() {
                   <TableBody>
                     {loadingPaiements ? (
                       <TableRow>
-                        <TableCell colSpan={7} className="px-3 py-6">
+                        <TableCell colSpan={8} className="px-3 py-6">
                           <div className="space-y-2">
                             <Skeleton className="h-4 w-full" />
                             <Skeleton className="h-4 w-full" />
@@ -873,7 +883,7 @@ export default function StatistiquesFournisseur() {
                       </TableRow>
                     ) : paiements.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={7} className="px-3 py-8">
+                        <TableCell colSpan={8} className="px-3 py-8">
                           <EmptyState compact title={t('payments_tab.table.no_data')} />
                         </TableCell>
                       </TableRow>
@@ -883,6 +893,12 @@ export default function StatistiquesFournisseur() {
                           <TableCell className="px-3 py-2 whitespace-nowrap text-slate-700">{formatDateDisplay(p.date_paiement)}</TableCell>
                           <TableCell className="px-3 py-2 font-medium text-slate-900">{p.fournisseur_name}</TableCell>
                           <TableCell className="px-3 py-2 text-right font-bold text-slate-900">{formatCurrency(Math.round(Number(p.montant)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
+                          <TableCell className="px-3 py-2 text-right font-mono text-rose-600">
+                            {formatCurrency(Math.round(Number(p.precompte ?? 0)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
+                            {Number(p.taux_precompte ?? 0) > 0 && (
+                              <span className="block text-caption text-slate-400">{p.taux_precompte}%</span>
+                            )}
+                          </TableCell>
                           <TableCell className="px-3 py-2"><Badge variant="outline">{t(`payments_tab.modes.${p.mode_paiement}`)}</Badge></TableCell>
                           <TableCell className="px-3 py-2 text-xs text-slate-600">{p.reference || '-'}</TableCell>
                           <TableCell className="px-3 py-2 text-xs text-slate-600 max-w-xs truncate">

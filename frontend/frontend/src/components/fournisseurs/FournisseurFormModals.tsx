@@ -176,6 +176,20 @@ export default function FournisseurFormModals({ hook }: Props) {
                     disabled={isSubmitting}
                   />
                 </Field>
+                <Field label={t('providers:form.taux_precompte')}>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    placeholder="2"
+                    value={data.taux_precompte ?? 2}
+                    onChange={e => setData((f) => ({...f, taux_precompte: e.target.value}))}
+                    className="w-full h-10 rounded-lg border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
+                    disabled={isSubmitting}
+                  />
+                  <p className="text-label text-base-content/50 mt-1">{t('providers:form.taux_precompte_hint')}</p>
+                </Field>
               </div>
               {data.type_reglement === 'RELEVE' && (
                 <div className="p-4 bg-warning/10 border border-orange-100 rounded-lg">
