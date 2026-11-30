@@ -48,6 +48,35 @@ def _get_backup_script() -> Path:
     return Path(settings.BASE_DIR).parent / 'backup-db.sh'
 
 
+def _run_nsenter_on_host(app_dir, inner_command, timeout=90):
+    """Exécute une commande dans les namespaces de l'hôte (nsenter dans PID 1).
+
+    Réutilise l'image du conteneur backend — util-linux/nsenter y est déjà
+    présent : aucun pull ni apk, fonctionne hors-ligne et instantanément.
+    Fallback sur alpine + apk si l'image du backend est introuvable.
+    """
+    img = subprocess.run(
+        ['docker', 'inspect', '--format', '{{.Config.Image}}',
+         settings.DOCKER_BACKEND_CONTAINER],
+        capture_output=True, text=True, timeout=10,
+    ).stdout.strip()
+    if img:
+        cmd = [
+            'docker', 'run', '--rm', '--privileged', '--pid=host',
+            '--entrypoint', '/bin/sh',
+            '-v', f'{app_dir}:{app_dir}',
+            img, '-c', inner_command,
+        ]
+    else:
+        cmd = [
+            'docker', 'run', '--rm', '--privileged', '--pid=host',
+            '-v', f'{app_dir}:{app_dir}',
+            'alpine:latest', 'sh', '-c',
+            f'apk add --no-cache util-linux bash >/dev/null 2>&1; {inner_command}',
+        ]
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+
+
 class SystemAdminViewSet(ViewSet):
     """
     Superadmin-only: Docker health check + backup management.
@@ -819,8 +848,6 @@ class SystemAdminViewSet(ViewSet):
     @action(detail=False, methods=['post'])
     def set_update_schedule(self, request):
         """Modifie l'heure de mise à jour automatique."""
-        import subprocess as sp
-
         update_time = request.data.get('update_time', '02:00')
         auto_update_enabled = request.data.get('auto_update_enabled', True)
         app_dir = os.environ.get('APP_DIR', '/opt/zenith-pharma')
@@ -832,18 +859,16 @@ class SystemAdminViewSet(ViewSet):
             try:
                 with open(conf_file, 'w') as f:
                     f.write('DISABLED')
-                result = sp.run([
-                    'docker', 'run', '--rm', '--privileged', '--pid=host',
-                    '-v', f'{app_dir}:{app_dir}',
-                    'alpine:latest', 'sh', '-c',
-                    'apk add --no-cache util-linux bash >/dev/null 2>&1; '
+                result = _run_nsenter_on_host(
+                    app_dir,
                     'nsenter -t 1 -m -u -n -i '
                     'sh -c "'
                     'systemctl stop zenith-nightly-update.timer 2>/dev/null; '
                     'systemctl disable zenith-nightly-update.timer 2>/dev/null; '
-                    '(crontab -l 2>/dev/null | grep -v \"# zenith-nightly-update\" || true) | crontab - 2>/dev/null; '
-                    'true"'
-                ], capture_output=True, text=True, timeout=60)
+                    '(crontab -l 2>/dev/null | grep -v \\\"# zenith-nightly-update\\\" || true) | crontab - 2>/dev/null; '
+                    'true"',
+                    timeout=60,
+                )
                 if result.returncode == 0:
                     log_audit(
                         user=request.user,
@@ -891,13 +916,10 @@ class SystemAdminViewSet(ViewSet):
             # systemctl / crontab du système hôte. Le conteneur backend n'a pas systemd.
             # On lance un conteneur privilégié avec --pid=host, puis nsenter dans le PID 1
             # pour avoir accès aux namespaces (montage, UTS, network, IPC) de l'hôte.
-            result = sp.run([
-                'docker', 'run', '--rm', '--privileged', '--pid=host',
-                '-v', f'{app_dir}:{app_dir}',
-                'alpine:latest', 'sh', '-c',
-                'apk add --no-cache util-linux bash >/dev/null 2>&1; '
-                f'nsenter -t 1 -m -u -n -i /bin/bash {script_path} {update_time}'
-            ], capture_output=True, text=True, timeout=90)
+            result = _run_nsenter_on_host(
+                app_dir,
+                f'nsenter -t 1 -m -u -n -i /bin/bash {script_path} {update_time}',
+            )
 
             if result.returncode == 0:
                 log_audit(

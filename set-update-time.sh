@@ -37,6 +37,16 @@ if [ "$HAS_SYSTEMD" = "true" ]; then
     # Mode systemd
     echo "📦 Utilisation de systemd..."
 
+    # Auto-réparation : le .service doit exister à côté du .timer — sans lui,
+    # systemctl restart échoue (« Job failed ») et le déclenchement de 02:00
+    # échouerait aussi (« unit not found »). Absent chez certains clients
+    # (cp silencieux à l'install).
+    SERVICE_FILE="/etc/systemd/system/zenith-nightly-update.service"
+    if [ ! -f "$SERVICE_FILE" ] && [ -f "$APP_DIR/zenith-nightly-update.service" ]; then
+        cp "$APP_DIR/zenith-nightly-update.service" "$SERVICE_FILE"
+        echo "🔧 Unité $SERVICE_FILE restaurée depuis $APP_DIR"
+    fi
+
     cat > "$TIMER_FILE" << EOF
 [Unit]
 Description=Zenith Pharma — Timer mise à jour nocturne (${TIME})
@@ -50,6 +60,9 @@ WantedBy=timers.target
 EOF
 
     systemctl daemon-reload
+    # Le timer doit aussi être activé (symlink timers.target.wants) — sans ça
+    # il ne démarre pas au boot même si restart le lance pour cette session.
+    systemctl enable zenith-nightly-update.timer 2>/dev/null || true
     systemctl restart zenith-nightly-update.timer
 
     echo "✅ Heure de mise à jour configurée à ${TIME} (systemd)"

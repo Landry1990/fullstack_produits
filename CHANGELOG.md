@@ -2,6 +2,24 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-30 — Fix planification MAJ auto (bouton Enregistrer en échec)
+
+- **Cause client (serveur djadeu)** : `zenith-nightly-update.service` absent de
+  `/etc/systemd/system/` (copie silencieuse `|| true` à l'install) →
+  `systemctl restart zenith-nightly-update.timer` → « Job failed » → l'API
+  renvoyait 500.
+- `set-update-time.sh` : **auto-réparation** — restaure le `.service` depuis
+  `$APP_DIR` s'il manque, et `systemctl enable` le timer (était jamais fait
+  ici → timer non armé au boot).
+- `system_admin.set_update_schedule` : helper `_run_nsenter_on_host` —
+  réutilise l'**image du backend** (`docker inspect` + `--entrypoint /bin/sh`,
+  `util-linux/nsenter` déjà présent) au lieu de puller `alpine:latest` +
+  `apk add` **à chaque enregistrement** : fonctionne hors-ligne, instantané,
+  sans le timeout 90 s. Fallback alpine conservé si l'image est introuvable.
+  Appliqué aux chemins activer **et** désactiver.
+- À creuser séparément : conteneur `zenith-pharma-tailscale` en crash-loop
+  sur ce serveur (restartCount 200, exitCode 1) vu dans journalctl.
+
 ## 2026-11-30 — Réparation « Ma Vitrine » (audit + correctifs)
 
 Audit de la feature créée janv. 2026 (commit `a62c9992`), jamais revue
