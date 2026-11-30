@@ -227,6 +227,18 @@ step "7. Permissions des scripts"
 # Les chmod +x ci-dessous ne doivent pas apparaître comme des modifications
 # locales dans git (ils bloqueraient les git pull des mises à jour).
 git config --local core.fileMode false 2>/dev/null || true
+
+# Repo partagé entre l'utilisateur d'install et root (git pull dans le
+# conteneur backend via update-app.sh, timer systemd en root) : sans ça, les
+# objets .git écrits par root deviennent inaccessibles à l'utilisateur
+# ("droits insuffisants pour ajouter un objet ... .git/objects" au prochain
+# git pull manuel). sharedRepository=group → objets group-writable ;
+# setgid → les nouveaux objets héritent du groupe de l'utilisateur.
+git config --local core.sharedRepository group 2>/dev/null || true
+sudo chgrp -R "$USER" "$ZENITH_DIR" 2>/dev/null || true
+sudo chmod -R g+rwX "$ZENITH_DIR" 2>/dev/null || true
+sudo find "$ZENITH_DIR" -type d -exec chmod g+s {} + 2>/dev/null || true
+
 chmod +x auto-deploy.sh deploy.sh rollback.sh backup-db.sh watchdog.sh start-watchdog.sh setup-cron.sh init-db.sh 2>/dev/null || true
 chmod +x nightly-update.sh zenith-update.sh install-desktop-shortcut.sh set-update-time.sh update-app.sh 2>/dev/null || true
 chmod +x webhook-deploy.py 2>/dev/null || true

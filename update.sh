@@ -33,6 +33,25 @@ echo ">> Git pull..."
 # comme des modifications locales (bloqueraient le merge).
 git config --local core.fileMode false
 
+# Partage .git entre root (conteneur backend via update-app.sh, timer
+# systemd) et l'utilisateur courant : si des objets .git appartiennent à
+# un autre utilisateur, le pull ci-dessous échouerait ("droits insuffisants
+# … .git/objects") → chown réparateur. On configure aussi le mode partagé
+# (objets group-writable + setgid) de façon proactive dès que le setgid
+# manque, pour éviter la casse avant même qu'elle n'arrive.
+NEEDS_CHOWN=false
+[ -n "$(find .git ! -user "$USER" -print -quit 2>/dev/null)" ] && NEEDS_CHOWN=true
+if [ "$NEEDS_CHOWN" = "true" ] || [ ! -g .git/objects ]; then
+    if [ "$NEEDS_CHOWN" = "true" ]; then
+        echo ">> Objets .git appartenant à un autre utilisateur détectés — réparation..."
+        sudo chown -R "$USER:$USER" .git
+    fi
+    git config --local core.sharedRepository group 2>/dev/null || true
+    sudo chgrp -R "$USER" .git 2>/dev/null || true
+    sudo chmod -R g+rwX .git 2>/dev/null || true
+    sudo find .git -type d -exec chmod g+s {} + 2>/dev/null || true
+fi
+
 # Hash AVANT le pull — pour détecter les fichiers protégés modifiés.
 BEFORE_HASH=$(git rev-parse HEAD)
 

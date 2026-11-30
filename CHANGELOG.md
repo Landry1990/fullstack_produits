@@ -37,6 +37,15 @@
   (même mécanisme que pour `requirements.txt` : rebuild + basculement helper
   détaché + healthcheck/rollback). Auparavant le frontend n'arrivait chez le
   client que via le timer nocturne (~24h de retard, ou jamais si désactivé).
+  Ajout du flag `--force-rebuild` à `nightly-update.sh` : sans lui, appelé
+  après le pull il sortait sur « Déjà à jour » sans rebuild (bug latent de
+  la délégation requirements.txt, statut bloqué sur « running »).
+- Ownership `.git` mixte root/utilisateur : un `git pull` fait par root
+  (conteneur backend, timer systemd) écrit des objets `.git` inaccessibles
+  à l'utilisateur → « droits insuffisants … .git/objects » au pull manuel
+  suivant. `install.sh` configure désormais `core.sharedRepository=group` +
+  `chgrp`/`g+rwX`/`setgid` sur le repo ; `update.sh` auto-répare le `.git`
+  root-owned (chown + sharedRepository) avant de puller.
 
 ## 2026-11-29 — Sauvegarde cloud off-site (rclone)
 
