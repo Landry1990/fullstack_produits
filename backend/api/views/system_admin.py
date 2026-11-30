@@ -528,6 +528,14 @@ class SystemAdminViewSet(ViewSet):
         app_dir = os.environ.get('APP_DIR', '/opt/zenith-pharma')
         repo = os.environ.get('GITHUB_REPO', 'Landry1990/fullstack_produits').strip('/')
 
+        # Le repo appartient à l'utilisateur hôte alors qu'on tourne en root
+        # dans le conteneur — sans ça git refuse ("dubious ownership").
+        try:
+            sp.run(['git', 'config', '--global', '--add', 'safe.directory', app_dir],
+                   capture_output=True, timeout=10)
+        except Exception:
+            pass
+
         def _get_local_commit():
             # Essayer git d'abord
             try:

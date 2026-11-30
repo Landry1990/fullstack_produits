@@ -26,6 +26,17 @@
   `<th>` natifs étaient centrés par défaut vs cellules alignées à gauche ;
   `text-left`/`text-right` + padding explicites par colonne. Correction au
   passage de la classe invalide `bg-success/10/50` (double opacité, ignorée).
+- Fix MAJ via le web : `git` refusait le repo `/opt/zenith-pharma` avec
+  « dubious ownership » (script lancé en root dans le conteneur vs repo
+  appartenant à l'utilisateur hôte) → `git config --global --add
+  safe.directory "$APP_DIR"` ajouté dans `update-app.sh`, `nightly-update.sh`
+  et `check_update` (`system_admin.py`) — auto-cicatrisant à chaque run.
+- `update-app.sh` : le bouton web couvre maintenant le **frontend** — si le
+  `git pull` a modifié `frontend/frontend/` (dist/ gitignored = buildé dans
+  l'image), le script délègue à `nightly-update.sh` pour un rebuild complet
+  (même mécanisme que pour `requirements.txt` : rebuild + basculement helper
+  détaché + healthcheck/rollback). Auparavant le frontend n'arrivait chez le
+  client que via le timer nocturne (~24h de retard, ou jamais si désactivé).
 
 ## 2026-11-29 — Sauvegarde cloud off-site (rclone)
 

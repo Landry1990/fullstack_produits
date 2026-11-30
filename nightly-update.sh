@@ -34,6 +34,14 @@ BUILD_TIMEOUT=900    # 15 min max pour le build
 MIN_DISK_GB=2        # Espace disque minimum requis (GB)
 MAX_BUILD_RETRIES=2  # Tentatives de build en cas d'échec
 
+# --force-rebuild : passé par update-app.sh qui a DÉJÀ fait le git pull
+# (le check « déjà à jour » sortirait sinon sans rebuild). Force le chemin
+# complet build + basculement même si LOCAL_COMMIT == REMOTE_COMMIT.
+FORCE_REBUILD=false
+for arg in "$@"; do
+    [ "$arg" = "--force-rebuild" ] && FORCE_REBUILD=true
+done
+
 mkdir -p "$APP_DIR/logs"
 
 # ── Docker Compose helper ────────────────────────────────────
@@ -99,6 +107,10 @@ fi
 
 cd "$APP_DIR" || { err "Dossier $APP_DIR introuvable"; exit 1; }
 
+# Le timer systemd tourne en root alors que le repo appartient souvent à
+# l'utilisateur d'install — git refuse sinon ("dubious ownership").
+git config --global --add safe.directory "$APP_DIR" 2>>"$LOG_FILE" || true
+
 # ── Vérifier s'il y a des nouveaux commits ───────────────────
 log "=== Vérification des mises à jour ==="
 
@@ -107,7 +119,7 @@ git fetch origin "$BRANCH" --quiet 2>>"$LOG_FILE"
 LOCAL_COMMIT=$(git rev-parse HEAD)
 REMOTE_COMMIT=$(git rev-parse "origin/$BRANCH")
 
-if [ "$LOCAL_COMMIT" = "$REMOTE_COMMIT" ]; then
+if [ "$LOCAL_COMMIT" = "$REMOTE_COMMIT" ] && [ "$FORCE_REBUILD" != "true" ]; then
     log "Déjà à jour (commit ${LOCAL_COMMIT:0:8}) — rien à faire"
     # Même sans mise à jour, on nettoie les WAL et vieux logs
     if [ -x "$APP_DIR/cleanup-wal.sh" ]; then
@@ -116,7 +128,11 @@ if [ "$LOCAL_COMMIT" = "$REMOTE_COMMIT" ]; then
     exit 0
 fi
 
-log "Nouvelle version détectée : ${REMOTE_COMMIT:0:8} (local : ${LOCAL_COMMIT:0:8})"
+if [ "$LOCAL_COMMIT" = "$REMOTE_COMMIT" ]; then
+    log "Rebuild forcé (--force-rebuild) sur commit ${LOCAL_COMMIT:0:8}"
+else
+    log "Nouvelle version détectée : ${REMOTE_COMMIT:0:8} (local : ${LOCAL_COMMIT:0:8})"
+fi
 
 # ── 1. Backup DB ─────────────────────────────────────────────
 log "💾 Étape 1/6 — Backup DB"

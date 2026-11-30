@@ -85,6 +85,17 @@ if [ -f "$APP_DIR/backend/requirements.txt" ]; then
     REQUIREMENTS_HASH_BEFORE=$(sha256sum "$APP_DIR/backend/requirements.txt" 2>/dev/null | cut -d' ' -f1)
 fi
 
+# Capturer le commit AVANT le pull — sert à détecter si le frontend a changé
+# (dist/ n'est pas tracké : il est buildé dans l'image → changement frontend
+# = rebuild Docker nécessaire, délégué à nightly-update.sh plus bas).
+HEAD_BEFORE=$(git rev-parse HEAD 2>/dev/null || echo "")
+
+# Le script tourne dans le conteneur backend (root) alors que le repo appartient
+# à l'utilisateur hôte — git refuse sinon ("dubious ownership"). --global écrit
+# dans le home root du conteneur : ré-appliqué à chaque run, donc survit aux
+# recréations du conteneur.
+git config --global --add safe.directory "$APP_DIR" 2>/dev/null || true
+
 # Les scripts .sh reçoivent un chmod +x (install.sh, system_admin) — sans
 # core.fileMode=false git les verrait comme modifiés et bloquerait le merge.
 # --autostash : préserve/remet d'éventuelles retouches locales sur le serveur.
@@ -115,28 +126,49 @@ if [ -f "$APP_DIR/backend/requirements.txt" ]; then
     REQUIREMENTS_HASH_AFTER=$(sha256sum "$APP_DIR/backend/requirements.txt" 2>/dev/null | cut -d' ' -f1)
 fi
 
+NEED_REBUILD=false
+REBUILD_REASON=""
+
 if [ -n "$REQUIREMENTS_HASH_BEFORE" ] && [ -n "$REQUIREMENTS_HASH_AFTER" ] && [ "$REQUIREMENTS_HASH_BEFORE" != "$REQUIREMENTS_HASH_AFTER" ]; then
+    NEED_REBUILD=true
+    REBUILD_REASON="requirements.txt modifié"
     log "⚠ requirements.txt a changé — rebuild Docker complet nécessaire"
     log "  Avant : ${REQUIREMENTS_HASH_BEFORE:0:12}..."
     log "  Après  : ${REQUIREMENTS_HASH_AFTER:0:12}..."
-    write_status "running" "requirements.txt modifié — rebuild Docker complet en cours..."
+fi
+
+# Frontend : dist/ est gitignored et buildé dans l'image — tout changement
+# dans frontend/frontend/ nécessite un rebuild d'image pour être servi.
+if [ -n "$HEAD_BEFORE" ]; then
+    if git diff --name-only "$HEAD_BEFORE" HEAD 2>/dev/null | grep -q '^frontend/frontend/'; then
+        NEED_REBUILD=true
+        REBUILD_REASON="${REBUILD_REASON:+$REBUILD_REASON, }frontend modifié"
+        log "⚠ Des fichiers frontend ont changé — rebuild d'image nécessaire"
+        git diff --name-only "$HEAD_BEFORE" HEAD -- frontend/frontend/ 2>/dev/null | head -10 | while read -r f; do log "  - $f"; done
+    fi
+fi
+
+if [ "$NEED_REBUILD" = "true" ]; then
+    write_status "running" "Rebuild Docker complet en cours ($REBUILD_REASON) — l'application restera accessible..."
 
     # Déléguer à nightly-update.sh (rebuild + basculement + rollback auto)
     NIGHTLY_SCRIPT="$APP_DIR/nightly-update.sh"
     if [ -f "$NIGHTLY_SCRIPT" ]; then
         chmod +x "$NIGHTLY_SCRIPT" 2>/dev/null || true
         log "→ Délégation à nightly-update.sh pour le rebuild complet"
+        # --force-rebuild : le pull est déjà fait, sans ça nightly-update.sh
+        # sortirait sur « Déjà à jour — rien à faire » (LOCAL == REMOTE).
         # nightly-update.sh écrit lui-même le statut dans update_status.json
-        exec bash "$NIGHTLY_SCRIPT"
+        exec bash "$NIGHTLY_SCRIPT" --force-rebuild
         # exec remplace le processus — les lignes suivantes ne s'exécutent pas
     else
-        write_status "failed" "requirements.txt modifié mais nightly-update.sh introuvable" \
+        write_status "failed" "Rebuild nécessaire ($REBUILD_REASON) mais nightly-update.sh introuvable" \
             "Rebuild Docker nécessaire — contactez le support"
         log "✗ nightly-update.sh introuvable — impossible de faire le rebuild"
         exit 1
     fi
 fi
-log "✓ requirements.txt inchangé — hot deploy possible"
+log "✓ Aucun rebuild nécessaire — hot deploy backend seul"
 
 # ── Étape 3 : Backup DB ──────────────────────────────────────
 
