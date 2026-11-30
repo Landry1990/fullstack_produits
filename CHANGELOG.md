@@ -2,6 +2,43 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-11-30 — Réparation « Ma Vitrine » (audit + correctifs)
+
+Audit de la feature créée janv. 2026 (commit `a62c9992`), jamais revue
+fonctionnellement depuis — plusieurs dysfonctionnements trouvés et corrigés.
+
+- **Toggles aveugles réparés** : `is_public` et `public_price` ajoutés à
+  `ProduitListSerializer` — la liste ne les renvoyait pas, tous les switches
+  « En ligne ? » affichaient OFF en permanence.
+- **`public_price` réintroduit** dans le modèle (migration `0313`, retiré par
+  `0074` puis jamais recréé) — le PATCH était ignoré silencieusement avec un
+  toast « Prix mis à jour » mensonger. `getUnitPrice` utilise désormais le
+  vrai prix public (fallback `selling_price` si vide).
+- **Catalogue complet dans l'onglet Gestion** : boucle multi-pages
+  (`page_size=500` jusqu'à `next=null`, plafond 50 pages — pattern
+  `creanceService`) ; avant, seuls 20 produits étaient affichés/gérables.
+- Switch custom → composant `Switch` shadcn ; input prix natif → `Input`
+  shadcn avec `key` de remount (valeur fraîche après refetch) et comparaison
+  numérique (Decimal DRF sérialisé en chaîne).
+- `useStockRealtime` : `vitrine-simulation` ajouté aux clés patchées/invalidées
+  — les badges stock du simulateur ne se rafraîchissaient pas en temps réel.
+- Impression de la liste : `handlePrint` pose `body.vitrine-printing`, CSS
+  `@media print` scopé dans `index.css` n'affiche que `.vitrine-print-area`
+  (nouveau tableau imprimé : produit/qté/PU/montant + total) — avant,
+  `window.print()` imprimait toute l'app, sidebar incluse. Sans effet sur
+  l'impression des factures/tickets.
+- UX : Enter sélectionne le 1er résultat sans navigation fléchée préalable ;
+  toast `already_in_list` (clé i18n morte) quand le produit est déjà dans la
+  liste ; toast sorti de l'updater `setCart` (double toast potentiel en
+  StrictMode) ; rollback optimiste `toggleVisibility` sur la bonne clé de cache.
+- Tests : `test_vitrine.py` (6 tests) — champs exposés en liste, PATCH
+  `public_price` persiste/null, `toggle_public`, `bulk_toggle_public`, filtre
+  `is_public`. Gardes-fous stock/index verts, `makemigrations --check` OK,
+  tsc + ESLint + build OK, migration appliquée en dev.
+- Reste en suspens (décision produit) : aucune vitrine publique n'existe
+  (tout derrière `IsAuthenticated`) — `is_public` prépare un catalogue web
+  qui n'est diffusé nulle part.
+
 ## 2026-11-30 — Précompte sur les règlements fournisseurs
 
 - `Fournisseur.taux_precompte` (migration `0312`) : taux de précompte (%) propre à

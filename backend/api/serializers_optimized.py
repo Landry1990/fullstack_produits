@@ -63,6 +63,7 @@ class ProduitListSerializer(serializers.ModelSerializer):
             'tva', 'cost_price', 'taux_marge', 'pourcentage_marge',
             'dernier_achat', 'dernier_vente', 'is_supplier_exclusive',
             'stock_reserve', 'has_reserve_storage', 'capacite_rayon', 'min_rayon',
+            'is_public', 'public_price',
             'active_promis_count', 'has_pending_force'
         ]
 

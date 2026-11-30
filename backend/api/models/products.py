@@ -309,6 +309,10 @@ class Produit(models.Model):
         default=False,
         help_text="Produit visible sur la vitrine en ligne"
     )
+    public_price = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        help_text="Prix affiché en ligne (vide = prix de vente)"
+    )
     is_active = models.BooleanField(
         default=True, db_index=True,
         help_text="Produit actif (visible dans les recherches)"

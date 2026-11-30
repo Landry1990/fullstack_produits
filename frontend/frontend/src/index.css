@@ -1788,6 +1788,25 @@ div[style*="overflow-y: auto"]::-webkit-scrollbar {
   border-color: #e2e8f0 !important;
 }
 
+/* === PRINT — Liste vitrine ===
+   Actif seulement quand body porte .vitrine-printing (posé par Vitrine.tsx
+   avant window.print). visibility plutôt que display : les ancêtres restent
+   en place, seule la zone .vitrine-print-area est rendue visible. */
+@media print {
+  body.vitrine-printing * {
+    visibility: hidden;
+  }
+  body.vitrine-printing .vitrine-print-area,
+  body.vitrine-printing .vitrine-print-area * {
+    visibility: visible;
+  }
+  body.vitrine-printing .vitrine-print-area {
+    position: absolute;
+    inset: 0;
+    padding: 1rem;
+  }
+}
+
 /* === REDUCED MOTION ===
    L'utilisateur demande moins d'animations : on neutralise les animations
    CSS (ping/pulse/spin décoratifs, entrées fade/zoom, hover transforms).

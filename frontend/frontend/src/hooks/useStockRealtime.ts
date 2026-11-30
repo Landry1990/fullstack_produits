@@ -21,6 +21,7 @@ const PATCHABLE_LIST_KEYS: readonly (readonly string[])[] = [
   ['facturation', 'dci-products'],
   ['facturation', 'recent-products'],
   ['vitrine-products'],
+  ['vitrine-simulation'],
   ['substance-produits'],
 ]
 

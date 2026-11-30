@@ -36,3 +36,52 @@ Disposer d'un serveur auxiliaire dans le réseau local de la pharmacie qui prend
 ### Statut
 Idée en discussion. À revenir pour un **POC minimal** en test interne.
 
+
+---
+
+## Bot WhatsApp — réponse auto aux demandes de médicaments dans les groupes
+
+**Date d'idéation :** 2026-11-30
+
+**Auteur :** User
+
+### Besoin
+Dans les groupes WhatsApp entre pharmacies circulent des demandes de médicaments
+spécifiques ou rares (« Qui a Augmentin 1g ? »). Un bot qui surveille ces groupes,
+interroge le catalogue et répond automatiquement quand le produit est disponible
+chez nous.
+
+### Pourquoi la vitrine colle
+- `is_public` = liste blanche explicite des produits annonçables par le bot
+  (contrôle pharmacien sur ce qui est divulgué) — enfin un vrai consommateur du flag.
+- `public_price` = prix à citer dans les réponses (fallback `selling_price`).
+
+### Architecture envisagée
+- **Lecture des groupes** : l'API officielle Meta Cloud (déjà intégrée,
+  `whatsapp_service.py` — envoi tickets/rappels) ne supporte PAS les groupes.
+  Il faut une librairie non officielle émulant WhatsApp Web :
+  **Evolution API** (conteneur Docker, REST API) ou Baileys / whatsapp-web.js.
+- **Matching** : le bot envoie le texte brut du message à un endpoint Django
+  dédié (`produits/vitrine_match/?q=...`, auth par token) qui score les tokens
+  contre les produits `is_public` (normalisation accents/casse, seuil de
+  confiance) et retourne {nom canonique, prix public, dispo}.
+- **Réponse** : « ✅ Disponible chez Pharmacie X : Augmentin 1g — 2500 F ».
+  Variante prudente : suggestion envoyée en privé au pharmacien qui valide.
+
+### Sécurités prévues
+- Jamais la quantité exacte — juste disponible/rupture (ou « stock limité »).
+- Cooldown anti-spam (1 réponse/produit/groupe/heure), whitelist de groupes,
+  seuil de confiance minimum avant de répondre.
+
+### Points de vigilance
+- **Contre les ToS WhatsApp** → risque de ban. Utiliser un **numéro dédié** au
+  bot, pas la ligne principale de la pharmacie.
+- Session multi-device à maintenir (pairing QR, reconnections).
+- Faux positifs de matching = réponses embarrassantes dans un groupe pro.
+- Aspect réglementaire : groupe B2B pharmaciens OK, ne pas transformer en
+  pub médicaments grand public.
+
+### Statut
+Faisabilité confirmée 2026-11-30. L'utilisateur reviendra dessus —
+estimation : endpoint + matching ~1 j, bot Evolution API = service Docker
+séparé à configurer.

@@ -26,6 +26,7 @@ import { Input } from './shadcn/input';
 import { Card } from './shadcn/card';
 import { Badge } from './shadcn/badge';
 import { Checkbox } from './shadcn/checkbox';
+import { Switch } from './shadcn/switch';
 import { Tabs, TabsList, TabsTrigger } from './shadcn/tabs';
 import { EmptyState } from './ui/EmptyState';
 import { Skeleton } from './shadcn/skeleton';
@@ -43,9 +44,10 @@ interface Product {
   name: string;
   cip1: string;
   stock: number;
-  selling_price: number;
+  selling_price: number | string;
   is_public: boolean;
-  public_price: number | null;
+  // DecimalField DRF sérialise en chaîne ("1200.50")
+  public_price: number | string | null;
   rayon_name?: string;
 }
 
@@ -268,17 +270,23 @@ function GestionVitrine({
                         <span className="text-base-content/40">
                           <DollarSign className="size-3.5" />
                         </span>
-                        <input
+                        {/* key = remount quand public_price change après refetch
+                            (input non contrôlé : defaultValue sinon figée) */}
+                        <Input
+                          key={`${product.id}:${product.public_price ?? ''}`}
                           type="number"
-                          className="h-8 w-24 lg:w-32 rounded-md border border-base-300 bg-base-100 px-2 text-sm font-mono focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+                          className="h-8 w-24 lg:w-32 font-mono"
                           placeholder={product.selling_price?.toString()}
                           aria-label={t('gestion.table.public_price')}
-                          defaultValue={product.public_price || ''}
+                          defaultValue={product.public_price ?? ''}
                           onBlur={(e) => {
                             const val = e.target.value
                               ? normalizeNumberInput(e.target.value)
                               : null;
-                            if (val !== product.public_price) {
+                            const current = product.public_price == null
+                              ? null
+                              : normalizeNumberInput(product.public_price);
+                            if (val !== current) {
                               updatePrice.mutate({ id: product.id, price: val });
                             }
                           }}
@@ -286,21 +294,11 @@ function GestionVitrine({
                       </div>
                     </TableCell>
                     <TableCell className="px-3 py-2 text-center">
-                      <button
-                        onClick={() => toggleVisibility.mutate(product.id)}
-                        role="switch"
-                        aria-checked={product.is_public}
+                      <Switch
+                        checked={!!product.is_public}
+                        onCheckedChange={() => toggleVisibility.mutate(product.id)}
                         aria-label={t('gestion.table.online')}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-                          product.is_public ? 'bg-emerald-500' : 'bg-base-300'
-                        }`}
-                      >
-                        <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                            product.is_public ? 'translate-x-6' : 'translate-x-1'
-                          }`}
-                        />
-                      </button>
+                      />
                     </TableCell>
                   </TableRow>
                 ))
@@ -323,7 +321,13 @@ const getUnitPrice = (product: Product) =>
   normalizeNumberInput(product.public_price || product.selling_price);
 
 const handlePrint = () => {
+  // Classe scopée : le CSS @media print n'affiche que .vitrine-print-area.
+  // Sans effet sur les autres impressions de l'app (factures, tickets…).
+  const cleanup = () => document.body.classList.remove('vitrine-printing');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  document.body.classList.add('vitrine-printing');
   window.print();
+  cleanup();
 };
 
 // --- Composant Simulateur (Client) ---
@@ -358,14 +362,17 @@ function SimulateurClient() {
   });
 
   const addToCart = (product: Product) => {
-    setCart((prev) => {
-      const existing = prev.find((p) => p.id === product.id);
-      if (existing) {
-        return prev.map((p) => (p.id === product.id ? { ...p, quantity: p.quantity + 1 } : p));
-      }
+    // Toast hors de l'updater : React peut rejouer l'updater (StrictMode),
+    // un effet de bord dedans produirait un toast en double.
+    if (cart.some((p) => p.id === product.id)) {
+      gooeyToast.info(t('simulateur.already_in_list'), { duration: 1500 });
+      setCart((prev) =>
+        prev.map((p) => (p.id === product.id ? { ...p, quantity: p.quantity + 1 } : p))
+      );
+    } else {
       gooeyToast.success(t('simulateur.added_to_list'), { duration: 1500 });
-      return [...prev, { ...product, quantity: 1 }];
-    });
+      setCart((prev) => [...prev, { ...product, quantity: 1 }]);
+    }
     setSearchTerm('');
     setHighlightedIndex(-1);
   };
@@ -403,8 +410,10 @@ function SimulateurClient() {
       setHighlightedIndex((prev) => Math.max(prev - 1, 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (highlightedIndex >= 0 && results[highlightedIndex]) {
-        addToCart(results[highlightedIndex]);
+      // Sans navigation préalable aux flèches, Enter prend le 1er résultat.
+      const target = results[highlightedIndex >= 0 ? highlightedIndex : 0];
+      if (target) {
+        addToCart(target);
       }
     }
   };
@@ -629,6 +638,42 @@ function SimulateurClient() {
           </div>
         </Card>
       </m.div>
+
+      {/* Version imprimable — visible uniquement à l'impression
+          (classe body.vitrine-printing + @media print dans index.css) */}
+      <div className="vitrine-print-area hidden print:block text-black">
+        <h1 className="text-xl font-bold">{t('title')} — {t('simulateur.my_list')}</h1>
+        <p className="text-sm mt-1">{new Date().toLocaleDateString()}</p>
+        <table className="w-full mt-4 text-sm border-collapse">
+          <thead>
+            <tr className="border-b-2 border-black">
+              <th className="text-left py-1">{t('gestion.table.product')}</th>
+              <th className="text-center py-1">{t('simulateur.col_qty')}</th>
+              <th className="text-right py-1">{t('simulateur.col_unit')}</th>
+              <th className="text-right py-1">{t('simulateur.col_total')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cart.map((item) => (
+              <tr key={item.id} className="border-b border-gray-300">
+                <td className="py-1">
+                  {item.name}
+                  {item.cip1 && <span className="text-gray-500"> — {item.cip1}</span>}
+                </td>
+                <td className="text-center py-1">{item.quantity}</td>
+                <td className="text-right py-1">{formatCurrency(getUnitPrice(item))}</td>
+                <td className="text-right py-1">{formatCurrency(getUnitPrice(item) * item.quantity)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="font-bold">
+              <td className="py-2" colSpan={3}>{t('simulateur.total')}</td>
+              <td className="text-right py-2">{formatCurrency(cartTotal)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </m.div>
   );
 }
@@ -661,10 +706,21 @@ export default function Vitrine() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['vitrine-products', debouncedSearch, showPublicOnly],
     queryFn: async () => {
-      const params: Record<string, string> = { search: debouncedSearch };
-      if (showPublicOnly) params.is_public = 'true';
-      const response = await api.get('produits/', { params });
-      return response.data.results || response.data;
+      // Le endpoint pagine à 20 par défaut : on boucle jusqu'à épuisement
+      // (même pattern que creanceService) — la table n'a pas de pagination UI.
+      const allResults: Product[] = [];
+      const MAX_PAGES = 50;
+      for (let page = 1; page <= MAX_PAGES; page++) {
+        const params: Record<string, string | number> = { page, page_size: 500 };
+        if (debouncedSearch) params.search = debouncedSearch;
+        if (showPublicOnly) params.is_public = 'true';
+        const response = await api.get('produits/', { params });
+        const data = response.data;
+        if (Array.isArray(data)) return allResults.concat(data);
+        allResults.push(...(data.results || []));
+        if (!data.next) break;
+      }
+      return allResults;
     },
     enabled: activeTab === 'gestion',
   });
@@ -675,7 +731,9 @@ export default function Vitrine() {
     },
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: ['vitrine-products'] });
-      const previousProducts = queryClient.getQueryData(['vitrine-products']);
+      const previousProducts = queryClient.getQueryData(
+        ['vitrine-products', debouncedSearch, showPublicOnly]
+      );
       queryClient.setQueryData(
         ['vitrine-products', debouncedSearch, showPublicOnly],
         (old: Product[] | { results: Product[] } | undefined) => {
