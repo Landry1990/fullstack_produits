@@ -9,7 +9,7 @@ from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError as DRFValidationError
 from rest_framework.response import Response
 
 from ...audit_helpers import log_audit
@@ -69,7 +69,7 @@ class CaisseViewSet(CaisseReportingMixin, CaisseClotureMixin, BaseViewSetConfig,
         if date_debut:
             dt = _parse_iso_datetime(date_debut)
             if dt is None:
-                raise ValidationError({'detail': f"Le paramètre 'date_debut' est invalide : '{date_debut}'. Format attendu : AAAA-MM-JJ."})
+                raise DRFValidationError({'detail': f"Le paramètre 'date_debut' est invalide : '{date_debut}'. Format attendu : AAAA-MM-JJ."})
             queryset = queryset.filter(date_paiement__gte=dt)
 
         if date_fin:
@@ -77,7 +77,7 @@ class CaisseViewSet(CaisseReportingMixin, CaisseClotureMixin, BaseViewSetConfig,
             # sinon le jour de fin serait exclu par __lte (borne à 00:00).
             dt = _parse_iso_datetime(date_fin, end_of_day=True)
             if dt is None:
-                raise ValidationError({'detail': f"Le paramètre 'date_fin' est invalide : '{date_fin}'. Format attendu : AAAA-MM-JJ."})
+                raise DRFValidationError({'detail': f"Le paramètre 'date_fin' est invalide : '{date_fin}'. Format attendu : AAAA-MM-JJ."})
             queryset = queryset.filter(date_paiement__lte=dt)
 
         return queryset
@@ -170,7 +170,20 @@ class CaisseViewSet(CaisseReportingMixin, CaisseClotureMixin, BaseViewSetConfig,
         if facture_id and mode not in ('en_compte', 'recouvrement'):
             from ...models import Facture as FactureModel
             try:
-                facture_obj = FactureModel.objects.get(pk=facture_id)
+                # select_for_update : sans le verrou, deux postes lisent le
+                # même `deja_paye` avant commit de l'autre → surpaiement.
+                # Appelé uniquement sous @transaction.atomic (create /
+                # bulk_create) — le verrou est relâché au commit.
+                facture_obj = FactureModel.objects.select_for_update().get(pk=facture_id)
+                # Re-check SOUS le verrou : une annulation peut avoir commit
+                # entre _check_facture_encaissable (lecture non verrouillée) et
+                # l'acquisition du verrou → sans ça, un paiement 'completee'
+                # survivrait sur une facture ANNULEE.
+                if not facture_obj.is_active or facture_obj.status == FactureModel.Status.ANNULEE:
+                    raise DRFValidationError(
+                        f"La facture {facture_obj.numero_facture or facture_id} a été annulée "
+                        "et ne peut plus être encaissée. Actualisez la liste des ventes en attente."
+                    )
                 deja_paye = Caisse.objects.filter(
                     facture=facture_obj, statut__in=['completee', 'en_attente']
                 ).exclude(
@@ -311,7 +324,12 @@ class CaisseViewSet(CaisseReportingMixin, CaisseClotureMixin, BaseViewSetConfig,
         if facture_id and ticket_values:
             from ...models import Facture
             facture = Facture.objects.select_for_update().get(pk=facture_id)
-            facture.montant_verse, facture.montant_rendu = ticket_values
+            # Accumuler plutôt qu'écraser : un encaissement complémentaire
+            # (facture partiellement réglée puis soldée) ne doit pas effacer
+            # le premier versement — le ticket reflète le total réellement
+            # reçu / rendu sur la facture.
+            facture.montant_verse = (facture.montant_verse or Decimal(0)) + ticket_values[0]
+            facture.montant_rendu = (facture.montant_rendu or Decimal(0)) + ticket_values[1]
             facture.save(update_fields=['montant_verse', 'montant_rendu'])
 
         return Response(created, status=status.HTTP_201_CREATED)

@@ -56,7 +56,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
     return (
         <div
             style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 40px', ...style }}
-            className={`${ROW_GRID_CLASSES(isReadOnly)} ${l.isLocalOnly ? 'bg-amber-50/50 border-l-[2px] border-l-amber-400' : ''} ${isDirty ? 'bg-blue-50/30 border-l-[2px] border-l-blue-400' : ''}`}
+            className={`${ROW_GRID_CLASSES(isReadOnly)} ${l.isLocalOnly ? 'bg-amber-50/50 border-l-[2px] border-l-amber-400' : ''} ${l.syncFailed ? 'bg-red-50/50 border-l-[2px] border-l-red-400' : ''} ${isDirty ? 'bg-blue-50/30 border-l-[2px] border-l-blue-400' : ''}`}
         >
             {!isReadOnly && (
                 <div className="flex items-center justify-center">

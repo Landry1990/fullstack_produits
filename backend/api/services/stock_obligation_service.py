@@ -468,9 +468,17 @@ class StockObligationService:
     @staticmethod
     def resolve_for_promis(promis, user=None):
         """Résout les obligations d'un promis avec les lots disponibles."""
+        # Verrou pessimiste : deux délivrances du même promis sont sérialisées,
+        # et le verrou Produit ordonne ce chemin avec validation/annulation/
+        # modification de vente (qui verrouillent tous la ligne Produit avant
+        # de toucher les lots) — sinon les lectures de StockLot sont des
+        # lost updates concurrents.
+        promis = Promis.objects.select_for_update().get(pk=promis.pk)
         produit = promis.produit
         if not produit:
             raise ValueError("Produit introuvable pour ce promis.")
+        produit = Produit.objects.select_for_update().get(pk=produit.pk)
+        promis.produit = produit
 
         remaining = StockObligation.objects.filter(
             promis=promis,

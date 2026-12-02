@@ -19,7 +19,10 @@ const buildBulkPayload = (lines: LigneInventaire[]) => ({
         stock_lot: l.stock_lot,
         quantite_physique: l.quantite_physique,
         lot_numero: l.lot_numero,
-        lot_expiration: l.lot_expiration
+        lot_expiration: l.lot_expiration,
+        // La saisie web est ABSOLUE (la valeur affichée remplace le comptage),
+        // pas additive — un envoi rejoué/doublé ne sur-compte plus.
+        mode: 'replace' as const
     }))
 });
 
@@ -108,18 +111,52 @@ export const useInventaireEditor = (
      * Applique la réponse de POST lignes/bulk/ : utilise les lignes renvoyées
      * par le backend pour mettre à jour l'état sans GET complet.
      * Fallback sur le refetch si le backend ne renvoie pas 'lignes'.
+     * Retourne false si des lignes ont été rejetées côté serveur (errors[]) —
+     * elles restent locales, marquées syncFailed, exclues des retries auto.
      */
     const applyBulkResponse = async (
         inventaireId: number,
-        response: { data?: { lignes?: LigneInventaire[] } },
-        syncedTempIds: Set<number>
-    ) => {
+        response: { data?: { lignes?: LigneInventaire[]; errors?: string[] } },
+        sentTempIds: Set<number>
+    ): Promise<boolean> => {
         if (Array.isArray(response?.data?.lignes)) {
             const returned = response.data.lignes;
-            setLignes(prev => mergeBulkLignes(prev, returned, syncedTempIds));
+            const errors = Array.isArray(response.data.errors) ? response.data.errors : [];
+            // Une ligne locale n'est « synced » que si le serveur a réellement
+            // persisté son (produit, lot). La marquer synced sur la seule base
+            // de son envoi la faisait disparaître alors qu'elle était rejetée.
+            const persistedKeys = new Set(
+                returned.map(l => `${getProduitId(l.produit)}|${l.stock_lot ?? ''}`)
+            );
+            setLignes(prev => {
+                const realSynced = new Set<number>();
+                const failedIds = new Set<number>();
+                prev.forEach(l => {
+                    if (!l.isLocalOnly || !sentTempIds.has(l.id)) return;
+                    if (persistedKeys.has(`${getProduitId(l.produit)}|${l.stock_lot ?? ''}`)) {
+                        realSynced.add(l.id);
+                    } else {
+                        failedIds.add(l.id);
+                    }
+                });
+                return mergeBulkLignes(
+                    prev.map(l => failedIds.has(l.id) ? { ...l, syncFailed: true } : l),
+                    returned,
+                    realSynced
+                );
+            });
+            if (errors.length > 0) {
+                logger.warn('Bulk lignes errors:', errors);
+                gooeyToast.warning(
+                    t('stock:inventaire.detail.lines_sync_errors', { count: errors.length })
+                );
+                return false;
+            }
+            return true;
         } else {
             const res = await api.get(`inventaires/${inventaireId}/lignes/`);
             setLignes(res.data.map((l: LigneInventaire) => ({ ...l, isLocalOnly: false })));
+            return true;
         }
     };
 
@@ -244,56 +281,80 @@ export const useInventaireEditor = (
 
         try {
             // Send all pending updates in parallel — no full reload, no toast
-            await Promise.all(
+            const results = await Promise.allSettled(
                 updates.map(([lineId, qty]) =>
                     api.patch(`lignes-inventaire/${lineId}/`, { quantite_physique: qty })
                 )
             );
+            // Réinjecter les entrées en échec : la map était déjà vidée → la
+            // saisie aurait été perdue silencieusement (jamais retentée).
+            const failed = updates.filter((_, i) => results[i].status === 'rejected');
+            if (failed.length > 0) {
+                failed.forEach(([id, qty]) => pendingChangesRef.current.set(id, qty));
+                logger.error('Auto-save failed for lines:', failed.map(([id]) => id));
+            }
             // Clear dirty flags for successfully saved lines
             setDirtyLineIds(prev => {
                 const next = new Set(prev);
-                updates.forEach(([id]) => next.delete(id));
+                updates.forEach(([id], i) => {
+                    if (results[i].status === 'fulfilled') next.delete(id);
+                });
                 return next;
             });
-        } catch (err) {
-            logger.error("Auto-save batch error:", err);
         } finally {
             setAutoSaving(false);
             restoreFocus(focusInfo);
         }
     };
 
+    // Un seul vol bulk à la fois : deux POST identiques en parallèle faisaient
+    // doubler les quantités côté serveur (merge additif).
+    const syncInFlightRef = useRef(false);
+    const syncAgainRef = useRef(false);
+
     const syncLocalOnlyLines = async (force = false): Promise<boolean> => {
-        const { activeInventaire: inv, lignes: currentLignes } = autoSaveInvRef.current;
-        if (!inv) return true;
-        if (inv.status === 'VALIDEE') return true;
-
-        const linesToSync = currentLignes.filter(l => l.isLocalOnly);
-        if (linesToSync.length === 0) return true;
-
-        // Never disturb an active quantity input: defer if the user is typing
-        // (sauf si force=true, ex. flush au démontage du composant)
-        const active = document.activeElement;
-        const isTyping = active instanceof HTMLInputElement && active.type === 'number';
-        if (isTyping && !force) {
-            // Reschedule: user is still typing, wait for the next quiet window
-            scheduleLocalOnlySync();
+        if (syncInFlightRef.current) {
+            syncAgainRef.current = true;
             return false;
         }
-
-        const focusInfo = preserveFocus();
-        setAutoSaving(true);
+        syncInFlightRef.current = true;
         try {
-            const payload = buildBulkPayload(linesToSync);
-            const res = await api.post(`inventaires/${inv.id}/lignes/bulk/`, payload);
-            await applyBulkResponse(inv.id, res, new Set(linesToSync.map(l => l.id)));
-            return true;
-        } catch (err) {
-            logger.error("Auto-save local-only lines error:", err);
-            return false;
+            const { activeInventaire: inv, lignes: currentLignes } = autoSaveInvRef.current;
+            if (!inv) return true;
+            if (inv.status === 'VALIDEE') return true;
+
+            const linesToSync = currentLignes.filter(l => l.isLocalOnly && !l.syncFailed);
+            if (linesToSync.length === 0) return true;
+
+            // Never disturb an active quantity input: defer if the user is typing
+            // (sauf si force=true, ex. flush au démontage du composant)
+            const active = document.activeElement;
+            const isTyping = active instanceof HTMLInputElement && active.type === 'number';
+            if (isTyping && !force) {
+                // Reschedule: user is still typing, wait for the next quiet window
+                scheduleLocalOnlySync();
+                return false;
+            }
+
+            const focusInfo = preserveFocus();
+            setAutoSaving(true);
+            try {
+                const payload = buildBulkPayload(linesToSync);
+                const res = await api.post(`inventaires/${inv.id}/lignes/bulk/`, payload);
+                return await applyBulkResponse(inv.id, res, new Set(linesToSync.map(l => l.id)));
+            } catch (err) {
+                logger.error("Auto-save local-only lines error:", err);
+                return false;
+            } finally {
+                setAutoSaving(false);
+                restoreFocus(focusInfo);
+            }
         } finally {
-            setAutoSaving(false);
-            restoreFocus(focusInfo);
+            syncInFlightRef.current = false;
+            if (syncAgainRef.current) {
+                syncAgainRef.current = false;
+                scheduleLocalOnlySync();
+            }
         }
     };
 
@@ -318,11 +379,12 @@ export const useInventaireEditor = (
     };
 
     const handleUpdateQuantity = useCallback((lineId: number, newQty: number) => {
-        // Optimistic update
+        // Optimistic update — une nouvelle saisie réarme la sync
+        // (syncFailed est réinitialisé pour retenter au prochain vol).
         setLignes(prev => prev.map(l => {
             if (l.id === lineId) {
                 const ecart = newQty - l.stock_theorique;
-                return { ...l, quantite_physique: newQty, ecart };
+                return { ...l, quantite_physique: newQty, ecart, syncFailed: false };
             }
             return l;
         }));
@@ -531,14 +593,19 @@ export const useInventaireEditor = (
             }
         }
 
-        // Auto-save local lines before validation
+        // Auto-save local lines before validation — un échec partiel bloque
+        // la validation : une ligne non persistée serait perdue à la clôture.
         const linesToSync = lignes.filter(l => l.isLocalOnly);
         if (linesToSync.length > 0) {
             setSaving(true);
             try {
                 const payload = buildBulkPayload(linesToSync);
                 const res = await api.post(`inventaires/${activeInventaire.id}/lignes/bulk/`, payload);
-                await applyBulkResponse(activeInventaire.id, res, new Set(linesToSync.map(l => l.id)));
+                const ok = await applyBulkResponse(activeInventaire.id, res, new Set(linesToSync.map(l => l.id)));
+                if (!ok) {
+                    setSaving(false);
+                    return;
+                }
             } catch (err) {
                 logger.error("Auto-save before validate failed", err);
                 gooeyToast.error(t('inventaire.detail.save_error'));

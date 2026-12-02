@@ -142,6 +142,12 @@ class InventaireService {
         return (response.data.results || []).map(f => ({ id: f.id, name: f.nom }));
     }
 
+    /** Récupère un inventaire (statut à jour — ex: vérification avant sync). */
+    async getInventaire(inventaireId: number): Promise<Inventaire> {
+        const response = await api.get<Inventaire>(`/inventaires/${inventaireId}/`);
+        return response.data;
+    }
+
     /**
      * Récupérer les lignes d'un inventaire
      */

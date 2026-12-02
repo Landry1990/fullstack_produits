@@ -131,6 +131,7 @@
         "confirm_cancel_empty": "La facture est vide. Voulez-vous l'annuler ?",
         "modification_error": "Erreur lors de la modification",
         "save_payment_error": "Erreur lors de l'enregistrement du paiement",
+        "payment_recorded_refresh_failed": "Paiement enregistré, mais l'affichage n'a pas pu être actualisé. Vérifiez le journal de caisse avant tout nouvel encaissement.",
         "whatsapp_send_error": "Erreur lors de l'envoi WhatsApp",
         "whatsapp_sent": "Ticket envoyé par WhatsApp !",
         "telegram_sent": "Facture envoyée sur Telegram !",

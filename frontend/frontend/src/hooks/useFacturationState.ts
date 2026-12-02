@@ -25,6 +25,7 @@ import { useFacturationActions } from './useFacturationActions'
 import { useMultiCaisse } from './useMultiCaisse'
 import { useSecureCartOperations } from './useSecureCartOperations'
 import { useDevisLoader } from './useDevisLoader'
+import { stableContentHash as saleContentHash } from '../utils/uuid'
 import { useFacturationImport } from './useFacturationImport'
 import { useRecallInvoice } from './useRecallInvoice'
 import { useInvoiceSettings } from './useInvoiceSettings'
@@ -32,19 +33,9 @@ import { generateUUID } from '../utils/uuid'
 
 export type FacturationState = ReturnType<typeof useFacturationState>
 
-// Hash stable (djb2 xor ×2) — empreinte du contenu du panier pour la clé
-// d'idempotence : deux soumissions du MÊME panier produisent la même clé
+// Empreinte du contenu du panier pour la clé d'idempotence (saleContentHash,
+// utils/uuid) : deux soumissions du MÊME panier produisent la même clé
 // (dédoublonnage backend), deux ventes distinctes jamais (lineId = UUID par ligne).
-function saleContentHash(input: string): string {
-  let h1 = 5381
-  let h2 = 52711
-  for (let i = 0; i < input.length; i++) {
-    const c = input.charCodeAt(i)
-    h1 = (h1 * 33) ^ c
-    h2 = (h2 * 31) ^ c
-  }
-  return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)
-}
 
 export function useFacturationState() {
   const { t } = useTranslation(['prescriptions', 'common', 'facturation', 'sales'])
@@ -207,7 +198,11 @@ export function useFacturationState() {
     if (invoice.id && invoice.status && invoice.status !== 'ANN') {
       try {
         await api.post(`factures/${invoice.id}/annuler/`, {
-          motif: `Rappel pour modification (depuis Facturation)`
+          motif: `Rappel pour modification (depuis Facturation)`,
+          // Clé déterministe : un retry après échec réseau (annulation déjà
+          // enregistrée côté serveur) retourne le résultat d'origine au lieu
+          // d'un 400 "déjà annulée" bloquant le chargement de la facture.
+          idempotency_key: `cancel-recall-${invoice.id}`
         })
       } catch {
         gooeyToast.error(t('facturation:messages.recall_cancel_error', { defaultValue: 'Impossible d\'annuler la facture originale' }))

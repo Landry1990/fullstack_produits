@@ -133,6 +133,22 @@ class CommandeProduitSerializer(serializers.ModelSerializer):
         if selling_price is not None and selling_price < 0:
             raise serializers.ValidationError({"selling_price": "Le prix de vente ne peut pas être négatif."})
 
+        # Garde-fou stock : un quantity_received > quantity gonflerait la
+        # réception (création de stock gratuit à la clôture). Un excédent
+        # éventuel se saisit dans unites_gratuites. La borne n'est appliquée
+        # que quand le champ est explicitement envoyé : un PATCH anodin sur
+        # une ligne historiquement gonflée ne doit pas échouer à tort.
+        quantity_received = data.get('quantity_received')
+        quantity = data.get('quantity', getattr(self.instance, 'quantity', None))
+        if quantity_received is not None and quantity is not None and quantity_received > quantity:
+            raise serializers.ValidationError({
+                "quantity_received": (
+                    f"La quantité reçue ({quantity_received}) ne peut pas dépasser "
+                    f"la quantité commandée ({quantity}). Les excédents se saisissent "
+                    "en unités gratuites."
+                )
+            })
+
         return data
 
     def to_representation(self, instance):

@@ -8,7 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.postgres.indexes import GinIndex
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
-from django.db.models import DecimalField, F, Sum
+from django.db.models import DecimalField, F, Q, Sum
 from django.db.models.signals import post_delete, post_save, pre_save
 from django.dispatch import receiver
 from django.utils import timezone
@@ -75,6 +75,16 @@ class PosteVente(models.Model):
         indexes = [
             # Perf (migration 0262) — index créé en CONCURRENTLY
             models.Index(fields=['est_actif'], name='postevente_actif_idx'),
+        ]
+        constraints = [
+            # Une seule session active par caisse physique : backstop DB à la
+            # race check-then-act de PosteVenteViewSet.ouvrir (l'ouverture
+            # verrouille aussi la ligne PosteCaisse).
+            models.UniqueConstraint(
+                fields=['caisse'],
+                condition=Q(est_actif=True),
+                name='unique_active_poste_par_caisse',
+            ),
         ]
 
     def __str__(self):

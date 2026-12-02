@@ -150,6 +150,11 @@ class CommandeClotureMixin:
                     
                     # Sauvegarder versions pour vérification
                     initial_versions = {p.id: p.version for p in products}
+                    # Baseline CAS : les valeurs stock sur lesquelles repose
+                    # notre calcul de PMP/stock — la vente décrémente via F()
+                    # SANS bumper 'version', donc un check de version ne la
+                    # verrait pas : on compare les compteurs eux-mêmes.
+                    initial_stocks = {p.id: (p.stock, p.stock_reserve) for p in products}
                     
                     # Préparer les lots de stock à créer en batch
                     lots_to_create = []
@@ -357,9 +362,20 @@ class CommandeClotureMixin:
                             produit = product_map.get(item.produit_id)
                             if produit:
                                 item.stock_apres_reception = int(produit.stock) if not produit.has_reserve_storage else int(produit.stock_reserve or 0)
-                        CommandeProduit.objects.bulk_update(items_to_update_stock, ['stock_apres_reception'], batch_size=100)
+                            # La ligne est (re-)réceptionnée : lever le marqueur
+                            # d'annulation posé par annuler_reception — sinon une
+                            # annulation ultérieure lirait _received_qty = 0 et
+                            # ne retirerait pas le stock réellement re-reçu.
+                            item.reception_annulee = False
+                        CommandeProduit.objects.bulk_update(items_to_update_stock, ['stock_apres_reception', 'reception_annulee'], batch_size=100)
                     
                     # 2.2 Mettre à jour les produits avec incrémentation de version
+                    # CAS (compare-and-swap) au lieu d'un bulk_update aveugle :
+                    # l'UPDATE ne s'applique que si stock/stock_reserve n'ont
+                    # pas bougé depuis la lecture de référence. Une vente ou
+                    # une annulation concurrente entre la lecture (optimiste)
+                    # et l'écriture est ainsi détectée → retry du bloc entier
+                    # au lieu d'écraser le compteur (lost update).
                     if produits_to_update:
                         final_stock_values = {
                             pid: (stock, stock_reserve)
@@ -370,10 +386,26 @@ class CommandeClotureMixin:
                         for p in produits_to_update:
                             if p.id in final_stock_values:
                                 p.stock, p.stock_reserve = final_stock_values[p.id]
-                            p.version += 1
-                        
-                        update_fields = ['pmp', 'stock', 'stock_reserve', 'version']
-                        Produit.objects.bulk_update(produits_to_update, update_fields, batch_size=100)
+                            # Pour les produits resynchronisés depuis leurs
+                            # lots, la référence est la lecture fraîche ci-dessus.
+                            base_stock, base_reserve = final_stock_values.get(
+                                p.id, initial_stocks.get(p.id, (p.stock, p.stock_reserve))
+                            )
+                            updated = Produit.objects.filter(
+                                id=p.id,
+                                stock=base_stock,
+                                stock_reserve=base_reserve,
+                            ).update(
+                                stock=p.stock,
+                                stock_reserve=p.stock_reserve,
+                                pmp=p.pmp,
+                                version=F('version') + 1,
+                            )
+                            if not updated:
+                                raise ConcurrentModificationError(
+                                    'CommandeCloture', commande.id,
+                                    initial_versions.get(p.id, 0), -1,
+                                )
                     
                     # 2.3 Mettre à jour le statut de la commande
                     commande.status = Commande.Status.CLOTUREE
@@ -581,6 +613,11 @@ class CommandeClotureMixin:
             return Response({'status': 'Commande vide, statut repassé en préparation.'})
 
         def _received_qty(item):
+            # reception_annulee=True : la ligne a été remise à zéro par une
+            # annulation précédente (quantity_received repassé à NULL) — rien
+            # à retirer, sinon on re-décrémenterait un stock jamais re-reçu.
+            if getattr(item, 'reception_annulee', False):
+                return 0
             return item.quantity_received if item.quantity_received is not None else item.quantity
 
         # plan[item_id] = {'mode': 'cancel'|'delete'|'update', 'qty_remove': Decimal, 'new_received': int|None}
@@ -682,7 +719,10 @@ class CommandeClotureMixin:
                     StockLot.objects.filter(commande_produit_id=iid)
                     .order_by('-id').select_for_update()
                 )
-                available = sum(l.quantity_remaining for l in item_lots)
+                # Produits à réserve : le stock physique reçu vit dans
+                # quantity_reserved (rayon = quantity_remaining à 0).
+                physical_field = 'quantity_reserved' if produit.has_reserve_storage else 'quantity_remaining'
+                available = sum(getattr(l, physical_field) or 0 for l in item_lots)
                 if remaining > available:
                     return Response(
                         {'detail': f"Ligne #{iid} : le stock reçu a déjà été consommé ({available} unité(s) retirable(s) sur {remaining} demandée(s))."},
@@ -691,9 +731,13 @@ class CommandeClotureMixin:
                 for lot in item_lots:
                     if remaining <= 0:
                         break
-                    taken = min(lot.quantity_remaining, remaining)
-                    lot.quantity_remaining -= taken
-                    lot.save(update_fields=['quantity_remaining'])
+                    taken = min(getattr(lot, physical_field) or 0, remaining)
+                    setattr(lot, physical_field, (getattr(lot, physical_field) or 0) - taken)
+                    # Le delta porte sur la part payée (quantity_received,
+                    # les UG ne sont pas touchées par 'updates') : quantity_paid
+                    # doit suivre sinon le lot garde une part payée fantôme.
+                    lot.quantity_paid = max(0, (lot.quantity_paid or 0) - taken)
+                    lot.save(update_fields=[physical_field, 'quantity_paid'])
                     remaining -= taken
 
         # Phase 3: Mettre à jour les stocks (recalcul depuis les lots pour les produits en gestion par lots)
@@ -736,13 +780,19 @@ class CommandeClotureMixin:
                 item.delete()
                 nb_deleted += 1
             elif op['mode'] == 'cancel':
-                item.quantity_received = 0
+                # NULL (pas 0) : la prochaine clôture reprend le repli sur
+                # 'quantity' au lieu de figer la ligne à « rien reçu » —
+                # la re-clôture après annulation redevient possible.
+                # reception_annulee distingue ce NULL de « reçu par défaut ».
+                item.quantity_received = None
                 item.unites_gratuites = 0
-                item.save(update_fields=['quantity_received', 'unites_gratuites'])
+                item.reception_annulee = True
+                item.save(update_fields=['quantity_received', 'unites_gratuites', 'reception_annulee'])
                 nb_cancelled += 1
             else:
                 item.quantity_received = op['new_received']
-                item.save(update_fields=['quantity_received'])
+                item.reception_annulee = False
+                item.save(update_fields=['quantity_received', 'reception_annulee'])
                 nb_updated += 1
 
         # Phase 6: Statut de la commande
@@ -754,10 +804,12 @@ class CommandeClotureMixin:
         else:
             # Partiel : la commande reste clôturée tant qu'une ligne garde du
             # stock reçu ; si tout a été annulé → retour naturel en préparation.
+            # NULL seul ne suffit plus : une ligne annulée repasse aussi à
+            # NULL mais avec reception_annulee=True — elle ne compte pas.
             still_received = commande.produits.filter(
-                Q(quantity_received__isnull=True)
-                | Q(quantity_received__gt=0)
+                Q(quantity_received__gt=0)
                 | Q(unites_gratuites__gt=0)
+                | Q(quantity_received__isnull=True, reception_annulee=False)
             ).exists()
             status_changed = not still_received
             if status_changed:

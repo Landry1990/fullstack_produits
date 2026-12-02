@@ -152,3 +152,47 @@ describe('cash drawer pulse', () => {
     expect(printedBinary()).not.toContain('\x1Bp');
   });
 });
+
+describe('chunked ESC/POS submission', () => {
+  function printedChunks(): string[] {
+    return qz.print.mock.calls.map(call => atob(call[1][0].data as string));
+  }
+
+  it('sends a small ticket as a single job', async () => {
+    const { printEscpos } = await import('./qzPrinter');
+    expect(await printEscpos('ticket')).toBe(true);
+    expect(qz.print).toHaveBeenCalledTimes(1);
+    expect(printedChunks()).toEqual(['ticket']);
+  });
+
+  it('splits a long ticket into ordered chunks of at most 2048 bytes', async () => {
+    const { printEscpos } = await import('./qzPrinter');
+    const longTicket = 'A'.repeat(5000);
+    expect(await printEscpos(longTicket)).toBe(true);
+
+    expect(qz.print).toHaveBeenCalledTimes(3);
+    const chunks = printedChunks();
+    expect(chunks.map(c => c.length)).toEqual([2048, 2048, 904]);
+    expect(chunks.join('')).toBe(longTicket);
+  });
+
+  it('keeps trailing commands (cut) inside the final chunk', async () => {
+    const { printEscpos } = await import('./qzPrinter');
+    const body = 'L'.repeat(3000);
+    const cut = '\x1DV\x42\x00';
+    expect(await printEscpos(body + cut)).toBe(true);
+
+    const chunks = printedChunks();
+    expect(chunks.at(-1)).toContain(cut);
+    expect(chunks.join('')).toBe(body + cut);
+  });
+
+  it('stops the remaining chunks when a block submission fails', async () => {
+    qz.print
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('printer gone'));
+    const { printEscpos } = await import('./qzPrinter');
+    await expect(printEscpos('X'.repeat(5000))).rejects.toThrow('printer gone');
+    expect(qz.print).toHaveBeenCalledTimes(2);
+  });
+});

@@ -1,10 +1,11 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import api from '../../services/api';
 import { gooeyToast } from 'goey-toast';
 import { getApiErrorDetail } from '../../utils/errorHandling';
 import { normalizeNumberInput } from '../../utils/formatters';
 import { toApiDateTime, toApiDateEnd } from '../../utils/dateUtils';
 import { logger } from '../../utils/logger';
+import { generateUUID } from '../../utils/uuid';
 import { useTranslation } from 'react-i18next';
 import type { ClosingPrintData } from './useJournalCaissePrinting';
 
@@ -87,6 +88,10 @@ export function useJournalCaisseClosing({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [billetage, setBilletage] = useState<Record<string, unknown> | null>(null);
+  // Clé d'idempotence stable pour TOUTE la session de la modale : un retry
+  // réseau (timeout après commit) envoie la même clé → le backend déduplique
+  // au lieu de créer une seconde ClotureCaisse sur la même période.
+  const closingIdemKeyRef = useRef<string | null>(null);
 
   const computedTheorique = useMemo(() => {
     if (!closingTotals) return null;
@@ -127,11 +132,17 @@ export function useJournalCaisseClosing({
     setFondDeCaisse(
       ((currentTotals.details as Record<string, Record<string, unknown>> | undefined)?.__meta__?.fond_de_caisse as number) || 0
     );
+    // Nouvelle session de clôture → nouvelle clé d'idempotence.
+    closingIdemKeyRef.current = generateUUID();
     setIsClosingModalOpen(true);
   }, [serverTotals, totauxParMode, dateDebut, dateFin, selectedUser, users]);
 
+  // Verrou synchrone anti double-submit (Enter + clic avant re-render).
+  const closingInFlightRef = useRef(false);
+
   const handleCloseCaisse = useCallback(async () => {
-    if (!actualAmount) return;
+    if (!actualAmount || closingInFlightRef.current) return;
+    closingInFlightRef.current = true;
 
     setLoading(true);
     try {
@@ -143,6 +154,12 @@ export function useJournalCaisseClosing({
         user_id: selectedUser,
         mouvements_manuels: manualMovements.map(m => ({ motif: m.motif, montant: m.montant, type: m.type })),
         billetage: billetage || {}
+      }, {
+        headers: {
+          // Clé générée à l'ouverture de la modale ; ??= couvre le cas où la
+          // clôture serait déclenchée sans passer par openClosingModal.
+          'Idempotency-Key': (closingIdemKeyRef.current ??= generateUUID()),
+        },
       });
 
       gooeyToast.success(t('messages.close_success'));
@@ -156,6 +173,8 @@ export function useJournalCaisseClosing({
 
       setIsClosingModalOpen(false);
       setManualMovements([]);
+      // Clôture aboutie : la prochaine ouverture de la modale regénérera une clé.
+      closingIdemKeyRef.current = null;
       fetchData();
     } catch (err) {
       logger.error('Erreur clôture:', err);
@@ -163,6 +182,7 @@ export function useJournalCaisseClosing({
       setError(`${t('messages.close_error')}: ${errorMessage}`);
       gooeyToast.error(errorMessage);
     } finally {
+      closingInFlightRef.current = false;
       setLoading(false);
     }
   }, [actualAmount, computedTheorique, dateDebut, dateFin, selectedUser, manualMovements, billetage, fetchData, onPrint, t]);

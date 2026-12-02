@@ -97,6 +97,11 @@ export const useCaissePayment = ({
   // Verrou synchrone : un double Enter/clic avant le re-render ne doit pas
   // enregistrer le paiement deux fois.
   const inFlightRef = useRef(false)
+  // Clé d'idempotence stable par tentative métier (même facture + mêmes
+  // paiements + même coupon) : un retry réseau après timeout envoie la même
+  // clé → le backend déduplique au lieu de re-encaisser. Un nouveau payload
+  // (montants modifiés, autre facture) génère une nouvelle clé.
+  const idemKeyRef = useRef<{ fingerprint: string; key: string } | null>(null)
 
   const enregistrerPaiement = useCallback(async (
     paiementsValides: { mode: string; montant: number }[],
@@ -116,8 +121,20 @@ export const useCaissePayment = ({
 
     setLoading(true)
 
+    // true dès que bulk_create a répondu : les échecs suivants (refetch,
+    // ticket, impression) ne doivent PAS afficher "erreur d'enregistrement"
+    // — l'utilisateur re-encaisserait une facture déjà payée.
+    let paymentRecorded = false
+
     try {
-      const idempotencyKey = generateUUID()
+      // Fingerprint stable : identique pour un retry du MÊME encaissement,
+      // différent dès que le payload change (montants, facture, coupon).
+      const fingerprint = `${selectedFacture.id}|${JSON.stringify(paiementsValides)}|${couponsParFacture[selectedFacture.id]?.numero ?? ''}`
+      if (!idemKeyRef.current || idemKeyRef.current.fingerprint !== fingerprint) {
+        idemKeyRef.current = { fingerprint, key: generateUUID() }
+      }
+      const idempotencyKey = idemKeyRef.current.key
+
       // 1. Valider la facture si nécessaire
       let factureValidee = selectedFacture
       if (selectedFacture.status !== 'VAL' && selectedFacture.status !== 'VALIDEE') {
@@ -172,6 +189,7 @@ export const useCaissePayment = ({
           ).toString(),
         },
       }, { headers: { 'Idempotency-Key': idempotencyKey } })
+      paymentRecorded = true
 
       // 6. Récupérer la facture finale
       const { data: factureFinale } = await api.get<Facture>(`factures/${factureValidee.id}/`)
@@ -218,9 +236,30 @@ export const useCaissePayment = ({
       }
 
       gooeyToast.success(successMessage ?? t('payment.success'))
+      // Flux terminé : un prochain encaissement de cette facture est une
+      // NOUVELLE opération (même si le payload est identique — ex. paiement
+      // complémentaire du même montant) → nouvelle clé. La clé n'est
+      // conservée qu'entre les retries d'une tentative non aboutie.
+      idemKeyRef.current = null
     } catch (err) {
       logger.error('Erreur lors du paiement:', err)
-      gooeyToast.error(getApiErrorDetail(err, t('messages.save_payment_error')))
+      if (paymentRecorded) {
+        // Le paiement est enregistré côté serveur : l'échec concerne une étape
+        // postérieure (refetch facture, ticket, impression, rafraîchissement).
+        // Avertir plutôt qu'alarmer — un toast "erreur de paiement" pousserait
+        // l'utilisateur à re-encaisser la même facture.
+        gooeyToast.warning(t('messages.payment_recorded_refresh_failed'))
+        setIsPaymentModalOpen(false)
+        try {
+          await fetchFacturesEnAttente()
+          fetchSessionRecap()
+        } catch {
+          // Rafraîchissement best-effort : la prochaine synchro régulière rattrapera.
+        }
+        queryClient.invalidateQueries({ queryKey: ['products'] })
+      } else {
+        gooeyToast.error(getApiErrorDetail(err, t('messages.save_payment_error')))
+      }
     } finally {
       inFlightRef.current = false
       setLoading(false)

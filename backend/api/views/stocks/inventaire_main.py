@@ -49,6 +49,7 @@ from .inventaire import (
     get_inventaire_stats,
     get_print_data,
     import_csv_inventaire,
+    lock_inventaire_for_write,
     merge_duplicate_lines,
     merge_inventaires,
     validate_inventaire,
@@ -198,9 +199,10 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         Pré-remplit l'inventaire avec les produits d'une catégorie (rayon, groupe, forme).
         """
         inventaire = self.get_object()
-        if inventaire.status == Inventaire.Status.VALIDEE:
-             return Response({'detail': 'Cet inventaire est déjà validé.'}, status=status.HTTP_400_BAD_REQUEST)
-        
+        inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+        if reject:
+            return reject
+
         rayon_id = request.data.get('rayon_id')
         groupe_id = request.data.get('groupe_id')
         forme_id = request.data.get('forme_id')
@@ -331,6 +333,9 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
             return Response(serializer.data)
         
         elif request.method == 'POST':
+            inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+            if reject:
+                return reject
             try:
                 data = request.data.copy()
                 data['inventaire'] = inventaire.id
@@ -495,6 +500,9 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         Suppression groupée de lignes d'inventaire.
         """
         inventaire = self.get_object()
+        inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+        if reject:
+            return reject
         ids = request.data.get('ids', [])
         return bulk_delete_lignes_inventaire(inventaire, ids, request.user, request)
 
@@ -509,6 +517,9 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         au lieu de doubler les quantités.
         """
         inventaire = self.get_object()
+        inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+        if reject:
+            return reject
         lignes_data = request.data.get('lignes', [])
         response = bulk_lignes_inventaire(inventaire, lignes_data)
         log_audit(
@@ -530,6 +541,9 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         Format attendu: cip;quantite (cip obligatoire, quantite obligatoire)
         """
         inventaire = self.get_object()
+        inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+        if reject:
+            return reject
 
         if 'file' not in request.FILES:
             return Response({'error': 'Aucun fichier fourni.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -565,6 +579,9 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         Doublon défini par : même produit et même lot (ou pas de lot).
         """
         inventaire = self.get_object()
+        inventaire, reject = lock_inventaire_for_write(inventaire.pk)
+        if reject:
+            return reject
         response = merge_duplicate_lines(inventaire)
         log_audit(
             user=request.user,
@@ -805,6 +822,21 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
         Sinon, utilise le stock global du produit (backward compatibility).
         """
         data = request.data.copy()
+
+        # Verrou + garde VALIDEE sur l'inventaire parent : une ligne ne doit
+        # jamais être écrite pendant/après la validation.
+        try:
+            parent_id = int(data.get('inventaire'))
+        except (TypeError, ValueError):
+            parent_id = None
+        if parent_id is not None:
+            try:
+                _parent, reject = lock_inventaire_for_write(parent_id)
+            except Inventaire.DoesNotExist:
+                reject = None  # le serializer produira l'erreur FK appropriée
+            if reject:
+                return reject
+
         # Traçage : la création de ligne peut créer un StockLot « à la volée »
         nouveau_lot_id = None
         
@@ -905,7 +937,11 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
         headers = self.get_success_headers(serializer.data)
         return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
 
+    @transaction.atomic
     def perform_update(self, serializer):
+        _parent, reject = lock_inventaire_for_write(serializer.instance.inventaire_id)
+        if reject:
+            raise DRFValidationError(reject.data)
         fields = sorted(serializer.validated_data.keys())
         # Une quantité écrite (PATCH web/PDA) = ligne réellement comptée.
         # Un PATCH portant sur d'autres champs ne change pas le flag
@@ -928,7 +964,11 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
             request=self.request,
         )
 
+    @transaction.atomic
     def perform_destroy(self, instance):
+        _parent, reject = lock_inventaire_for_write(instance.inventaire_id)
+        if reject:
+            raise DRFValidationError(reject.data)
         # Tracé avant suppression (produit + quantités de la ligne détruite)
         log_audit(
             user=self.request.user,

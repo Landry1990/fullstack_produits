@@ -56,6 +56,12 @@ class SaleModifier:
         Modifies a validated invoice, adjusts products, and creates payment adjustments.
         Returns (facture, old_total, difference).
         """
+        # Verrou pessimiste sur la facture : deux modifications concurrentes sont
+        # sérialisées — sinon chacune restaure le stock puis ré-alloue (double
+        # restauration + Caisse d'ajustement dupliqué). Sérialise aussi avec
+        # annuler/encaisser qui verrouillent la même ligne.
+        facture = Facture.objects.select_for_update().get(pk=facture.pk)
+
         if facture.status not in [Facture.Status.VALIDEE, Facture.Status.PAYEE]:
             raise ValueError("Seules les factures validées ou payées peuvent être modifiées.")
 

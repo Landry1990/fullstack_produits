@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import NetInfo from '@react-native-community/netinfo';
 import { inventaireService } from '../services/inventaire';
 import { localStorageService } from '../services/localStorage';
@@ -44,10 +45,14 @@ const parseErrorIndices = (errors: string[] | undefined): Set<number> => {
 };
 
 export function useOfflineSync({ inventaireId, onSyncComplete }: UseOfflineSyncOptions) {
+    const { t } = useTranslation();
     const [isOnline, setIsOnline] = useState(true);
     const [offlineLignes, setOfflineLignes] = useState<OfflineLigne[]>([]);
     const [syncing, setSyncing] = useState(false);
     const [syncProgress, setSyncProgress] = useState<{ current: number; total: number } | null>(null);
+    // tempIds en cours d'envoi au serveur : les éditer/supprimer pendant le
+    // vol rendrait le flag `synced` incohérent avec ce que le serveur a reçu.
+    const inFlightRef = useRef<Set<string>>(new Set());
 
     // Écouter les changements de connectivité
     useEffect(() => {
@@ -91,12 +96,16 @@ export function useOfflineSync({ inventaireId, onSyncComplete }: UseOfflineSyncO
         try {
             // Rechercher une ligne existante pour ce produit + lot
             const existingLignes = await localStorageService.getLignesByInventaire(inventaire.id);
+            // Les lignes en vol vers le serveur sont exclues du matching :
+            // fusionner dedans réécrirait une quantité déjà envoyée (le flag
+            // synced arriverait ensuite et la mise à jour serait perdue).
             const matching = existingLignes.find(l =>
                 l.produitId === produit.id &&
                 l.stockLotId === (stockLotId ?? undefined) &&
                 l.lotNumero === (lotNumero ?? undefined) &&
                 l.lotExpiration === (lotExpiration ?? undefined) &&
-                !l.synced
+                !l.synced &&
+                !inFlightRef.current.has(l.tempId)
             );
 
             if (matching) {
@@ -143,6 +152,24 @@ export function useOfflineSync({ inventaireId, onSyncComplete }: UseOfflineSyncO
 
         setSyncing(true);
         setSyncProgress({ current: 0, total: offlineLignes.length });
+
+        // Refetch du statut : l'inventaire a pu être VALIDÉ côté web entre
+        // l'ouverture de l'écran et maintenant — envoyer des lignes serait
+        // rejeté (garde-fou serveur) ou pire, écrit avant clôture.
+        try {
+            const inv = await inventaireService.getInventaire(inventaireId);
+            if (inv.status === 'VALIDEE') {
+                setSyncing(false);
+                setSyncProgress(null);
+                onSyncComplete?.(0, t('scanner.sync_validated'));
+                return 0;
+            }
+        } catch {
+            // Statut illisible (réseau instable) : on continue — le garde-fou
+            // serveur rejette de toute façon les écritures sur un VALIDEE.
+        }
+
+        inFlightRef.current = new Set(offlineLignes.map(l => l.tempId));
         let syncedCount = 0;
         const batches = chunk(offlineLignes, BATCH_SIZE);
 
@@ -219,25 +246,31 @@ export function useOfflineSync({ inventaireId, onSyncComplete }: UseOfflineSyncO
                 onSyncComplete(syncedCount, firstError ?? message);
             }
         } finally {
+            inFlightRef.current = new Set();
             setSyncing(false);
             setSyncProgress(null);
         }
 
         return syncedCount;
-    }, [isOnline, offlineLignes, onSyncComplete, inventaireId]);
+    }, [isOnline, offlineLignes, onSyncComplete, inventaireId, t]);
 
-    // Supprimer une ligne offline
-    const removeOffline = useCallback(async (tempId: string) => {
+    // Supprimer une ligne offline — refusé si la ligne est en vol vers le
+    // serveur (le serveur l'aurait déjà enregistrée → suppression perdue).
+    const removeOffline = useCallback(async (tempId: string): Promise<boolean> => {
+        if (inFlightRef.current.has(tempId)) return false;
         await localStorageService.removeLigne(tempId);
         setOfflineLignes(prev => prev.filter(l => l.tempId !== tempId));
+        return true;
     }, []);
 
-    // Mettre à jour une ligne offline (quantité)
-    const updateOffline = useCallback(async (tempId: string, newQuantity: number) => {
+    // Mettre à jour une ligne offline (quantité) — refusé si en vol.
+    const updateOffline = useCallback(async (tempId: string, newQuantity: number): Promise<boolean> => {
+        if (inFlightRef.current.has(tempId)) return false;
         await localStorageService.updateLigne(tempId, newQuantity);
         setOfflineLignes(prev => prev.map(l =>
             l.tempId === tempId ? { ...l, quantiteComptee: newQuantity } : l
         ));
+        return true;
     }, []);
 
     return {

@@ -118,10 +118,14 @@ class CommandeProduitViewSet(viewsets.ModelViewSet):
             return Response({'error': 'commande_id requis'}, status=status.HTTP_400_BAD_REQUEST)
         
         try:
-            commande = Commande.objects.get(pk=commande_id)
+            # select_for_update : sérialise avec cloturer/annuler_reception qui
+            # verrouillent la même ligne — un bulk_sync concurrent d'une clôture
+            # attend le commit puis voit le statut CLOTUREE (au lieu d'écrire
+            # sur une commande en cours de réception).
+            commande = Commande.objects.select_for_update().get(pk=commande_id)
         except Commande.DoesNotExist:
             return Response({'error': 'Commande introuvable'}, status=status.HTTP_404_NOT_FOUND)
-            
+
         if commande.status == Commande.Status.CLOTUREE:
             return Response({'error': 'Modification impossible : cette commande est déjà clôturée.'}, status=status.HTTP_400_BAD_REQUEST)
 

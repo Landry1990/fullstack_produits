@@ -178,14 +178,18 @@ class SaleFinalizer:
                 if verse_dec.is_finite():
                     facture.montant_verse = verse_dec
             except (InvalidOperation, TypeError, ValueError):
-                pass
+                logger.warning(
+                    f"[VENTE] montant_verse illisible ignoré pour facture {facture.pk}: {montant_verse!r}"
+                )
         if montant_rendu is not None:
             try:
                 rendu_dec = Decimal(str(montant_rendu))
                 if rendu_dec.is_finite():
                     facture.montant_rendu = rendu_dec
             except (InvalidOperation, TypeError, ValueError):
-                pass
+                logger.warning(
+                    f"[VENTE] montant_rendu illisible ignoré pour facture {facture.pk}: {montant_rendu!r}"
+                )
         facture.save(
             update_fields=['montant_verse', 'montant_rendu']
             if (montant_verse is not None or montant_rendu is not None) else None

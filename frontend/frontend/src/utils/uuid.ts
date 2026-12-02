@@ -13,3 +13,20 @@ export function generateUUID(): string {
         return v.toString(16);
     });
 }
+
+/**
+ * Hash stable (djb2 xor ×2) — empreinte d'un contenu pour les clés
+ * d'idempotence déterministes : deux payloads identiques produisent la même
+ * empreinte (dédoublonnage backend), deux payloads distincts (presque)
+ * jamais. Non cryptographique — collisions acceptables pour ce usage.
+ */
+export function stableContentHash(input: string): string {
+    let h1 = 5381;
+    let h2 = 52711;
+    for (let i = 0; i < input.length; i++) {
+        const c = input.charCodeAt(i);
+        h1 = (h1 * 33) ^ c;
+        h2 = (h2 * 31) ^ c;
+    }
+    return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
+}

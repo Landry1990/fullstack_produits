@@ -87,7 +87,11 @@ class MouvementCaisse(models.Model):
     )
     motif = models.CharField(max_length=200, help_text="Ex: Électricité, Carburant, etc.")
     description = models.TextField(blank=True, null=True)
-    date = models.DateTimeField(auto_now_add=True, db_index=True)
+    # default (et non auto_now_add) : la clôture passe une date rétroactive
+    # (end_date de la période) pour que les mouvements manuels saisis lors de
+    # la clôture soient comptés dans CETTE période et non re-comptés dans la
+    # suivante — auto_now_add écrasait silencieusement la valeur fournie.
+    date = models.DateTimeField(default=timezone.now, db_index=True)
     user = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True, blank=True, 
         related_name='mouvements_caisse'

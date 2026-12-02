@@ -220,6 +220,7 @@
             "no_result": "No product found",
             "header_saved": "Header saved",
             "save_error": "Save error",
+            "lines_sync_errors": "{{count}} line(s) not saved — fix and re-enter.",
             "create_success": "Inventory created successfully",
             "auto_create_error": "Cannot create inventory automatically.",
             "bulk_delete_title": "Bulk Delete",

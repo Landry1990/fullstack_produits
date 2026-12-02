@@ -408,6 +408,7 @@ class FactureSalesMixin:
             return Response({'detail': "Une erreur est survenue lors de la validation."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     @action(detail=True, methods=['post'])
+    @idempotent_action
     @transaction.atomic
     def annuler(self, request, pk=None):
         """
@@ -450,6 +451,7 @@ class FactureSalesMixin:
             return Response({'detail': "Une erreur est survenue lors de l'annulation."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     @action(detail=True, methods=['post'])
+    @idempotent_action
     @transaction.atomic
     def modifier(self, request, pk=None):
         """

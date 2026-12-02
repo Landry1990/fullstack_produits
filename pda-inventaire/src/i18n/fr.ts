@@ -103,6 +103,8 @@ export default {
     sync_complete: '{{count}} ligne(s) synchronisée(s)',
     sync_error_title: 'Synchronisation incomplète',
     sync_error_msg: '{{count}} ligne(s) envoyée(s) — {{error}}',
+    sync_validated: 'Inventaire déjà validé côté serveur — envoi impossible.',
+    sync_in_progress: 'Synchronisation en cours — réessayez dans un instant.',
     save_error: 'Impossible de sauvegarder',
     product_not_found: 'Produit non trouvé',
     product_code: 'Code : {{code}}',

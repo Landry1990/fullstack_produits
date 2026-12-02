@@ -85,11 +85,30 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
   // (pré-rempli côté web). Dans ce mode, l'upload remplace la ligne pré-remplie
   // (mode 'replace') au lieu d'additionner au stock théorique.
   const [isPreloaded, setIsPreloaded] = useState(false);
+  // Miroir synchrone + promesse de résolution : un scan effectué pendant que
+  // la détection du périmètre est encore en cours doit ATTENDRE le résultat —
+  // sinon la ligne partait en mode 'add' au lieu de 'replace' (sur-comptage).
+  const preloadedRef = useRef(false);
+  const preloadReadyRef = useRef<Promise<void>>(Promise.resolve());
+  const firstLignesLoadedRef = useRef<{ promise: Promise<void>; resolve: () => void } | null>(null);
+  if (!firstLignesLoadedRef.current) {
+    let resolve!: () => void;
+    const promise = new Promise<void>(r => { resolve = r; });
+    firstLignesLoadedRef.current = { promise, resolve };
+  }
+  const markPreloaded = useCallback(() => {
+    preloadedRef.current = true;
+    setIsPreloaded(true);
+  }, []);
   useEffect(() => {
-    localStorageService.getScope(inventaire.id).then(scope => {
-      if (scope) setIsPreloaded(true);
-    });
-  }, [inventaire.id]);
+    preloadReadyRef.current = (async () => {
+      const scope = await localStorageService.getScope(inventaire.id).catch(() => null);
+      if (scope) markPreloaded();
+      // Le périmètre peut aussi venir des lignes serveur non comptées :
+      // attendre le premier chargement avant de déclarer la détection prête.
+      await firstLignesLoadedRef.current?.promise;
+    })();
+  }, [inventaire.id, markPreloaded]);
 
   // Étape 2 : suivi « restants à compter » sur inventaire pré-rempli.
   const [serverLignes, setServerLignes] = useState<LigneInventaire[]>([]);
@@ -186,7 +205,7 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
 
       // Lignes serveur pré-remplies jamais comptées → inventaire filtré
       if (fetched.some(l => l.is_counted === false)) {
-        setIsPreloaded(true);
+        markPreloaded();
       }
 
       // Une ligne offline couvre la ligne serveur correspondante : masquée
@@ -194,8 +213,12 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
       setLignes([...localDisplayLignes, ...fetched.filter(sv => !isCoveredByOffline(sv, offlineLignes))]);
     } catch (error) {
       console.error('Erreur chargement lignes:', error);
+    } finally {
+      // Dans tous les cas : la détection du périmètre pré-rempli peut
+      // désormais être considérée comme déterminée pour saveOffline.
+      firstLignesLoadedRef.current?.resolve();
     }
-  }, [isOnline, offlineLignes, inventaire.id]);
+  }, [isOnline, offlineLignes, inventaire.id, markPreloaded]);
 
   // Sons de feedback - générés programmatiquement
   const playSound = useCallback(async (type: 'success' | 'error' | 'warning') => {
@@ -268,13 +291,17 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
     try {
       const qty = rapidCountMode ? 1 : parseInt(quantity || '1', 10);
 
+      // Attendre que le périmètre pré-rempli soit déterminé (scope local OU
+      // lignes serveur non comptées) avant de choisir le mode add/replace.
+      await preloadReadyRef.current;
+
       await saveOffline(
         { id: product.id, name: product.name, cip1: product.cip1 || product.cip2 || product.cip3 || product.cip4 || undefined },
         qty,
         inventaire,
         product.stock,
         undefined, undefined, undefined,
-        isPreloaded
+        preloadedRef.current
       );
 
       setLastSavedProduct(`${product.name} (Qté: ${qty})`);
@@ -314,13 +341,14 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
         }
 
         if (rapidCountMode && !product.use_lot_management) {
+          await preloadReadyRef.current;
           await saveOffline(
             { id: product.id, name: product.name, cip1: product.cip1 || product.cip2 || product.cip3 || product.cip4 || undefined },
             1,
             inventaire,
             product.stock,
             undefined, undefined, undefined,
-            isPreloaded
+            preloadedRef.current
           );
           setLastSavedProduct(`${product.name} (Qté: 1)`);
           await playSound('success');
@@ -515,7 +543,11 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
   const handleRemoveLine = async (id: string | number) => {
     if (typeof id === 'string') {
       try {
-        await removeOffline(id);
+        const removed = await removeOffline(id);
+        if (!removed) {
+          showAlert(t('common.error'), t('scanner.sync_in_progress'));
+          return;
+        }
         Vibration.vibrate([0, 50, 50, 50]);
       } catch (error) {
         showAlert(t('common.error'), t('scanner.delete_error'));
@@ -542,7 +574,11 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
           showAlert(t('common.error'), t('scanner.line_not_found'));
           return;
         }
-        await updateOffline(editingLine.tempId, qty);
+        const updatedOk = await updateOffline(editingLine.tempId, qty);
+        if (!updatedOk) {
+          showAlert(t('common.error'), t('scanner.sync_in_progress'));
+          return;
+        }
         setLignes(prev => prev.map(line =>
           line.tempId === editingLine.tempId
             ? {

@@ -91,6 +91,9 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
 
     const { generateEtatPDF, generateEcartsPDF } = useInventairePDF();
     const lock = useDocumentLock('inventaire', activeInventaire?.id);
+    // Lecture seule si l'inventaire est validé OU si le verrou document est
+    // détenu par un autre utilisateur (la bannière affiche le détenteur).
+    const effectiveReadOnly = isReadOnly || (lock.isLocked && !lock.isMine);
     const [printing, setPrinting] = useState(false);
 
     const handleExportExcel = () => {
@@ -296,7 +299,7 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
                       )}
                   </div>
 
-                  {!isReadOnly && activeInventaire && (
+                  {!effectiveReadOnly && activeInventaire && (
                     <div className="flex gap-2">
                         <input
                             type="file"
@@ -351,7 +354,7 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
                         value={dateInventaire}
                         onChange={e => setDateInventaire(e.target.value)}
                         aria-label={t('inventaire.detail.date')}
-                        disabled={isReadOnly}
+                        disabled={effectiveReadOnly}
                         onBlur={handleSaveHeader}
                     />
                 </div>
@@ -364,7 +367,7 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
                         aria-label={t('inventaire.detail.description')}
                         value={description}
                         onChange={e => setDescription(e.target.value)}
-                        disabled={isReadOnly}
+                        disabled={effectiveReadOnly}
                         onBlur={handleSaveHeader}
                     />
                 </div>
@@ -375,10 +378,10 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
           <div className="flex flex-col gap-6 flex-1 overflow-hidden min-h-0">
             {activeTab === 'ENTRY' ? (
                 <div className="flex flex-col gap-6 flex-1 overflow-hidden min-h-0">
-                    <InventaireProductSearch searchLogic={searchLogic} isReadOnly={isReadOnly} />
+                    <InventaireProductSearch searchLogic={searchLogic} isReadOnly={effectiveReadOnly} />
                     <InventaireDataTab 
                         lignes={lignes}
-                        isReadOnly={isReadOnly}
+                        isReadOnly={effectiveReadOnly}
                         saving={saving}
                         selectedLines={selectedLines}
                         toggleSelectAll={toggleSelectAll}
@@ -403,7 +406,7 @@ export const InventaireEditor: React.FC<InventaireEditorProps> = ({
           </div>
 
           {/* Bottom action bar */}
-          {!isReadOnly && activeInventaire && canAdjustStock && (
+          {!effectiveReadOnly && activeInventaire && canAdjustStock && (
               <div className="shrink-0 p-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex items-center justify-end gap-3">
                   <button
                       type="button"

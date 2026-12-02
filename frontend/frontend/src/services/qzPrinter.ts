@@ -37,6 +37,18 @@ const QZ_PRINT_TIMEOUT_MS = 10_000;
 const QZ_DISCOVERY_TIMEOUT_MS = 5_000;
 const QZ_DISCONNECT_TIMEOUT_MS = 3_000;
 
+/**
+ * Envoi en blocs : un ticket long part en plusieurs jobs RAW séparés par une
+ * courte pause. Sans découpage, un seul buffer géant inonde le port et les
+ * imprimantes thermiques au petit buffer de réception perdent la fin du flux
+ * (totaux/pied/code-barres/coupe absents → ticket tronqué, pas de coupe).
+ * La pause laisse l'imprimante vider son buffer entre deux blocs.
+ */
+const ESC_POS_CHUNK_SIZE = 2048;
+const ESC_POS_CHUNK_DELAY_MS = 100;
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(
@@ -282,6 +294,9 @@ async function resolvePrinterName(printerNameOverride?: string): Promise<string 
  * Envoie des commandes ESC/POS brutes à l'imprimante via QZ Tray.
  * Les appels sont sérialisés : deux impressions ne tournent jamais en
  * parallèle (protège la connexion WebSocket et l'imprimante).
+ * Les gros flux sont découpés en blocs (voir ESC_POS_CHUNK_SIZE) envoyés
+ * séquentiellement dans la même opération — aucun autre job ne peut
+ * s'intercaler entre les blocs d'un même ticket.
  * Retourne `true` si le job a été envoyé, `false` si la connexion/ impression a échoué.
  */
 export async function printEscpos(commands: string | string[], printerNameOverride?: string): Promise<boolean> {
@@ -305,12 +320,22 @@ async function printEscposInternal(commands: string | string[], printerNameOverr
   }
 
   const joined = Array.isArray(commands) ? commands.join('') : commands;
-  const data = commandsToBase64(joined);
   const config = qz.configs.create(printer);
 
-  await withTimeout(qz.print(config, [
-    { type: 'RAW', format: 'BASE64', data },
-  ]), QZ_PRINT_TIMEOUT_MS, 'Impression QZ Tray');
+  // Découpage du flux en blocs. Couper en plein milieu d'une séquence ESC/POS
+  // est sans risque : l'imprimante ne voit qu'un flux d'octets continu (chaque
+  // bloc est un job séparé mais RAW n'a pas de notion de page). Le timeout
+  // s'applique par bloc — un ticket long ne déclenche plus le fallback HTML
+  // pendant que la file se vide encore côté imprimante.
+  for (let offset = 0; offset < joined.length; offset += ESC_POS_CHUNK_SIZE) {
+    const data = commandsToBase64(joined.slice(offset, offset + ESC_POS_CHUNK_SIZE));
+    await withTimeout(qz.print(config, [
+      { type: 'RAW', format: 'BASE64', data },
+    ]), QZ_PRINT_TIMEOUT_MS, 'Impression QZ Tray');
+    if (offset + ESC_POS_CHUNK_SIZE < joined.length) {
+      await sleep(ESC_POS_CHUNK_DELAY_MS);
+    }
+  }
   return true;
 }
 

@@ -358,7 +358,12 @@ const _navigate = useNavigate()
     if (!confirmedCancel) return
 
     try {
-      await api.post(`factures/${facture.id}/annuler/`, { motif: 'Annulation depuis Caisse Centrale' })
+      await api.post(`factures/${facture.id}/annuler/`, {
+        motif: 'Annulation depuis Caisse Centrale',
+        // Clé déterministe : un retry après échec réseau récupère le résultat
+        // d'origine au lieu d'un 400 "déjà annulée".
+        idempotency_key: `cancel-caisse-${facture.id}`
+      })
       gooeyToast.success(t('messages.cancel_invoice_success'))
       fetchFacturesEnAttente()
     } catch (err) {

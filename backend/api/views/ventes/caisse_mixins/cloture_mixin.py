@@ -14,7 +14,9 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from ....audit_helpers import log_audit
+from ....idempotency import idempotent_action
 from ....models import AuditLog, Caisse, ClotureCaisse, MouvementCaisse
+from ....utils.responses import error_response
 from ...rapports.tz_utils import parse_api_datetime as _parse_iso_datetime
 
 logger = logging.getLogger(__name__)
@@ -24,6 +26,7 @@ class CaisseClotureMixin:
     """Action de clôture de caisse pour CaisseViewSet."""
 
     @action(detail=False, methods=['post'], url_path='cloturer')
+    @idempotent_action
     @transaction.atomic
     def cloturer(self, request):
         if not request.user.is_superuser and not getattr(getattr(request.user, 'profile', None), 'can_close_cash', False):
@@ -88,26 +91,60 @@ class CaisseClotureMixin:
         if end_date is None or end_date > now_local:
             end_date = now_local
 
-        if not start_date:
-            # FIX: Filtrer la dernière clôture par user_id pour éviter de mélanger les caissiers
-            if user_id:
-                last_cloture = ClotureCaisse.objects.filter(user_id=user_id).order_by('-date').first()
-            else:
-                last_cloture = ClotureCaisse.objects.order_by('-date').first()
-            start_date = last_cloture.date if last_cloture else None
-
         transactions = Caisse.objects.filter(statut='completee').exclude(mode_paiement__in=['en_compte', 'depot'])
         if not user_id:
             return Response({'detail': 'Veuillez sélectionner un caissier spécifique pour clôturer.'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            target_user = User.objects.get(id=user_id)
+            # select_for_update : sérialise les clôtures d'un même caissier —
+            # deux appels concurrents ne peuvent plus passer ensemble le check
+            # de doublon et créer deux ClotureCaisse sur la même période.
+            # Toutes les lectures dépendantes (last_cloture → start_date,
+            # agrégats) doivent se faire APRÈS le verrou : sinon le second
+            # appel travaillerait sur l'état d'avant la clôture concurrente.
+            target_user = User.objects.select_for_update().get(id=user_id)
         except User.DoesNotExist:
             return Response({'detail': 'Caissier introuvable.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        transactions = transactions.filter(user_id=user_id)
+        if not start_date:
+            # FIX: Filtrer la dernière clôture par user_id pour éviter de mélanger les caissiers
+            last_cloture = ClotureCaisse.objects.filter(user_id=user_id).order_by('-date').first()
+            # Repartir de date_fin (borne haute des paiements comptés) et non de
+            # `date` (timestamp de création, légèrement postérieur) : un paiement
+            # encaissé entre end_date et le commit de la clôture précédente
+            # retomberait sinon dans un trou permanent entre les deux périodes.
+            start_date = (last_cloture.date_fin or last_cloture.date) if last_cloture else None
+
+        # Vérifier qu'il n'existe pas déjà une clôture couvrant cette même période
+        # AVANT toute écriture (mouvements manuels) : un retour d'erreur dans le
+        # bloc @transaction.atomic commiterait sinon les mouvements créés.
+        # On utilise des inégalités strictes pour ne pas bloquer deux clôtures
+        # journalières contiguës (fin de J = début de J+1 à 00:00).
+        # NULL côté borne basse = -infini (clôture « depuis le début ») :
+        # l'ignorer raterait les doublons sur les premières clôtures créées
+        # sans date_debut. À l'inverse, un date_fin NULL ne bloque rien —
+        # des enregistrements historiques peuvent en porter un, et le
+        # traiter comme +infini bloquerait toute clôture future du caissier.
+        doublon_qs = ClotureCaisse.objects.filter(user=target_user)
         if start_date:
-            transactions = transactions.filter(date_paiement__gte=start_date)
+            doublon_qs = doublon_qs.filter(date_fin__gt=start_date)
+        if end_date:
+            doublon_qs = doublon_qs.filter(Q(date_debut__lt=end_date) | Q(date_debut__isnull=True))
+        else:
+            doublon_qs = doublon_qs.filter(Q(date_debut__lt=timezone.now()) | Q(date_debut__isnull=True))
+        existing = doublon_qs.order_by('-date').first()
+        if existing:
+            return error_response({
+                'detail': f'Une clôture existe déjà pour cette période (#{existing.pk} du {existing.date.strftime("%d/%m/%Y %H:%M")}). Veuillez choisir une autre plage de dates.',
+                'existing_cloture_id': existing.pk,
+            }, status.HTTP_409_CONFLICT)
+
+        transactions = transactions.filter(user_id=user_id)
+        # Fenêtre ]start, end] : la borne basse est exclusive — un paiement
+        # tombant exactement sur date_fin d'une clôture appartient à celle-ci
+        # et ne doit pas être recompté dans la suivante.
+        if start_date:
+            transactions = transactions.filter(date_paiement__gt=start_date)
         if end_date:
             transactions = transactions.filter(date_paiement__lte=end_date)
         if poste_caisse_id:
@@ -131,12 +168,23 @@ class CaisseClotureMixin:
 
         # FIX: Filtrer les mouvements par user_id pour éviter de mélanger les caissiers
         mouvements = MouvementCaisse.objects.all()
+        # Même convention ]start, end] que pour les paiements — les mouvements
+        # manuels datés end_date d'une clôture ne sont pas recomptés ensuite.
         if start_date:
-            mouvements = mouvements.filter(date__gte=start_date)
+            mouvements = mouvements.filter(date__gt=start_date)
         if end_date:
             mouvements = mouvements.filter(date__lte=end_date)
         if user_id:
             mouvements = mouvements.filter(user_id=user_id)
+        # FIX: scoper par poste de caisse quand il est fourni — sinon une
+        # sortie saisie sur la caisse B se retrouve dans la clôture de la
+        # caisse A. Les mouvements sans poste (dépôts client, écritures
+        # antérieures au champ) restent comptés : ils ne sont attribuables
+        # à aucune autre caisse.
+        if poste_caisse_id:
+            mouvements = mouvements.filter(
+                Q(poste_caisse_id=poste_caisse_id) | Q(poste_caisse__isnull=True)
+            )
 
         # OPTIMISATION : ENTREE + SORTIE en UNE seule requête agrégée
         moves_agg = mouvements.aggregate(
@@ -212,11 +260,15 @@ class CaisseClotureMixin:
         if mouvements_crees:
             mouvements = MouvementCaisse.objects.all()
             if start_date:
-                mouvements = mouvements.filter(date__gte=start_date)
+                mouvements = mouvements.filter(date__gt=start_date)
             if end_date:
                 mouvements = mouvements.filter(date__lte=end_date)
             if user_id:
                 mouvements = mouvements.filter(user_id=user_id)
+            if poste_caisse_id:
+                mouvements = mouvements.filter(
+                    Q(poste_caisse_id=poste_caisse_id) | Q(poste_caisse__isnull=True)
+                )
             moves_agg = mouvements.aggregate(
                 entrees=Coalesce(Sum('montant', filter=Q(type='ENTREE')), Value(0, output_field=DecimalField())),
                 sorties=Coalesce(Sum('montant', filter=Q(type='SORTIE')), Value(0, output_field=DecimalField())),
@@ -225,25 +277,10 @@ class CaisseClotureMixin:
             total_sorties = moves_agg['sorties']
 
         # Vérifier s'il y a au moins un mouvement (ventes, mouvements existants ou manuels)
+        # NB : ce retour ne peut arriver qu'avec mouvements_crees vide — les
+        # éventuels mouvements manuels ne sont donc jamais commités en vain.
         if total_ventes == 0 and total_entrees == 0 and total_sorties == 0 and not mouvements_crees:
-             return Response({'detail': 'Impossible de clôturer : aucun mouvement détecté depuis la dernière clôture.'}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Vérifier qu'il n'existe pas déjà une clôture couvrant cette même période
-        # On utilise des inégalités strictes pour ne pas bloquer deux clôtures
-        # journalières contiguës (fin de J = début de J+1 à 00:00).
-        doublon_qs = ClotureCaisse.objects.filter(user=target_user)
-        if start_date:
-            doublon_qs = doublon_qs.filter(date_fin__gt=start_date)
-        if end_date:
-            doublon_qs = doublon_qs.filter(date_debut__lt=end_date)
-        else:
-            doublon_qs = doublon_qs.filter(date_debut__lt=timezone.now())
-        existing = doublon_qs.order_by('-date').first()
-        if existing:
-            return Response({
-                'detail': f'Une clôture existe déjà pour cette période (#{existing.pk} du {existing.date.strftime("%d/%m/%Y %H:%M")}). Veuillez choisir une autre plage de dates.',
-                'existing_cloture_id': existing.pk,
-            }, status=status.HTTP_409_CONFLICT)
+             return error_response('Impossible de clôturer : aucun mouvement détecté depuis la dernière clôture.', status.HTTP_400_BAD_REQUEST)
 
         # recouv_total déjà calculé via ventes_recouv_agg (1 requête au lieu de 2)
         recouv_total = ventes_recouv_agg['total_recouv']

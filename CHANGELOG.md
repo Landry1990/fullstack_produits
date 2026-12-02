@@ -2,6 +2,248 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-02 — Correctifs post-review robustesse
+
+- `factures.py::destroy` : `@transaction.atomic` ajouté — le `select_for_update`
+  introduit dans `SaleCanceller.cancel_invoice` (Phase 2) levait
+  `TransactionManagementError` hors transaction → DELETE d'une facture
+  `EN_COMPTE` (réintégration de stock) renvoyait 500.
+- `inventaire/merge.py` : verrous des deux inventaires acquis par `.get()`
+  séquentiels dans l'ordre des PK — `filter(id__in=...)` ne garantissait pas
+  l'ordre d'acquisition (deadlock possible entre fusions croisées).
+- Vérifié : `test_inventaire_validated_writes` + `test_double_cancel` 24/24 verts.
+
+## 2026-12-02 — Robustesse caisse (Phase 0+1 de l'audit) : clôture, encaissement, sessions
+
+Suite de l'audit robustesse transverse (caisse/facturation/commandes/inventaire).
+Phase 0 (helper transverse) + Phase 1 (caisse, domaine le plus fragile).
+
+**Transverse**
+
+- Nouveau helper `api/utils/responses.py::error_response` : pose
+  `transaction.set_rollback(True)` quand un Response d'erreur sort d'un bloc
+  `@transaction.atomic` — supprime la classe de bugs « 4xx qui commit ».
+
+**Backend — clôture de caisse (`caisse_mixins/cloture_mixin.py`)**
+
+- `@idempotent_action` ajouté + `select_for_update` sur la ligne `User` du
+  caissier : deux appels concurrents sont sérialisés — plus de double
+  `ClotureCaisse` ni de mouvements manuels dupliqués sur la même période.
+- Check de doublon de période déplacé **avant** le `bulk_create` des
+  mouvements manuels : un 409 ne commit plus de SORTIE fantôme. `date_debut`
+  NULL traité comme borne ouverte (−∞). `date_fin` NULL reste neutre
+  (rétro-compat des anciens enregistrements).
+- `MouvementCaisse.date` : `auto_now_add` → `default=timezone.now`
+  (migration 0314). Les mouvements manuels saisis à la clôture sont datés
+  `end_date` → comptés dans la bonne période, plus recomptés à la suivante.
+- Fenêtres de clôture en `]start, end]` : la clôture suivante repart de
+  `last_cloture.date_fin` (et non `.date`, timestamp de création postérieur)
+  avec borne basse exclusive — un paiement encaissé pendant la clôture
+  n'est plus ni perdu ni compté deux fois.
+- `MouvementCaisse` filtré par `poste_caisse` quand fourni (les mouvements
+  sans poste, ex. dépôts client, restent comptés).
+
+**Backend — encaissements & sessions (`caisse.py`, `caisse_poste.py`, `billing.py`)**
+
+- `_cap_montant` lit la facture sous `select_for_update` : deux postes ne
+  peuvent plus lire le même reste à payer → plus de surpaiement concurrent.
+- `bulk_create` : `montant_verse`/`montant_rendu` **cumulés** au lieu
+  d'écrasés — un encaissement complémentaire n'efface plus le 1er versement.
+- `PosteVente.ouvrir` : verrou sur la ligne `PosteCaisse` + index unique
+  partiel `unique_active_poste_par_caisse` (UNIQUE(caisse) WHERE est_actif,
+  migration 0314 avec `RunPython` de fermeture des doublons existants) —
+  plus de double session active sur une même caisse physique.
+- `PosteVente.fermer` : verrou `select_for_update` sur le poste.
+
+**Frontend**
+
+- `useCaissePayment` : clé d'idempotence **stable par payload**
+  (facture + paiements + coupon) — un retry réseau après timeout envoie la
+  même clé et est dédupliqué ; nouvelle clé seulement après succès complet
+  ou changement du payload. Si le paiement est enregistré mais qu'une étape
+  postérieure échoue (refetch/ticket/impression) → toast **warning** honnête
+  (« paiement enregistré, vérifiez le journal ») au lieu d'une erreur qui
+  poussait à re-encaisser, + fermeture modale et rafraîchissement best-effort.
+- `useJournalCaisseClosing` : `Idempotency-Key` générée à l'ouverture de la
+  modale de clôture et réutilisée par les retries ; verrou synchrone
+  anti double-submit. Nouvelle clé i18n `payment_recorded_refresh_failed` (fr+en).
+
+**Tests** : `test_cloture_concurrence.py` (6 cas : double clôture concurrente,
+409 sans écriture fantôme, retry idempotent, mouvement rétroactif non
+recompté, encaissements concurrents sans surpaiement, double ouverture
+poste). 6/6 verts + 71 tests caisse de non-régression verts
+(`cash_closure`, `cloture_sales`, `sensitive_permissions`,
+`cash_payment_edges`, `caisse_integrity`). Gardes-fous stock/index OK,
+makemigrations --check OK, tsc + ESLint OK.
+
+## 2026-12-02 — Robustesse facturation (Phase 2) : annuler/modifier sous verrou + idempotence
+
+**Backend**
+
+- `cancel_invoice` / `modify_sale` : `select_for_update` sur la ligne
+  `Facture` en entrée — deux annulations/modifications concurrentes sont
+  sérialisées, la seconde relit le statut **après** le verrou (déjà ANNULEE
+  → rejet propre au lieu d'une double restauration de stock). Sérialise
+  aussi avec les encaissements qui verrouillent la même ligne.
+- `@idempotent_action` sur les actions `annuler` et `modifier`
+  (`sales_actions.py`) : un retry réseau portant la même clé rejoue la
+  réponse d'origine au lieu d'un 400 « déjà annulée » ou d'une double
+  application (le `bulk_cancel` en lots reste sans clé — déjà idempotent
+  par nature via la garde de statut, et une clé casserait le traitement
+  par lots identiques).
+- `_cap_montant` (caisse) : re-check `is_active`/ANNULEE **sous** le verrou
+  facture — une annulation commitée entre le check non verrouillé et
+  l'acquisition du verrou ne laisse plus passer un paiement `completee`.
+- `StockObligationService.resolve_for_promis` : verrous `select_for_update`
+  sur le `Promis` puis le `Produit` — ordonne la délivrance de promis avec
+  validation/annulation/modification (toutes verrouillent le Produit avant
+  de toucher les lots) → fin des lost updates sur `StockLot`.
+- `sale_finalizer` : `montant_verse`/`montant_rendu` illisibles → warning
+  loggé (au lieu d'`except: pass` silencieux).
+
+**Frontend**
+
+- `useSaleCompletion.completeExistingInvoicePayment` : Idempotency-Key
+  stable par (facture + paiements) — un retry après échec post-paiement est
+  dédupliqué. Échec promis/ordonnancier après encaissement réussi → toast
+  **warning** honnête (au lieu du succès silencieux : promis jamais créé).
+  Nouvelles clés i18n `promis_record_failed` / `prescription_record_failed`.
+- Clés d'idempotence déterministes sur les appels `annuler`/`modifier` :
+  `cancel-recall-{id}` (rappel facturation), `cancel-reload-{id}`,
+  `cancel-caisse-{id}` (caisse centrale), `modify-{id}-{hash payload}`.
+- `stableContentHash` extrait dans `utils/uuid.ts` (partagé).
+
+**Tests** : `test_double_cancel.py` (7 cas : double annuler séquentiel +
+concurrent, replay idempotent annuler/modifier, course annuler↔encaisser,
+re-check sous verrou `_cap_montant`). 7/7 verts + 132 tests de non-régression
+verts (`cash_payment_edges`, `caisse_integrity`, `sale_double_finalization`,
+`sale_modification_stock`, `invariants_smoke`, `sale_finalizer`,
+`facturation`, `facturation_contract`, `avoir_promis_conflicts`,
+`sales_robustness`, `forced_sale`, `cloture_sales`). NB : 1 échec
+préexistant non lié — `test_totals_with_tva` attend 1193 alors que
+l'arrondi 5F (feature 2026-11-23) donne 1195.
+
+## 2026-12-02 — Robustesse commandes (Phase 3) : clôture/annulation de réception
+
+**Backend — `commandes/cloture_mixin.py`, `commande_produits.py`, `serializers/orders.py`**
+
+- Nouveau champ `CommandeProduit.reception_annulee` (Boolean, migration
+  **0315**) : une ligne dont la réception est annulée passe désormais à
+  `quantity_received=NULL` + `reception_annulee=True`. Auparavant elle était
+  forcée à `0` — indiscernable d'une vraie réception de 0, et la re-clôture
+  ne reprenait plus rien. Le flag distingue « reçu puis annulé » du NULL
+  legacy « reçu » (le repli `quantity_received or quantity` reste correct
+  partout ailleurs) ; le reset du flag à la clôture suit la réception.
+- `cloturer` : chaque `Produit` est écrit via **CAS** sur
+  `(stock, stock_reserve)` capturés en entrée (`initial_stocks`) — une vente
+  concurrente qui décrémente via `F()` **sans bumper `version`** est enfin
+  détectée (un check de version l'aurait ratée) → `ConcurrentModificationError`
+  → retry du bloc via la boucle à savepoints existante.
+- `annuler_reception` : mode `update` (annulation partielle) traite
+  `quantity_reserved` pour les produits à réserve et décrémente
+  `quantity_paid` au prorata — auparavant seul `quantity_remaining` était
+  réduit → réserves et soldes payés restants incohérents après réduction
+  de lots.
+- `bulk_sync` (ajout/suppression de lignes de commande) : `select_for_update`
+  sur la `Commande` — sérialisé avec `cloturer` qui verrouille la même ligne.
+- `CommandeProduitSerializer.validate` : borne `quantity_received <=
+  quantity` (uniquement quand `quantity_received` est dans le payload — un
+  PATCH anodin sur une ligne legacy déjà gonflée reste accepté).
+
+**Tests** : `test_commande_concurrence.py` — 11 cas (annulation complète/
+partielle puis re-clôture qui reprend la quantité commandée, borne
+`quantity_received`, réduction de lots en mode `update` sur produit à
+réserve, double clôture concurrente, vente `F()` pendant la clôture
+détectée par le CAS). **11/11 verts** + 97 tests de non-régression
+commandes/stock verts (`annulation_partielle_reception` — 1 assertion
+alignée sur la nouvelle sémantique NULL+flag —, `cloture_concurrence`,
+`cloture_sales`, `commande_cloture_status`, `commande_produits`,
+`commande_suggestions`, `expired_lot_handling`, `lot_allocation_service`,
+`order_management`, `order_stock_edges`). Gardes-fous stock/index OK,
+`makemigrations --check` OK. Pas de changement frontend dans cette phase.
+
+## 2026-12-02 — Robustesse inventaire (Phase 4) : verrous VALIDEE, fusion corrigée, sync web/PDA
+
+**Backend — `stocks/inventaire/`**
+
+- Nouveau garde-fou `guards.lock_inventaire_for_write` : `select_for_update`
+  sur la ligne `Inventaire` + rejet si VALIDEE. Appliqué à **tous** les
+  endpoints d'écriture de lignes : `lignes` POST, `lignes/bulk`,
+  `lignes/bulk-delete`, `import-csv`, `pre_populate`, `merge-duplicates`,
+  et `LigneInventaireViewSet` (create/update/destroy via le verrou parent).
+  Comme `validate` verrouille la même ligne avant de lire `lignes`, une
+  écriture pendant la validation attend le verrou puis voit VALIDEE —
+  plus aucune ligne ne peut s'écrire sur un inventaire clos (flush PDA
+  tardif, PATCH web en vol, merge) : c'est aussi le verrou de `validate`
+  (4.2, sans lock séparé sur chaque ligne).
+- `merge_inventaires` : les deux inventaires verrouillés dans l'ordre des
+  PK (anti-deadlock entre fusions croisées) ; **EN_COURS exigé des deux
+  côtés** (le check « même statut » laissait passer VALIDEE+VALIDEE !) ;
+  `stock_theorique` n'est **plus sommé** — c'est une référence système,
+  pas un comptage : l'additionner doublait la base de l'écart sur toute
+  ligne fusionnée ; source **soft-deletée** (is_active/deleted_by/at) au
+  lieu du `delete()` dur qui effaçait toute trace.
+- `bulk_lignes` : `mode: 'replace'` traité aussi sur ligne existante
+  (déjà géré) — le web envoie désormais `mode: 'replace'` partout
+  (saisie absolue, un envoi rejoué ne sur-compte plus).
+
+**Frontend web — `useInventaireEditor`**
+
+- `syncLocalOnlyLines` : flag in-flight (un seul vol bulk à la fois — deux
+  POST identiques en parallèle doublaient les quantités) + replanification
+  si une demande arrive pendant le vol.
+- `applyBulkResponse` : seules les lignes réellement persistées côté
+  serveur (match produit+lot) sont marquées synced ; les rejetées restent
+  locales avec `syncFailed: true` (ligne rouge, exclue des retries auto
+  jusqu'à nouvelle saisie) + toast warning avec `errors[]`. La validation
+  est bloquée si un flush partiel échoue (plus de ligne perdue à la clôture).
+- `flushPendingChanges` : `Promise.allSettled` + réinjection des entrées
+  en échec dans `pendingChanges` (la map vidée en amont perdait la saisie).
+- `InventaireEditor` : verrou `doc_lock` détenu par un autre utilisateur →
+  `effectiveReadOnly` (recherche, quantités, import CSV, validation tous
+  désactivés — la bannière existante ne bloquait rien).
+
+**PDA — `useOfflineSync` / `useScannerController`**
+
+- `syncAll` : refetch du statut inventaire avant envoi — VALIDEE → abandon
+  propre avec message (les lignes restent en attente).
+- `isPreloaded` : détermination bloquante (scope local + premier fetch
+  lignes) via `preloadReadyRef`/`preloadedRef` — un scan pendant la
+  fenêtre de détection choisit désormais le bon mode add/replace.
+- Édition pendant le vol : `updateOffline`/`removeOffline` refusées (false)
+  sur un tempId en cours d'envoi ; `saveOffline` exclut les tempIds en vol
+  du matching de fusion (sinon la quantité fusionnée était marquée synced
+  sans avoir été envoyée). Alertes explicites (`scanner.sync_in_progress`,
+  `scanner.sync_validated` — fr+en).
+
+**Tests** : `test_inventaire_validated_writes.py` — 17 cas (écritures → 400
+sur VALIDEE, GET toujours libre, fusion EN_COURS physique sommé/théorique
+conservé/source soft-deletée, bulk replace vs add, écriture bloquée par le
+verrou pendant validation → rejetée au déblocage). **17/17 verts** + 43
+tests inventaire de non-régression verts (`inventaire_bulk`,
+`inventory_validation_lock`, `inventory_consistency`, `stock_inventory`,
+`stock_history_global`, `compta_inventaire`) + 20 vitest verts. Gardes-fous
+stock/index OK, makemigrations --check OK, tsc web + PDA OK, ESLint OK.
+
+## 2026-12-01 — Tickets longs : envoi ESC/POS découpé en blocs (anti-troncature)
+
+- Symptôme terrain : sur une facturation longue, le ticket thermique pouvait
+  s'arrêter au milieu (totaux/pied/code-barres/coupe absents, pas de coupe).
+  Cause structurelle : tout le flux ESC/POS partait en **un seul job RAW**
+  (`qz.print` unique) — un buffer de réception fragile côté imprimante perd
+  la fin du flux.
+- `qzPrinter.ts` : `printEscposInternal` découpe désormais le flux en blocs de
+  **2048 octets** envoyés en jobs séparés, avec **100 ms** de pause entre blocs
+  (l'imprimante vide son buffer entre deux envois). La série de blocs reste
+  atomique vis-à-vis des autres impressions grâce à `enqueueQzOperation`.
+- Le timeout `qz.print` s'applique **par bloc** (10 s chacun) : un ticket long
+  ne déclenche plus le fallback HTML pendant que la file se vide encore.
+- Découpage autorisé en plein milieu d'une séquence ESC/POS : l'imprimante ne
+  voit qu'un flux d'octets continu (RAW n'a pas de notion de page).
+- Tests `qzPrinter.test.ts` : 4 nouveaux cas (ticket court = 1 job, découpage
+  ordonné 2048/2048/reste, commande de coupe dans le dernier bloc, arrêt de la
+  série si un bloc échoue). 16/16 verts, tsc + ESLint OK.
+
 ## 2026-11-30 — Fix planification MAJ auto (bouton Enregistrer en échec)
 
 - **Cause client (serveur djadeu)** : `zenith-nightly-update.service` absent de

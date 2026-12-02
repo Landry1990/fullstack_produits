@@ -281,6 +281,12 @@ class CommandeProduit(models.Model):
         null=True, blank=True, validators=[MinValueValidator(0)],
         help_text="Quantité réellement reçue (null = non saisi → la clôture utilise 'quantity')"
     )
+    reception_annulee = models.BooleanField(
+        default=False,
+        help_text="Réception de cette ligne annulée : quantity_received est repassé à NULL "
+                  "et la prochaine clôture reprendra 'quantity' (distinction avec NULL = "
+                  "'reçu par défaut', sans quoi une ligne annulée était figée à 0)."
+    )
     prix_euro = models.DecimalField(
         max_digits=10, decimal_places=2, blank=True, null=True,
         validators=[MinValueValidator(Decimal('0'))]

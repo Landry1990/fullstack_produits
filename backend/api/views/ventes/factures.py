@@ -1,6 +1,7 @@
 import logging
 from decimal import Decimal, InvalidOperation
 
+from django.db import transaction
 from django.db.models import Count, DecimalField, OuterRef, Prefetch, Q, Subquery, Sum, Value
 from django.db.models.functions import Coalesce
 from django_filters import rest_framework as django_filters
@@ -358,6 +359,7 @@ class FactureViewSet(
             request=self.request
         )
 
+    @transaction.atomic
     def destroy(self, request, *args, **kwargs):
         """
         Supprime une facture (si brouillon ou annulée).

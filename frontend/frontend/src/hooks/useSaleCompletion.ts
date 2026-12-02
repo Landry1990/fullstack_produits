@@ -76,6 +76,11 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
     // Verrou synchrone : setLoading est asynchrone (React), deux Enter/clics
     // rapides passeraient tous les deux avant le re-render et créeraient un doublon.
     const inFlightRef = useRef(false);
+    // Idempotency-Key stable par (facture, payload de paiements) : si la
+    // requête bulk_create réussit côté serveur mais que la suite échoue
+    // (réseau, impression), un retry utilisateur renvoie la MÊME clé → le
+    // backend déduplique au lieu de créer un second encaissement.
+    const paymentKeyRef = useRef<{ signature: string; key: string } | null>(null);
 
     /**
      * Créer ou récupérer l'ayant droit
@@ -535,7 +540,11 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
             // Le backend n'autorise le passage en PAY que si les encaissements
             // couvrent le total : les paiements doivent être enregistrés AVANT.
             if (paiementPayloads.length > 0) {
-                const idempotencyKey = generateUUID();
+                const signature = `${facture.id}:${JSON.stringify(paiementPayloads)}`;
+                if (!paymentKeyRef.current || paymentKeyRef.current.signature !== signature) {
+                    paymentKeyRef.current = { signature, key: generateUUID() };
+                }
+                const idempotencyKey = paymentKeyRef.current.key;
                 await api.post('caisse/bulk_create/', {
                     items: paiementPayloads,
                     ticket: {
@@ -586,6 +595,10 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                         gooeyToast.success(t('messages.promis_recorded'));
                     } catch (err) {
                         logger.error("Erreur promis:", err);
+                        // Le paiement est déjà enregistré : un toast d'échec
+                        // honnête évite le "succès silencieux" (promis jamais
+                        // créé alors que la vente est encaissée).
+                        gooeyToast.warning(t('messages.promis_record_failed'));
                     }
                 })());
             }
@@ -608,6 +621,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                         gooeyToast.success(t('messages.prescription_recorded'));
                     } catch (err) {
                         logger.error("Erreur ordonnancier:", err);
+                        gooeyToast.warning(t('messages.prescription_record_failed'));
                     }
                 })());
             }
@@ -633,6 +647,9 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
             });
 
             const result: SaleCompletionResult = { success: true, facture: updatedFacture, ticketCaisse, rendu };
+            // Succès complet : un prochain encaissement identique est légitime
+            // (acompte puis solde) → nouvelle clé, ne pas dédupliquer.
+            paymentKeyRef.current = null;
             setLastResult(result);
             onSuccess?.(result);
             onReset?.();

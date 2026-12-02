@@ -150,7 +150,9 @@
         "loading_details": "Loading details...",
         "success_with_id": "Sale recorded (Invoice #{{id}})",
         "promis_recorded": "Promised ticket recorded",
+        "promis_record_failed": "Payment recorded, but the Promised ticket could not be created. Please re-enter it.",
         "prescription_recorded": "Prescription recorded",
+        "prescription_record_failed": "Payment recorded, but the prescription could not be saved. Please re-enter it.",
         "duplicated_to_cart": "Invoice copied to billing",
         "avoir_to_cart": "Negative items added to billing",
         "stock_insufficient_realtime": "⚠️ INSUFFICIENT STOCK IN REAL TIME!\nThe product \"{{name}}\" was sold on another workstation.\nCurrent available stock: {{stock}}\nRequested quantity: {{qty}}"

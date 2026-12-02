@@ -22,6 +22,10 @@ export interface LigneInventaire {
     pending_force?: number
     isLocalOnly?: boolean
     is_counted?: boolean
+    /** La dernière tentative de sync bulk a échoué pour cette ligne
+     *  (erreur serveur collectée) — exclue des retries auto jusqu'à
+     *  nouvelle saisie. */
+    syncFailed?: boolean
 }
 
 export function isProduitObject(produit: number | ProduitModel | undefined | null): produit is ProduitModel {

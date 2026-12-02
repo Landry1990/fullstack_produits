@@ -1,7 +1,7 @@
 import logging
 from decimal import Decimal
 
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
 from rest_framework import filters, status, viewsets
@@ -253,7 +253,10 @@ class PosteVenteViewSet(AuditedViewSetMixin, viewsets.ModelViewSet):
         """Ouvre un poste de vente sur une caisse physique."""
         # parse_id lève ValidationError (400) : pk='abc' dans le filtre ORM
         # lèverait ValueError → 500.
-        caisse = PosteCaisse.objects.filter(pk=parse_id(pk, field='pk')).first()
+        # select_for_update sur la caisse : deux ouvertures concurrentes sur la
+        # même caisse physique sont sérialisées (le check "déjà utilisée" +
+        # l'index unique partiel unique_active_poste_par_caisse en backstop).
+        caisse = PosteCaisse.objects.select_for_update().filter(pk=parse_id(pk, field='pk')).first()
         if not caisse:
             return Response({"detail": "Caisse introuvable."}, status=status.HTTP_404_NOT_FOUND)
         if not caisse.actif:
@@ -289,15 +292,28 @@ class PosteVenteViewSet(AuditedViewSetMixin, viewsets.ModelViewSet):
             date_fermeture=timezone.now()
         )
 
-        poste = PosteVente.objects.create(
-            nom=caisse.nom,
-            caisse=caisse,
-            vendeur=request.user,
-            fond_de_caisse=fond_decimal,
-            date_ouverture=timezone.now(),
-            est_actif=True,
-            mode_pos=False
-        )
+        try:
+            # Savepoint : sans lui, une IntegrityError de l'index unique
+            # partiel empoisonnerait toute la transaction englobante.
+            with transaction.atomic():
+                poste = PosteVente.objects.create(
+                    nom=caisse.nom,
+                    caisse=caisse,
+                    vendeur=request.user,
+                    fond_de_caisse=fond_decimal,
+                    date_ouverture=timezone.now(),
+                    est_actif=True,
+                    mode_pos=False
+                )
+        except IntegrityError:
+            # L'index unique partiel (1 poste actif max par caisse) a rejeté
+            # l'insert — race résiduelle si le check ci-dessus n'a pas vu un
+            # poste encore non commité. Même message métier que le check.
+            actif = PosteVente.objects.filter(caisse=caisse, est_actif=True).select_related('vendeur').first()
+            vendeur = actif.vendeur.username if actif and actif.vendeur else 'un utilisateur'
+            return Response({
+                "detail": f"La caisse {caisse.nom} est déjà utilisée par {vendeur}."
+            }, status=status.HTTP_400_BAD_REQUEST)
 
         log_audit(
             user=request.user,
@@ -319,6 +335,9 @@ class PosteVenteViewSet(AuditedViewSetMixin, viewsets.ModelViewSet):
     def fermer(self, request, pk=None):
         """Ferme un poste de vente."""
         poste = self.get_object()
+        # Verrou sur le poste : sérialise les fermetures concurrentes et fige
+        # l'état pendant le check des ventes en attente.
+        poste = PosteVente.objects.select_for_update().get(pk=poste.pk)
         if poste.vendeur_id != request.user.id and not request.user.is_superuser:
             return Response(
                 {"detail": "Vous ne pouvez fermer que votre propre point de vente."},

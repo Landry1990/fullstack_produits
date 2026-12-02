@@ -81,15 +81,21 @@ class AnnulationPartielleReceptionTestCase(TestCase):
         items[1].refresh_from_db()
         commande.refresh_from_db()
 
-        # Ligne annulée : stock retiré, lots supprimés, ligne marquée à 0
+        # Ligne annulée : stock retiré, lots supprimés, réception remise à
+        # zéro — quantity_received repasse à NULL (pas 0 : la re-clôture
+        # reprendra 'quantity') + flag reception_annulee pour distinguer ce
+        # NULL du NULL « reçu par défaut » de la ligne 2.
         self.assertEqual(p1.stock, 0)
-        self.assertEqual(items[0].quantity_received, 0)
+        self.assertIsNone(items[0].quantity_received)
+        self.assertTrue(items[0].reception_annulee)
         self.assertEqual(items[0].unites_gratuites, 0)
         self.assertFalse(StockLot.objects.filter(commande_produit=items[0]).exists())
 
-        # Ligne intacte
+        # Ligne intacte : NULL aussi, mais reception_annulee=False — le flag
+        # est ce qui distingue « annulée » de « reçue par défaut ».
         self.assertEqual(p2.stock, 30)
         self.assertIsNone(items[1].quantity_received)
+        self.assertFalse(items[1].reception_annulee)
         self.assertTrue(StockLot.objects.filter(commande_produit=items[1]).exists())
 
         # La commande reste clôturée (il reste une ligne reçue)

@@ -668,6 +668,7 @@
             "no_result": "Aucun produit trouvé",
             "header_saved": "En-tête sauvegardé",
             "save_error": "Erreur sauvegarde",
+            "lines_sync_errors": "{{count}} ligne(s) non enregistrée(s) — corrigez puis ressaisissez.",
             "create_success": "Inventaire créé avec succès",
             "auto_create_error": "Impossible de créer l'inventaire automatiquement.",
             "bulk_delete_title": "Suppression Multiple",

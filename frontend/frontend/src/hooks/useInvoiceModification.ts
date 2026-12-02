@@ -6,6 +6,7 @@ import api from '../services/api'
 import type { Facture } from '../types'
 import { getProduitId } from '../types/inventory'
 import { getApiErrorDetail } from '../utils/errorHandling'
+import { stableContentHash } from '../utils/uuid'
 import { logger } from '../utils/logger'
 import { useConfirm } from './useConfirm'
 
@@ -78,7 +79,12 @@ export const useInvoiceModification = ({
       })
 
       // 3. Annuler la facture originale
-      await api.post(`factures/${facture.id}/annuler/`, { motif: 'Modification (Reload)' })
+      // Clé déterministe : un retry après échec réseau récupère le résultat
+      // d'origine au lieu d'échouer sur un 400 "déjà annulée".
+      await api.post(`factures/${facture.id}/annuler/`, {
+        motif: 'Modification (Reload)',
+        idempotency_key: `cancel-reload-${facture.id}`
+      })
 
       // 4. Naviguer vers la page de facturation avec les données
       navigate('/app/facturation', {
@@ -119,11 +125,18 @@ export const useInvoiceModification = ({
         return p
       })
 
-const _response = await api.post(`factures/${factureId}/modifier/`, {
+const modifyPayload = {
         produits: updatedProducts,
         remise: facture.remise,
         client: facture.client,
         client_name_override: facture.client_name_override
+      }
+      const _response = await api.post(`factures/${factureId}/modifier/`, {
+        ...modifyPayload,
+        // Clé déterministe par contenu : un retry du MÊME envoi est
+        // dédupliqué, une modification différente a une clé différente
+        // (fingerprint backend : même clé + payload différent → 409).
+        idempotency_key: `modify-${factureId}-${stableContentHash(JSON.stringify(modifyPayload))}`
       })
 
       gooeyToast.success(t('messages.modification_success'))
@@ -162,11 +175,18 @@ const _response = await api.post(`factures/${factureId}/modifier/`, {
         return
       }
 
-const _response = await api.post(`factures/${factureId}/modifier/`, {
+const modifyPayload = {
         produits: updatedProducts,
         remise: facture.remise,
         client: facture.client,
         client_name_override: facture.client_name_override
+      }
+      const _response = await api.post(`factures/${factureId}/modifier/`, {
+        ...modifyPayload,
+        // Clé déterministe par contenu : un retry du MÊME envoi est
+        // dédupliqué, une modification différente a une clé différente
+        // (fingerprint backend : même clé + payload différent → 409).
+        idempotency_key: `modify-${factureId}-${stableContentHash(JSON.stringify(modifyPayload))}`
       })
 
       gooeyToast.success(t('messages.product_removed'))

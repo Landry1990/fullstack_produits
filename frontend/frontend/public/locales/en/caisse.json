@@ -131,6 +131,7 @@
         "confirm_cancel_empty": "The invoice is empty. Do you want to cancel it?",
         "modification_error": "Error during modification",
         "save_payment_error": "Error saving payment",
+        "payment_recorded_refresh_failed": "Payment recorded, but the display could not be refreshed. Check the cash journal before taking another payment.",
         "whatsapp_send_error": "Error sending WhatsApp",
         "whatsapp_sent": "Ticket sent by WhatsApp!",
         "telegram_sent": "Invoice sent to Telegram!",

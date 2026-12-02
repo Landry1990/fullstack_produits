@@ -150,7 +150,9 @@
         "loading_details": "Chargement des détails...",
         "success_with_id": "Vente enregistrée (Facture #{{id}})",
         "promis_recorded": "Ticket Promis enregistré",
+        "promis_record_failed": "Paiement enregistré, mais le ticket Promis n'a pas pu être créé. Pensez à le ressaisir.",
         "prescription_recorded": "Ordonnance enregistrée",
+        "prescription_record_failed": "Paiement enregistré, mais l'ordonnance n'a pas pu être enregistrée. Pensez à la ressaisir.",
         "duplicated_to_cart": "Facture copiée vers la facturation",
         "avoir_to_cart": "Produits en négatif ajoutés à la facturation",
         "stock_insufficient_realtime": "⚠️ STOCK INSUFFISANT EN TEMPS RÉEL !\nLe produit \"{{name}}\" a été vendu sur un autre poste.\nStock actuel disponible : {{stock}}\nQuantité demandée : {{qty}}"

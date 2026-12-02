@@ -1,11 +1,13 @@
 """
 Fonctions de fusion (merge) pour les inventaires.
 """
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 
 from api.audit_helpers import log_audit
 from api.models import AuditLog, Inventaire, LigneInventaire
+from api.utils.responses import error_response
 
 
 def merge_inventaires(
@@ -16,7 +18,7 @@ def merge_inventaires(
 ) -> Response:
     """
     Fusionne un autre inventaire (source) dans l'inventaire actuel (cible).
-    L'inventaire source est ensuite supprimé.
+    L'inventaire source est ensuite soft-deleté (is_active=False).
 
     Args:
         target_inventaire: Inventaire cible
@@ -40,17 +42,40 @@ def merge_inventaires(
         )
 
     try:
-        source_inventaire = Inventaire.objects.get(id=source_id)
-    except Inventaire.DoesNotExist:
+        source_pk = int(source_id)
+    except (TypeError, ValueError):
+        return Response(
+            {'error': 'source_inventaire_id invalide'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Verrouiller les deux inventaires, dans l'ordre des PK pour éviter les
+    # deadlocks entre deux fusions croisées (deux .get() séquentiels — un
+    # filter(id__in=...) ne garantirait pas l'ordre d'acquisition des verrous).
+    # Sérialise aussi avec validate et les écritures de lignes (même verrou
+    # Inventaire partout).
+    locked = {}
+    for inv_id in sorted([target_inventaire.id, source_pk]):
+        try:
+            locked[inv_id] = Inventaire.objects.select_for_update().get(pk=inv_id)
+        except Inventaire.DoesNotExist:
+            pass  # source inexistante → 404 ci-dessous
+    target_inventaire = locked[target_inventaire.id]
+    source_inventaire = locked.get(source_pk)
+
+    if source_inventaire is None or not source_inventaire.is_active:
         return Response(
             {'error': 'Inventaire source introuvable'},
             status=status.HTTP_404_NOT_FOUND
         )
 
-    if target_inventaire.status != source_inventaire.status:
-        return Response(
-            {'error': 'Les deux inventaires doivent avoir le même état (Clôturé ou En préparation)'},
-            status=status.HTTP_400_BAD_REQUEST
+    # EN_COURS exigé des deux côtés : fusionner un inventaire validé (ou dans
+    # un inventaire validé) corromprait le résultat déjà appliqué au stock.
+    if (target_inventaire.status != Inventaire.Status.EN_COURS
+            or source_inventaire.status != Inventaire.Status.EN_COURS):
+        return error_response(
+            'Seuls des inventaires en cours peuvent être fusionnés.',
+            status.HTTP_400_BAD_REQUEST,
         )
 
     # Logique de fusion — version optimisée en opérations en masse
@@ -77,8 +102,10 @@ def merge_inventaires(
         if compatible_line:
             if compatible_line.id not in to_update:
                 to_update[compatible_line.id] = compatible_line
+            # Seules les quantités PHYSIQUES se cumulent (deux comptages de la
+            # même ligne). stock_theorique est une référence système, pas un
+            # comptage : l'additionner doublait la base de l'écart.
             compatible_line.quantite_physique += s['quantite_physique']
-            compatible_line.stock_theorique += s['stock_theorique']
             compatible_line.ecart = compatible_line.quantite_physique - compatible_line.stock_theorique
             compatible_line.is_counted = compatible_line.is_counted or s['is_counted']
             merged_source_ids.append(s['id'])
@@ -100,14 +127,18 @@ def merge_inventaires(
     if to_update:
         LigneInventaire.objects.bulk_update(
             list(to_update.values()),
-            ['quantite_physique', 'stock_theorique', 'ecart', 'is_counted']
+            ['quantite_physique', 'ecart', 'is_counted']
         )
 
     # Rattacher les mouvements de stock de la source vers la cible avant suppression
     source_inventaire.mouvements_stock.update(inventaire=target_inventaire)
 
-    # Supprimer l'inventaire source vide
-    source_inventaire.delete()
+    # Soft-delete de la source (comme perform_destroy) : garde la traçabilité
+    # au lieu d'un delete() dur qui effaçait toute trace de l'inventaire fusionné.
+    source_inventaire.is_active = False
+    source_inventaire.deleted_by = user
+    source_inventaire.deleted_at = timezone.now()
+    source_inventaire.save(update_fields=['is_active', 'deleted_by', 'deleted_at'])
 
     log_audit(
         user=user,

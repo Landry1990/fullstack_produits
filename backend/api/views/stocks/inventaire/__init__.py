@@ -12,6 +12,7 @@ Ce module regroupe toutes les opérations complexes du ViewSet Inventaire:
 
 from .bulk import bulk_delete_lignes_inventaire, bulk_lignes_inventaire
 from .csv_import import import_csv_inventaire
+from .guards import lock_inventaire_for_write
 from .listing_excel import generate_listing_excel
 from .merge import merge_duplicate_lines, merge_inventaires
 from .pdf import generate_ecarts_pdf, generate_etat_pdf, get_print_data
@@ -33,6 +34,7 @@ __all__ = [
     'get_print_data',
     # Import CSV
     'import_csv_inventaire',
+    'lock_inventaire_for_write',
     'merge_duplicate_lines',
     # Merge
     'merge_inventaires',

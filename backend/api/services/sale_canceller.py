@@ -39,6 +39,15 @@ class SaleCanceller:
         Cancels an invoice and restores stock levels.
         Returns (success: bool, message: str).
         """
+        # Verrou pessimiste sur la facture : deux annulations concurrentes sont
+        # sérialisées — la seconde relit le statut APRES le verrou et sort
+        # "déjà annulée" au lieu de restaurer le stock une seconde fois.
+        # Sérialise aussi avec les encaissements (process_payment / _cap_montant
+        # verrouillent la même ligne) : pas de paiement completee perdu sur une
+        # facture annulée, ni d'annulation passant à côté d'un encaissement
+        # en cours de commit.
+        facture = Facture.objects.select_for_update().get(pk=facture.pk)
+
         if facture.status == Facture.Status.ANNULEE:
             return False, "Cette facture est déjà annulée."
 
