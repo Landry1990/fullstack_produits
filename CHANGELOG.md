@@ -2,6 +2,278 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-06 — Docs `.md` retirées du suivi git (sauf liste blanche)
+
+- `*.md` ajouté à `.gitignore` : 70 fichiers docs internes (audits, guides,
+  rapports, README) ne sont plus poussés. Ils restent sur disque en local.
+- Liste blanche conservée : `CHANGELOG.md` (requis en prod — endpoint
+  `maintenance/changelog` + montage `./CHANGELOG.md` dans docker-compose),
+  `AGENTS.md`, `docs/agent/`, `docs/changelog/`, `.devin/`, `.windsurf/`,
+  `.github/`, `mobile-facturation/SUIVI.md`.
+- Effet de bord positif : les `SKILL.md` des skills `.devin/` (deploiement,
+  migrations-prod, operations…) sont désormais versionnés.
+- ⚠️ Au prochain `git pull` sur un serveur, les `.md` hors liste blanche y
+  seront supprimés — sans impact runtime (seul `CHANGELOG.md` racine est lu).
+- Convention documentée dans `AGENTS.md` (section Conventions).
+
+## 2026-12-06 — Rotation : plancher d'observation porté à 28 j
+
+- `MIN_JOURS_OBSERVATION` 7 → 28 (`replenishment_service.py`) : une VMD
+  extrapolée sur quelques jours gonflait la rotation affichée — cas réel :
+  1 seule boîte vendue → rotation 4,3/mois dans le pilotage (1/7 × 30).
+  Avec le plancher 28 j, l'extrapolation est bornée à ×1 : 1 vente → ~1/mois.
+- Effet de bord accepté : un vrai fast-mover neuf est sous-estimé pendant
+  ses premières semaines (10 ventes en 10 j → 10,7/mois au lieu de 43) puis
+  se corrige seul à mesure que l'historique grandit. Aucun effet sur les
+  produits ou installations > 28 j — la VMD y est déjà la moyenne brute.
+- Impacte tout ce qui lit `compute_jours_dispo` : `rotation_moyenne`,
+  `stock_minimum`/`maximum` persistés, pilotage (`jours_base`), suggestions
+  de commande mode `intelligent`.
+- Tests ajustés : `test_dashboard.py` (pilotage : `jours_base` 28, vmd 30/28),
+  `test_rotation_moyenne.py` (plancher `get_jours_donnees` 28).
+- Vérif Docker : `test_rotation_moyenne` + `StockPilotageTestCase` +
+  `test_commande_suggestions` → 27/28 OK. Échec restant =
+  `test_reponse_mise_en_cache`, **pré-existant** (vérifié sur le code
+  d'origine) : `invalidate_all_products` fait `cache.clear()` sur
+  LocMemCache — le cache `suggestions:*` est vidé entre les 2 appels du
+  test. Sur Redis (`delete_pattern`) le test passe.
+
+## 2026-12-04 — Relevé clôture « par produit » : regroupement par rayon ou forme
+
+- Le select « Contenu du relevé » gagne **Produits — par rayon** et
+  **Produits — par forme** — pensé pour l'inventaire après la clôture.
+- Backend (`ventes` dans `caisse.py`) : chaque ligne produit est enrichie
+  **en direct** avec `rayon` (« Parent › Enfant » pour les sous-rayons),
+  `rayon_ordre` (hérite de l'`ordre` du parent) et `forme` — même mécanisme
+  que `stock`, fonctionne avec le snapshot comme avec le calcul live.
+- **Impression A4** : sections par groupe (ligne d'en-tête `.group`) avec
+  **sous-total de quantité et montant par groupe** + totaux généraux en
+  pied ; ligne « Regroupé par … » dans l'en-tête. Groupes triés par l'`ordre`
+  physique du rayon (puis alphabétique), « Sans rayon/forme » en dernier ;
+  produits alphabétiques dans chaque groupe.
+- **Excel** : colonne initiale « Rayon »/« Forme » et lignes triées par
+  groupe ; fichier `Produits_par_{rayon,forme}_Ventes_Cloture_N.xlsx`.
+- Fichiers : `backend/api/views/ventes/caisse.py`, `clotures/{types,utils}.ts`,
+  `useHistoriqueClotures.ts`, `ClotureDetailDialog.tsx`,
+  `locales/{fr,en}/cash_closings.json` (8 clés nouvelles).
+- Tests : nouveau test backend (enrichissement, sous-rayon, sans rayon/forme)
+  — 13/13 OK ; nouveau test vitest (tri, sous-totaux, fr/en) — 6/6 OK.
+  Build vert.
+
+## 2026-12-04 — Décorations saisonnières (Noël & Pâques)
+
+- L'app s'habille automatiquement selon la date, 100 % front, zéro backend :
+  - **Noël (1er–31 déc.)** : ~12 flocons ❄ en chute CSS. Le père Noël en
+    traîneau SVG (coin bas-droite, salut du bras) est prêt mais **désactivé** :
+    `src/components/seasonal/SantaSleigh.tsx` exporte `SantaCorner`, à remonter
+    dans `SeasonalOverlay` pour le réactiver.
+  - **Pâques** (semaine calculée par l'algorithme de Gauss, du lundi avant le
+    dimanche au lundi de Pâques) : œufs pastel rebondissants + un 🐰 qui
+    traverse en sautillant toutes les ~60 s.
+  - Bonnet de Noël SVG accroché au coin du `ZenithLogo` (🐰 à Pâques) + icône 🎄/🐣 à
+    côté du titre de page avec tooltip i18n « Joyeuses fêtes / Happy holidays ».
+- `src/utils/season.ts` (`getSeason`, `getEasterSunday`) + hook `useSeason()`
+  avec override dev `?season=christmas|easter`. Overlay unique
+  `SeasonalOverlay` monté dans `Layout.tsx` : `pointer-events: none`, z-30
+  (sous header/modales), **rend null si `prefers-reduced-motion`**.
+- Fichiers : `src/utils/season.ts`, `src/hooks/useSeason.ts`,
+  `src/components/seasonal/SeasonalOverlay.tsx`, `ZenithLogo.tsx`,
+  `common/PageTitle.tsx`, `Layout.tsx`, `index.css`,
+  `locales/{fr,en}/common.json`. 25 tests vitest sur `season.ts`
+  (dates bornes Noël, Pâques 2025–2030, override). Build + lint verts.
+- Design : `docs/superpowers/specs/2026-12-04-seasonal-decorations-design.md`,
+  plan : `docs/superpowers/plans/2026-12-04-seasonal-decorations.md`.
+
+## 2026-12-04 — Relevé clôture « par produit » : colonne Stock actuel
+
+- Le relevé produits d'une clôture (impression A4 + Excel) gagne une colonne
+  **Stock actuel** entre Qté vendue et Prix unitaire — utile pour un
+  inventaire après la clôture.
+- Backend : `ventes` enrichit chaque ligne avec `produit__stock` via
+  `ligne_id`, **en direct** (snapshot ou calcul live) — le stock affiché est
+  celui du moment de la consultation, pas figé à la clôture. Note de bas de
+  page mise à jour fr+en pour le préciser.
+- Fichiers : `backend/api/views/ventes/caisse.py`,
+  `clotures/{types,utils}.ts`, `locales/{fr,en}/cash_closings.json`.
+  Test vitest ajusté (6→7 colonnes), 5/5 verts. Déployé.
+
+## 2026-12-04 — Dashboard Fournisseurs : densification (~25 % de hauteur)
+
+- Vue trop « blanche » : en-têtes de cartes `px-6 py-5` → `px-4 py-3`,
+  icônes `p-2.5 rounded-2xl` → `p-2 rounded-xl`, lignes échéancier
+  `py-3.5` → `py-2.5`.
+- Donut réorganisé en horizontal : graphe à gauche (170px), légende à droite
+  (scrollable si >5 entrées) — supprime les grandes bandes vides autour du
+  cercle.
+- Fichier : `src/components/fournisseurs/SupplierDashboard.tsx`. Déployé.
+
+## 2026-12-04 — Dashboard Fournisseurs : donut = achats de l'année
+
+- Le camembert « Répartition par Fournisseur » affichait la **dette** par
+  fournisseur ; il montre désormais les **achats de l'année en cours** (Top 5
+  + Autres) : `Σ(quantity × price_cost)` sur commandes CLOTURÉES de l'année,
+  groupé par fournisseur (`fournisseur__name`, fallback `fournisseur_nom` si
+  supprimé). Nouveau champ `repartition_achats` dans `dashboard_stats`
+  (`repartition_dette` conservée dans la réponse). Clé de cache bumpée en
+  `_v2`.
+- Libellés i18n fr+en : « Répartition des Achats — Année en cours ».
+- Fichiers : `backend/api/views/fournisseurs.py`,
+  `src/hooks/useSupplierDashboard.ts`,
+  `src/components/fournisseurs/SupplierDashboard.tsx`,
+  `public/locales/{fr,en}/providers.json`, mock test. Agrégat validé en shell.
+
+## 2026-12-04 — Vue d'ensemble Fournisseurs : graisses de police alignées
+
+- `SupplierDashboard` utilisait `font-black` (900) partout — or le bundle ne
+  charge que Inter 400/500/600/700 → le navigateur synthétisait le gras,
+  rendu « bizarre » vs onglets Liste/Gestion. `font-black` → `font-bold`,
+  titres de cartes `tracking-tight uppercase` → `uppercase tracking-wide`.
+- Fichier : `src/components/fournisseurs/SupplierDashboard.tsx`. Déployé.
+
+## 2026-12-04 — Règlement fournisseur : précompte affiché et ajouté au total
+
+- `FinanceFournisseurModal` ne montrait que le champ `montant` — le précompte
+  (déjà calculé côté backend : `montant × fournisseur.taux_precompte/100`,
+  payé en sus du règlement) était invisible à la saisie.
+- Sous le champ montant : encart rose « Précompte (x %) +Y » + « Total à
+  débourser = montant + précompte », affiché si `taux_precompte > 0` et
+  montant > 0 (même code couleur rose que le récap précompte de
+  `CommandeDetails`).
+- Historique des règlements : sous chaque montant, ligne `+précompte (x %)`
+  (champs `precompte`/`taux_precompte` déjà sérialisés).
+- Historique : badges de factures liées limités à 2 + badge `+N` (liste
+  complète au survol via `title`) — un pointage de 10-15 factures ne fait plus
+  exploser la hauteur de ligne.
+- Sens de saisie inversé (retour terrain) : le champ unique = « Total à
+  débourser » (cumul factures + précompte), pré-rempli avec
+  `reste dû × (1 + taux/100)`. Le règlement net envoyé au backend se déduit
+  (`total / (1 + taux/100)`, arrondi) ; l'encart rose affiche précompte +
+  règlement net. Répartition sur les échéances basée sur le net.
+- Champ montant : `onFocus` → `select()` (la valeur pré-remplie s'efface dès la
+  première frappe). Placeholder `0.00` → `0`.
+- Clés i18n fr+en : `providers:finance.precompte`, `total_to_pay`.
+- Fichiers : `src/components/FinanceFournisseurModal.tsx`,
+  `public/locales/{fr,en}/providers.json`. tsc + ESLint propres, déployé.
+
+## 2026-12-04 — UI : modale de clôture de caisse compactée (plus de scroll)
+
+- La modale dépassait `max-h-[90vh]` et affichait une scrollbar. Compaction
+  globale : header `p-5/text-xl` → `px-4 py-3/text-lg`, contenu
+  `p-5 space-y-4` → `p-4 space-y-2.5`, en-têtes de sections
+  `px-4 py-2 text-xs` → `px-3 py-1.5 text-caption`, carte montant théorique
+  `p-4 text-2xl` → `py-2 text-xl`, saisie montant réel + bouton billetage
+  `h-12 text-2xl` → `h-10 text-xl`, footer `p-5 space-y-3` → `px-4 py-3
+  space-y-2`, boutons footer `lg` → `h-10`/`h-9`.
+- Aucun changement fonctionnel (logique, états, sous-modale billetage
+  inchangés). tsc + ESLint propres.
+- Fichier : `src/components/caisse/JournalCaisseClosingModal.tsx`.
+
+## 2026-12-04 — Fix : onglet Commandes de Gestion Divers rebasculait sur « CA »
+
+- Ouvrir un détail/édition/création de commande dans « Gestion Divers »
+  renvoyait sur l'onglet Chiffre d'affaires. Cause :
+  `useCommandeNavigation` et `Commandes.tsx` appellent
+  `navigate(location.pathname, …)` — `pathname` seul supprime le
+  `?tab=commandes` de l'URL → l'effet de synchro URL de `GestionDivers`
+  rebasculait sur 'ca'.
+- Fix : `location.pathname + location.search` dans les 10 appels
+  (6 dans le hook, 4 dans le composant) — la query de l'onglet est
+  préservée ; sans effet sur les pages Commandes autonomes (pas de query).
+- Fichiers : `src/hooks/commandes/useCommandeNavigation.tsx`,
+  `src/components/Commandes.tsx`. tsc + ESLint propres.
+
+## 2026-12-04 — UI : « Gestion Divers » alignée sur le pattern standard des pages
+
+- La page utilisait des onglets-cartes colorés (border-2 emerald/amber + hints),
+  un en-tête isolé et des KPI plein `bg-emerald-600` — complètement à part du
+  reste de l'app. Alignée sur le pattern `Creances.tsx` : carte d'en-tête
+  blanche unique (icône `Shapes` + titre fixe « Gestion Divers » +
+  description d'onglet active) avec `TabsList bg-slate-100` compacte intégrée
+  (déclencheurs uppercase, actif `bg-white text-emerald-700`).
+- Cartes KPI emerald → neutres (montant en `text-emerald-600`, libellés muted) ;
+  boutons filtre/export/valorisation neutralisés (outline/default standard) ;
+  fond page `bg-slate-100` + `max-w-[1600px]` ; variants `dark:` conservés.
+- Aucun changement fonctionnel (données, exports, pagination, routes `?tab=`).
+  Les clés `divers.*_tab_hint` deviennent inutilisées (conservées, inoffensives).
+- Fichier : `src/components/divers/GestionDivers.tsx`. tsc + ESLint propres.
+
+## 2026-12-04 — Skills `.devin/skills/` : docs/agent auto-déclenchés
+
+- Les 7 références `docs/agent/` sont désormais exposées comme skills
+  (déclenchement automatique selon la tâche, au lieu de dépendre de la
+  lecture de l'index AGENTS.md) : `deploiement`, `migrations-prod`,
+  `securite-licence`, `import-produits`, `operations`, `sauvegarde-cloud`,
+  `parallelisation-projet`.
+- Chaque SKILL.md = frontmatter (description « Use when… ») + règles rouges +
+  pointeur vers le doc — **le doc reste la source de vérité** (pas de
+  duplication, pas de risque de dérive).
+- `AGENTS.md` : note ajoutée sous l'index des références.
+- `ui-ux-pro-max` (déjà présent, sans frontmatter → jamais déclenché) :
+  frontmatter `name`/`description` ajouté + section « Adaptation projet »
+  (`py` au lieu de `python3`, `--stack shadcn`/`react-native`, design system
+  `zenith-pharma` existant, conventions repo prioritaires). Script vérifié
+  fonctionnel — preset « Pharmacy/Drug Store » disponible.
+- Fichiers : `.devin/skills/*/SKILL.md` (7 nouveaux + frontmatter ui-ux-pro-max),
+  `AGENTS.md`.
+
+## 2026-12-03 — Vitrine : pagination serveur sur l'onglet gestion
+
+- L'onglet « gestion » chargeait **tout** le catalogue en boucle (jusqu'à
+  50 pages × 500) : lent et inutilisable sur gros catalogues.
+- Pagination serveur standard (`page`/`page_size` = 50, `PaginationControls`
+  + `common:pagination_info`, même pattern que `Clients.tsx`) — retour à la
+  page 1 sur changement de recherche/filtre, sélection vidée au changement
+  de page (limitée aux lignes affichées).
+- Clés de requête enrichies de `currentPage` (optimistic update du toggle
+  de visibilité adapté — `count` préservé).
+- Bonus : erreur tsc pré-existante corrigée (`formatCurrency(selling_price)`
+  typé `string | number` → `normalizeNumberInput`).
+- Fichier : `src/components/Vitrine.tsx`. ESLint et tsc propres.
+
+## 2026-12-03 — Fix : mode nuit du login synchronisé avec l'app
+
+- Le toggle soleil/lune de `LoginShadcn` ne modifiait que son état local
+  `isDark` — il n'écrivait ni `theme-preference` (localStorage) ni les
+  classes `theme-midnight`/`data-theme` du document. Résultat : mode nuit
+  sur le login, mode jour après connexion.
+- `SidebarContext.tsx` : helpers exportés `applyThemeToDocument(dark)` et
+  `persistThemePreference(pref)` (factorisent la logique du provider).
+- `LoginShadcn.tsx` : le toggle écrit désormais la préférence + applique les
+  classes du document (modals/SweetAlerts du login aussi thémés) — même
+  sémantique que `toggleMidnightTheme` (basculer quitte le mode 'system').
+- Fichiers : `src/context/SidebarContext.tsx`, `src/components/LoginShadcn.tsx`.
+- Lint eslint OK sur les 2 fichiers.
+
+## 2026-12-02 — Sécurité (audit offensif) + fix CAS clôture commande
+
+**Sécurité**
+
+- `produits.py::perform_update` : garde `can_modify_price` (ou sudo) sur tout
+  changement de `selling_price`/`cost_price`/`public_price` — avant, tout
+  compte authentifié pouvait réécrire les prix du catalogue (trou trouvé en
+  audit : PATCH 200 avec un profil à zéro permission).
+- `auth.py::verify_password` : `PasswordChangeThrottle` ajouté (5/min) — un
+  token volé permettait de bruteforcer le mot de passe du compte sans limite
+  (les chemins sudo acceptant `sudo_password` seul).
+- Nouveau `api/tests/test_price_modify_permission.py` : 7 tests verts.
+
+**Bug CAS clôture commande (`commandes/cloture_mixin.py`)**
+
+- `StockObligationService._add_product_stock` écrit `Produit.stock`/
+  `stock_reserve` par `UPDATE F()` pendant `resolve_pending_obligations`
+  (dette détachée, produit non-lot) — une auto-écriture invisible de la
+  baseline CAS `initial_stocks` → échec déterministe du CAS → retry → 409
+  `CONCURRENT_MODIFICATION` (2 tests `test_stock_management` en échec).
+- Fix : `self_write_delta` mesure le delta des compteurs in-memory autour de
+  l'appel (`_add_product_stock` miroirise l'UPDATE F() en mémoire) ; la
+  baseline CAS de ces produits = `initial_stocks + delta`. La valeur
+  in-memory ne peut pas servir de baseline (mutations non flushées : la
+  réception).
+- Vérifié : `test_stock_management` + `test_commande_concurrence` +
+  `test_annulation_partielle_reception` → 46/46 verts.
+- `check_stock_boundaries` : baseline régénérée (74→73, entrée obsolète du
+  `bulk_update` remplacé par le CAS de la Phase 3).
+
 ## 2026-12-02 — Correctifs post-review robustesse
 
 - `factures.py::destroy` : `@transaction.atomic` ajouté — le `select_for_update`

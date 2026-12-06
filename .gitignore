@@ -125,3 +125,18 @@ video-formation/out/
 
 # Doublon de .devin/skills/ (config d'outil externe)
 .gemini/
+
+# ============== Documentation (.md non versionnés) ==============
+# Les .md ne sont plus poussés dans le repo — sauf liste blanche ci-dessous
+# (requis en prod ou mémoire agent entre sessions/machines).
+*.md
+# Requis en prod : endpoint maintenance/changelog + montage docker-compose
+!CHANGELOG.md
+# Mémoire agent entre sessions/machines (cf. AGENTS.md)
+!AGENTS.md
+!docs/agent/*.md
+!docs/changelog/*.md
+!.devin/**/*.md
+!.windsurf/**/*.md
+!.github/**/*.md
+!mobile-facturation/SUIVI.md

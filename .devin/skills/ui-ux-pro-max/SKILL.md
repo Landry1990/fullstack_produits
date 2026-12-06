@@ -1,6 +1,25 @@
+---
+name: ui-ux-pro-max
+description: Use when doing UI/UX work — designing, building, restyling or reviewing pages and components (dashboards, forms, modals, tables, landing pages), choosing color palettes, typography, or chart types, or checking UX/accessibility quality (contrast, hover/focus states, responsive). Healthcare-domain presets; stacks react, shadcn, react-native, html-tailwind. A persisted design system for this project exists at scripts/design-system/zenith-pharma/MASTER.md.
+---
+
 # ui-ux-pro-max
 
 Comprehensive design guide for web and mobile applications. Contains 67 styles, 96 color palettes, 57 font pairings, 99 UX guidelines, and 25 chart types across 13 technology stacks. Searchable database with priority-based recommendations.
+
+## Adaptation projet (Fullstack Produits)
+
+- **Python** : `python3`/`python` ne sont pas sur le PATH Windows — utiliser
+  `py` : `py .devin/skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system`
+- **Stack par défaut ici** : `--stack shadcn` (composants) ou `react` — pas
+  `html-tailwind`. Mobile (PDA/facturation Expo) : `--stack react-native`.
+- **Design system existant** : `scripts/design-system/zenith-pharma/MASTER.md`
+  (généré 2026-09-06 — vert pharmacie `#15803D`, Figtree/Noto Sans). Le
+  consulter avant de générer un nouveau `--design-system --persist`.
+- **Priorité des règles** : les conventions du repo priment — composants
+  **shadcn/ui** uniquement (jamais de DaisyUI), `gooeyToast` pour les toasts,
+  i18n fr+en. Les specs CSS générées (`.btn-primary`, `.card`…) servent de
+  référence visuelle, pas de code à copier tel quel.
 
 ## Prerequisites
 

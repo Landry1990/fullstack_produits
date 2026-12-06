@@ -50,6 +50,9 @@ final (build, tests, traductions, CHANGELOG). Détails : `docs/agent/parallelisa
   de paquets.
 - Migrations prod : index sur grosses tables en `CREATE INDEX CONCURRENTLY` (`atomic=False`),
   migration d'index en double → `operations = []`. Détails : `docs/agent/migrations-prod.md`.
+- **`.md` non versionnés** : `*.md` ignoré dans `.gitignore` sauf liste blanche
+  (`CHANGELOG.md`, `AGENTS.md`, `docs/agent/`, `docs/changelog/`, `.devin/`,
+  `.windsurf/`, `.github/`, `mobile-facturation/SUIVI.md`). Les autres .md restent locaux.
 
 ## Commandes
 
@@ -99,6 +102,11 @@ Ne jamais (même pour débloquer un build) :
 - Sous Git Bash : jamais `> nul` (crée un fichier `nul` qui casse `git add`) — utiliser `2>/dev/null`.
 
 ## Index des références (`docs/agent/`)
+
+> Ces docs sont aussi exposés comme skills auto-déclenchés dans `.devin/skills/`
+> (noms identiques, sauf `parallelisation-projet`). Les skills contiennent les
+> règles rouges et renvoient vers le doc — **le doc reste la source de vérité**,
+> ne pas dupliquer son contenu dans les SKILL.md.
 
 | Fichier | Contenu |
 |---|---|
