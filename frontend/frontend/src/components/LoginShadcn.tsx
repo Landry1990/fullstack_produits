@@ -17,7 +17,7 @@ import { cn } from '../lib/utils';
 import { useConfirm } from '../hooks/useConfirm';
 import { consumePostLoginRedirect } from '../utils/postLoginRedirect';
 import { logger } from '../utils/logger'
-import { getResolvedThemeIsDark } from '../context/SidebarContext'
+import { applyThemeToDocument, getResolvedThemeIsDark, persistThemePreference } from '../context/SidebarContext'
 
 const getDeviceType = () => {
   const ua = navigator.userAgent;
@@ -37,10 +37,17 @@ export default function LoginShadcn() {
     // Appliquer la préférence de thème globale ('theme-preference', incl. le mode
     // 'system' qui suit prefers-color-scheme) pour l'état initial de la page login.
     const dark = getResolvedThemeIsDark();
-    document.documentElement.classList.toggle('theme-midnight', dark);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    applyThemeToDocument(dark);
     return dark;
   });
+  // Basculer via le canal global ('theme-preference' + classes du document) :
+  // sans ça le mode nuit du login restait local et l'app repartait en clair.
+  const toggleTheme = () => {
+    const next = !isDark;
+    persistThemePreference(next ? 'dark' : 'light');
+    applyThemeToDocument(next);
+    setIsDark(next);
+  };
   const { login } = useAuth();
   const { licence, loading: licenceLoading } = useLicence();
   const navigate = useNavigate();
@@ -136,7 +143,7 @@ export default function LoginShadcn() {
     )}>
       {/* Theme Toggle - Fixed top right */}
       <button
-        onClick={() => setIsDark(!isDark)}
+        onClick={toggleTheme}
         className={cn(
           "fixed top-4 right-4 z-50 p-2.5 rounded-xl transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2",
           isDark

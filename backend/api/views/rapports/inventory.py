@@ -211,6 +211,8 @@ class RapportInventoryMixin:
         
         ws.merge_cells('A1:G1'); ws['A1'] = f"{h['title']} - {date_debut.strftime('%d/%m/%Y')} au {date_fin.strftime('%d/%m/%Y')}"
         ws['A1'].font = Font(bold=True, size=14); ws.append([]); ws.append([h['cip'], h['designation'], h['stock_initial'], h['achats'], h['ventes'], h['ajustements'], h['stock_final']])
+        from api.utils.excel import style_table_header
+        style_table_header(ws, 3)
         
         for p in produits:
             si, pm = stock_initial_dict.get(p.id, 0), mouvements_dict.get(p.id, {})
@@ -221,8 +223,9 @@ class RapportInventoryMixin:
                 ws.append([p.cip1 or "", p.name, si, ac, -vt, aj, sf])
 
         # Auto-width (skip merged title row)
-        from api.utils.excel import fit_excel_columns
+        from api.utils.excel import apply_table_borders, fit_excel_columns
 
+        apply_table_borders(ws, min_row=3)
         fit_excel_columns(ws, min_row=3)
 
         response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')

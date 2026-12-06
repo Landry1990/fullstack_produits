@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FormEvent, ReactNode } from 'react';
 import api from '../services/api';
@@ -66,6 +66,11 @@ export default function ProduitFormModal({
     message_alerte: '',
     ...initialData,
   });
+  // Prix tel qu'affiché à l'ouverture + valeur HT d'origine : si le champ n'a
+  // pas été retouché, on renvoie le HT tel quel — l'aller-retour HT→TTC→HT
+  // (arrondis) peut dériver et déclencher à tort le contrôle can_modify_price
+  // ou altérer silencieusement le tarif.
+  const pristinePriceRef = useRef<{ ttc: string; ht: ProduitForm['selling_price'] } | null>(null);
 
   useEffect(() => {
     if (!initialData?.tva && tvaList.length > 0) {
@@ -97,6 +102,7 @@ export default function ProduitFormModal({
       const ttcPrice = htPrice > 0 && initialTva > 0
         ? Math.round(htPrice * (1 + initialTva / 100)).toString()
         : initialData?.selling_price ?? '';
+      pristinePriceRef.current = { ttc: String(ttcPrice), ht: initialData?.selling_price ?? '' };
       setForm({
         name: '', type_produit: 'PRODUIT', stock: '0', cost_price: '', cip1: '', cip2: '', cip3: '', cip4: '',
         expire_date: '', stock_alert: '', stock_minimum: '', stock_maximum: '', tva: '0',
@@ -301,10 +307,16 @@ export default function ProduitFormModal({
 
     try {
       const stockValue = parseInt(form.stock, 10);
-      // Le selling_price saisi est TTC — convertir en HT pour le backend
+      // Le selling_price saisi est TTC — convertir en HT pour le backend,
+      // sauf si le champ n'a pas été retouché : renvoyer alors le HT d'origine.
       const sellingTTC = normalizeNumberInput(form.selling_price);
       const tvaPct = parseFloat(form.tva) || 0;
       const sellingHT = tvaPct > 0 ? sellingTTC / (1 + tvaPct / 100) : sellingTTC;
+      const priceUntouched =
+        isEditMode && form.selling_price === pristinePriceRef.current?.ttc;
+      const sellingPrice = priceUntouched
+        ? normalizeNumberInput(String(pristinePriceRef.current?.ht ?? ''))
+        : Math.round(sellingHT * 100) / 100;
       const payload = {
         name: form.name.trim().toUpperCase(),
         description: '',
@@ -312,7 +324,7 @@ export default function ProduitFormModal({
         // Un service n'a pas de stock : on force les champs liés à 0/neutre
         stock: isService ? 0 : (Number.isFinite(stockValue) ? stockValue : undefined),
         cost_price: form.cost_price.trim(),
-        selling_price: Math.round(sellingHT * 100) / 100, // HT, arrondi à 2 décimales
+        selling_price: sellingPrice,
         cip1: form.cip1.trim() || null,
         cip2: form.cip2.trim() || null,
         cip3: form.cip3.trim() || null,

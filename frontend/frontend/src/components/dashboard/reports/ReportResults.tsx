@@ -57,12 +57,12 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
 
     if (!results) {
         return (
-            <Card className="flex-1 flex flex-col items-center justify-center border-dashed border-slate-300 bg-slate-50/50 animate-in fade-in duration-700">
+            <Card className="flex-1 flex flex-col items-center justify-center border-dashed border-slate-200 bg-white animate-in fade-in duration-700">
                 <CardContent className="p-0">
                     <EmptyState
-                        icon={<Inbox className="size-10 opacity-40" />}
-                        title={<span className="text-xl font-black uppercase tracking-[0.2em]">{t('results.execute_prompt', 'En attente d\'exécution...')}</span>}
-                        description={t('results.execute_prompt', { defaultValue: 'Exécutez une requête pour visualiser les résultats' })}
+                        icon={<Inbox className="size-10" />}
+                        title={t('results.execute_prompt', 'Exécutez une requête pour visualiser les résultats')}
+                        description={t('results.execute_hint')}
                         className="py-20"
                     />
                 </CardContent>
@@ -87,7 +87,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                 <Card className="border-emerald-200 bg-emerald-50/50 animate-in zoom-in duration-500">
                     <CardContent className="flex flex-col items-center justify-center py-20 text-emerald-700">
                         <Download className="size-16 mb-4" />
-                        <CardTitle className="text-lg font-black uppercase tracking-widest">{t('results.export_success_short')}</CardTitle>
+                        <CardTitle className="text-base font-semibold">{t('results.export_success_short')}</CardTitle>
                         {results && typeof results === 'object' && (results as { filename?: string }).filename && (
                             <CardDescription className="mt-2 opacity-70">{(results as { filename?: string }).filename}</CardDescription>
                         )}
@@ -112,7 +112,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                                             {Object.entries(value as object).map(([subKey, subValue]) => (
                                                 <div key={subKey} className="flex justify-between items-center text-sm border-b border-slate-200/50 pb-2 last:border-0 last:pb-0">
                                                     <span className="text-slate-500 font-bold uppercase text-caption tracking-tight">{subKey.replace(/_/g, ' ')}</span>
-                                                    <span className="font-black text-slate-800">{formatValue(subKey, subValue, t)}</span>
+                                                    <span className="font-semibold text-slate-800">{formatValue(subKey, subValue, t)}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -126,7 +126,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                                     <CardTitle className="text-caption font-bold uppercase text-slate-400 tracking-widest">{key.replace(/_/g, ' ')}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-black text-slate-800">{formatValue(key, value, t)}</div>
+                                    <div className="text-2xl font-bold text-slate-800">{formatValue(key, value, t)}</div>
                                 </CardContent>
                             </Card>
                         );
@@ -191,14 +191,14 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                 <Card ref={tableContainerRef} className="overflow-hidden animate-in fade-in duration-500">
                     <CardHeader className="border-b border-slate-200 bg-slate-50 py-4 px-6">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <CardTitle className="text-sm font-bold uppercase tracking-widest text-slate-500">
+                            <CardTitle className="text-sm font-semibold text-slate-700">
                                 {t('results.title')}
                             </CardTitle>
                             {/* Filtre marge — visible uniquement pour detail_marges_lots */}
                             {isMargesReport && (
                                 <div className="flex flex-wrap items-center gap-2">
                                     <AlertTriangle className="size-3.5 text-amber-600 shrink-0" />
-                                    <span className="text-caption font-black uppercase tracking-widest text-slate-400 mr-2">{t('reports:results.filter_margin')}</span>
+                                    <span className="text-xs font-medium text-slate-500 mr-1">{t('reports:results.filter_margin')}</span>
                                     {(['all', 'negative', 'low'] as const).map(f => (
                                         <Button
                                             key={f}
@@ -252,10 +252,10 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                                             <TableCell
                                                 key={col}
                                                 className={`${subIdx === 0 ? 'font-bold' : ''} ${isNumericColumn(col) ? 'text-right' : 'text-left'} ${
-                                                    col === 'taux_marge' && Number(row[col]) < 0 ? 'text-red-600 font-black' :
+                                                    col === 'taux_marge' && Number(row[col]) < 0 ? 'text-red-600 font-bold' :
                                                     col === 'taux_marge' && Number(row[col]) < 25 ? 'text-amber-600 font-bold' :
-                                                    col === 'marge' && Number(row[col]) < 0 ? 'text-red-600 font-black' :
-                                                    col === 'statut' && row[col] === 'PERTE' ? 'text-red-600 font-black' :
+                                                    col === 'marge' && Number(row[col]) < 0 ? 'text-red-600 font-bold' :
+                                                    col === 'statut' && row[col] === 'PERTE' ? 'text-red-600 font-bold' :
                                                     col === 'statut' && row[col] === 'FAIBLE' ? 'text-amber-600 font-bold' :
                                                     col === 'statut' && row[col] === 'OK' ? 'text-emerald-600 font-bold' : ''
                                                 }`}
@@ -284,7 +284,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                             {/* Generic Summary Footer for all Table Reports */}
                             {filteredResults.length > 0 && (
                                 <TableBody className="border-t-2 border-emerald-200 bg-emerald-50/60">
-                                    <TableRow className="font-black text-emerald-700 uppercase hover:bg-emerald-50/60">
+                                    <TableRow className="font-bold text-emerald-700 uppercase hover:bg-emerald-50/60">
                                         {columns.map((col, idx) => {
                                             if (idx === 0) return <TableCell key={col} className="text-caption tracking-widest">{t('common:total', 'TOTAL / MOYENNE')}</TableCell>;
 
@@ -335,7 +335,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                     </CardContent>
                     {!isMargesReport && filteredResults.length > 100 && !pagination && (
                         <CardFooter className="p-4 bg-slate-50 border-t border-slate-200 justify-center">
-                            <span className="text-caption font-black uppercase text-slate-400 tracking-[0.2em]">
+                            <span className="text-xs text-slate-400">
                                 {t('results.limited_display', { total: Array.isArray(results) ? results.length : 0 })}
                             </span>
                         </CardFooter>
@@ -388,8 +388,8 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
             {pagination && (
                 <Card className="mt-6">
                     <CardFooter className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="text-caption font-black uppercase tracking-[0.2em] text-slate-400 text-center sm:text-left">
-                            Total: <span className="text-slate-800">{pagination.count}</span> éléments
+                        <div className="text-xs text-slate-400 text-center sm:text-left">
+                            {t('results.total_items', { count: pagination.count })}
                         </div>
                         <PaginationControls
                             page={drfPage}

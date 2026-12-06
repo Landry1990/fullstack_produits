@@ -120,7 +120,7 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               <div className="absolute top-0 left-0 right-0 h-1" style={{ background: card.accent }} />
               
               <div className="flex items-start justify-between">
-                <p className="text-xs font-black uppercase tracking-widest text-base-content/40 leading-tight">
+                <p className="text-xs font-bold uppercase tracking-widest text-base-content/40 leading-tight">
                   {card.title}
                 </p>
                 <div className={`size-8 rounded-xl flex items-center justify-center shrink-0 ${card.alert ? 'animate-pulse' : ''}`} style={{ background: `color-mix(in srgb, ${card.accent} 10%, transparent)`, color: card.accent }}>
@@ -128,7 +128,7 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                 </div>
               </div>
 
-              <p className="text-xl font-black text-base-content tracking-tight leading-none">
+              <p className="text-xl font-bold text-base-content tracking-tight leading-none">
                 {card.value}
               </p>
 
@@ -148,13 +148,13 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
         
         {/* Evolution Chart */}
         <div className="xl:col-span-2 bg-base-100 border border-base-300 rounded-3xl shadow-sm overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between px-6 py-5 border-b border-base-200 bg-base-200/50">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-base-200 bg-base-200/50">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-primary/10 text-primary rounded-2xl">
+              <div className="p-2 bg-primary/10 text-primary rounded-xl">
                 <TrendingUp className="size-5" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-base-content tracking-tight uppercase">{t('providers:dashboard.charts.evolution_title')}</h2>
+                <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.evolution_title')}</h2>
                 <p className="text-caption font-bold text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.evolution_subtitle')}</p>
               </div>
             </div>
@@ -207,31 +207,31 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
 
         {/* Distribution Pie Chart */}
         <div className="bg-base-100 border border-base-300 rounded-3xl shadow-sm overflow-hidden flex flex-col">
-          <div className="flex items-center gap-3 px-6 py-5 border-b border-base-200 bg-base-200/50">
-            <div className="p-2.5 bg-warning/20 text-warning rounded-2xl">
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-base-200 bg-base-200/50">
+            <div className="p-2 bg-warning/20 text-warning rounded-xl">
               <PieChartIcon className="size-5" />
             </div>
             <div>
-              <h2 className="text-sm font-black text-base-content tracking-tight uppercase">{t('providers:dashboard.charts.distribution_title')}</h2>
+              <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.distribution_title')}</h2>
               <p className="text-caption font-bold text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.distribution_subtitle')}</p>
             </div>
           </div>
           
-          <div className="p-4 flex-1 flex flex-col justify-center items-center">
-            <div className="w-full h-[220px]">
+          <div className="p-4 flex-1 flex items-center gap-4">
+            <div className="w-[170px] h-[160px] shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={stats.repartition_dette}
+                    data={stats.repartition_achats ?? []}
                     cx="50%"
                     cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
+                    innerRadius={48}
+                    outerRadius={68}
                     dataKey="value"
                     nameKey="name"
                     {...chartPieProps}
                   >
-                    {stats.repartition_dette.map((entry, index) => (
+                    {(stats.repartition_achats ?? []).map((entry, index) => (
                       <Cell key={`cell-${entry.name}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
@@ -243,14 +243,14 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               </ResponsiveContainer>
             </div>
             
-            <div className="w-full space-y-2 mt-4">
-              {stats.repartition_dette.map((item, i) => (
+            <div className="flex-1 space-y-2 min-w-0 max-h-[170px] overflow-y-auto">
+              {(stats.repartition_achats ?? []).map((item, i) => (
                 <div key={item.name} className="flex items-center justify-between group">
                   <div className="flex items-center gap-2">
                     <div className="size-2 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />
                     <span className="text-label font-bold text-base-content/70 truncate max-w-[120px]">{item.name}</span>
                   </div>
-                  <span className="text-label font-black text-base-content">{formatCurrency(item.value)}</span>
+                  <span className="text-label font-bold text-base-content">{formatCurrency(item.value)}</span>
                 </div>
               ))}
             </div>
@@ -261,13 +261,13 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
 
       {/* Upcoming Deadlines Table */}
       <div className="bg-base-100 border border-base-300 rounded-3xl shadow-sm overflow-hidden flex flex-col max-h-[320px]">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-base-200 bg-base-200/50 shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-base-200 bg-base-200/50 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-success/20 text-success rounded-2xl">
+            <div className="p-2 bg-success/20 text-success rounded-xl">
               <Calendar className="size-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-base-content tracking-tight uppercase">{t('providers:dashboard.deadlines.title')}</h2>
+              <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.deadlines.title')}</h2>
               <p className="text-xs font-semibold text-base-content/45 uppercase tracking-widest">{t('providers:dashboard.deadlines.subtitle')}</p>
             </div>
           </div>
@@ -298,13 +298,13 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                  </tr>
               ) : (stats?.prochaines_echeances ?? []).map((ech, _i) => (
                 <tr key={ech.numero_facture} className="hover:bg-base-200/50 transition-colors group">
-                  <td className="pl-6 py-3.5 whitespace-nowrap">
+                  <td className="pl-6 py-2.5 whitespace-nowrap">
                     <span className="font-bold text-base-content text-base">{ech.fournisseur_nom}</span>
                   </td>
-                  <td className="py-3.5 whitespace-nowrap">
+                  <td className="py-2.5 whitespace-nowrap">
                     <span className="font-mono text-xs font-semibold text-base-content/60 uppercase">{ech.numero_facture}</span>
                   </td>
-                  <td className="py-3.5 whitespace-nowrap">
+                  <td className="py-2.5 whitespace-nowrap">
                     <div className="flex flex-col gap-0.5">
                       <span className="font-bold text-sm text-base-content">{new Date(ech.date_echeance).toLocaleDateString(currentLocale, { day: 'numeric', month: 'short' })}</span>
                       <span className={`text-xs font-semibold ${ech.jours_restants < 0 ? 'text-error' : 'text-base-content/50'}`}>
@@ -314,10 +314,10 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                       </span>
                     </div>
                   </td>
-                  <td className="py-3.5 text-right whitespace-nowrap">
-                    <span className="font-black text-base-content text-base">{formatCurrency(ech.montant_du)}</span>
+                  <td className="py-2.5 text-right whitespace-nowrap">
+                    <span className="font-bold text-base-content text-base">{formatCurrency(ech.montant_du)}</span>
                   </td>
-                  <td className="py-3.5 text-center whitespace-nowrap">
+                  <td className="py-2.5 text-center whitespace-nowrap">
                     <span className={`inline-flex items-center rounded-full font-bold text-xs uppercase py-1.5 px-3 border ${
                       ech.status === 'EN RETARD' ? 'bg-error/10 text-error border-error/20' : 
                       ech.status === "AUJOURD'HUI" ? 'bg-warning/10 text-warning border-warning/20' : 
@@ -326,7 +326,7 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                       {t(getStatusKey(ech.status))}
                     </span>
                   </td>
-                  <td className="pr-6 py-3.5 text-right">
+                  <td className="pr-6 py-2.5 text-right">
                     <button className="inline-flex items-center justify-center size-8 rounded-full text-base-content/60 hover:bg-base-200 hover:text-base-content opacity-0 group-hover:opacity-100 transition-all" aria-label={t('providers:dashboard.deadlines.view_all')}>
                       <ArrowUpRight className="size-4" />
                     </button>

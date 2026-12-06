@@ -294,6 +294,26 @@ class ProduitViewSet(
     def perform_update(self, serializer):
         old_selling = serializer.instance.selling_price
         old_cost = serializer.instance.cost_price
+        old_public = serializer.instance.public_price
+        # can_modify_price s'applique aussi à la fiche produit : sans ce contrôle,
+        # n'importe quel compte actif modifiait les tarifs du catalogue (la
+        # permission ne couvrait que l'override en ligne de vente). Aucun
+        # identifiant sudo → request.user : un user ayant la permission passe
+        # directement, les autres ont besoin d'un validateur tiers.
+        price_change = (
+            ('selling_price' in serializer.validated_data
+             and serializer.validated_data['selling_price'] != old_selling)
+            or ('cost_price' in serializer.validated_data
+                and serializer.validated_data['cost_price'] != old_cost)
+            or ('public_price' in serializer.validated_data
+                and serializer.validated_data['public_price'] != old_public)
+        )
+        if price_change:
+            _validation_user, error_res = validate_sudo_mode(
+                self.request, permission_attr='can_modify_price'
+            )
+            if error_res:
+                raise PermissionDenied(error_res.data.get('detail', 'Permission refusée.'))
         old_expire = serializer.instance.expire_date
         produit = serializer.save()
         SearchCache.invalidate_all_products()

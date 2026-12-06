@@ -80,7 +80,7 @@ export function useCommandeNavigation({
           logger.error('Erreur lors du chargement de la commande via navigation:', err);
           gooeyToast.error(t('orders:messages.details_load_error'));
         } finally {
-          navigate(location.pathname, { replace: true, state: {} });
+          navigate(location.pathname + location.search, { replace: true, state: {} });
         }
       };
       fetchAndShow();
@@ -256,7 +256,7 @@ export function useCommandeNavigation({
 
     setViewMode('CREATE');
     setSelectedCommande(null);
-    navigate(location.pathname, { replace: true, state: {} });
+    navigate(location.pathname + location.search, { replace: true, state: {} });
   }
 
   async function openEditView(commande: Commande) {
@@ -266,7 +266,7 @@ export function useCommandeNavigation({
       setSelectedCommande(commande);
       setCommandeProduits(commande.produits || []);
       setViewMode('DETAILS');
-      navigate(location.pathname, { replace: true, state: { viewState: { mode: 'DETAILS', commandeId: commande.id } } });
+      navigate(location.pathname + location.search, { replace: true, state: { viewState: { mode: 'DETAILS', commandeId: commande.id } } });
       return;
     }
 
@@ -334,7 +334,7 @@ export function useCommandeNavigation({
     setSearchProduitQuery('');
     setSelectedCommande(commande);
     setViewMode('EDIT');
-    navigate(location.pathname, { replace: true, state: { viewState: { mode: 'EDIT', commandeId: commande.id } } });
+    navigate(location.pathname + location.search, { replace: true, state: { viewState: { mode: 'EDIT', commandeId: commande.id } } });
   }
 
   async function handleViewDetails(commande: Commande) {
@@ -343,14 +343,14 @@ export function useCommandeNavigation({
       setCommandeProduits(data.produits || []);
       setSelectedCommande(data);
       setViewMode('DETAILS');
-      navigate(location.pathname, { replace: true, state: { viewState: { mode: 'DETAILS', commandeId: commande.id } } });
+      navigate(location.pathname + location.search, { replace: true, state: { viewState: { mode: 'DETAILS', commandeId: commande.id } } });
     } catch {
       gooeyToast.error(t('orders:messages.details_load_error'));
     }
   }
 
   function handleBackToList() {
-    navigate(location.pathname, { replace: true, state: {} });
+    navigate(location.pathname + location.search, { replace: true, state: {} });
     setViewMode('LIST');
     setSelectedCommande(null);
     setCommandeProduits([]);

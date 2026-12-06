@@ -43,6 +43,7 @@ vi.mock('../../hooks/useSupplierDashboard', () => ({
       nb_fournisseurs_actifs: 10,
       stats_echeances: { en_retard: 50000, aujourdhui: 10000, a_venir: 940000, count_retard: 2 },
       repartition_dette: [],
+      repartition_achats: [],
       prochaines_echeances: [],
       evolution_dette: []
     },

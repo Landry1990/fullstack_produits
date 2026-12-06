@@ -82,13 +82,50 @@ describe('cash closing sales documents', () => {
     exportClotureSalesExcel(detailed, settings, t)
     expect(exportToExcel).toHaveBeenCalledWith(rows, settings, expect.objectContaining({ filename: 'Produits_Ventes_Cloture_42.xlsx', sheetName: 'Produits' }))
     const doc = new DOMParser().parseFromString(generateClotureSalesHtml(detailed, settings, t), 'text/html')
-    expect(doc.querySelectorAll('thead th')).toHaveLength(6)
+    expect(doc.querySelectorAll('thead th')).toHaveLength(7)
     expect(doc.querySelectorAll('tbody tr')).toHaveLength(3)
     expect(doc.querySelector('h1')?.textContent).toBe('Journal des produits — clôture #42')
     expect(doc.querySelector('tfoot')?.textContent).toContain('TOTAUX')
     const english = generateClotureSalesHtml(detailed, settings, await translator('en'))
     expect(english).toContain('Product journal — closing #42')
     expect(english).not.toContain('sales.')
+  })
+
+  it('groups products by shelf and form with subtotals', async () => {
+    const t = await translator()
+    const detailed: ClotureSalesReport = {
+      ...report,
+      produits: {
+        lignes: [
+          { ligne_id: 1, facture_id: 1, numero: 'FAC-1', date_encaissement: report.ventes[0].date_encaissement, produit: 'Vitamine C', quantite: 2, prix_unitaire: '500.00', montant: '1000.00', rayon: 'Comptoir', rayon_ordre: 2, forme: 'Comprimé' },
+          { ligne_id: 2, facture_id: 1, numero: 'FAC-1', date_encaissement: report.ventes[0].date_encaissement, produit: 'Doliprane', quantite: 1, prix_unitaire: '300.00', montant: '300.00', rayon: 'Ordonnance', rayon_ordre: 1, forme: 'Comprimé' },
+          { ligne_id: 3, facture_id: 2, numero: 'FAC-2', date_encaissement: report.ventes[1].date_encaissement, produit: 'Sirop Toux', quantite: 1, prix_unitaire: '200.00', montant: '200.00', rayon: null, rayon_ordre: null, forme: 'Sirop' },
+        ],
+        totaux: { quantite: 4, montant: '1500.00' },
+      },
+    }
+    // Excel : colonne de groupe en tête, ordre physique du rayon (1 puis 2), « Sans rayon » en dernier, produits alphabétiques
+    const rows = buildClotureSalesRows(detailed, t, 'rayon')
+    expect(Object.keys(rows[0])[0]).toBe('Rayon')
+    expect(rows.map(row => row.Rayon)).toEqual(['Ordonnance', 'Comptoir', 'Sans rayon', ''])
+    expect(rows.map(row => row.Produit)).toEqual(['Doliprane', 'Vitamine C', 'Sirop Toux', ''])
+    exportClotureSalesExcel(detailed, settings, t, 'rayon')
+    expect(exportToExcel).toHaveBeenCalledWith(rows, settings, expect.objectContaining({ filename: 'Produits_par_rayon_Ventes_Cloture_42.xlsx' }))
+    // A4 : sections d'en-tête + sous-totaux par groupe, 7 colonnes, totaux en tfoot
+    const doc = new DOMParser().parseFromString(generateClotureSalesHtml(detailed, settings, t, 'rayon'), 'text/html')
+    expect(doc.querySelectorAll('thead th')).toHaveLength(7)
+    const groupHeaders = [...doc.querySelectorAll('tr.group td')].map(td => td.textContent)
+    expect(groupHeaders).toEqual(['Ordonnance', 'Comptoir', 'Sans rayon'])
+    expect(doc.querySelectorAll('tr.subtotal')).toHaveLength(3)
+    expect(doc.querySelector('tr.subtotal')?.textContent).toContain('Sous-total — Ordonnance')
+    expect(doc.querySelector('tfoot')?.textContent).toContain('TOTAUX')
+    expect(doc.body.textContent).toContain('Regroupé par Rayon')
+    // Groupement par forme, en anglais
+    const en = await translator('en')
+    const docEn = new DOMParser().parseFromString(generateClotureSalesHtml(detailed, settings, en, 'forme'), 'text/html')
+    expect([...docEn.querySelectorAll('tr.group td')].map(td => td.textContent)).toEqual(['Comprimé', 'Sirop'])
+    expect(docEn.querySelector('tr.subtotal')?.textContent).toContain('Subtotal — Comprimé')
+    expect(docEn.body.textContent).toContain('Grouped by Form')
   })
 
   it('escapes names and references instead of injecting HTML', async () => {

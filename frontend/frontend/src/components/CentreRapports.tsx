@@ -9,6 +9,7 @@ import { ReportSidebar } from './dashboard/reports/ReportSidebar';
 import { ReportFilters } from './dashboard/reports/ReportFilters';
 import { ReportResults } from './dashboard/reports/ReportResults';
 import { Menu, Printer, Download, LayoutPanelTop, Play } from 'lucide-react';
+import { Button } from './shadcn/button';
 import type { QueryDefinition } from '../hooks/useCentreRapports';
 
 export default function CentreRapports() {
@@ -93,10 +94,10 @@ export default function CentreRapports() {
                 {/* Mobile top bar (menu) */}
                 <div className="md:hidden border-b border-slate-200 bg-white/90 backdrop-blur-sm px-3 py-2 flex items-center justify-between print:hidden z-10">
                     <div className="min-w-0">
-                        <div className="text-xs font-black uppercase tracking-widest text-slate-400">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             {t('title')}
                         </div>
-                        <div className="text-xs font-bold text-slate-600 truncate">
+                        <div className="text-xs font-semibold text-slate-600 truncate">
                             {selectedQuery
                                 ? t(`queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name })
                                 : t('select_query_prompt', { defaultValue: 'Sélectionnez un rapport' })
@@ -120,17 +121,17 @@ export default function CentreRapports() {
                         {selectedQuery ? (
                             <>
                                 {/* Unified Header & Filters Card */}
-                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col animate-in slide-in-from-top-4 duration-500">
-                                    <div className="px-4 py-2.5 border-b border-slate-100 flex flex-col gap-2 md:flex-row md:justify-between md:items-center">
-                                        <div className="flex items-center gap-2 min-w-0">
-                                            <div className="size-9 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
+                                <div className="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col animate-in slide-in-from-top-4 duration-500">
+                                    <div className="px-5 py-4 border-b border-slate-100 flex flex-col gap-3 md:flex-row md:justify-between md:items-center">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className="size-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 border border-emerald-100 shrink-0">
                                                 <LayoutPanelTop className="size-5" />
                                             </div>
-                                            <div>
-                                                <h1 className="text-xl font-bold text-slate-800 tracking-tight uppercase">
+                                            <div className="min-w-0">
+                                                <h1 className="text-lg font-semibold text-slate-800 truncate">
                                                     {t(`queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name })}
                                                 </h1>
-                                                <p className="hidden xl:block text-xs font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                                                <p className="hidden xl:block text-xs text-slate-500 truncate mt-0.5">
                                                     {t(`queries.${selectedQuery.id}.description`, { defaultValue: selectedQuery.description || '' })}
                                                 </p>
                                             </div>
@@ -139,62 +140,64 @@ export default function CentreRapports() {
                                         <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0 print:hidden">
                                             {/* Toggle vue par produit — uniquement pour detail_marges_lots */}
                                             {selectedQuery.id === 'detail_marges_lots' && (
-                                                <div className="flex bg-slate-200 p-1 rounded-xl border border-slate-300 w-full sm:w-auto">
+                                                <div className="flex bg-slate-100 p-1 rounded-lg w-full sm:w-auto">
                                                     <button
                                                         onClick={() => actions.setParams({ ...params, grouper_par: '' })}
-                                                        className={`h-10 rounded-lg flex-1 font-bold uppercase tracking-wider text-xs transition-all ${
-                                                          !params.grouper_par ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-300'
+                                                        className={`h-8 px-3 rounded-md flex-1 font-semibold text-xs transition-all cursor-pointer ${
+                                                          !params.grouper_par ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                                                         }`}
                                                     >
                                                         {t('group_by_lot')}
                                                     </button>
                                                     <button
                                                         onClick={() => actions.setParams({ ...params, grouper_par: 'produit' })}
-                                                        className={`h-10 rounded-lg flex-1 font-bold uppercase tracking-wider text-xs transition-all ${
-                                                          params.grouper_par === 'produit' ? 'bg-red-500 text-white shadow' : 'text-slate-500 hover:bg-slate-300'
+                                                        className={`h-8 px-3 rounded-md flex-1 font-semibold text-xs transition-all cursor-pointer ${
+                                                          params.grouper_par === 'produit' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                                                         }`}
                                                     >
                                                         {t('group_by_product')}
                                                     </button>
                                                 </div>
                                             )}
-                                            <button
+                                            <Button
                                                 onClick={() => actions.executeQuery()}
                                                 disabled={loading}
-                                                className="inline-flex items-center justify-center gap-2 h-9 px-4 bg-blue-600 text-white rounded-xl shadow-sm hover:bg-blue-700 transition-colors font-black uppercase tracking-widest text-xs w-full sm:w-auto disabled:opacity-60 group"
+                                                className="w-full sm:w-auto"
                                             >
                                                 {loading ? (
-                                                    <span className="size-4 border-2 border-blue-300 border-t-white rounded-full animate-spin"></span>
+                                                    <span className="size-4 border-2 border-emerald-200 border-t-white rounded-full animate-spin"></span>
                                                 ) : (
-                                                    <Play className="size-4 fill-current group-hover:scale-110 transition-transform" />
+                                                    <Play className="size-4 fill-current" />
                                                 )}
-                                                <span className="font-black uppercase tracking-widest text-xs">
-                                                    {t('execute', 'Générer')}
-                                                </span>
-                                            </button>
-                                            
-                                            <div className="flex bg-slate-200 p-1 rounded-xl border border-slate-300 w-full sm:w-auto justify-stretch sm:justify-start">
-                                                <button 
-                                                    className="h-10 rounded-lg gap-2 text-slate-500 hover:text-blue-600 hover:bg-white transition-colors flex-1 flex items-center justify-center"
+                                                {t('execute', 'Générer')}
+                                            </Button>
+
+                                            <div className="flex gap-2 w-full sm:w-auto">
+                                                <Button
+                                                    variant="outline"
+                                                    size="icon"
+                                                    className="flex-1 sm:flex-none"
                                                     onClick={() => window.print()}
                                                     title={t('common:print')}
                                                 >
                                                     <Printer className="size-4" />
-                                                </button>
-                                                <button 
-                                                    className="h-10 rounded-lg gap-2 text-slate-500 hover:text-emerald-600 hover:bg-white transition-colors flex-1 flex items-center justify-center disabled:opacity-40"
+                                                </Button>
+                                                <Button
+                                                    variant="outline"
+                                                    size="icon"
+                                                    className="flex-1 sm:flex-none"
                                                     onClick={actions.downloadExcel}
                                                     disabled={!results}
                                                     title={t('export_excel')}
                                                 >
                                                     <Download className="size-4" />
-                                                </button>
+                                                </Button>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Filters Section (integrated in card) */}
-                                    <div className="p-3 bg-slate-50/30">
+                                    <div className="p-4 md:p-5">
                                         <ReportFilters 
                                             selectedQuery={selectedQuery}
                                             params={params}
@@ -259,14 +262,14 @@ export default function CentreRapports() {
                                 </div>
                             </>
                         ) : (
-                            <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-slate-300 animate-in fade-in duration-1000">
-                                <div className="size-32 rounded-full bg-slate-200/50 flex items-center justify-center mb-6 border border-slate-200">
-                                    <LayoutPanelTop className="size-16 text-slate-300" />
+                            <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-slate-400 animate-in fade-in duration-1000">
+                                <div className="size-20 rounded-2xl bg-white flex items-center justify-center mb-5 border border-slate-200 shadow-sm">
+                                    <LayoutPanelTop className="size-10 text-slate-300" />
                                 </div>
-                                <h2 className="text-2xl font-black uppercase tracking-[0.2em]">
+                                <h2 className="text-lg font-semibold text-slate-600">
                                     {t('title')}
                                 </h2>
-                                <p className="text-xs font-bold uppercase tracking-widest mt-2 text-slate-400">
+                                <p className="text-sm text-slate-400 mt-1 max-w-sm text-center">
                                     {t('select_query_prompt', 'Sélectionnez un rapport pour commencer')}
                                 </p>
                             </div>
@@ -278,37 +281,28 @@ export default function CentreRapports() {
             {/* Print Styles */}
             <style>{`
                 @media print {
+                    /* Conserver les couleurs et fonds à l'impression */
+                    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+                    /* Dérouler le contenu scrollable */
                     .h-full { height: auto !important; overflow: visible !important; }
                     .flex-1 { overflow: visible !important; }
+                    .overflow-y-auto, .overflow-x-auto, .custom-scrollbar { overflow: visible !important; max-height: none !important; }
                     .p-8 { padding: 0 !important; }
                     .p-4, .p-6 { padding: 0.5rem !important; }
-                    .bg-slate-100, .bg-slate-50 { background: white !important; }
+
+                    /* Fond de page blanc (le fond slate-100 n'apporte rien au document) */
+                    .bg-slate-100 { background: white !important; }
+
+                    /* Ombres supprimées, bordures et arrondis conservés */
                     .shadow-sm, .shadow-lg, .shadow-xl, .shadow-md { box-shadow: none !important; }
-                    .card, .rounded-2xl, .rounded-3xl, .rounded-xl { border: 1px solid #ddd !important; border-radius: 0 !important; }
+
+                    /* Pas d'animations à l'impression */
                     .animate-in, .animate-fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
 
-                    /* Réduire le gras */
-                    .font-black, .font-extrabold { font-weight: 600 !important; }
-                    .font-bold { font-weight: 500 !important; }
-                    .font-semibold { font-weight: 400 !important; }
-                    .uppercase, .tracking-widest, .tracking-wider, .tracking-tighter, .tracking-tight {
-                        text-transform: none !important; letter-spacing: 0 !important;
-                    }
-
-                    /* Supprimer les fonds colorés */
-                    *, *::before, *::after {
-                        background-color: transparent !important;
-                        background-image: none !important;
-                        color: #000 !important;
-                    }
-
-                    /* Bordures plus fines */
-                    [class*="border-2"] { border-width: 0.5px !important; }
-                    [class*="border-t-2"] { border-top-width: 0.5px !important; }
-                    [class*="border-b-2"] { border-bottom-width: 0.5px !important; }
-                    [class*="border-slate-900"], [class*="border-black"] { border-color: #999 !important; }
-                    [class*="border-slate-200"], [class*="border-slate-100"] { border-color: #ccc !important; }
-                    [class*="border-emerald"], [class*="border-blue"], [class*="border-indigo"] { border-color: #ccc !important; }
+                    /* Sauts de page propres : pas de coupure dans une carte ou une ligne */
+                    .card, [class*="rounded-xl"], tr { break-inside: avoid; }
+                    thead { display: table-header-group; }
                 }
             `}</style>
         </m.div>

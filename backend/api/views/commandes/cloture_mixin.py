@@ -291,6 +291,13 @@ class CommandeClotureMixin:
                     for lot in lots_to_create:
                         created_lots_by_produit.setdefault(lot.produit_id, []).append(lot)
 
+                    # Delta des auto-écritures F() faites dans CETTE transaction
+                    # par _add_product_stock (produits non-lot à dette détachée).
+                    # La baseline CAS de ces lignes = initial_stocks + delta :
+                    # la valeur en mémoire contient des mutations non flushées
+                    # (la réception) et ne peut pas servir de référence DB.
+                    self_write_delta = {}
+
                     # 2.1b Satisfaire les obligations de stock avec la quantité reçue.
                     # Les promis passent en premier, puis les anciennes ventes forcées.
                     for produit_id, received_quantity in received_qty_by_product.items():
@@ -299,6 +306,10 @@ class CommandeClotureMixin:
                             continue
 
                         prod_lots = created_lots_by_produit.get(produit_id, [])
+                        counters_before = (
+                            Decimal(produit.stock or 0),
+                            Decimal(produit.stock_reserve or 0),
+                        )
                         resolved_quantity = StockObligationService.resolve_pending_obligations(
                             produit,
                             available_quantity=int(received_quantity),
@@ -307,6 +318,18 @@ class CommandeClotureMixin:
                             commande=commande,
                             movement_description=f"Résolution dette de stock - commande #{commande.id}",
                         )
+                        # _add_product_stock modifie les compteurs en mémoire
+                        # à l'unisson de l'UPDATE F() → le delta in-memory est
+                        # le delta appliqué en DB.
+                        counters_after = (
+                            Decimal(produit.stock or 0),
+                            Decimal(produit.stock_reserve or 0),
+                        )
+                        if counters_after != counters_before:
+                            self_write_delta[produit_id] = (
+                                counters_after[0] - counters_before[0],
+                                counters_after[1] - counters_before[1],
+                            )
 
                         # Compatibilité : absorber ensuite un ancien déficit qui
                         # n'aurait pas encore de StockObligation associée.
@@ -386,11 +409,22 @@ class CommandeClotureMixin:
                         for p in produits_to_update:
                             if p.id in final_stock_values:
                                 p.stock, p.stock_reserve = final_stock_values[p.id]
-                            # Pour les produits resynchronisés depuis leurs
-                            # lots, la référence est la lecture fraîche ci-dessus.
-                            base_stock, base_reserve = final_stock_values.get(
-                                p.id, initial_stocks.get(p.id, (p.stock, p.stock_reserve))
-                            )
+                            # Baseline CAS : produits resynchronisés → lecture
+                            # fraîche ; produits auto-écrits via _add_product_stock
+                            # → lecture initiale + delta de l'UPDATE F() ; les
+                            # autres → lecture initiale. L'UPDATE ne passe que
+                            # si aucun tiers n'a touché la ligne entre-temps.
+                            if p.id in final_stock_values:
+                                base_stock, base_reserve = p.stock, p.stock_reserve
+                            elif p.id in self_write_delta:
+                                init_s, init_r = initial_stocks.get(p.id, (None, None))
+                                d_stock, d_reserve = self_write_delta[p.id]
+                                base_stock = init_s if init_s is None else Decimal(init_s) + d_stock
+                                base_reserve = init_r if init_r is None else Decimal(init_r) + d_reserve
+                            else:
+                                base_stock, base_reserve = initial_stocks.get(
+                                    p.id, (p.stock, p.stock_reserve)
+                                )
                             updated = Produit.objects.filter(
                                 id=p.id,
                                 stock=base_stock,

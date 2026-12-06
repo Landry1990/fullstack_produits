@@ -1,4 +1,4 @@
-import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx-js-style';
 import i18next from 'i18next';
 import type { PharmacySettings } from '../context/PharmacySettingsContext';
 import { formatDate, formatTime } from './dateUtils';
@@ -97,6 +97,30 @@ export function exportToExcel(
         // +2 de marge (au lieu de +4, trop aéré) et plafond pour les textes très longs.
         fitExcelColumns(ws, dataStartRow);
     }
+
+    // Style du tableau : bordures fines sur toutes les cellules + en-tête bleu.
+    const thinSide = { style: 'thin', color: { rgb: 'FFBFBFBF' } } as const;
+    const tableBorder = { top: thinSide, bottom: thinSide, left: thinSide, right: thinSide };
+    const range = XLSX.utils.decode_range(ws['!ref']);
+    for (let r = dataStartRow; r <= range.e.r; r++) {
+        for (let c = range.s.c; c <= range.e.c; c++) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            const cell = (ws[addr] ??= { t: 's', v: '' } as XLSX.CellObject);
+            if (r === dataStartRow) {
+                cell.s = {
+                    font: { bold: true, color: { rgb: 'FFFFFFFF' } },
+                    fill: { fgColor: { rgb: 'FF1F4E79' } },
+                    alignment: { horizontal: 'center', vertical: 'center' },
+                    border: tableBorder,
+                };
+            } else {
+                cell.s = { ...(cell.s ?? {}), border: tableBorder };
+            }
+        }
+    }
+    // Nom de la pharmacie en gras
+    const nameCell = ws['A1'] as XLSX.CellObject | undefined;
+    if (nameCell) nameCell.s = { font: { bold: true, sz: 14 } };
 
     if (options.printA4Portrait) {
         // Mise en page A4 portrait — 1 page de large, autant de pages en hauteur que nécessaire

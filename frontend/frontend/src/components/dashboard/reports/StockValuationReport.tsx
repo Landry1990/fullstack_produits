@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '../../../utils/formatters';
 import { FileDown, Printer } from 'lucide-react';
+import { Button } from '../../shadcn/button';
 import { usePharmacySettings } from '../../../context/PharmacySettingsContext';
 
 interface StockValuationData {
@@ -58,7 +59,7 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
     };
 
     return (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8 animate-in fade-in duration-500 print-valuation">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8 animate-in fade-in duration-500 print-valuation">
             {/* Header */}
             <div className="border-b border-slate-200 pb-4 flex items-start justify-between gap-4">
                 <div>
@@ -70,21 +71,14 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
                     </p>
                 </div>
                 <div className="flex items-center gap-2 print:hidden">
-                    <button
-                        onClick={() => window.print()}
-                        className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold transition-colors"
-                    >
+                    <Button variant="outline" size="sm" onClick={() => window.print()}>
                         <Printer className="size-4" />
                         {t('common:print')}
-                    </button>
-                    <button
-                        onClick={handleDownloadPDF}
-                        disabled={downloading}
-                        className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-slate-800 text-white hover:bg-slate-700 text-xs font-bold transition-colors disabled:opacity-50"
-                    >
+                    </Button>
+                    <Button size="sm" onClick={handleDownloadPDF} disabled={downloading}>
                         <FileDown className="size-4" />
                         {downloading ? t('stock_valuation.generating') : t('stock_valuation.download_pdf')}
-                    </button>
+                    </Button>
                 </div>
             </div>
 

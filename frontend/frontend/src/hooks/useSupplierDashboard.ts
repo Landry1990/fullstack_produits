@@ -13,6 +13,7 @@ export interface SupplierDashboardStats {
         count_retard: number;
     };
     repartition_dette: Array<{ name: string; value: number }>;
+    repartition_achats: Array<{ name: string; value: number }>;
     prochaines_echeances: Array<{
         fournisseur_id: number;
         fournisseur_nom: string;

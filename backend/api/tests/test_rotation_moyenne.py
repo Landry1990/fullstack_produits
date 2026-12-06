@@ -56,7 +56,7 @@ class ReplenishmentCacheTests(TestCase):
             cache.clear()
             with patch.object(Facture.objects, 'filter') as sales:
                 sales.return_value.order_by.return_value.values_list.return_value.first.return_value = timezone.now()
-                self.assertEqual(get_jours_donnees(self.today), 7)
+                self.assertEqual(get_jours_donnees(self.today), 28)
         self.assertEqual(get_jours_donnees(self.today), 41)
 
     def test_cached_history_avoids_repeating_the_sales_query(self):

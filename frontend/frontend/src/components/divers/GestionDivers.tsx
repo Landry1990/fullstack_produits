@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { 
-  ShoppingBag, 
-  DollarSign, 
+import {
   Calendar,
   Filter,
   CalendarDays,
@@ -14,6 +12,7 @@ import {
   Eye,
   Boxes,
   Download,
+  Shapes,
 } from 'lucide-react';
 import api from '../../services/api';
 import { formatDate, formatDateTime, formatDateShort, formatDateLong, getLocalDateString } from '../../utils/dateUtils';
@@ -270,64 +269,46 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
     else navigate('/app/divers/ca');
   };
 
-  const tabMeta = {
-    ca: {
-      title: t('divers.revenue_tab'),
-      description: t('divers.revenue_description'),
-      icon: DollarSign,
-      iconClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400',
-    },
-    commandes: {
-      title: t('divers.orders_tab'),
-      description: t('divers.orders_description'),
-      icon: ShoppingBag,
-      iconClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400',
-    },
-    stock: {
-      title: t('divers.stock_tab'),
-      description: t('divers.stock_description'),
-      icon: Warehouse,
-      iconClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400',
-    },
-  } satisfies Record<DiversTab, { title: string; description: string; icon: React.ElementType; iconClass: string }>;
-  const activeMeta = tabMeta[activeTab];
-  const ActiveIcon = activeMeta.icon;
+  const tabDescriptions = {
+    ca: t('divers.revenue_description'),
+    commandes: t('divers.orders_description'),
+    stock: t('divers.stock_description'),
+  } satisfies Record<DiversTab, string>;
+  const activeDescription = tabDescriptions[activeTab];
+
+  const tabTriggerClass =
+    'text-xs font-bold uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700 dark:data-[state=active]:bg-slate-800 dark:data-[state=active]:text-emerald-400';
 
   return (
     <m.div
       variants={staggerContainer}
       initial="hidden"
       animate="show"
-      className="p-2 lg:p-3 h-full flex flex-col gap-3 bg-slate-50/50 dark:bg-slate-950/30"
+      className="h-full min-h-0 flex flex-col bg-slate-100 dark:bg-slate-950 p-2 lg:p-3 gap-3 font-sans overflow-hidden max-w-[1600px] mx-auto w-full"
     >
-      <m.div variants={fadeInUp} className="flex items-center gap-3">
-        <div className={`p-2.5 rounded-xl ${activeMeta.iconClass}`}>
-          <ActiveIcon className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">{activeMeta.title}</h1>
-          <p className="text-sm text-muted-foreground">{activeMeta.description}</p>
-        </div>
-      </m.div>
+      <Tabs value={activeTab} onValueChange={(value) => handleTabChange(value as DiversTab)} className="flex-1 min-h-0 flex flex-col gap-3">
+        <m.div variants={fadeInUp} className="flex flex-col gap-3 shrink-0">
+          <div className="bg-white dark:bg-slate-950 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col">
+            <div className="px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl dark:bg-emerald-950/50 dark:text-emerald-400">
+                  <Shapes className="size-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">{t('divers.title')}</h1>
+                  <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-0.5">{activeDescription}</p>
+                </div>
+              </div>
+              <TabsList className="bg-slate-100 dark:bg-slate-900 h-10">
+                <TabsTrigger value="ca" className={tabTriggerClass}>{t('divers.revenue_tab')}</TabsTrigger>
+                <TabsTrigger value="commandes" className={tabTriggerClass}>{t('divers.orders_tab')}</TabsTrigger>
+                <TabsTrigger value="stock" className={tabTriggerClass}>{t('divers.stock_tab')}</TabsTrigger>
+              </TabsList>
+            </div>
+          </div>
+        </m.div>
 
-      <m.div variants={fadeInUp} className="flex-1 flex flex-col min-h-0">
-      <Tabs value={activeTab} onValueChange={(value) => handleTabChange(value as DiversTab)} className="flex-1 flex flex-col min-h-0">
-        <TabsList className="grid h-auto w-full grid-cols-1 sm:grid-cols-3 gap-2 bg-transparent p-0">
-          <TabsTrigger value="ca" className="h-auto min-h-10 justify-start gap-3 border-2 border-transparent bg-white px-3 py-2 shadow-sm data-[state=active]:border-emerald-500 data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-800 dark:bg-slate-950 dark:data-[state=active]:bg-emerald-950/40 dark:data-[state=active]:text-emerald-300">
-            <DollarSign className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="text-left"><span className="block font-semibold">{t('divers.revenue_tab')}</span><span className="hidden xl:block text-xs font-normal opacity-70">{t('divers.revenue_tab_hint')}</span></span>
-          </TabsTrigger>
-          <TabsTrigger value="commandes" className="h-auto min-h-10 justify-start gap-3 border-2 border-transparent bg-white px-3 py-2 shadow-sm data-[state=active]:border-amber-500 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-800 dark:bg-slate-950 dark:data-[state=active]:bg-amber-950/40 dark:data-[state=active]:text-amber-300">
-            <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="text-left"><span className="block font-semibold">{t('divers.orders_tab')}</span><span className="hidden xl:block text-xs font-normal opacity-70">{t('divers.orders_tab_hint')}</span></span>
-          </TabsTrigger>
-          <TabsTrigger value="stock" className="h-auto min-h-10 justify-start gap-3 border-2 border-transparent bg-white px-3 py-2 shadow-sm data-[state=active]:border-emerald-500 data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-800 dark:bg-slate-950 dark:data-[state=active]:bg-emerald-950/40 dark:data-[state=active]:text-emerald-300">
-            <Warehouse className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="text-left"><span className="block font-semibold">{t('divers.stock_tab')}</span><span className="hidden xl:block text-xs font-normal opacity-70">{t('divers.stock_tab_hint')}</span></span>
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="ca" className="flex-1 flex flex-col min-h-0 space-y-4 mt-4 data-[state=inactive]:hidden">
+        <TabsContent value="ca" className="flex-1 flex flex-col min-h-0 space-y-4 mt-0 data-[state=inactive]:hidden">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-3">
             <Card className="p-3 flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 w-full sm:w-[190px]">
@@ -339,17 +320,17 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                 <Calendar className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                 <LocalizedDateInput value={dateRange.fin} onChange={(e) => setDateRange({ ...dateRange, fin: e.target.value })} className="h-8 min-w-0" aria-label={t('common:to')} />
               </div>
-              <Button onClick={handleFilter} variant="outline" size="sm" className="ml-auto border-emerald-600 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800">
+              <Button onClick={handleFilter} variant="outline" size="sm" className="ml-auto">
                 <Filter className="h-3.5 w-3.5" />
                 {t('divers.filter')}
               </Button>
             </Card>
-            <Card className="bg-emerald-600 text-white border-emerald-600 px-4 py-3 flex items-center justify-between gap-4">
+            <Card className="px-4 py-3 flex items-center justify-between gap-4">
               <div>
-                <p className="text-emerald-100 text-[10px] font-semibold uppercase tracking-wider">{t('divers.revenue')}</p>
-                <h2 className="text-2xl font-bold leading-tight mt-0.5">{formatAmount(totalCA)} {t('divers.currency')}</h2>
+                <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.revenue')}</p>
+                <h2 className="text-2xl font-bold leading-tight mt-0.5 text-emerald-600">{formatAmount(totalCA)} {t('divers.currency')}</h2>
               </div>
-              <div className="flex items-center whitespace-nowrap text-emerald-100 text-[10px]">
+              <div className="flex items-center whitespace-nowrap text-muted-foreground text-[10px]">
                 <CalendarDays className="h-3 w-3 mr-1" />
                 {formatDateShort(dateRange.debut)} → {formatDateShort(dateRange.fin)}
               </div>
@@ -380,7 +361,6 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-emerald-200 text-emerald-700 hover:border-emerald-500 hover:bg-emerald-50"
                   disabled={viewMode === 'daily' ? dailyVentes.length === 0 : ventes.length === 0}
                   onClick={() => {
                     const currency = docT('divers.currency');
@@ -543,19 +523,19 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
           </Card>
         </TabsContent>
 
-        <TabsContent value="commandes" className="flex-1 min-h-0 mt-2 data-[state=inactive]:hidden">
+        <TabsContent value="commandes" className="flex-1 min-h-0 mt-0 data-[state=inactive]:hidden">
           <Commandes forcedType="DIV" embedded />
         </TabsContent>
 
-        <TabsContent value="stock" className="flex-1 min-h-0 overflow-auto space-y-4 mt-4 data-[state=inactive]:hidden">
+        <TabsContent value="stock" className="flex-1 min-h-0 overflow-auto space-y-4 mt-0 data-[state=inactive]:hidden">
           <Card className="p-3">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('divers.valuation_method')}</span>
               <div className="flex gap-2">
-                <Button variant={valorisation === 'ACHAT' ? 'default' : 'outline'} size="sm" onClick={() => setValorisation('ACHAT')} aria-pressed={valorisation === 'ACHAT'} className={valorisation === 'ACHAT' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20' : 'hover:border-emerald-500 hover:text-emerald-600'}>
+                <Button variant={valorisation === 'ACHAT' ? 'default' : 'outline'} size="sm" onClick={() => setValorisation('ACHAT')} aria-pressed={valorisation === 'ACHAT'}>
                   {t('divers.purchase_cost')}
                 </Button>
-                <Button variant={valorisation === 'VENTE' ? 'default' : 'outline'} size="sm" onClick={() => setValorisation('VENTE')} aria-pressed={valorisation === 'VENTE'} className={valorisation === 'VENTE' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20' : 'hover:border-emerald-500 hover:text-emerald-600'}>
+                <Button variant={valorisation === 'VENTE' ? 'default' : 'outline'} size="sm" onClick={() => setValorisation('VENTE')} aria-pressed={valorisation === 'VENTE'}>
                   {t('divers.selling_price')}
                 </Button>
               </div>
@@ -570,10 +550,10 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
           ) : stockData ? (
             <>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <Card className="bg-emerald-600 text-white border-emerald-600 px-4 py-3">
-                  <p className="text-emerald-100 text-[10px] font-semibold uppercase tracking-wider">{t('divers.total_value_ttc')}</p>
-                  <h2 className="text-xl sm:text-2xl font-bold leading-tight mt-0.5">{formatAmount(stockData.total_ttc)} {t('divers.currency')}</h2>
-                  <p className="mt-1 text-emerald-100 text-[10px]">{stockData.type_valorisation === 'PMP' ? t('divers.purchase_cost') : t('divers.selling_price')}</p>
+                <Card className="px-4 py-3">
+                  <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.total_value_ttc')}</p>
+                  <h2 className="text-xl sm:text-2xl font-bold leading-tight mt-0.5 text-emerald-600">{formatAmount(stockData.total_ttc)} {t('divers.currency')}</h2>
+                  <p className="mt-1 text-muted-foreground text-[10px]">{stockData.type_valorisation === 'PMP' ? t('divers.purchase_cost') : t('divers.selling_price')}</p>
                 </Card>
                 <Card className="px-4 py-3">
                   <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.value_ht')}</p>
@@ -661,7 +641,6 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-emerald-200 text-emerald-700 hover:border-emerald-500 hover:bg-emerald-50"
                       onClick={() => {
                         const rows = (stockData.details ?? []).map((item) => ({
                           [docT('divers.table.product')]: item.produit,
@@ -735,7 +714,6 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
           )}
         </TabsContent>
       </Tabs>
-      </m.div>
     </m.div>
   );
 };

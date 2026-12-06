@@ -76,7 +76,7 @@ export default function Commandes({ forcedType, embedded }: CommandesProps) {
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
-    const pathname = location.pathname;
+    const pathname = location.pathname + location.search;
     if (location.state?.action === 'NEW_ORDER') {
       listProps.onOpenCreateView();
       navigate(pathname, { replace: true, state: {} });

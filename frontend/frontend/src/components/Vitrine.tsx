@@ -29,6 +29,7 @@ import { Checkbox } from './shadcn/checkbox';
 import { Switch } from './shadcn/switch';
 import { Tabs, TabsList, TabsTrigger } from './shadcn/tabs';
 import { EmptyState } from './ui/EmptyState';
+import PaginationControls from './ui/PaginationControls';
 import { Skeleton } from './shadcn/skeleton';
 import {
   Table,
@@ -51,8 +52,13 @@ interface Product {
   rayon_name?: string;
 }
 
+const ITEMS_PER_PAGE = 50;
+
 interface GestionVitrineProps {
   products: Product[];
+  totalCount: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
   isLoading: boolean;
   searchTerm: string;
   setSearchTerm: (value: string) => void;
@@ -66,6 +72,9 @@ interface GestionVitrineProps {
 // --- Composant Gestion (Admin) ---
 function GestionVitrine({
   products,
+  totalCount,
+  currentPage,
+  onPageChange,
   isLoading,
   searchTerm,
   setSearchTerm,
@@ -77,10 +86,13 @@ function GestionVitrine({
 }: GestionVitrineProps) {
   const { t } = useTranslation(['vitrine', 'common']);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
 
+  // La sélection est limitée à la page affichée : la vider quand le contexte
+  // change évite d'agir sur des lignes invisibles.
   useEffect(() => {
     setSelectedIds(new Set());
-  }, [searchTerm, showPublicOnly]);
+  }, [searchTerm, showPublicOnly, currentPage]);
 
   const toggleSelection = (id: number) => {
     setSelectedIds((prev: Set<number>) => {
@@ -263,7 +275,7 @@ function GestionVitrine({
                       </div>
                     </TableCell>
                     <TableCell className="px-3 py-2 font-mono whitespace-nowrap text-sm">
-                      {formatCurrency(product.selling_price)}
+                      {formatCurrency(normalizeNumberInput(product.selling_price))}
                     </TableCell>
                     <TableCell className="px-3 py-2">
                       <div className="flex items-center gap-1">
@@ -305,6 +317,23 @@ function GestionVitrine({
               )}
             </TableBody>
           </Table>
+        </div>
+        <div className="p-4 border-t border-base-200 flex items-center justify-between">
+          <div className="text-sm text-slate-500 dark:text-slate-400">
+            {t('common:pagination_info', {
+              defaultValue: `Page ${currentPage} sur ${Math.max(totalPages, 1)} (${totalCount} ${t('common:items')})`,
+              page: currentPage,
+              total: Math.max(totalPages, 1),
+              count: totalCount,
+              label: t('common:items', { count: totalCount })
+            })}
+          </div>
+          <PaginationControls
+            page={currentPage}
+            totalPages={totalPages}
+            onPageChange={onPageChange}
+            isLoading={isLoading}
+          />
         </div>
       </Card>
       </m.div>
@@ -703,27 +732,33 @@ export default function Vitrine() {
     },
   });
 
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ['vitrine-products', debouncedSearch, showPublicOnly],
+  const [currentPage, setCurrentPage] = useState(1);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [debouncedSearch, showPublicOnly]);
+
+  const { data: productsPage = { results: [], count: 0 }, isLoading } = useQuery({
+    queryKey: ['vitrine-products', debouncedSearch, showPublicOnly, currentPage],
     queryFn: async () => {
-      // Le endpoint pagine à 20 par défaut : on boucle jusqu'à épuisement
-      // (même pattern que creanceService) — la table n'a pas de pagination UI.
-      const allResults: Product[] = [];
-      const MAX_PAGES = 50;
-      for (let page = 1; page <= MAX_PAGES; page++) {
-        const params: Record<string, string | number> = { page, page_size: 500 };
-        if (debouncedSearch) params.search = debouncedSearch;
-        if (showPublicOnly) params.is_public = 'true';
-        const response = await api.get('produits/', { params });
-        const data = response.data;
-        if (Array.isArray(data)) return allResults.concat(data);
-        allResults.push(...(data.results || []));
-        if (!data.next) break;
-      }
-      return allResults;
+      const params: Record<string, string | number> = {
+        page: currentPage,
+        page_size: ITEMS_PER_PAGE,
+      };
+      if (debouncedSearch) params.search = debouncedSearch;
+      if (showPublicOnly) params.is_public = 'true';
+      const response = await api.get('produits/', { params });
+      const data = response.data;
+      return Array.isArray(data)
+        ? { results: data as Product[], count: data.length }
+        : { results: (data.results || []) as Product[], count: data.count || 0 };
     },
     enabled: activeTab === 'gestion',
+    // Garde la page précédente pendant le fetch de la nouvelle — évite un
+    // flash de tableau vide et du pied « Page 1 sur 1 » à chaque changement.
+    placeholderData: (previousData) => previousData,
   });
+  const products = productsPage.results;
+  const totalCount = productsPage.count;
 
   const toggleVisibility = useMutation({
     mutationFn: async (id: number) => {
@@ -732,10 +767,10 @@ export default function Vitrine() {
     onMutate: async (id) => {
       await queryClient.cancelQueries({ queryKey: ['vitrine-products'] });
       const previousProducts = queryClient.getQueryData(
-        ['vitrine-products', debouncedSearch, showPublicOnly]
+        ['vitrine-products', debouncedSearch, showPublicOnly, currentPage]
       );
       queryClient.setQueryData(
-        ['vitrine-products', debouncedSearch, showPublicOnly],
+        ['vitrine-products', debouncedSearch, showPublicOnly, currentPage],
         (old: Product[] | { results: Product[] } | undefined) => {
           if (!old) return old;
           const list = Array.isArray(old) ? old : old.results;
@@ -749,7 +784,7 @@ export default function Vitrine() {
     },
     onError: (_err, _newTodo, context) => {
       queryClient.setQueryData(
-        ['vitrine-products', debouncedSearch, showPublicOnly],
+        ['vitrine-products', debouncedSearch, showPublicOnly, currentPage],
         context?.previousProducts
       );
       gooeyToast.error(t('messages.update_error'));
@@ -832,6 +867,9 @@ export default function Vitrine() {
       {activeTab === 'gestion' ? (
         <GestionVitrine
           products={products}
+          totalCount={totalCount}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
           isLoading={isLoading}
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}

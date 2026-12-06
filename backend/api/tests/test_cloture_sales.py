@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from api.models import Caisse, ClotureCaisse, FactureProduit
+from api.models import Caisse, ClotureCaisse, FactureProduit, Forme
 from .factories import TestDataFactory as F
 
 
@@ -145,6 +145,31 @@ class ClotureSalesTests(APITestCase):
         self.assertEqual([line['prix_unitaire'] for line in lines], ['380.00'] * 3)
         self.assertEqual(data['produits']['totaux']['montant'], data['totaux']['montant'])
         self.assertEqual(data['produits']['totaux']['quantite'], 3)
+
+    def test_product_lines_are_enriched_with_rayon_ordre_and_forme(self):
+        rayon = F.create_rayon(name='Comptoir', ordre=2)
+        sous_rayon = F.create_rayon(name='Vitamines', ordre=5, parent=rayon)
+        forme = Forme.objects.create(nom='Comprimé')
+        p_rayon = F.create_produit(name='Doliprane', rayon=rayon, forme=forme)
+        p_sous = F.create_produit(name='Vitamine C', rayon=sous_rayon)
+        invoice = self.invoice(1500)
+        for produit, name in ((p_rayon, 'Doliprane'), (p_sous, 'Vitamine C'), (None, 'Libre')):
+            FactureProduit.objects.create(
+                facture=invoice, produit=produit, produit_nom=name,
+                quantity=1, selling_price=500,
+            )
+        self.payment(invoice, 1500)
+        data = self.client.get(self.url, {'detail': 'produits'}).data
+        by_name = {line['produit']: line for line in data['produits']['lignes']}
+        self.assertEqual(by_name['Doliprane']['rayon'], 'Comptoir')
+        self.assertEqual(by_name['Doliprane']['rayon_ordre'], 2)
+        self.assertEqual(by_name['Doliprane']['forme'], 'Comprimé')
+        self.assertEqual(by_name['Vitamine C']['rayon'], 'Comptoir › Vitamines')
+        # Le sous-rayon hérite de l'ordre de son parent pour le tri groupé.
+        self.assertEqual(by_name['Vitamine C']['rayon_ordre'], 2)
+        self.assertIsNone(by_name['Vitamine C']['forme'])
+        self.assertIsNone(by_name['Libre']['rayon'])
+        self.assertIsNone(by_name['Libre']['forme'])
 
     def test_product_report_refuses_to_silently_omit_a_sale_without_lines(self):
         invoice = self.invoice()

@@ -292,10 +292,11 @@ class FournisseurViewSet(viewsets.ModelViewSet):
         """
         from decimal import Decimal
 
-        from django.db.models import F, Sum
+        from django.db.models import F, Sum, Value
+        from django.db.models.functions import Coalesce
         from django.utils import timezone
 
-        CACHE_KEY = 'supplier_dashboard_stats'
+        CACHE_KEY = 'supplier_dashboard_stats_v2'
         cached = cache.get(CACHE_KEY)
         if cached is not None:
             return Response(cached)
@@ -326,6 +327,35 @@ class FournisseurViewSet(viewsets.ModelViewSet):
                         'name': 'Autres',
                         'value': float(autres_dette)
                     })
+
+            # 2b. Répartition des achats de l'année en cours (Top 5 + Autres)
+            repartition_achats = []
+            achats_qs = (
+                CommandeProduit.objects.filter(
+                    commande__status=Commande.Status.CLOTUREE,
+                    commande__is_active=True,
+                    commande__date_cloture__year=today.year,
+                )
+                .annotate(
+                    fourn_name=Coalesce(
+                        F('commande__fournisseur__name'),
+                        F('commande__fournisseur_nom'),
+                        Value('Autres'),
+                    )
+                )
+                .values('fourn_name')
+                .annotate(
+                    total=Sum(F('quantity') * F('price_cost'), output_field=DecimalField())
+                )
+                .order_by('-total')
+            )
+            achats_list = [a for a in achats_qs if a['total'] and a['total'] > 0]
+            for a in achats_list[:5]:
+                repartition_achats.append({'name': a['fourn_name'], 'value': float(a['total'])})
+            if len(achats_list) > 5:
+                autres_achats = sum((a['total'] for a in achats_list[5:]), Decimal('0.00'))
+                if autres_achats > 0:
+                    repartition_achats.append({'name': 'Autres', 'value': float(autres_achats)})
 
             # 3. Échéancier consolidé
             echeances_resp = self.echeancier(request)
@@ -407,6 +437,7 @@ class FournisseurViewSet(viewsets.ModelViewSet):
                 'nb_fournisseurs_actifs': fournisseurs.count(),
                 'stats_echeances': stats_echeances,
                 'repartition_dette': repartition,
+                'repartition_achats': repartition_achats,
                 'prochaines_echeances': prochaines_echeances,
                 'evolution_dette': evolution
             }

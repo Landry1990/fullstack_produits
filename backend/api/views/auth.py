@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -7,10 +7,16 @@ from api.menu_hierarchy import MENU_HIERARCHY, get_all_menu_keys, get_admin_only
 
 from ..audit_helpers import log_audit
 from ..models import AuditLog
+from .users import PasswordChangeRateThrottle
 
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
+# Bruteforce du mot de passe du compte via token volé : sans throttle, le
+# endpoint offrait un oracle illimité (le mot de passe récupéré sert ensuite
+# de sudo_password sur les actions sensibles). UserRateThrottle (et non Anon)
+# car l'endpoint exige une authentification.
+@throttle_classes([PasswordChangeRateThrottle])
 def verify_password(request):
     """
     Verifies the password for the currently authenticated user.

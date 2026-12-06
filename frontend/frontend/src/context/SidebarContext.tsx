@@ -46,6 +46,22 @@ export function getResolvedThemeIsDark(): boolean {
   return pref === 'dark' || (pref === 'system' && systemPrefersDark())
 }
 
+// Applique le thème à la racine du document (classe + data-theme lus par le
+// CSS, les Modals et les SweetAlerts).
+export function applyThemeToDocument(dark: boolean): void {
+  document.documentElement.classList.toggle('theme-midnight', dark)
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+}
+
+// Persiste une préférence depuis hors du provider (ex: toggle de la page
+// login) — même canal que setThemePreference : 'light'/'dark' explicite
+// quitte le mode 'system'.
+export function persistThemePreference(pref: ThemePreference): void {
+  localStorage.setItem(THEME_PREF_KEY, pref)
+  // Nettoyer l'ancienne clé booléenne après migration
+  localStorage.removeItem(LEGACY_THEME_KEY)
+}
+
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
   // Lire l'état sauvegardé depuis localStorage
@@ -70,13 +86,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   // Appliquer le thème à la racine du document (pour affecter aussi les Modals et SweetAlerts)
   useEffect(() => {
-    if (isMidnightTheme) {
-      document.documentElement.classList.add('theme-midnight')
-      document.documentElement.setAttribute('data-theme', 'dark')
-    } else {
-      document.documentElement.classList.remove('theme-midnight')
-      document.documentElement.setAttribute('data-theme', 'light')
-    }
+    applyThemeToDocument(isMidnightTheme)
   }, [isMidnightTheme])
 
   // Auto-collapse on small desktop screens (1024px-1439px), sauf préférence utilisateur.
@@ -95,9 +105,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    localStorage.setItem(THEME_PREF_KEY, themePreference)
-    // Nettoyer l'ancienne clé booléenne après migration
-    localStorage.removeItem(LEGACY_THEME_KEY)
+    persistThemePreference(themePreference)
   }, [themePreference])
 
   const toggleSidebar = () => setIsOpen(prev => !prev)

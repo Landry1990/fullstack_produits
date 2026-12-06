@@ -3,11 +3,46 @@ from datetime import date, datetime
 from decimal import Decimal
 
 from openpyxl.cell.cell import MergedCell
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 
 MAX_COLUMN_WIDTH = 50
 COLUMN_PADDING = 2
+
+THIN_SIDE = Side(style='thin', color='BFBFBF')
+TABLE_BORDER = Border(left=THIN_SIDE, right=THIN_SIDE, top=THIN_SIDE, bottom=THIN_SIDE)
+
+TABLE_HEADER_FILL = PatternFill('solid', fgColor='1F4E79')
+TABLE_HEADER_FONT = Font(bold=True, color='FFFFFF')
+TABLE_HEADER_ALIGN = Alignment(horizontal='center', vertical='center', wrap_text=True)
+
+
+def apply_table_borders(ws, min_row=1, max_row=None, min_col=1, max_col=None):
+    """Applique des bordures fines sur une plage de cellules (tableau Excel).
+
+    Les lignes entièrement vides de la plage sont ignorées (séparateurs visuels).
+    """
+    for row in ws.iter_rows(
+        min_row=min_row,
+        max_row=max_row or ws.max_row,
+        min_col=min_col,
+        max_col=max_col or ws.max_column,
+    ):
+        if all(cell.value is None for cell in row):
+            continue
+        for cell in row:
+            cell.border = TABLE_BORDER
+
+
+def style_table_header(ws, row, min_col=1, max_col=None):
+    """Ligne d'en-tête de tableau : fond bleu foncé, texte blanc gras centré."""
+    for col in range(min_col, (max_col or ws.max_column) + 1):
+        cell = ws.cell(row=row, column=col)
+        cell.font = TABLE_HEADER_FONT
+        cell.fill = TABLE_HEADER_FILL
+        cell.border = TABLE_BORDER
+        cell.alignment = TABLE_HEADER_ALIGN
 
 
 def _display_value(cell):

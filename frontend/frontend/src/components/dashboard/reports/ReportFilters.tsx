@@ -16,6 +16,9 @@ import { logger } from '../../../utils/logger'
 
 registerLocale('fr', fr);
 
+const INPUT_CLASS = 'w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 placeholder:text-slate-400 placeholder:font-normal focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-colors';
+const LABEL_CLASS = 'text-[11px] font-semibold uppercase tracking-wider text-slate-500';
+
 interface Preset {
     id: string;
     queryId: string;
@@ -152,7 +155,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
             });
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5">
             <Dialog open={presetDialogOpen} onOpenChange={setPresetDialogOpen}>
                 <DialogContent>
                     <form onSubmit={event => {
@@ -180,25 +183,25 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                 </DialogContent>
             </Dialog>
             {/* Presets Toolbar */}
-            <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 pb-4">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-300">
-                    <History className="size-3" />
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-4">
+                <div className={`flex items-center gap-1.5 ${LABEL_CLASS}`}>
+                    <History className="size-3.5" />
                     {t('reports:my_configs')}
                 </div>
                 {presetList.flatMap(p => {
                     const preset = p as unknown as Preset;
                     return preset.queryId === selectedQuery.id ? [(
-                    <div key={preset.id} className="group flex items-center gap-1">
+                    <div key={preset.id} className="group flex items-center gap-0.5">
                         <Button
                             variant="ghost" size="sm"
                             onClick={() => presets.apply(preset)}
-                            className="rounded-full bg-slate-100 hover:bg-indigo-600 hover:text-white border-none transition-all px-3"
+                            className="rounded-full bg-slate-100 hover:bg-emerald-600 hover:text-white border-none transition-all px-3"
                         >
                             {preset.name}
                         </Button>
                         <button
                             onClick={() => presets.delete(preset.id)}
-                            className="size-7 p-0 rounded-full opacity-0 group-hover:opacity-100 text-red-600 hover:bg-red-50 transition-all flex items-center justify-center"
+                            className="size-7 p-0 rounded-full opacity-0 group-hover:opacity-100 text-red-600 hover:bg-red-50 transition-all flex items-center justify-center cursor-pointer"
                             aria-label={`${t('common:delete')} ${preset.name}`}
                         >
                             <Trash2 className="size-3" aria-hidden="true" />
@@ -212,20 +215,20 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                         setPresetName('');
                         setPresetDialogOpen(true);
                     }}
-                    className="rounded-full gap-2"
+                    className="rounded-full gap-1.5"
                 >
-                    <Save className="size-3" />
+                    <Save className="size-3.5" />
                     {t('reports:preset_save_btn')}
                 </Button>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:gap-6 sm:items-end w-full">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:items-end w-full">
             {filteredParams.map(param => (
                 <div key={param.key} className="w-full sm:w-auto sm:min-w-[200px] min-w-0">
-                    <label htmlFor={`rp-${param.key}`} className="block py-1">
-                        <span className="text-caption font-bold uppercase tracking-widest text-slate-400">
+                    <label htmlFor={`rp-${param.key}`} className="block mb-1.5">
+                        <span className={LABEL_CLASS}>
                             {t(`params.${param.key}`, { defaultValue: param.label })}
-                            {param.required && <span className="text-red-600 ml-1">*</span>}
+                            {param.required && <span className="text-red-500 ml-1">*</span>}
                         </span>
                     </label>
 
@@ -242,7 +245,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 dateFormat="MM/yyyy"
                                 showMonthYearPicker
                                 locale="fr"
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             />
                         )}
 
@@ -258,7 +261,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 }}
                                 dateFormat="dd/MM/yyyy"
                                 locale="fr"
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             />
                         )}
 
@@ -282,7 +285,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 timeIntervals={15}
                                 dateFormat="dd/MM/yyyy HH:mm"
                                 locale="fr"
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             />
                         )}
 
@@ -292,7 +295,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 type="number"
                                 value={params[param.key] !== undefined && params[param.key] !== null ? (params[param.key] as string | number) : ''}
                                 onChange={e => setParam(param.key, e.target.value === '' ? '' : Number(e.target.value))}
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             />
                         )}
 
@@ -302,13 +305,13 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 type="text"
                                 value={(params[param.key] as string) || ''}
                                 onChange={e => setParam(param.key, e.target.value)}
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             />
                         )}
 
                         {param.type === 'client_id' && (
                             <div className="relative group">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-600 transition-colors">
+                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-emerald-600 transition-colors">
                                     <Search className="size-4" />
                                 </div>
                                 <Input
@@ -322,7 +325,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                     }}
                                     onFocus={() => clientSearch.query.length > 0 && clientActions.setShowDropdown(true)}
                                     placeholder={t('params.client_id', 'Rechercher un client...')}
-                                    className="w-full pl-10 rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                    className={`${INPUT_CLASS} pl-10`}
                                 />
                                 {clientSearch.showDropdown && clientSearch.filtered.length > 0 && (
                                     <ul className="absolute z-50 w-full bg-white shadow-xl rounded-2xl mt-2 max-h-60 overflow-auto border border-slate-200 py-2 animate-in fade-in zoom-in duration-200">
@@ -338,7 +341,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         clientActions.setShowDropdown(false);
                                                     }}
                                                 >
-                                                    <div className="size-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600">
+                                                    <div className="size-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
                                                         <UserIcon className="size-4" />
                                                     </div>
                                                     <div className="flex-1">
@@ -355,7 +358,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
 
                         {param.type === 'fournisseur_id' && (
                             <div className="relative group">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-600 transition-colors">
+                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-emerald-600 transition-colors">
                                     <Search className="size-4" />
                                 </div>
                                 <Input
@@ -369,7 +372,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                     }}
                                     onFocus={() => supplierSearch.query.length > 0 && supplierActions.setShowDropdown(true)}
                                     placeholder={t('params.fournisseur_id', 'Rechercher un fournisseur...')}
-                                    className="w-full pl-10 rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                    className={`${INPUT_CLASS} pl-10`}
                                 />
                                 {supplierSearch.showDropdown && supplierSearch.filtered.length > 0 && (
                                     <ul className="absolute z-50 w-full bg-white shadow-xl rounded-2xl mt-2 max-h-60 overflow-auto border border-slate-200 py-2 animate-in fade-in zoom-in duration-200">
@@ -401,7 +404,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
 
                         {param.type === 'vendeur_id' && (
                             <div ref={vendeurRef} className="relative group">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-600 transition-colors pointer-events-none">
+                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-emerald-600 transition-colors pointer-events-none">
                                     <Users className="size-4" />
                                 </div>
                                 <Input
@@ -415,7 +418,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                     }}
                                     onFocus={() => userActions.setShowDropdown(true)}
                                     placeholder={t('params.vendeur_id', 'Tous les vendeurs...')}
-                                    className="w-full pl-10 rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                    className={`${INPUT_CLASS} pl-10`}
                                 />
                                 {userSearch.showDropdown && (
                                     <ul className="absolute z-50 w-full bg-white shadow-xl rounded-2xl mt-2 max-h-60 overflow-auto border border-slate-200 py-2 animate-in fade-in zoom-in duration-200">
@@ -466,7 +469,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
 
                         {param.type === 'famille_id' && (
                             <div className="relative group">
-                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-indigo-600 transition-colors">
+                                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-emerald-600 transition-colors">
                                     <Search className="size-4" />
                                 </div>
                                 <Input
@@ -480,7 +483,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                     }}
                                     onFocus={() => familleSearch.query.length > 0 && familleActions.setShowDropdown(true)}
                                     placeholder={t('params.famille_id', 'Rechercher une famille...')}
-                                    className="w-full pl-10 rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                    className={`${INPUT_CLASS} pl-10`}
                                 />
                                 {familleSearch.showDropdown && familleSearch.filtered.length > 0 && (
                                     <ul className="absolute z-50 w-full bg-white shadow-xl rounded-2xl mt-2 max-h-60 overflow-auto border border-slate-200 py-2 animate-in fade-in zoom-in duration-200">
@@ -515,7 +518,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                 id={`rp-${param.key}`}
                                 value={(params[param.key] as string) || ''}
                                 onChange={e => setParam(param.key, e.target.value)}
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className={INPUT_CLASS}
                             >
                                 {param.options.map(opt => (
                                     <option key={opt.value} value={opt.value}>
@@ -526,14 +529,14 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                         )}
 
                         {param.type === 'checkbox' && (
-                            <div className="flex items-center gap-3 bg-slate-50/50 px-4 h-12 rounded-lg border border-slate-200">
+                            <div className="flex items-center gap-3 bg-white px-3 h-10 rounded-lg border border-slate-200">
                                 <Checkbox
                                     id={`rp-${param.key}`}
                                     checked={!!params[param.key]}
                                     onCheckedChange={(checked) => setParam(param.key, !!checked)}
                                     aria-label={t(`params.${param.key}`, { defaultValue: param.label })}
                                 />
-                                <span className="text-xs font-bold uppercase tracking-tight text-slate-500">
+                                <span className="text-xs font-medium text-slate-600">
                                     {t(`params.${param.key}_active`, { defaultValue: t('common:active') })}
                                 </span>
                             </div>
@@ -543,18 +546,18 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                                 {/* Condition Builder */}
                                 <div ref={conditionsRef} className="relative">
-                                    <button type="button" id={`rp-${param.key}`} onClick={() => setConditionsOpen(v => !v)} aria-expanded={conditionsOpen} aria-haspopup="true" className="inline-flex items-center gap-2 h-12 px-6 rounded-xl border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-500 cursor-pointer text-sm font-medium transition-all">
-                                        <Filter className="size-4 text-indigo-600" aria-hidden="true" />
+                                    <button type="button" id={`rp-${param.key}`} onClick={() => setConditionsOpen(v => !v)} aria-expanded={conditionsOpen} aria-haspopup="true" className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 cursor-pointer text-sm font-medium transition-colors">
+                                        <Filter className="size-4 text-emerald-600" aria-hidden="true" />
                                         <span>{t('dynamic_constructor.conditions_title')}</span>
                                         {currentConditions.length > 0 && (
                                             <Badge variant="secondary" className="ml-1">{currentConditions.length}</Badge>
                                         )}
                                     </button>
                                     {conditionsOpen && (
-                                    <div className="absolute z-[100] left-0 top-full p-6 shadow-2xl bg-white rounded-3xl border border-slate-200 w-[min(90vw,580px)] mt-2 animate-in slide-in-from-top-2 duration-300">
+                                    <div className="absolute z-[100] left-0 top-full p-5 shadow-xl bg-white rounded-2xl border border-slate-200 w-[min(90vw,580px)] mt-2 animate-in slide-in-from-top-2 duration-300">
                                         <div className="flex items-center justify-between mb-6">
-                                            <div className="text-xs font-black uppercase tracking-widest text-slate-300 flex items-center gap-2">
-                                                <Filter className="size-3" />
+                                            <div className={`flex items-center gap-1.5 ${LABEL_CLASS}`}>
+                                                <Filter className="size-3.5" />
                                                 {t('dynamic_constructor.conditions_title')}
                                             </div>
                                             
@@ -562,7 +565,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                             <div className="flex items-center bg-slate-100 rounded-xl p-1 gap-1">
                                                 <Button
                                                     variant="ghost" size="sm"
-                                                    className={`rounded-lg px-3 transition-all ${(!params.logic || params.logic === 'AND') ? 'bg-indigo-600 text-white' : ''}`}
+                                                    className={`rounded-lg px-3 transition-all ${(!params.logic || params.logic === 'AND') ? 'bg-emerald-600 text-white' : ''}`}
                                                     onClick={() => setParam('logic', 'AND')}
                                                     aria-pressed={!params.logic || params.logic === 'AND'}
                                                 >
@@ -646,7 +649,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                                 }}
                                                             />
                                                         ) : (
-                                                            <div className="w-24 px-2 py-1 bg-slate-200/50 rounded-lg text-caption font-black uppercase text-center text-slate-300 border border-slate-200 border-dashed">
+                                                            <div className="w-24 px-2 py-1 bg-slate-100 rounded-lg text-xs font-medium text-center text-slate-400 border border-slate-200 border-dashed">
                                                                 {t('dynamic_constructor.no_value')}
                                                             </div>
                                                         )}
@@ -667,7 +670,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                         </div>
 
                                         <Button 
-                                            className="w-full rounded-xl gap-2 mt-6 h-10 shadow-lg shadow-indigo-500/20"
+                                            className="w-full rounded-xl gap-2 mt-6 h-10 shadow-lg shadow-emerald-500/20"
                                             onClick={() => {
                                                 const newConds = [...currentConditions, { field: '', operator: 'gte', value: '' }];
                                                 setParam('conditions', JSON.stringify(newConds));
@@ -682,7 +685,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
 
                                 {/* Fields Selector Dropdown */}
                                 <div ref={fieldsRef} className="relative">
-                                    <button type="button" onClick={() => setFieldsOpen(v => !v)} aria-expanded={fieldsOpen} aria-haspopup="true" className="inline-flex items-center gap-2 h-12 px-6 rounded-xl border border-slate-200 hover:bg-slate-100 hover:border-slate-300 text-slate-500 cursor-pointer text-sm font-medium transition-all">
+                                    <button type="button" onClick={() => setFieldsOpen(v => !v)} aria-expanded={fieldsOpen} aria-haspopup="true" className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 cursor-pointer text-sm font-medium transition-colors">
                                         <LayoutPanelTop className="size-4" aria-hidden="true" />
                                         <span>{t('dynamic_constructor.select_columns')}</span>
                                         <Badge className="ml-1">
@@ -691,8 +694,8 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                     </button>
                                     {fieldsOpen && (
                                     <div className="absolute z-[100] right-0 top-full p-4 shadow-2xl bg-white rounded-2xl border border-slate-200 w-[min(90vw,450px)] mt-2 animate-in slide-in-from-top-2 duration-300">
-                                        <div className="text-xs font-black uppercase tracking-widest text-slate-300 mb-4 flex items-center gap-2">
-                                            <LayoutPanelTop className="size-3" />
+                                        <div className={`mb-4 flex items-center gap-1.5 ${LABEL_CLASS}`}>
+                                            <LayoutPanelTop className="size-3.5" />
                                             {t('dynamic_constructor.table_composition')}
                                         </div>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[350px] overflow-y-auto custom-scrollbar pr-2">
@@ -718,7 +721,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                 const isChecked = currentFields.includes(opt.value);
                                                 
                                                 return (
-                                                    <label key={opt.value} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isChecked ? 'bg-indigo-50 border-indigo-200 shadow-sm' : 'bg-slate-50/30 border-slate-200 hover:border-slate-300'}`}>
+                                                    <label key={opt.value} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isChecked ? 'bg-emerald-50 border-emerald-200 shadow-sm' : 'bg-slate-50/30 border-slate-200 hover:border-slate-300'}`}>
                                                         <Checkbox
                                                             checked={isChecked}
                                                             onCheckedChange={(checked) => {
@@ -731,7 +734,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                                 setParam(param.key, newFields.join(','));
                                                             }}
                                                         />
-                                                        <span className={`text-label font-bold uppercase tracking-tight ${isChecked ? 'text-indigo-600' : 'text-slate-500'}`}>
+                                                        <span className={`text-label font-bold uppercase tracking-tight ${isChecked ? 'text-emerald-600' : 'text-slate-500'}`}>
                                                             {t(`reports:query_options.${selectedQuery.id}.${param.key}.${opt.value}`, { defaultValue: opt.label })}
                                                         </span>
                                                     </label>
@@ -744,7 +747,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                 * {t('reports:select_columns_hint')}
                                             </div>
                                             <button 
-                                                className="text-xs font-medium text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded-lg transition-colors"
+                                                className="text-xs font-medium text-emerald-600 hover:bg-emerald-50 px-2 py-1 rounded-lg transition-colors"
                                                 onClick={() => {
                                                     if (param.options) {
                                                         const all = param.options.map(o => o.value).join(',');

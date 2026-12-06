@@ -12,28 +12,82 @@ import { exportToExcel, fitExcelColumns } from '../../../utils/excelExport'
 import { generateClotureTemplate } from '../../../utils/print/printTemplates'
 import { escHtml, formatDateFr, writePrintDocument } from '../../../utils/print/printHelpers'
 import { printClotureSmart } from '../../../utils/print/printClotureSmart'
-import type { ClotureCaisse, ClotureSalesReport, CloturesViewMode, DailyAggregate } from './types'
+import type { ClotureCaisse, ClotureProductLine, ClotureSalesReport, CloturesViewMode, DailyAggregate, ProduitGroupement } from './types'
 import type { PharmacySettings } from '../../../types'
 
 function saleTime(date: string): string {
   return new Date(date).toLocaleTimeString(getDocumentLocale(), { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
-export function buildClotureSalesRows(report: ClotureSalesReport, t: TFunction): Record<string, string | number>[] {
+function productRow(line: ClotureProductLine, t: TFunction): Record<string, string | number> {
+  return {
+    [t('sales.number')]: line.numero,
+    [t('sales.time')]: saleTime(line.date_encaissement),
+    [t('sales.product')]: line.produit || '—',
+    [t('sales.quantity')]: line.quantite,
+    [t('sales.stock')]: line.stock ?? '—',
+    [t('sales.unit_price')]: Number(line.prix_unitaire),
+    [t('sales.net_amount')]: Number(line.montant),
+  }
+}
+
+export interface ClotureProductGroup {
+  label: string
+  lignes: ClotureProductLine[]
+  quantite: number
+  montant: number
+}
+
+/** Regroupe les lignes produits par rayon ou forme : groupes triés (ordre
+ * physique du rayon puis alphabétique, « Sans … » en dernier), lignes triées
+ * par nom de produit — adapté à un inventaire rayon par rayon. */
+export function buildProductGroups(lignes: ClotureProductLine[], groupement: ProduitGroupement, t: TFunction): ClotureProductGroup[] {
+  interface MutableGroup extends ClotureProductGroup { ordre: number | null; empty: boolean }
+  const map = new Map<string, MutableGroup>()
+  for (const line of lignes) {
+    const raw = (groupement === 'rayon' ? line.rayon : line.forme) || ''
+    let group = map.get(raw)
+    if (!group) {
+      group = {
+        label: raw || t(`sales.no_${groupement}`), lignes: [], quantite: 0,
+        montant: 0, ordre: null, empty: !raw,
+      }
+      map.set(raw, group)
+    }
+    if (group.ordre === null && typeof line.rayon_ordre === 'number') group.ordre = line.rayon_ordre
+    group.lignes.push(line)
+    group.quantite += line.quantite
+    group.montant += normalizeNumberInput(line.montant)
+  }
+  const collator = new Intl.Collator(getDocumentLocale())
+  const groups = [...map.values()]
+  groups.sort((a, b) => {
+    if (a.empty !== b.empty) return a.empty ? 1 : -1
+    return (a.ordre ?? Number.MAX_SAFE_INTEGER) - (b.ordre ?? Number.MAX_SAFE_INTEGER) || collator.compare(a.label, b.label)
+  })
+  for (const group of groups) {
+    group.lignes.sort((a, b) => collator.compare(a.produit || '', b.produit || '') || a.ligne_id - b.ligne_id)
+  }
+  return groups
+}
+
+export function buildClotureSalesRows(report: ClotureSalesReport, t: TFunction, groupement?: ProduitGroupement): Record<string, string | number>[] {
   if (report.produits) {
-    const values: Record<string, string | number>[] = report.produits.lignes.map(line => ({
-      [t('sales.number')]: line.numero,
-      [t('sales.time')]: saleTime(line.date_encaissement),
-      [t('sales.product')]: line.produit || '—',
-      [t('sales.quantity')]: line.quantite,
-      [t('sales.unit_price')]: Number(line.prix_unitaire),
-      [t('sales.net_amount')]: Number(line.montant),
+    const groupHeader = groupement ? t(`sales.${groupement}`) : null
+    const lignes = groupement
+      ? buildProductGroups(report.produits.lignes, groupement, t).flatMap(g => g.lignes)
+      : report.produits.lignes
+    const values: Record<string, string | number>[] = lignes.map(line => ({
+      ...(groupHeader ? { [groupHeader]: (groupement === 'rayon' ? line.rayon : line.forme) || t(`sales.no_${groupement}`) } : {}),
+      ...productRow(line, t),
     }))
     values.push({
+      ...(groupHeader ? { [groupHeader]: '' } : {}),
       [t('sales.number')]: t('sales.totals'),
       [t('sales.time')]: '',
       [t('sales.product')]: '',
       [t('sales.quantity')]: report.produits.totaux.quantite,
+      [t('sales.stock')]: '',
       [t('sales.unit_price')]: '',
       [t('sales.net_amount')]: Number(report.produits.totaux.montant),
     })
@@ -67,26 +121,50 @@ function salesPeriod(report: ClotureSalesReport, t: TFunction): string {
   })
 }
 
-export function exportClotureSalesExcel(report: ClotureSalesReport, settings: PharmacySettings, t: TFunction): void {
-  exportToExcel(buildClotureSalesRows(report, t), { ...settings, city: settings.city || '' }, {
-    filename: `${report.produits ? 'Produits_' : ''}Ventes_Cloture_${report.cloture_id}.xlsx`,
+export function exportClotureSalesExcel(report: ClotureSalesReport, settings: PharmacySettings, t: TFunction, groupement?: ProduitGroupement): void {
+  exportToExcel(buildClotureSalesRows(report, t, groupement), { ...settings, city: settings.city || '' }, {
+    filename: `${report.produits ? `Produits_${groupement ? `par_${groupement}_` : ''}` : ''}Ventes_Cloture_${report.cloture_id}.xlsx`,
     sheetName: t(report.produits ? 'sales.products_sheet' : 'sales.sheet_name'),
     title: [
       t(report.produits ? 'sales.products_title' : 'sales.title', { id: report.cloture_id }), salesPeriod(report, t),
       `${t('sales.cashier')} : ${report.caissier}`,
-      report.poste_caisse, t(report.produits ? 'sales.products_note' : 'sales.note'),
+      report.poste_caisse,
+      groupement ? t('sales.grouped_by', { group: t(`sales.${groupement}`) }) : '',
+      t(report.produits ? 'sales.products_note' : 'sales.note'),
     ].filter(Boolean).join('\n'),
   })
 }
 
-export function generateClotureSalesHtml(report: ClotureSalesReport, settings: PharmacySettings, t: TFunction): string {
-  const rows = buildClotureSalesRows(report, t)
+export function generateClotureSalesHtml(report: ClotureSalesReport, settings: PharmacySettings, t: TFunction, groupement?: ProduitGroupement): string {
+  const groups = report.produits && groupement ? buildProductGroups(report.produits.lignes, groupement, t) : null
+  const rows = groups
+    ? groups.flatMap(g => g.lignes.map(line => productRow(line, t))).concat([{
+        [t('sales.number')]: t('sales.totals'),
+        [t('sales.time')]: '',
+        [t('sales.product')]: '',
+        [t('sales.quantity')]: report.produits!.totaux.quantite,
+        [t('sales.stock')]: '',
+        [t('sales.unit_price')]: '',
+        [t('sales.net_amount')]: Number(report.produits!.totaux.montant),
+      }])
+    : buildClotureSalesRows(report, t)
   const headers = Object.keys(rows[0])
   const numericHeaders = new Set(headers.filter(header => typeof rows[0][header] === 'number'))
-  const renderRow = (row: Record<string, string | number>) => `<tr>${headers.map(header => {
+  const renderRow = (row: Record<string, string | number>, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${headers.map(header => {
     const value = row[header]
     return `<td${numericHeaders.has(header) ? ' class="money"' : ''}>${escHtml(typeof value === 'number' ? value.toLocaleString(getDocumentLocale(), { maximumFractionDigits: 2 }) : value)}</td>`
   }).join('')}</tr>`
+  const subtotalRow = (g: ClotureProductGroup) => ({
+    [t('sales.number')]: '', [t('sales.time')]: '',
+    [t('sales.product')]: t('sales.group_subtotal', { name: g.label }),
+    [t('sales.quantity')]: g.quantite, [t('sales.stock')]: '',
+    [t('sales.unit_price')]: '', [t('sales.net_amount')]: g.montant,
+  })
+  const body = groups
+    ? groups.map(g => `<tr class="group"><td colspan="${headers.length}">${escHtml(g.label)}</td></tr>`
+        + g.lignes.map(line => renderRow(productRow(line, t))).join('')
+        + renderRow(subtotalRow(g), 'subtotal')).join('')
+    : rows.slice(0, -1).map(row => renderRow(row)).join('')
   const title = t(report.produits ? 'sales.products_title' : 'sales.title', { id: report.cloture_id })
   return `<!DOCTYPE html><html lang="${escHtml(settings.locale || 'fr-FR')}"><head>
     <meta charset="utf-8"><meta name="color-scheme" content="only light"><title>${escHtml(title)}</title>
@@ -105,6 +183,8 @@ export function generateClotureSalesHtml(report: ClotureSalesReport, settings: P
       thead { display: table-header-group; }
       tfoot { display: table-row-group; font-weight: bold; background: #f1f5f9; }
       tr { break-inside: avoid; }
+      .group td { background: #e2e8f0; font-weight: bold; text-transform: uppercase; font-size: 10px; }
+      .subtotal td { background: #f8fafc; font-weight: bold; }
       .note { color: #475569; font-size: 10px; margin-top: 12px; }
     </style>
     </head><body>
@@ -115,8 +195,9 @@ export function generateClotureSalesHtml(report: ClotureSalesReport, settings: P
     <div class="meta">${escHtml(salesPeriod(report, t))}</div>
     <div class="meta">${escHtml(t('sales.cashier'))} : ${escHtml(report.caissier)}${report.poste_caisse ? ` — ${escHtml(report.poste_caisse)}` : ''}</div>
     <div class="meta">${escHtml(t('sales.count', { count: report.count }))} — ${escHtml(settings.currency_symbol || 'FCFA')}</div>
+    ${groups ? `<div class="meta">${escHtml(t('sales.grouped_by', { group: t(`sales.${groupement}`) }))}</div>` : ''}
     <table><thead><tr>${headers.map(header => `<th${numericHeaders.has(header) ? ' class="money"' : ''}>${escHtml(header)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.slice(0, -1).map(renderRow).join('')}</tbody>
+    <tbody>${body}</tbody>
     <tfoot>${renderRow(rows[rows.length - 1])}</tfoot></table>
     <p class="note">${escHtml(t(report.produits ? 'sales.products_note' : 'sales.note'))}</p>
     </body></html>`

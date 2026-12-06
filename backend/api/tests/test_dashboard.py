@@ -608,10 +608,10 @@ class StockPilotageTestCase(APITestCase):
         self.assertEqual(ligne['urgence'], 'rupture')
         self.assertGreater(ligne['quantite_suggeree'], 0)
 
-        # VMD proratisée : 30 ventes sur 7 j d'observation (plancher) → ~4,29 u/j
+        # VMD proratisée : 30 ventes sur 28 j d'observation (plancher) → ~1,07 u/j
         # (et non 30/90 = 0,33 qui sous-estimerait les quantités)
-        self.assertEqual(ligne['jours_base'], 7)
-        self.assertAlmostEqual(ligne['vmd'], 30 / 7, places=2)
+        self.assertEqual(ligne['jours_base'], 28)
+        self.assertAlmostEqual(ligne['vmd'], 30 / 28, places=2)
 
         no_order_ids = [i['produit_id'] for i in response.data['ne_pas_commander']]
         self.assertIn(p_dormant.id, no_order_ids)

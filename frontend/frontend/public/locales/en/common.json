@@ -26,6 +26,10 @@
         "logo": "Logo",
         "zenith_logo": "Zenith Pharma"
     },
+    "seasonal": {
+        "christmas": "Happy holidays!",
+        "easter": "Happy Easter!"
+    },
     "lock": {
         "document": "this document",
         "connecting": "Connecting to lock…",

@@ -27,6 +27,10 @@
         "zenith_logo": "Zenith Pharma"
     },
     "all": "Tous",
+    "seasonal": {
+        "christmas": "Joyeuses fêtes !",
+        "easter": "Joyeuses Pâques !"
+    },
     "lock": {
         "document": "ce document",
         "connecting": "Connexion au verrou…",

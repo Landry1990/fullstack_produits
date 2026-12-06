@@ -2,6 +2,60 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-06 — Centre de rapports : refonte du panneau droit
+
+- La section paramètres/résultats mélangé bleu, indigo et émeraude avec une
+  typographie `font-black uppercase tracking-widest` différente du reste de
+  l'app. Harmonisation sur les conventions shadcn : accent émeraude unique,
+  titres en casse normale (`font-semibold`), labels `11px uppercase` sobres.
+- `CentreRapports.tsx` : en-tête restructuré (tuile icône émeraude, titre
+  tronqué, description `text-slate-500`), bouton Exécuter → `Button` shadcn,
+  Imprimer/Excel → `Button variant="outline" size="icon"`, toggle
+  lot/produit → segmented control, état vide allégé.
+- `ReportFilters.tsx` : classe d'input commune `INPUT_CLASS` (h-10, fond
+  blanc, focus émeraude) appliquée aux dates, textes, selects et recherches ;
+  indigo→émeraude partout ; barre « Mes configurations » affinée ; checkbox
+  et boutons du constructeur dynamique alignés sur h-10.
+- `ReportResults.tsx` : état vide via `EmptyState` standard (nouvelle clé
+  `results.execute_hint` fr/en), titre « Résultats » et titre d'export en
+  casse normale, `font-black`/`tracking-[0.2em]` supprimés, compteur de
+  pagination i18n (`results.total_items`, était en dur « Total: X éléments »).
+- `MonthlyReportView.tsx` : cartes KPI recolorées indigo/bleu/ambre → cartes
+  blanches neutres (icône sémantique uniquement), titres de sections en
+  `font-semibold` casse normale, lignes `font-medium`/`font-semibold`,
+  `rounded-2xl` → `rounded-xl`.
+- `SupplierLotsReport.tsx` : en-tête et ligne de total allégés.
+- `StockValuationReport.tsx` : boutons Imprimer/PDF → `Button` shadcn.
+- Impression (Ctrl+P / icône) : l'ancien CSS `@media print` supprimait toutes
+  les couleurs, fonds et poids de police (`color:#000`, `background:transparent`)
+  → PDF nu et illisible. Nouvelles règles : `print-color-adjust: exact`
+  (couleurs/fonds conservés), scroll déroulé, ombres off, `break-inside:
+  avoid` sur cartes/lignes, `thead` répété sur chaque page.
+- Fichiers : `CentreRapports.tsx`, `dashboard/reports/{ReportFilters,
+  ReportResults,MonthlyReportView,SupplierLotsReport,StockValuationReport}.tsx`,
+  `locales/{fr,en}/reports.json`. Build + lint OK.
+
+## 2026-12-06 — Exports Excel : bordures et en-tête bleu automatiques
+
+- Les tableaux Excel sortaient sans bordures ni mise en forme — bordures
+  ajoutées à la main après génération. Tous les exports clés produisent
+  maintenant un tableau prêt à l'emploi : en-tête bleu `1F4E79` texte blanc
+  gras + bordures fines `BFBFBF` sur chaque cellule.
+- Backend (openpyxl) : helpers `apply_table_borders` + `style_header_row`
+  dans `api/utils/excel.py` (les lignes vides sont ignorées — séparateurs
+  du livre de caisse). Appliqués aux exports remises détaillées, remises
+  par utilisateur, livre de caisse (synthèse + détail) et balance des stocks
+  (`views/rapports/finance.py`, `inventory.py`). `excel_general.py` avait
+  déjà ce style.
+- Frontend : `exportToExcel` passe de `xlsx` (CE, ne sait pas écrire les
+  styles) à `xlsx-js-style` (fork SheetJS même API, styles cellules).
+  Bordures fines sur le tableau, ligne d'en-tête bleu/blanc gras centrée,
+  nom de pharmacie en gras. Auto-fit des colonnes et métadonnées inchangés.
+- Fichiers : `api/utils/excel.py`, `views/rapports/{finance,inventory}.py`,
+  `utils/excelExport.ts`, `package.json` (+`xlsx-js-style`), test
+  `excelExport.test.ts` (mock rebasé). Build, lint, vitest et
+  `test_excel_layout` OK.
+
 ## 2026-12-06 — Docs `.md` retirées du suivi git (sauf liste blanche)
 
 - `*.md` ajouté à `.gitignore` : 70 fichiers docs internes (audits, guides,
@@ -15,6 +69,20 @@
 - ⚠️ Au prochain `git pull` sur un serveur, les `.md` hors liste blanche y
   seront supprimés — sans impact runtime (seul `CHANGELOG.md` racine est lu).
 - Convention documentée dans `AGENTS.md` (section Conventions).
+
+## 2026-12-06 — Fiche produit : prix non retouché renvoyé tel quel
+
+- `ProduitFormModal` : le `selling_price` affiché en TTC est arrondi à
+  l'entier ; reconverti en HT à la soumission, l'aller-retour pouvait
+  dériver (ex. HT 97, TVA 18 % → TTC 114 → HT 96,61). Depuis le garde-fou
+  `can_modify_price` sur `perform_update`, une simple édition de nom/rayon
+  déclenchait alors un 403 — et réécrivait silencieusement le tarif pour
+  les comptes autorisés.
+- Fix : à l'ouverture on mémorise le TTC affiché + le HT d'origine
+  (`pristinePriceRef`) ; si le champ est inchangé à la soumission, le HT
+  d'origine est renvoyé tel quel — aucune mutation de prix détectée.
+- Vitrine : `placeholderData: (prev) => prev` sur la query paginée —
+  fini le flash de tableau vide (« Page 1 sur 1 ») entre deux pages.
 
 ## 2026-12-06 — Rotation : plancher d'observation porté à 28 j
 

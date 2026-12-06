@@ -26,6 +26,7 @@ import { usePosteCaisseMode } from '../context/PosteCaisseModeContext'
 import { useLicence } from '../context/LicenceContext'
 import LicenceExpirationBanner from './LicenceExpirationBanner'
 import UpdateReminderModal from './UpdateReminderModal'
+import SeasonalOverlay from './seasonal/SeasonalOverlay'
 
 function PopupAlertsContainer() {
   const enabled = usePopupAlertsEnabled()
@@ -157,6 +158,7 @@ export default function Layout() {
           via le menu utilisateur (usePopupAlertsEnabled). */}
       <PopupAlertsContainer />
       <UpdateReminderModal />
+      <SeasonalOverlay />
       <LayoutContent />
     </SidebarProvider>
   )

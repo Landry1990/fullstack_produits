@@ -15,7 +15,7 @@ from rest_framework.response import Response
 from ...audit_helpers import log_audit
 from ...centralized_configs import BaseViewSetConfig
 from ...idempotency import idempotent_action
-from ...models import AuditLog, Caisse, ClotureCaisse
+from ...models import AuditLog, Caisse, ClotureCaisse, FactureProduit
 from ...serializers import (
     CaisseSerializer,
     ClotureCaisseSerializer,
@@ -456,6 +456,28 @@ class ClotureCaisseViewSet(BaseViewSetConfig, viewsets.ReadOnlyModelViewSet):
                 report['produits'] = produits_snapshot
             else:
                 report['produits'] = compute_produit_rows(rows)
+            # Stock actuel + rayon/forme, enrichis en direct (snapshot ou
+            # calcul live) : valeurs au moment de la consultation — aide à un
+            # inventaire, elles ne sont pas figées dans l'archive de la clôture.
+            lignes = report['produits'].get('lignes') or []
+            if lignes:
+                infos = {
+                    row[0]: row[1:]
+                    for row in FactureProduit.objects.filter(
+                        pk__in=[l['ligne_id'] for l in lignes]
+                    ).values_list(
+                        'pk', 'produit__stock', 'produit__rayon__name',
+                        'produit__rayon__ordre', 'produit__rayon__parent__name',
+                        'produit__rayon__parent__ordre', 'produit__forme__nom',
+                    )
+                }
+                for l in lignes:
+                    stock, rayon, ordre, parent, parent_ordre, forme = infos.get(
+                        l['ligne_id'], (None,) * 6)
+                    l['stock'] = stock
+                    l['rayon'] = f'{parent} › {rayon}' if parent and rayon else rayon
+                    l['rayon_ordre'] = parent_ordre if parent_ordre is not None else ordre
+                    l['forme'] = forme
         return Response(report)
 
     @action(detail=False, methods=['get'])

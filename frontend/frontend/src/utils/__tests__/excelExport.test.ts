@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
 import i18next from 'i18next';
 import { downloadBlob, exportToExcel, fitExcelColumns } from '../excelExport';
-import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx-js-style';
 import frPrinting from '../../../public/locales/fr/printing.json';
 import enPrinting from '../../../public/locales/en/printing.json';
 import { setDocumentLanguage } from '../documentLang';
 
-vi.mock('xlsx', async importOriginal => {
-    const actual = await importOriginal<typeof import('xlsx')>();
+vi.mock('xlsx-js-style', async importOriginal => {
+    const actual = await importOriginal<typeof import('xlsx-js-style')>();
     return {
         ...actual,
         utils: {
@@ -117,7 +117,7 @@ describe('excelExport utilities', () => {
         };
 
         it('should call writeFile with the given filename', async () => {
-            const XLSX = await import('xlsx');
+            const XLSX = await import('xlsx-js-style');
             const data = [{ name: 'Item1', price: 100 }];
 
             exportToExcel(data, mockSettings, { filename: 'test_export.xlsx' });
@@ -126,7 +126,7 @@ describe('excelExport utilities', () => {
         });
 
         it('should use default sheet name when not provided', async () => {
-            const XLSX = await import('xlsx');
+            const XLSX = await import('xlsx-js-style');
             const data = [{ col1: 'val1' }];
 
             exportToExcel(data, mockSettings, { filename: 'out.xlsx' });
@@ -139,7 +139,7 @@ describe('excelExport utilities', () => {
         });
 
         it('should use custom sheet name when provided', async () => {
-            const XLSX = await import('xlsx');
+            const XLSX = await import('xlsx-js-style');
             const data = [{ col1: 'val1' }];
 
             exportToExcel(data, mockSettings, { filename: 'out.xlsx', sheetName: 'MySheet' });
@@ -185,7 +185,7 @@ describe('excelExport utilities', () => {
         });
 
         it('should handle empty data array', async () => {
-            const XLSX = await import('xlsx');
+            const XLSX = await import('xlsx-js-style');
 
             exportToExcel([], mockSettings, { filename: 'empty.xlsx' });
 
@@ -193,7 +193,7 @@ describe('excelExport utilities', () => {
         });
 
         it('should handle missing settings with defaults', async () => {
-            const XLSX = await import('xlsx');
+            const XLSX = await import('xlsx-js-style');
             const data = [{ a: 1 }];
 
             exportToExcel(data, {} as never, { filename: 'out.xlsx' });

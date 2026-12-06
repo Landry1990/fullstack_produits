@@ -138,7 +138,13 @@ export default function FinanceFournisseurModal({
       if (!wasOpen) {
         dispatchPaymentForm({
           type: 'INIT',
-          montant: prefilledMontant ? prefilledMontant.toString() : '',
+          // Le champ contient le total à débourser : reste dû + précompte
+          montant: prefilledMontant
+            ? Math.round(
+                prefilledMontant *
+                  (1 + normalizeNumberInput(fournisseur?.taux_precompte ?? 0) / 100)
+              ).toString()
+            : '',
           notes: commandeIds && commandeIds.length > 0
             ? t('providers:finance.pointage_note', { count: commandeIds.length })
             : '',
@@ -156,7 +162,7 @@ export default function FinanceFournisseurModal({
     try {
       const payload: Partial<PaiementFournisseur> & { commande_ids?: number[] } = {
         fournisseur: fournisseur.id,
-        montant: normalizeNumberInput(montant).toFixed(0),
+        montant: montantNet.toFixed(0),
         mode_paiement: modePaiement as PaiementFournisseur['mode_paiement'],
         reference: reference,
         notes: notes,
@@ -192,7 +198,7 @@ export default function FinanceFournisseurModal({
 
   // Calcule la répartition d'un nouveau paiement sur les échéances existantes
   const computeDistribution = () => {
-    const amount = normalizeNumberInput(montant);
+    const amount = montantNet;
     if (!amount || amount <= 0 || echeances.length === 0) return [];
 
     let remaining = amount;
@@ -213,6 +219,16 @@ export default function FinanceFournisseurModal({
     [paiements]
   );
   const totalDu = soldeRestant + totalPaye;
+
+  // Le champ `montant` = total à débourser (règlement + précompte).
+  // Le règlement net envoyé au backend se déduit : total / (1 + taux/100).
+  const totalSaisi = normalizeNumberInput(montant);
+  const tauxPrecompte = normalizeNumberInput(fournisseur.taux_precompte ?? 0);
+  const montantNet =
+    totalSaisi > 0 && tauxPrecompte > 0
+      ? Math.round(totalSaisi / (1 + tauxPrecompte / 100))
+      : totalSaisi;
+  const precompte = totalSaisi > 0 && tauxPrecompte > 0 ? totalSaisi - montantNet : 0;
 
   const modeLabel = (mode: string) => {
     switch (mode) {
@@ -283,7 +299,7 @@ export default function FinanceFournisseurModal({
             </h4>
             <form onSubmit={handleSubmit} className="space-y-4 flex flex-col h-[calc(100%-1.75rem)]">
               <div className="space-y-2">
-                <Label htmlFor="montant" className="text-xs">{t('providers:finance.amount')}</Label>
+                <Label htmlFor="montant" className="text-xs">{t('providers:finance.total_to_pay')}</Label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40 font-bold text-sm">
                     {t('common:currency')}
@@ -294,9 +310,10 @@ export default function FinanceFournisseurModal({
                     min="0"
                     step="0.01"
                     value={montant}
+                    onFocus={(e) => e.target.select()}
                     onChange={(e) => { dispatchPaymentForm({ type: 'SET_FIELD', field: 'montant', value: e.target.value }); setJustPaid(false); }}
-                    placeholder="0.00"
-                    className={`h-9 pl-8 font-mono font-bold text-base ${
+                    placeholder="0"
+                    className={`h-9 pl-12 font-mono font-bold text-base ${
                       prefilledMontant
                         ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800'
                         : ''
@@ -304,6 +321,18 @@ export default function FinanceFournisseurModal({
                     required
                   />
                 </div>
+                {precompte > 0 && (
+                  <div className="rounded-lg border border-rose-200 bg-rose-50/60 dark:bg-rose-950/20 dark:border-rose-900/50 px-3 py-2 space-y-1 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="text-base-content/60">{t('providers:finance.precompte')} ({tauxPrecompte}%)</span>
+                      <span className="font-mono font-bold text-rose-600">+{formatCurrency(precompte)}</span>
+                    </div>
+                    <div className="flex justify-between items-center font-bold border-t border-rose-200/60 dark:border-rose-900/40 pt-1">
+                      <span>{t('providers:finance.amount')}</span>
+                      <span className="font-mono">{formatCurrency(montantNet)}</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -373,7 +402,7 @@ export default function FinanceFournisseurModal({
                 <h4 className="font-semibold text-sm text-base-content/90">
                   {t('suppliers:finance.echeancier_title', { count: echeances.length })}
                 </h4>
-                {normalizeNumberInput(montant) > 0 && (
+                {montantNet > 0 && (
                   <Badge variant="success" className="px-2 py-0 text-[10px] ml-auto">
                     {t('suppliers:finance.allocation_preview')}
                   </Badge>
@@ -396,7 +425,7 @@ export default function FinanceFournisseurModal({
                         <TableHead className="text-xs py-1.5 text-right">{t('suppliers:finance.col_total')}</TableHead>
                         <TableHead className="text-xs py-1.5 text-right">{t('suppliers:finance.col_paid')}</TableHead>
                         <TableHead className="text-xs py-1.5 text-right">{t('suppliers:finance.col_remaining')}</TableHead>
-                        {normalizeNumberInput(montant) > 0 && (
+                        {montantNet > 0 && (
                           <TableHead className="text-xs py-1.5 text-right text-emerald-600">{t('suppliers:finance.col_allocated')}</TableHead>
                         )}
                       </TableRow>
@@ -421,7 +450,7 @@ export default function FinanceFournisseurModal({
                           <TableCell className="text-right py-1.5 font-mono text-xs font-medium">
                             {formatCurrency(ech.montant_reste)}
                           </TableCell>
-                          {normalizeNumberInput(montant) > 0 && (
+                          {montantNet > 0 && (
                             <TableCell className="text-right py-1.5 font-mono text-xs font-bold text-emerald-600">
                               {ech.montant_alloue && ech.montant_alloue > 0 ? formatCurrency(ech.montant_alloue) : '-'}
                             </TableCell>
@@ -500,7 +529,7 @@ export default function FinanceFournisseurModal({
                             {paiement.commandes_liees &&
                               paiement.commandes_liees.length > 0 && (
                                 <div className="mt-1 flex flex-wrap gap-1">
-                                  {paiement.commandes_liees.map((cmd) => (
+                                  {paiement.commandes_liees.slice(0, 2).map((cmd) => (
                                     <Badge
                                       key={cmd}
                                       variant="ghost"
@@ -509,11 +538,28 @@ export default function FinanceFournisseurModal({
                                       #{cmd}
                                     </Badge>
                                   ))}
+                                  {paiement.commandes_liees.length > 2 && (
+                                    <Badge
+                                      variant="ghost"
+                                      className="px-2 py-0 text-[10px] font-mono text-caption cursor-help"
+                                      title={paiement.commandes_liees.map((c) => `#${c}`).join('  ')}
+                                    >
+                                      +{paiement.commandes_liees.length - 2}
+                                    </Badge>
+                                  )}
                                 </div>
                               )}
                           </TableCell>
                           <TableCell className="text-right font-bold font-mono text-xs py-2">
                             {formatCurrency(normalizeNumberInput(paiement.montant))}
+                            {Number(paiement.precompte) > 0 && (
+                              <div
+                                className="text-[10px] font-semibold text-rose-500"
+                                title={t('providers:finance.precompte')}
+                              >
+                                +{formatCurrency(Number(paiement.precompte))} ({Number(paiement.taux_precompte)}%)
+                              </div>
+                            )}
                           </TableCell>
                           <TableCell className="text-center py-2">
                             <Button

@@ -28,6 +28,7 @@ from api.models import (
     Produit,
     StockLot,
 )
+from api.utils.excel import apply_table_borders, style_table_header
 from api.utils.validation import parse_id, parse_int
 from api.utils_doclang import T, format_doc_date, get_document_language, payment_mode_label
 from api.views.rapports.pdf_builders import build_rapport_pdf
@@ -613,8 +614,7 @@ class RapportFinanceMixin:
         _write_pharma_header(ws, PharmacySettings, "Détail des Remises par Facture")
         ws.append(["Facture", "Date", "Client", "Total TTC", "Remise Globale",
                    "Remise Lignes", "Remise Fidélité", "Total Remise", "% / CA", "Vendeur"])
-        for cell in ws[ws.max_row]:
-            cell.font = Font(bold=True)
+        style_table_header(ws, 8)
         for item in data:
             ws.append([
                 item['numero_facture'], item['date'], item['client'],
@@ -622,6 +622,7 @@ class RapportFinanceMixin:
                 item['remise_fidelite'], item['total_remise'],
                 f"{item['ratio_remise_pct']:.2f}%", item['vendeur'],
             ])
+        apply_table_borders(ws, min_row=8)
         _apply_auto_width(ws)
         response = HttpResponse(
             content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -656,14 +657,14 @@ class RapportFinanceMixin:
         _write_pharma_header(ws, PharmacySettings, "Rapport des Remises par Utilisateur")
         ws.append(["Utilisateur", "Nb Factures", "CA TTC", "Remise Globale",
                    "Remise Lignes", "Remise Fidélité", "Total Remise", "% / CA"])
-        for cell in ws[ws.max_row]:
-            cell.font = Font(bold=True)
+        style_table_header(ws, 8)
         for item in data:
             ws.append([
                 item['full_name'], item['nb_factures'], item['ca_ttc'],
                 item['remise_globale'], item['remise_lignes'], item['remise_fidelite'],
                 item['total_remise'], f"{item['ratio_remise_pct']:.2f}%",
             ])
+        apply_table_borders(ws, min_row=8)
         _apply_auto_width(ws)
         response = HttpResponse(
             content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -778,8 +779,7 @@ class RapportFinanceMixin:
                    payment_mode_label('recouvrement', lang), T(lang, 'lc_manual_entries'),
                    T(lang, 'lc_manual_exits'), T(lang, 'lc_daily_balance')]
         ws.append(headers)
-        for cell in ws[ws.max_row]:
-            cell.font = Font(bold=True)
+        style_table_header(ws, 10)
 
         totaux = {m: 0.0 for m in modes}
         total_entrees = 0.0
@@ -816,6 +816,7 @@ class RapportFinanceMixin:
         for cell in ws[ws.max_row]:
             cell.font = Font(bold=True)
 
+        apply_table_borders(ws, min_row=10)
         _apply_auto_width(ws, min_row=10)
 
         # ── Feuille 2 : Détail des opérations (journal complet) ──
@@ -831,8 +832,7 @@ class RapportFinanceMixin:
             T(lang, 'lc_col_operation_type'), T(lang, 'lc_col_category_mode'), T(lang, 'lc_col_motif_description'),
             T(lang, 'lc_col_direction'), T(lang, 'col_montant'),
         ])
-        for cell in ws2[ws2.max_row]:
-            cell.font = Font(bold=True)
+        style_table_header(ws2, 10)
 
         # Construire une liste chronologique unifiée des opérations
         operations: list = []
@@ -1007,6 +1007,7 @@ class RapportFinanceMixin:
         for cell in ws2[ws2.max_row]:
             cell.font = Font(bold=True)
 
+        apply_table_borders(ws2, min_row=10)
         _apply_auto_width(ws2, min_row=10)
 
         filename = f"Livre_Caisse_{db_str}_{df_str}.xlsx"

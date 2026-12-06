@@ -30,6 +30,7 @@ import type {
   CloturesTab,
   CloturesViewMode,
   CloturesGlobalTotals,
+  SalesDetail,
 } from '../../components/caisse/clotures/types'
 
 export function useHistoriqueClotures() {
@@ -89,7 +90,7 @@ export function useHistoriqueClotures() {
   const [selectedCloture, setSelectedCloture] = useState<ClotureCaisse | null>(null)
   const [showBilletage, setShowBilletage] = useState(false)
   const [salesAction, setSalesAction] = useState<'print' | 'excel' | null>(null)
-  const [salesDetail, setSalesDetail] = useState<'ventes' | 'produits'>('ventes')
+  const [salesDetail, setSalesDetail] = useState<SalesDetail>('ventes')
 
   // Metric month/year (default to now)
   const [metricMonth, setMetricMonth] = useState<string>(() => { const now = new Date(); return String(now.getMonth() + 1).padStart(2, '0') })
@@ -243,10 +244,11 @@ export function useHistoriqueClotures() {
     }
     setSalesAction(action)
     try {
+      const groupement = salesDetail === 'produits_rayon' ? 'rayon' : salesDetail === 'produits_forme' ? 'forme' : undefined
       const { data } = await api.get<ClotureSalesReport>(`clotures-caisse/${cloture.id}/ventes/`, {
-        params: { detail: salesDetail },
+        params: { detail: salesDetail === 'ventes' ? 'ventes' : 'produits' },
       })
-      if (salesDetail === 'produits' && !data.produits) {
+      if (salesDetail !== 'ventes' && !data.produits) {
         throw new Error('Détail produits absent du relevé de clôture')
       }
       if (!data.count) {
@@ -255,9 +257,9 @@ export function useHistoriqueClotures() {
         return
       }
       if (action === 'excel') {
-        exportClotureSalesExcel(data, pharmacySettings, docT)
+        exportClotureSalesExcel(data, pharmacySettings, docT, groupement)
       } else if (win && !win.closed) {
-        writePrintDocument(win, generateClotureSalesHtml(data, pharmacySettings, docT))
+        writePrintDocument(win, generateClotureSalesHtml(data, pharmacySettings, docT, groupement))
         win.setTimeout(() => {
           if (!win.closed) {
             win.focus()

@@ -9,9 +9,10 @@ from django.utils import timezone
 
 from api.models import Facture, FactureProduit, Produit
 
-# Plancher d'observation : une VMD calculée sur < 7 j amplifie le bruit
-# (3 ventes le jour J → VMD=3 u/j). On extrapole toujours sur ≥ 7 j.
-MIN_JOURS_OBSERVATION = 7
+# Plancher d'observation : une VMD calculée sur peu de jours amplifie le
+# bruit (1 vente le jour J → VMD extrapolée trop forte, ex. 4,3/mois avec
+# un plancher de 7 j). On extrapole toujours sur ≥ 28 j — borne ×1 max.
+MIN_JOURS_OBSERVATION = 28
 
 _STATUTS_VENTE = [Facture.Status.VALIDEE, Facture.Status.PAYEE]
 JOURS_DONNEES_CACHE_KEY = 'stock_jours_donnees_v2'

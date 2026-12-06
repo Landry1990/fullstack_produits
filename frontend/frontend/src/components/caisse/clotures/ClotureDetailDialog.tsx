@@ -195,18 +195,20 @@ export default function ClotureDetailDialog({ state }: Props) {
             )}
             <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="cloture-sales-label">
               <label id="cloture-sales-label" htmlFor="cloture-sales-detail" className="block text-xs font-bold uppercase tracking-wide text-slate-600">{t('sales.content')}</label>
-              <Select id="cloture-sales-detail" value={salesDetail} onChange={event => setSalesDetail(event.target.value === 'produits' ? 'produits' : 'ventes')} disabled={salesAction !== null} className="w-full bg-white">
+              <Select id="cloture-sales-detail" value={salesDetail} onChange={event => { const v = event.target.value; setSalesDetail(v === 'produits' || v === 'produits_rayon' || v === 'produits_forme' ? v : 'ventes') }} disabled={salesAction !== null} className="w-full bg-white">
                 <option value="ventes">{t('sales.by_sale')}</option>
                 <option value="produits">{t('sales.by_product')}</option>
+                <option value="produits_rayon">{t('sales.by_product_rayon')}</option>
+                <option value="produits_forme">{t('sales.by_product_forme')}</option>
               </Select>
               <div className="grid gap-2 sm:grid-cols-2" aria-busy={salesAction !== null}>
                 <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'print')} disabled={salesAction !== null} className="h-auto min-h-11 gap-2 whitespace-normal px-3 py-2 text-center">
                   {salesAction === 'print' ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <Printer className="size-4 shrink-0" />}
-                  {t(salesDetail === 'produits' ? 'sales.print_products' : 'sales.print')}
+                  {t(salesDetail !== 'ventes' ? 'sales.print_products' : 'sales.print')}
                 </Button>
                 <Button variant="outline" onClick={() => handleSalesDocument(selectedCloture, 'excel')} disabled={salesAction !== null} className="h-auto min-h-11 gap-2 whitespace-normal px-3 py-2 text-center">
                   {salesAction === 'excel' ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <FileSpreadsheet className="size-4 shrink-0" />}
-                  {t(salesDetail === 'produits' ? 'sales.export_products' : 'sales.export_excel')}
+                  {t(salesDetail !== 'ventes' ? 'sales.export_products' : 'sales.export_excel')}
                 </Button>
               </div>
             </section>

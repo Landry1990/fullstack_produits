@@ -23,7 +23,6 @@ views/commandes/cloture_mixin.py :: lot.quantity_free_remaining = min(
 views/commandes/cloture_mixin.py :: lot.quantity_remaining += alloc.quantity
 views/commandes/cloture_mixin.py :: lot.quantity_remaining += resolution.quantity
 views/commandes/cloture_mixin.py :: lot.quantity_remaining -= absorbed
-views/commandes/cloture_mixin.py :: lot.quantity_remaining -= taken
 views/commandes/cloture_mixin.py :: lot.quantity_reserved += alloc.quantity
 views/commandes/cloture_mixin.py :: lot.quantity_reserved += resolution.quantity
 views/commandes/cloture_mixin.py :: lot.quantity_reserved -= absorbed

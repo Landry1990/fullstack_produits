@@ -102,6 +102,8 @@
         "title": "Gestion Financière",
         "new_payment": "Nouveau Paiement",
         "amount": "Montant du règlement",
+        "precompte": "Précompte",
+        "total_to_pay": "Total à débourser",
         "payment_mode": "Mode de règlement",
         "modes": {
             "cash": "Espèces",
@@ -217,8 +219,8 @@
         "charts": {
             "evolution_title": "Évolution de la Dette",
             "evolution_subtitle": "6 derniers mois",
-            "distribution_title": "Répartition par Fournisseur",
-            "distribution_subtitle": "Top 5 + Autres"
+            "distribution_title": "Répartition des Achats",
+            "distribution_subtitle": "Année en cours — Top 5 + Autres"
         },
         "deadlines": {
             "title": "Échéancier Prioritaire",

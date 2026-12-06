@@ -61,7 +61,15 @@ export interface ClotureProductLine {
   quantite: number
   prix_unitaire: string
   montant: string
+  stock?: number | null
+  /** Enrichi en direct par le backend (« Parent › Enfant » si sous-rayon). */
+  rayon?: string | null
+  rayon_ordre?: number | null
+  forme?: string | null
 }
+
+export type ProduitGroupement = 'rayon' | 'forme'
+export type SalesDetail = 'ventes' | 'produits' | 'produits_rayon' | 'produits_forme'
 
 export interface ClotureSalesReport {
   cloture_id: number

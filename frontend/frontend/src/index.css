@@ -126,6 +126,39 @@
 .slide-in-from-top-1\/2 { animation-name: slide-in-from-top; }
 .slide-out-to-top-1\/2   { animation-name: slide-out-to-top; }
 
+/* ── Décorations saisonnières (Noël & Pâques) ── */
+@keyframes snowfall   { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(4vw); } }
+@keyframes egg-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes santa-peek {
+  0%   { transform: translateY(130%) rotate(0deg); }
+  15%  { transform: translateY(0) rotate(0deg); }
+  32%  { transform: translateY(0) rotate(-6deg); }
+  44%  { transform: translateY(0) rotate(6deg); }
+  56%  { transform: translateY(0) rotate(0deg); }
+  82%  { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(130%) rotate(0deg); }
+}
+@keyframes santa-wave {
+  0%,55%,100% { transform: rotate(0deg); }
+  62%  { transform: rotate(-16deg); }
+  68%  { transform: rotate(-6deg); }
+  74%  { transform: rotate(-16deg); }
+  80%  { transform: rotate(-6deg); }
+  86%  { transform: rotate(-16deg); }
+  92%  { transform: rotate(0deg); }
+}
+.santa-corner { animation: santa-peek 10s ease-in-out forwards; }
+.santa-arm { transform-box: fill-box; transform-origin: 0% 100%; animation: santa-wave 6s ease-in-out infinite; }
+@keyframes bunny-hop  {
+  0%   { transform: translateX(-10vw) translateY(0); }
+  25%  { transform: translateX(20vw)  translateY(-18px); }
+  50%  { transform: translateX(50vw)  translateY(0); }
+  75%  { transform: translateX(80vw)  translateY(-18px); }
+  100% { transform: translateX(110vw) translateY(0); }
+}
+.seasonal-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.seasonal-egg { width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+
 /* Midnight Theme Overrides */
 .theme-midnight {
   --color-base-100: #0f172a;

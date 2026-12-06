@@ -6,7 +6,7 @@ Mêmes formules que le moteur de suggestions « optimise »
 (VMD historique ajustée par la tendance 4 s/8 s, seuils min/max
 calculés depuis les délais fournisseur), agrégées en lecture seule.
 La VMD est proratisée sur l'âge réel des données (première vente du
-système, date de création du produit ; plancher 7 j) pour rester fiable
+système, date de création du produit ; plancher 28 j) pour rester fiable
 avant 90 j d'utilisation :
 
 - ``commander``         : date limite de commande dépassée
