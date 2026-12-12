@@ -6,7 +6,7 @@ import type { ProduitModel, StockLot, AchatProduit } from '../../types';
 import type { MonthlyStat } from '../../services/produitService';
 import type { StockMovement } from '../../hooks/useProduits';
 import { formatCurrency } from '../../utils/formatters';
-import { formatDate } from '../../utils/dateUtils';
+import { formatDate, formatDateTime } from '../../utils/dateUtils';
 import api from '../../services/api';
 import { gooeyToast } from 'goey-toast';
 import { Button } from '../shadcn/button';
@@ -445,7 +445,7 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
         if (!stockHistory || stockHistory.length === 0) return;
         try {
             const rows = stockHistory.map((item) => ({
-                [docT('products:detail.movements.date')]: formatDate(item.date, docLocale),
+                [docT('products:detail.movements.date')]: formatDateTime(item.date, docLocale),
                 [docT('products:detail.movements.type')]: docT(`products:detail.movements.types.${item.type}`, { defaultValue: item.type }),
                 [docT('products:detail.movements.label')]: item.libelle || '',
                 [docT('products:detail.movements.operator')]: item.user || item.user_nom || '-',
@@ -490,7 +490,7 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
             <Table>
                 <TableHeader className="sticky top-0 z-10">
                     <TableRow>
-                        <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.date')}</TableHead>
+                        <TableHead scope="col" className="w-36 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.date')}</TableHead>
                         <TableHead scope="col" className="w-44 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.type')}</TableHead>
                         <TableHead scope="col" className="min-w-[180px] px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.label')}</TableHead>
                         <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.operator')}</TableHead>
@@ -522,7 +522,7 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
                                 key={item.id || `${item.date}-${item.type}`}
                             >
                                 <TableCell className="whitespace-nowrap text-sm font-mono font-bold text-slate-500 py-2 px-3">
-                                    {formatDate(item.date)}
+                                    {formatDateTime(item.date)}
                                 </TableCell>
                                 <TableCell className="py-2 px-3">
                                     <Badge variant="outline" className={`whitespace-nowrap ${badgeClass}`}>
@@ -653,7 +653,20 @@ export const ProductTabsContent: React.FC<ProductTabsContentProps> = ({
               </TableRow>
               <TableRow>
                 <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.min_max')}</TableCell>
-                <TableCell className="font-black">{selectedProduit.stock_minimum ?? 0} / {selectedProduit.stock_maximum ?? 0}</TableCell>
+                <TableCell className="font-black">
+                  {selectedProduit.stock_minimum ?? 0} / {selectedProduit.stock_maximum ?? 0}
+                  {Number(selectedProduit.rotation_moyenne) > 0 && (() => {
+                    const vmd = Number(selectedProduit.rotation_moyenne) / 30;
+                    return (
+                      <span className="ml-2 text-xs font-semibold text-slate-400">
+                        {t('products:detail.general.coverage_min_max', {
+                          min: Math.round((selectedProduit.stock_minimum ?? 0) / vmd),
+                          max: Math.round((selectedProduit.stock_maximum ?? 0) / vmd),
+                        })}
+                      </span>
+                    );
+                  })()}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.expiration')}</TableCell>

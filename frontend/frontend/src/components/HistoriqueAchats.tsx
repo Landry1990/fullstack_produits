@@ -171,15 +171,42 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
 
         let dataToExport: Record<string, string | number>[] = [];
         if (activeTab === 'summary') {
-            dataToExport = (exportData as DailyPurchase[]).map((row) => ({
+            const rows = exportData as DailyPurchase[];
+            dataToExport = rows.map((row) => ({
                 [docT('history.columns.date')]: formatDate(row.date, docLocale),
                 [docT('history.columns.supplier')]: row.fournisseur_name || '-',
                 [docT('history.columns.invoice_number')]: row.numeros_facture || '-',
                 [docT('history.columns.nb_orders')]: row.nb_commandes,
                 [docT('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
             }));
+            const totalAchats = rows.reduce((sum, row) => sum + normalizeNumber(row.total_achat), 0);
+            const precompte = Math.round(totalAchats * 0.02);
+            dataToExport.push(
+                {
+                    [docT('history.columns.date')]: docT('history.total_row'),
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.nb_orders')]: rows.reduce((sum, row) => sum + (row.nb_commandes || 0), 0),
+                    [docT('history.columns.total_purchase')]: totalAchats
+                },
+                {
+                    [docT('history.columns.date')]: docT('history.precompte_row'),
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.nb_orders')]: '',
+                    [docT('history.columns.total_purchase')]: precompte
+                },
+                {
+                    [docT('history.columns.date')]: docT('history.grand_total_row'),
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.nb_orders')]: '',
+                    [docT('history.columns.total_purchase')]: totalAchats + precompte
+                }
+            );
         } else {
-            dataToExport = (exportData as DetailedPurchase[]).map((row) => ({
+            const rows = exportData as DetailedPurchase[];
+            dataToExport = rows.map((row) => ({
                 [docT('history.columns.product')]: row.produit__name,
                 [docT('history.columns.cip')]: row.produit__cip1,
                 [docT('history.columns.supplier')]: row.commande__fournisseur__name || '-',
@@ -188,13 +215,53 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                 [docT('history.columns.nb_purchases')]: row.nb_commandes,
                 [docT('history.columns.total_purchase')]: normalizeNumber(row.total_achat)
             }));
+            const totalAchats = rows.reduce((sum, row) => sum + normalizeNumber(row.total_achat), 0);
+            const precompte = Math.round(totalAchats * 0.02);
+            dataToExport.push(
+                {
+                    [docT('history.columns.product')]: docT('history.total_row'),
+                    [docT('history.columns.cip')]: '',
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.quantity')]: rows.reduce((sum, row) => sum + (row.total_quantite || 0), 0),
+                    [docT('history.columns.nb_purchases')]: rows.reduce((sum, row) => sum + (row.nb_commandes || 0), 0),
+                    [docT('history.columns.total_purchase')]: totalAchats
+                },
+                {
+                    [docT('history.columns.product')]: docT('history.precompte_row'),
+                    [docT('history.columns.cip')]: '',
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.quantity')]: '',
+                    [docT('history.columns.nb_purchases')]: '',
+                    [docT('history.columns.total_purchase')]: precompte
+                },
+                {
+                    [docT('history.columns.product')]: docT('history.grand_total_row'),
+                    [docT('history.columns.cip')]: '',
+                    [docT('history.columns.supplier')]: '',
+                    [docT('history.columns.invoice_number')]: '',
+                    [docT('history.columns.quantity')]: '',
+                    [docT('history.columns.nb_purchases')]: '',
+                    [docT('history.columns.total_purchase')]: totalAchats + precompte
+                }
+            );
+        }
+
+        const tabLabel = activeTab === 'summary' ? docT('tabs.purchase_summary') : docT('tabs.purchase_details');
+        let title = `${docT('history.title')} — ${tabLabel}`;
+        if (dateDebut || dateFin) {
+            const debutLabel = dateDebut ? formatDate(dateDebut, docLocale) : '…';
+            const finLabel = dateFin ? formatDate(dateFin, docLocale) : '…';
+            title += ` (${debutLabel} - ${finLabel})`;
         }
 
         const filename = `historique_achats_${activeTab}_${getLocalDateString()}.xlsx`;
         exportToExcel(dataToExport, pharmacySettings, {
-            sheetName: activeTab === 'summary' ? docT('tabs.purchase_summary') : docT('tabs.purchase_details'),
+            sheetName: activeTab === 'summary' ? docT('history.sheet_summary') : docT('history.sheet_details'),
             filename,
-            title: activeTab === 'summary' ? docT('tabs.purchase_summary') : docT('tabs.purchase_details'),
+            title,
+            totalRows: 3,
         });
     } catch (error) {
         logger.error('Error exporting history:', error);
@@ -508,6 +575,38 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                     </tr>
                   )}
                 </tbody>
+                {data.length > 0 && !loading && (() => {
+                  const totalAchats = normalizeNumber(totalDisplayAmount);
+                  const precompte = Math.round(totalAchats * 0.02);
+                  const ncols = activeTab === 'summary' ? 5 : 7;
+                  const amountCell = (amount: number, strong = false) => (
+                    <td className="px-3 py-2 text-right whitespace-nowrap">
+                      <span className={`${strong ? 'text-base' : 'text-sm'} font-black ${strong ? 'text-blue-700' : 'text-slate-800'}`}>
+                        {formatMoney(amount)}
+                      </span>
+                      <span className="text-caption font-bold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
+                    </td>
+                  );
+                  return (
+                    <tfoot className="border-t-2 border-slate-200">
+                      <tr className="bg-slate-50">
+                        <td colSpan={ncols - 2} className="px-3 py-2 text-sm font-black text-slate-700 uppercase">{t('history.total_row')}</td>
+                        <td className="px-3 py-2 text-center text-sm font-black text-slate-600">
+                          {activeTab === 'summary' ? globalTotals.nb_commandes_global : ''}
+                        </td>
+                        {amountCell(totalAchats)}
+                      </tr>
+                      <tr className="bg-slate-50/60">
+                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-bold text-slate-500 uppercase">{t('history.precompte_row')}</td>
+                        {amountCell(precompte)}
+                      </tr>
+                      <tr className="bg-blue-50 border-t border-blue-200">
+                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-black text-blue-700 uppercase">{t('history.grand_total_row')}</td>
+                        {amountCell(totalAchats + precompte, true)}
+                      </tr>
+                    </tfoot>
+                  );
+                })()}
               </table>
             </div>
 
@@ -534,15 +633,23 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
           .no-print, .tabs, .pagination, button, .select, input, .tooltip {
             display: none !important;
           }
-          .card, .rounded-xl, .border-2, .shadow-sm, .shadow-lg {
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
+          /* Conserver couleurs et fonds (ligne de total bleue, en-têtes) */
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          /* Dérouler toute la chaîne de layout (shell + page) : sans ça le
+             contenu reste clippé par les conteneurs à hauteur fixe/overflow */
+          .h-full, .h-dvh, .h-screen {
+            height: auto !important;
+            min-height: 0 !important;
           }
-          .p-6, .max-w-4xl {
-            padding: 0 !important;
-            max-width: 100% !important;
-            margin: 0 !important;
+          .min-h-0 { min-height: 0 !important; }
+          .overflow-hidden, .overflow-auto, .overflow-y-auto, .overflow-x-auto,
+          .overflow-x-hidden, .overflow-y-hidden, .custom-scrollbar {
+            overflow: visible !important;
+            max-height: none !important;
+          }
+          .flex-1 { flex: none !important; overflow: visible !important; }
+          .card, .rounded-xl, .rounded-2xl, .shadow-sm, .shadow-lg {
+            box-shadow: none !important;
           }
           table {
             border-collapse: collapse !important;
@@ -550,17 +657,14 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
           }
           th {
             background-color: #f1f5f9 !important;
-            -webkit-print-color-adjust: exact;
             color: black !important;
             border-bottom: 2px solid #e2e8f0 !important;
           }
+          thead { display: table-header-group; }
+          tr { break-inside: avoid; }
           body {
             background: white !important;
             color: black !important;
-          }
-          .h-full, .overflow-hidden, .overflow-auto {
-            height: auto !important;
-            overflow: visible !important;
           }
         }
       `}</style>

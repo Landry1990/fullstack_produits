@@ -139,33 +139,49 @@ export function useCommandeCsv({
                 return cip.trim().toUpperCase().replace(/[\s\-.]/g, '');
             };
 
+            // Index pré-calculés : Map<cip normalisé, produit> et
+            // Map<cip sans zéros, produit> — un index par produit une seule fois
+            // au lieu d'un find() + 4 normalisations par ligne CSV (O(n²) → O(n)).
+            // On mémorise l'index du produit dans matchedProducts : l'ancien
+            // find() choisissait le PREMIER produit correspondant (exact ou
+            // sans zéros) ; pour les CIP ambigus (ex. '00123' vs '123'), il
+            // faut garder cette priorité sinon un autre produit est importé.
+            const exactMap = new Map<string, { p: ProduitModel; idx: number }>();
+            const numericMap = new Map<string, { p: ProduitModel; idx: number }>();
+            matchedProducts.forEach((p, idx) => {
+                for (const raw of [p.cip1, p.cip2, p.cip3, p.cip4]) {
+                    const norm = normalizeCip(raw);
+                    if (norm && !exactMap.has(norm)) exactMap.set(norm, { p, idx });
+                    const num = norm.replace(/^0+/, '');
+                    if (num && !numericMap.has(num)) numericMap.set(num, { p, idx });
+                }
+            });
+
             const matchProduct = (cleanCip: string): ProduitModel | undefined => {
                 const searchCip = normalizeCip(cleanCip);
+                const exact = exactMap.get(searchCip);
                 const numericSearch = searchCip.replace(/^0+/, '');
-                return matchedProducts.find(p => {
-                    const norm1 = normalizeCip(p.cip1);
-                    const norm2 = normalizeCip(p.cip2);
-                    const norm3 = normalizeCip(p.cip3);
-                    const norm4 = normalizeCip(p.cip4);
-                    if (norm1 === searchCip || norm2 === searchCip || norm3 === searchCip || norm4 === searchCip) return true;
-                    if (numericSearch) {
-                        const num1 = norm1.replace(/^0+/, '');
-                        const num2 = norm2.replace(/^0+/, '');
-                        const num3 = norm3.replace(/^0+/, '');
-                        const num4 = norm4.replace(/^0+/, '');
-                        if (num1 === numericSearch || num2 === numericSearch || num3 === numericSearch || num4 === numericSearch) return true;
-                    }
-                    return false;
-                });
+                const numeric = numericSearch ? numericMap.get(numericSearch) : undefined;
+                if (exact && numeric) {
+                    return exact.idx <= numeric.idx ? exact.p : numeric.p;
+                }
+                return (exact ?? numeric)?.p;
             };
+
+            // Index produit → position dans currentList (évite findIndex par ligne)
+            const listIndexByProduitId = new Map<number, number>();
+            currentList.forEach((item, idx) => {
+                const pid = getProduitId(item.produit);
+                if (pid != null && !listIndexByProduitId.has(pid)) {
+                    listIndexByProduitId.set(pid, idx);
+                }
+            });
 
             for (const row of rows) {
                 const product = matchProduct(row.cleanCip);
                 if (product) {
                     productsFound++;
-                    const existingIndex = currentList.findIndex(
-                        p => getProduitId(p.produit) === product.id
-                    );
+                    const existingIndex = listIndexByProduitId.get(product.id) ?? -1;
 
                     const priceFromSystem = product.cost_price || '0';
                     const finalPrice = row.prixCession || priceFromSystem;
@@ -208,6 +224,7 @@ export function useCommandeCsv({
                             date_expiration: '',
                         };
                         currentList.push(newCommandeProduit);
+                        listIndexByProduitId.set(product.id, currentList.length - 1);
                     }
                 } else {
                     console.warn(`[CSV Import] CIP non trouvé: "${row.cleanCip}"`);

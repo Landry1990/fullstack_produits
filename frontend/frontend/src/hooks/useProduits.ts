@@ -248,16 +248,6 @@ export const useRecalculateRotation = () => {
     });
 };
 
-export const useImportCsv = () => {
-    const queryClient = useQueryClient();
-    return useMutation({
-        mutationFn: (file: File) => produitService.importCsv(file),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['produits'] });
-        }
-    });
-};
-
 export const useBulkDelete = () => {
     const queryClient = useQueryClient();
     return useMutation({

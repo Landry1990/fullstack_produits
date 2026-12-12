@@ -305,10 +305,9 @@ export function useCommandeNavigation({
       if (!tauxMarge) {
         const cost = normalizeNumberInput(p.price);
         const sellTTC = normalizeNumberInput(p.selling_price || '0');
-        const tva = normalizeNumberInput(p.tva || '0');
         if (cost > 0 && sellTTC > 0) {
-          const sellHT = sellTTC / (1 + tva / 100);
-          tauxMarge = (sellHT / cost).toFixed(2);
+          // Coeff commercial : PV TTC / PA HT (TVA incluse dans le coeff)
+          tauxMarge = (sellTTC / cost).toFixed(2);
         } else {
           tauxMarge = fullProduct?.taux_marge || '1.3';
         }

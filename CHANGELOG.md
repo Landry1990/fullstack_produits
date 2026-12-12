@@ -2,6 +2,193 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-11 — ProduitFormModal : ordre des champs tarification + prix entiers
+
+- Réorganisation : PA HT → PV TTC → TVA → Coeff → % Marge → Marge HT
+  (le prix de vente et son régime fiscal avant les indicateurs dérivés).
+- Champ « date de péremption » retiré de cette section (la valeur stockée
+  est conservée telle quelle dans le payload).
+- PV TTC sans décimales (FCFA, pas de centimes) : `step="1"`, arrondi à
+  l'entier au blur, au submit (`Math.round`) et via coeff/% marge
+  (déjà arrondis). Aide « HT : … F » et « Marge HT » affichées en entiers.
+
+## 2026-12-11 — Correctifs post-revue de code (sécurité + régressions)
+
+- `install.sh` — SÉCURITÉ : le résumé final affichait le mot de passe admin
+  (`DEFAULT_ADMIN_PASSWORD`) → capturé par le journal `tee` dans
+  `/tmp` puis `logs/`. Le résumé ne montre plus que l'identifiant (renvoi
+  vers `.env`), les extraits de `SECRET_KEY`/`DEPLOY_SECRET` à l'étape 5
+  sont retirés, et le journal est en `chmod 600` (ainsi que `.env` créé).
+- `ProduitFormModal` — BUG : `margeHT` valait `PV TTC − PA HT` alors qu'il
+  pilote l'alerte « vente à perte » : PA HT=100, PV TTC=110, TVA 19,25 %
+  (PV HT≈92 → perte) passait sans warning. `margeHT` = `PV HT − PA HT`
+  (vraie marge fiscale) ; le % marge reste sur la convention MarginService
+  `(PV TTC−PA)/PV TTC`.
+- `QuickCreateProductModal` — même classe de bug : le blocage
+  `sell < cost` comparait TTC à HT → compare désormais `sell/(1+tva)` à cost.
+- `useCommandeCsv` — BUG matching : l'index `Map` exact prenait le pas sur
+  un match « zéros supprimés » plus tôt dans la liste (ex. `00123` avant
+  `123` → autre produit importé). Les Maps stockent l'index d'origine et
+  le candidat le plus tôt gagne — parité avec l'ancien `find()`.
+- `receptionPdfDraft` — les totaux dessinés à `finalY+7` pouvaient sortir
+  de la page (marge basse autotable 20 mm, pas de `addPage`). Ajout d'une
+  page si le bloc récap+totaux ne rentre pas ; la note suit le même calcul.
+- Garde-fou TVA (`ProduitFormModal`, `QuickCreateProductModal`) : un taux
+  stocké absent de la liste n'est plus substitué silencieusement par
+  l'option active/première — en édition il est conservé via une option
+  temporaire affichée dans le select. La canonisation numérique reste
+  appliquée quand le taux correspond à une option.
+- Fichiers : `install.sh`, `ProduitFormModal.tsx`,
+  `QuickCreateProductModal.tsx`, `useCommandeCsv.tsx`,
+  `utils/print/receptionPdfDraft.ts`. tsc + eslint OK, `bash -n` OK.
+
+## 2026-12-11 — install.sh : correctifs fiabilité & sécurité (revue externe)
+
+- `install.sh` — BUG : `gray` non défini à l'étape Portainer → `set -e`
+  arrêtait le script avant le résumé. Remplacé par `echo`.
+- `install.sh` — BUG : `exec newgrp docker "$0" "$@"` se déclenchait à
+  chaque install neuve (groupe docker pas encore actif) et ouvrait un shell
+  interactif (newgrp n'accepte pas de commande) → install bloquée ; cassé
+  aussi en `curl | bash`. Supprimé (le script utilise déjà `sudo docker`).
+- `install.sh` — apt via `apt_get()` : `DEBIAN_FRONTEND` repassé
+  explicitement (effacé par `sudo`), `NEEDRESTART_MODE=a`,
+  `DPkg::Lock::Timeout=300`, `--force-confold`, `</dev/null` (protège
+  `curl | bash`). `apt-get upgrade` désormais opt-in (`UPGRADE=1`).
+- `install.sh` — Portainer : écoute sur `127.0.0.1:9001` uniquement (socket
+  Docker = root, ne doit pas être exposé au LAN), image figée
+  `portainer-ce:2.45.4` au lieu de `:latest`, `ok` affiché seulement si succès.
+  Les installations existantes ne sont pas modifiées (conteneur déjà présent).
+- `install.sh` — `trap EXIT` (arrêt spinner + boucle sudo keepalive, chemin
+  du journal en cas d'échec), journal d'install `tee` dans
+  `/tmp/zenith-install-*.log` copié dans `logs/`, contrôle disque (<5 Go =
+  arrêt, <15 Go = alerte) et RAM (<2 Go = alerte), résumé admin lu depuis
+  `.env`, en-tête corrigé.
+- `install.sh` — BUG : `install-desktop-shortcut.sh` lancé sans `sudo`
+  échouait silencieusement (écrit dans `/usr/share/applications`) → lancé
+  avec `sudo`, avertissement si échec.
+- `install-desktop-shortcut.sh` — copie aussi dans `~/Bureau` (Ubuntu FR).
+
+## 2026-12-11 — Suppression de 2 imports produits morts (audit sur-ingénierie)
+
+- Audit code mort (vulture backend, knip frontend, croisement endpoints↔appels) :
+  3 implémentations d'import produits coexistaient, 1 seule utilisée
+  (`maintenance/import_produits/` → commande `import_excel_csv`, qui matche
+  sur cip1/cip2 uniquement — cip3 = référence partagée Ubipharm).
+- Supprimé `ProductImportView` (`api/views/import_views.py`, endpoint
+  `products/import/` monté mais jamais appelé ; il matchait aussi sur cip3,
+  comportement divergent) + route et export dans `urls.py` / `views/__init__.py`.
+- Supprimé `ProduitImportViewSet` (`api/views/produit_import.py`) : jamais
+  enregistré dans `urls.py`, mais appelé par le frontend → 404 garanti.
+- Supprimé la chaîne morte frontend : `produitService.importCsv` +
+  `useImportCsv` (hook inutilisé) + mock dans `Commandes.test.tsx`.
+- Vérifié : `manage.py check` OK, eslint OK sur fichiers touchés ; les 2
+  erreurs tsc restantes sont hors périmètre (WIP en cours).
+
+## 2026-12-11 — Harmonisation prix/marge/TVA : selling_price = PV TTC partout
+
+- Vérité terrain (données réelles) : `Produit.selling_price` est stocké
+  **TTC** (prix caisse/rayon, propagé tel quel par `bulk_sync` et affiché
+  brut par le POS) et `taux_marge` = **coeff commercial** `PV TTC / PA HT`
+  (≈1.6/1.9 en base). La TVA est indicative : elle sert à déduire le HT.
+- `ProduitFormModal` — BUG corrigé : la modale reconvertissait le prix
+  stocké (×(1+tva) à l'ouverture, ÷(1+tva) au submit) → TTC affiché gonflé
+  de 19.25 % et prix stocké dégonflé pour tout produit édité avec tva>0.
+  Désormais affichage/envoi directs ; coeff = `PV TTC / PA HT` ; saisie
+  coeff → `PV TTC = PA×coeff` ; % marge aligné sur `MarginService`
+  ((PV TTC−PA)/PV TTC) ; changement de TVA ne touche plus le TTC.
+- `ProductDetailHeader` — affichage du prix TTC brut (avant : ×(1+tva)
+  → prix gonflé dans la fiche produit).
+- Lignes de commande harmonisées sur le coeff commercial :
+  `useCommandeProductLines` (marge → `PV TTC = coût×marge`, PV saisi →
+  `marge = PV TTC/coût`, changement de TVA sans effet sur le TTC, init DIR),
+  `useCommandeRecalc` (recalcul DIR idem), `useCommandeNavigation`
+  (marge de repli = PV TTC/PA), `CommandeProductRow` (marge effective
+  affichée = coeff TTC).
+- Inchangés (déjà corrects) : totaux commande (`useCommandeTotals`),
+  déductions TTC→HT des factures (`InvoiceTemplate`, `finance.ts`,
+  `printHelpers`), contrôle « vente à perte » en HT, `bulk_sync` backend.
+- ⚠️ Données : les produits précédemment édités via `ProduitFormModal`
+  avec tva>0 ont pu voir leur `selling_price` divisé par 1+tva — à
+  vérifier/corriger à la réouverture de la fiche.
+- Fichiers : `ProduitFormModal.tsx`, `ProductDetailHeader.tsx`,
+  `CommandeProductRow.tsx`, `useCommandeProductLines.tsx`,
+  `useCommandeRecalc.ts`, `useCommandeNavigation.tsx`.
+  tsc + eslint OK, vitest 22/22.
+
+## 2026-12-11 — Fix ProduitFormModal : HT affiché égal au TTC malgré la TVA
+
+- Quand `form.tva` ne correspondait à aucune option du select TVA (ex.
+  produit avec `tva='0.00'` sans taux 0 dans la liste), le select affichait
+  la première option (19.25 %) mais `tvaRate` retombait à 0 → « HT » affiché
+  = TTC et coeff/marge calculés sur le TTC.
+- Nouvel effet de garde : `form.tva` est aligné sur l'option de la liste de
+  même valeur numérique (adopte sa chaîne canonique), sinon sur l'option
+  `is_active`, sinon la première — select affiché et calculs toujours
+  cohérents.
+- Fichier : `src/components/ProduitFormModal.tsx`. tsc + eslint OK.
+- Audit complet des calculs HT↔TVA : tous les autres sites (lignes de
+  commande, totaux, facture, reçus) calculent depuis la valeur donnée —
+  valeur affichée = valeur utilisée, pas de mismatch. `tva=0 → HT=TTC`
+  y est un fallback correct (produit réellement à 0 %).
+- Même garde-fou appliqué à `QuickCreateProductModal.tsx` : en édition, un
+  `tva` produit ne correspondant à aucune option est aligné sur l'option de
+  même valeur numérique (sinon `is_active`, sinon 1ʳᵉ) ; en création, le
+  défaut retombe sur `is_active`/1ʳᵉ option si aucun taux `0` n'existe —
+  sinon le select affichait une option mais sauvegardait une autre valeur.
+
+## 2026-12-11 — Produits : bouton d'effacement du champ recherche
+
+- `ProductListPanel.tsx` (écran Produits shadcn) : icône × à droite du champ
+  « Nom ou CIP », visible uniquement quand la recherche est non vide ; clic →
+  `onSearchChange('')`. Libellé `common:clear` (fr/en déjà existants).
+
+## 2026-12-11 — Import CSV commandes : matching CIP O(n) + requête by-cips allégée
+
+- Un CSV de ~1500 lignes prenait plusieurs dizaines de secondes :
+  `matchProduct` refaisait `find()` + 4 normalisations regex par ligne
+  (~9 M d'appels, UI gelée) et `by-cips` générait ~12 000 clauses OR SQL.
+- Frontend `useCommandeCsv.tsx` : index `Map<cip normalisé, produit>` et
+  `Map<cip sans zéros, produit>` construits une seule fois → lookup O(1) ;
+  `Map<produitId, index>` remplace `findIndex` par ligne sur la liste en cours.
+- Backend `bulk_ops.py` `by_cips` : `Upper('cipN')` annotés + 4 listes `IN`
+  (variantes numériques en `IN` exact) — sémantique `iexact` identique,
+  ~12 000 OR → 8 `IN`. Vérifié en shell Docker (vrai cip1 matché).
+- Fichiers : `src/hooks/commandes/useCommandeCsv.tsx`,
+  `backend/api/views/produit_actions/bulk_ops.py`. tsc + eslint OK.
+
+## 2026-12-11 — Clôture de commande : bon de livraison auto (PDF + affichage)
+
+- Après « Clôturer » + validation sudo, le bon de livraison (bon de réception)
+  est maintenant enregistré automatiquement en PDF puis affiché dans la
+  fenêtre d'impression. Aucun bouton existant supprimé.
+- Nouveau `utils/print/receptionPdfDraft.ts` : générateur jsPDF + autotable
+  miroir du template HTML `buildReceptionPrintHtml` (mêmes colonnes, stock
+  avant/après, totaux HT/TVA/TTC/marge), langue du document respectée.
+- `useCommandeActions.ts` : `handleCloturerCommande` génère
+  `bon_livraison_<ref>.pdf` puis ouvre la fenêtre d'impression standard
+  (toast si popup bloquée ; échecs non bloquants). Infos société factorisées
+  dans `getReceptionCompanyInfo()`, réutilisées par `handleImprimerReception`.
+- `printHelpers.ts` : `_computeReceptionTotals` renommé/exporté
+  `computeReceptionTotals` pour partage avec le draft PDF.
+- Fichiers : `src/hooks/useCommandeActions.ts`,
+  `src/utils/print/receptionPdfDraft.ts`, `src/utils/print/printHelpers.ts`.
+  tsc + eslint OK.
+
+## 2026-12-07 — Telegram : récupération Chat ID robuste
+
+- Le bouton « Récupérer Chat ID » échouait dans plusieurs cas réels : token
+  copié avec espaces, valeur masquée `••••` renvoyée à la place du token en
+  base, dernier update Telegram sans `chat`, et bot déjà consommé par un
+  webhook ou un autre processus.
+- `TelegramGetChatIdView` nettoie le token, ignore le masque du serializer,
+  scanne les 100 derniers updates (`message`, `edited_message`,
+  `my_chat_member`, `chat_member`, `chat_join_request`, `callback_query`) et
+  diagnostique `getWebhookInfo`/409 au lieu du vague « aucun message ». Les
+  erreurs renvoient aussi `detail` (contrat attendu par les toasts frontend),
+  fini le générique « Erreur inconnue ».
+- Fichiers : `backend/api/views/settings.py`, `backend/api/tests/test_settings.py`.
+  Suite `test_settings` : 88 tests OK.
+
 ## 2026-12-06 — Centre de rapports : refonte du panneau droit
 
 - La section paramètres/résultats mélangé bleu, indigo et émeraude avec une
@@ -55,6 +242,104 @@
   `utils/excelExport.ts`, `package.json` (+`xlsx-js-style`), test
   `excelExport.test.ts` (mock rebasé). Build, lint, vitest et
   `test_excel_layout` OK.
+
+## 2026-12-06 — Balance des stocks Excel : en-tête pharmacie, PMP et totaux
+
+- L'export n'avait ni en-tête pharmacie ni date d'édition, et les colonnes
+  étaient trop larges (titres longs type « Stock Initial »). Il reprend
+  maintenant l'en-tête standard (`write_pharma_header` déplacé dans
+  `api/utils/excel.py`, partagé avec les exports finance), en-têtes
+  raccourcis (« Initial », « Achats », « Ajust. », « Final ») et colonnes
+  resserrées au contenu.
+- `fit_excel_columns` tient compte du `wrap_text` : pour une cellule en
+  retour à la ligne, la largeur est calculée sur le mot le plus long et
+  non le texte entier → colonnes numériques compactes.
+- Nouvelle colonne `PMP` (format `#,##0.00`) + ligne `TOTAL` (somme des
+  quantités Initial/Achats/Ventes/Ajust./Final) + ligne `Valeur totale
+  (PMP)` (Σ quantité × PMP par colonne), les deux en gras et bordées.
+- Fichiers : `api/utils/excel.py`, `views/rapports/{finance,inventory}.py`.
+  78 tests backend OK (`test_excel_layout`, `test_document_language`,
+  `test_finance`).
+
+## 2026-12-06 — Fiche de stock : heure affichée dans les mouvements
+
+- La colonne DATE de l'onglet Mouvements (fiche produit) n'affichait que la
+  date alors que l'API renvoie l'heure exacte (`MouvementStock.date` est un
+  datetime). Passage à `formatDateTime` dans le tableau et dans l'export
+  Excel de la fiche de stock ; colonne élargie `w-28` → `w-36`.
+- Fichier : `products/ProductTabsContent.tsx`. Build + lint OK.
+
+## 2026-12-06 — Seuils de stock : couverture en jours affichée
+
+- Les seuils min/max sont correctement calculés (seuil = VMD × délai+marge,
+  max ≈ 1 mois de couverture) mais incompréhensibles pour le pharmacien —
+  « seuil 2, max 14 » pour une rotation de 11,7/mois semblait faux.
+- La fiche produit affiche maintenant la couverture en jours de vente :
+  ligne « Stock Min / Max » de l'onglet Général (ex. « 2 / 14 ≈ 4 / 36 j de
+  vente ») et sous le KPI « Seuil d'alerte » de l'en-tête. Masqué si la
+  rotation est nulle. Clés `coverage_days`/`coverage_min_max` fr+en.
+- Fichiers : `products/ProductTabsContent.tsx`, `products/ProductDetailHeader.tsx`,
+  `locales/{fr,en}/products.json`. Build + lint OK.
+
+## 2026-12-06 — Export Excel historique des achats : ligne TOTAL
+
+- L'export (résumé par jour et détail par produit) n'avait aucune ligne de
+  total — le pharmacien additionnait à la main. Ajout d'une ligne finale
+  `TOTAL` : décompte des commandes (et quantités pour le détail) + grand
+  total des achats.
+- `exportToExcel` gagne une option `totalRow` : la dernière ligne de données
+  est mise en gras sur fond bleu clair `BDD7EE` (même palette que les
+  exports backend) avec bordures conservées. Réutilisable par les autres
+  exports frontend.
+- Clé `history.total_row` fr/en. Fichiers : `HistoriqueAchats.tsx`,
+  `utils/excelExport.ts`, `locales/{fr,en}/orders.json`. Build + lint OK.
+
+## 2026-12-06 — Exports Excel : séparateurs de milliers + titres explicites
+
+- `exportToExcel` formate désormais les cellules numériques (`#,##0` /
+  `#,##0.00`) : 2136975 s'affiche « 2 136 975 » — format Excel natif, pas
+  du texte, donc les formules restent possibles. Auto-fit des colonnes
+  déplacé après l'application des formats pour compter les séparateurs.
+- Historique des achats : nom d'onglet explicite (« Achats par Jour » /
+  « Achats par Produit », clés `history.sheet_*` fr/en) au lieu du simple
+  « Résumé par Jour », et titre enrichi : « Historique des Achats — Résumé
+  par Jour (01/01/2026 - 06/12/2026) » avec la période filtrée.
+- Fichiers : `utils/excelExport.ts`, `HistoriqueAchats.tsx`,
+  `locales/{fr,en}/orders.json`. Build, lint, vitest 13/13 OK.
+
+## 2026-12-06 — Historique des achats Excel : précompte 2 % et grand total
+
+- Le « précompte » attendu est la retenue fiscale de 2 % sur les achats
+  (pratique grossistes Cameroun), pas le décompte des commandes. Le pied
+  de tableau compte maintenant trois lignes stylées : `TOTAL ACHATS`
+  (montant + décompte des commandes), `PRÉCOMPTE 2%` (montant × 0,02
+  arrondi) et `GRAND TOTAL` (total + précompte) — sur les deux onglets
+  (résumé par jour, détail par produit).
+- `exportToExcel` : nouvelle option `totalRows` (nombre de lignes de fin
+  stylées en totaux, prime sur `totalRow`).
+- Clés `history.total_row`/`precompte_row`/`grand_total_row` fr/en.
+- Fichiers : `HistoriqueAchats.tsx`, `utils/excelExport.ts`,
+  `locales/{fr,en}/orders.json`. Build + lint OK.
+
+## 2026-12-06 — Fix impression PDF vide de l'historique des achats
+
+- Le PDF sortait vide (pages blanches) : le CSS print déroulait `.overflow-auto`
+  mais pas `.overflow-y-auto` / `.overflow-x-hidden` / `.h-dvh` utilisés par le
+  shell de l'app — le contenu restait clippé par les conteneurs à hauteur fixe.
+- Bloc `@media print` réécrit : déroule toute la chaîne (h-dvh/h-screen/h-full,
+  tous les overflow-*, flex-1), `print-color-adjust: exact`, thead répété,
+  lignes non coupées.
+- Fichier : `HistoriqueAchats.tsx`. Build + lint OK, déployé.
+
+## 2026-12-06 — Historique des achats : totaux/précompte aussi en PDF
+
+- Le PDF étant l'impression de la page elle-même, le tableau écran n'avait
+  pas de pied de totaux. Ajout d'un `<tfoot>` avec trois lignes (visibles
+  écran + impression) : `TOTAL ACHATS` (+ décompte des commandes sur
+  l'onglet résumé), `PRÉCOMPTE 2%`, `GRAND TOTAL` en bleu — montants
+  globaux toutes pages confondues (extras backend), pas seulement la page
+  courante. Mêmes clés i18n que l'export Excel.
+- Fichier : `HistoriqueAchats.tsx`. Build + lint OK.
 
 ## 2026-12-06 — Docs `.md` retirées du suivi git (sauf liste blanche)
 

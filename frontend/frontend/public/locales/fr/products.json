@@ -224,6 +224,8 @@
             "provider": "Fournisseur",
             "min_max": "Stock Min / Max",
             "alert_threshold": "Seuil d'alerte",
+            "coverage_days": "≈ {{days}} j de vente",
+            "coverage_min_max": "≈ {{min}} / {{max}} j de vente",
             "expiration": "Date d'Expiration",
             "last_purchase": "Dernier Achat",
             "last_sale": "Dernière Vente",

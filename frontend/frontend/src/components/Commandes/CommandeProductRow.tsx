@@ -92,12 +92,11 @@ export function CommandeProductRow({
     const _tva = Number(p.tva || 0);
     const hasMarginIssue = _price > 0 && _selling > 0 && (_selling / (1 + _tva / 100)) < _price;
 
-    // Marge effective calculée depuis les prix réels (cohérente avec le récap global)
-    // Formule identique à celle du récap : sellHT / buyHT
+    // Marge effective = coefficient commercial PV TTC / PA HT (la TVA est
+    // déjà incluse dans le coeff — convention Produit.taux_marge backend).
     const _buyHT = normalizeNumberInput(String(p.price || 0));
     const _sellTTC = normalizeNumberInput(String(p.selling_price || 0));
-    const _sellHT = _tva > 0 ? _sellTTC / (1 + _tva / 100) : _sellTTC;
-    const effectiveMarge = _buyHT > 0 ? _sellHT / _buyHT : 0;
+    const effectiveMarge = _buyHT > 0 ? _sellTTC / _buyHT : 0;
     // Affiche la marge effective (calculée) quand le champ n'est pas édité,
     // sinon la valeur brute stockée pour permettre l'édition
     const margeDisplayValue = isMargeFocused

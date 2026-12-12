@@ -44,11 +44,11 @@ export function useCommandeRecalc(params: UseCommandeRecalcParams) {
                                 const priceFCFA = pEuro * rate;
                                 const newPrice = Math.round(priceFCFA).toString();
 
-                                // selling_price = PA_HT * coeff * marge * (1 + TVA)
+                                // selling_price (TTC) = PA_HT * coeff * marge
+                                // — le coeff de marge englobe déjà la TVA.
                                 const costWithFrais = priceFCFA * coeff;
                                 const currentMargin = normalizeNumberInput(String(item.marge || 1.3));
-                                const currentTva = normalizeNumberInput(String(item.tva || 0));
-                                const newSelling = Math.round(costWithFrais * currentMargin * (1 + currentTva / 100)).toString();
+                                const newSelling = Math.round(costWithFrais * currentMargin).toString();
 
                                 if (item.price !== newPrice || item.selling_price !== newSelling) {
                                     hasChanges = true;

@@ -28,10 +28,13 @@ from api.models import (
     FactureProduit,
     FactureProduitAllocation,
     MouvementStock,
+    PharmacySettings,
     Produit,
     StockLot,
 )
 from api.utils.dates import day_start
+from api.utils.excel import apply_table_borders, fit_excel_columns, style_table_header, write_pharma_header
+from api.utils_doclang import format_doc_date
 from api.utils.validation import parse_date_param, parse_decimal, parse_int
 from api.views.rapports.tz_utils import local_trunc_date
 
@@ -196,7 +199,7 @@ class RapportInventoryMixin:
             request=request,
         )
 
-        produits = Produit.objects.filter(is_active=True).only('id', 'name', 'cip1', 'stock', 'stock_reserve')
+        produits = Produit.objects.filter(is_active=True).only('id', 'name', 'cip1', 'stock', 'stock_reserve', 'pmp')
         stock_initial_dict = {item['produit_id']: item['total'] or 0 for item in MouvementStock.objects.filter(date__lt=date_debut).values('produit_id').annotate(total=Sum('quantite'))}
         mouvements_dict = {}
         for item in MouvementStock.objects.filter(date__range=(date_debut, date_fin)).values('produit_id', 'type_mouvement').annotate(total=Sum('quantite')):
@@ -207,26 +210,43 @@ class RapportInventoryMixin:
         wb = openpyxl.Workbook()
         ws = wb.active
         assert ws is not None  # un Workbook() neuf a toujours une feuille
-        h = {'fr': {'title': "Balance des Stocks", 'cip': "Code CIP", 'designation': "Désignation", 'stock_initial': "Stock Initial", 'achats': "Achats", 'ventes': "Ventes", 'ajustements': "Ajustements", 'stock_final': "Stock Final"}, 'en': {'title': "Stock Balance", 'cip': "CIP Code", 'designation': "Designation", 'stock_initial': "Initial Stock", 'achats': "Purchases", 'ventes': "Sales", 'ajustements': "Adjustments", 'stock_final': "Final Stock"}}.get(lang, 'fr')
-        
-        ws.merge_cells('A1:G1'); ws['A1'] = f"{h['title']} - {date_debut.strftime('%d/%m/%Y')} au {date_fin.strftime('%d/%m/%Y')}"
-        ws['A1'].font = Font(bold=True, size=14); ws.append([]); ws.append([h['cip'], h['designation'], h['stock_initial'], h['achats'], h['ventes'], h['ajustements'], h['stock_final']])
-        from api.utils.excel import style_table_header
-        style_table_header(ws, 3)
-        
+        h = {'fr': {'title': "Balance des Stocks", 'cip': "CIP", 'designation': "Désignation", 'pmp': "PMP", 'stock_initial': "Initial", 'achats': "Achats", 'ventes': "Ventes", 'ajustements': "Ajust.", 'stock_final': "Final", 'total': "TOTAL", 'total_value': "Valeur totale (PMP)"}, 'en': {'title': "Stock Balance", 'cip': "CIP", 'designation': "Designation", 'pmp': "PMP", 'stock_initial': "Initial", 'achats': "Purch.", 'ventes': "Sales", 'ajustements': "Adj.", 'stock_final': "Final", 'total': "TOTAL", 'total_value': "Total value (PMP)"}}.get(lang, 'fr')
+
+        write_pharma_header(
+            ws, PharmacySettings,
+            f"{h['title']} - {format_doc_date(date_debut, lang)} - {format_doc_date(date_fin, lang)}",
+            lang=lang,
+        )
+        ws.append([h['cip'], h['designation'], h['pmp'], h['stock_initial'], h['achats'], h['ventes'], h['ajustements'], h['stock_final']])
+        style_table_header(ws, 8)
+
+        tot_qty = [0, 0, 0, 0, 0]
+        tot_val = [Decimal(0)] * 5
         for p in produits:
             si, pm = stock_initial_dict.get(p.id, 0), mouvements_dict.get(p.id, {})
             ac, vt = pm.get(MouvementStock.TypeMouvement.ENTREE, 0), pm.get(MouvementStock.TypeMouvement.SORTIE, 0)
             aj = sum(v for t, v in pm.items() if t not in [MouvementStock.TypeMouvement.ENTREE, MouvementStock.TypeMouvement.SORTIE])
             sf = si + sum(pm.values())
-            if not(exclude_zero and si==0 and ac==0 and vt==0 and aj==0 and sf==0):
-                ws.append([p.cip1 or "", p.name, si, ac, -vt, aj, sf])
+            if exclude_zero and si==0 and ac==0 and vt==0 and aj==0 and sf==0:
+                continue
+            pmp = p.pmp or 0
+            ws.append([p.cip1 or "", p.name, pmp, si, ac, -vt, aj, sf])
+            ws.cell(row=ws.max_row, column=3).number_format = '#,##0.00'
+            for i, q in enumerate((si, ac, -vt, aj, sf)):
+                tot_qty[i] += q
+                tot_val[i] += q * pmp
 
-        # Auto-width (skip merged title row)
-        from api.utils.excel import apply_table_borders, fit_excel_columns
+        ws.append(['', h['total'], '', *tot_qty])
+        ws.append(['', h['total_value'], '', *tot_val])
+        for row in ws[ws.max_row - 1], ws[ws.max_row]:
+            for cell in row:
+                cell.font = Font(bold=True)
+        for cell in ws[ws.max_row]:
+            if cell.column >= 4:
+                cell.number_format = '#,##0'
 
-        apply_table_borders(ws, min_row=3)
-        fit_excel_columns(ws, min_row=3)
+        apply_table_borders(ws, min_row=8)
+        fit_excel_columns(ws, min_row=8)
 
         response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
         response['Content-Disposition'] = 'attachment; filename="Balance_Stocks.xlsx"'; wb.save(response)

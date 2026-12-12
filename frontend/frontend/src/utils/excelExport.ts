@@ -29,6 +29,10 @@ interface ExcelExportOptions {
     filename: string;
     title?: string;
     printA4Portrait?: boolean;
+    /** La dernière ligne des données est une ligne de totaux : gras + fond bleu clair. */
+    totalRow?: boolean;
+    /** Nombre de lignes de fin à styler en totaux (gras + fond bleu clair). Prime sur totalRow. */
+    totalRows?: number;
 }
 
 /**
@@ -92,12 +96,6 @@ export function exportToExcel(
     const dataStartRow = headerRows.length;
     XLSX.utils.sheet_add_json(ws, data, { origin: dataStartRow, skipHeader: false });
 
-    // Largeur automatique des colonnes (basée sur le contenu des données)
-    if (data.length > 0) {
-        // +2 de marge (au lieu de +4, trop aéré) et plafond pour les textes très longs.
-        fitExcelColumns(ws, dataStartRow);
-    }
-
     // Style du tableau : bordures fines sur toutes les cellules + en-tête bleu.
     const thinSide = { style: 'thin', color: { rgb: 'FFBFBFBF' } } as const;
     const tableBorder = { top: thinSide, bottom: thinSide, left: thinSide, right: thinSide };
@@ -114,9 +112,31 @@ export function exportToExcel(
                     border: tableBorder,
                 };
             } else {
-                cell.s = { ...(cell.s ?? {}), border: tableBorder };
+                const totalRowCount = options.totalRows ?? (options.totalRow ? 1 : 0);
+                const isTotalRow = totalRowCount > 0 && data.length > 0 && r > range.e.r - totalRowCount;
+                cell.s = {
+                    ...(cell.s ?? {}),
+                    border: tableBorder,
+                    ...(isTotalRow
+                        ? {
+                            font: { bold: true },
+                            fill: { fgColor: { rgb: 'FFBDD7EE' } },
+                        }
+                        : {}),
+                };
+                // Séparateurs de milliers : 2136975 → « 2 136 975 » (ou « 2,136,975 »
+                // selon la locale Excel du poste — c'est un format, pas du texte).
+                if (cell.t === 'n' && typeof cell.v === 'number') {
+                    cell.z = Number.isInteger(cell.v) ? '#,##0' : '#,##0.00';
+                }
             }
         }
+    }
+
+    // Largeur automatique des colonnes — après les formats de nombre pour que
+    // les séparateurs de milliers soient comptés dans la largeur.
+    if (data.length > 0) {
+        fitExcelColumns(ws, dataStartRow);
     }
     // Nom de la pharmacie en gras
     const nameCell = ws['A1'] as XLSX.CellObject | undefined;

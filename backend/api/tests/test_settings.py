@@ -628,6 +628,7 @@ class TelegramGetChatIdViewTest(SettingsBase):
             reverse(self.URL), {'bot_token': 'bad'}, format='json')
         self.assertEqual(resp.status_code, 400)
         self.assertIn('Unauthorized', resp.data['message'])
+        self.assertEqual(resp.data['detail'], resp.data['message'])
 
     @patch('requests.get')
     def test_aucun_message_waiting(self, mock_get):
@@ -661,6 +662,72 @@ class TelegramGetChatIdViewTest(SettingsBase):
         self.assertEqual(resp.data['chat_id'], '999')
         self.assertEqual(resp.data['chat_name'], 'Groupe Pharma')
 
+    @patch('requests.get')
+    def test_token_body_est_nettoye(self, mock_get):
+        """Les espaces copiés-collés autour du token ne cassent pas l'URL."""
+        mock_get.return_value = _requests_mock(200, {'ok': True, 'result': [
+            {'message': {'chat': {'id': 555}}},
+        ]})
+        resp = self.api.post(
+            reverse(self.URL), {'bot_token': '  tok\n'}, format='json')
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('bottok/getUpdates', mock_get.call_args[0][0])
+
+    @patch('requests.get')
+    def test_token_masque_utilise_settings(self, mock_get):
+        """La valeur masquée du serializer ne remplace pas le vrai token en base."""
+        PharmacySettings.objects.create(telegram_bot_token='tok_db')
+        mock_get.return_value = _requests_mock(200, {'ok': True, 'result': [
+            {'message': {'chat': {'id': 555}}},
+        ]})
+        resp = self.api.post(
+            reverse(self.URL), {'bot_token': '••••'}, format='json')
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('bottok_db/getUpdates', mock_get.call_args[0][0])
+
+    @patch('requests.get')
+    def test_scanne_updates_jusqua_trouver_un_chat(self, mock_get):
+        """Une update sans chat en dernière position ne masque pas le /start précédent."""
+        mock_get.return_value = _requests_mock(200, {'ok': True, 'result': [
+            {'message': {'chat': {'id': 555, 'first_name': 'Bob'}}},
+            {'poll': {'id': 'poll1'}},
+        ]})
+        resp = self.api.post(
+            reverse(self.URL), {'bot_token': 'tok'}, format='json')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data['status'], 'ok')
+        self.assertEqual(resp.data['chat_id'], '555')
+
+    @patch('requests.get')
+    def test_aucun_update_avec_webhook_retourne_diagnostic(self, mock_get):
+        """Un webhook actif explique pourquoi getUpdates ne reçoit pas le /start."""
+        mock_get.side_effect = [
+            _requests_mock(200, {'ok': True, 'result': []}),
+            _requests_mock(200, {'ok': True, 'result': {'url': 'https://exemple.test/hook'}}),
+        ]
+        resp = self.api.post(
+            reverse(self.URL), {'bot_token': 'tok'}, format='json')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data['status'], 'webhook')
+        self.assertIn('webhook', resp.data['message'].lower())
+
+    @patch('requests.get')
+    def test_conflict_avec_webhook_retourne_diagnostic(self, mock_get):
+        """Le 409 getUpdates est traduit en diagnostic webhook/consommateur actif."""
+        mock_get.side_effect = [
+            _requests_mock(409, {
+                'ok': False,
+                'error_code': 409,
+                'description': "Conflict: can't use getUpdates method while webhook is active",
+            }),
+            _requests_mock(200, {'ok': True, 'result': {'url': 'https://exemple.test/hook'}}),
+        ]
+        resp = self.api.post(
+            reverse(self.URL), {'bot_token': 'tok'}, format='json')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data['status'], 'webhook')
+        self.assertIn('webhook', resp.data['message'].lower())
+
     @patch('requests.get', side_effect=Exception('réseau HS'))
     def test_exception_502(self, _m):
         resp = self.api.post(
@@ -674,7 +741,7 @@ class TelegramGetChatIdViewTest(SettingsBase):
         mock_get.return_value = _requests_mock(200, {'ok': True, 'result': []})
         resp = self.api.post(reverse(self.URL), {}, format='json')
         self.assertEqual(resp.status_code, 200)
-        self.assertIn('bottok_db/getUpdates', mock_get.call_args[0][0])
+        self.assertIn('bottok_db/getUpdates', mock_get.call_args_list[0][0][0])
 
 
 # ── TelegramRapportFlashView ──────────────────────────────────────────────────

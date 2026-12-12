@@ -13,7 +13,8 @@ description: Use when working on product import/export (Excel/CSV files, Laborex
 Le workflow UI passe par `maintenance/import_produits/` (`PurgeViewSet` dans
 `api/views/purge.py`) → commande `import_excel_csv`
 (`api/management/commands/import_excel_csv.py`).
-`api/views/import_views.py` existe mais **n'est pas la route active**.
+C'est la **seule route d'import** : `api/views/import_views.py` et
+`api/views/produit_import.py` (implémentations mortes) ont été supprimés.
 
 Fichiers clés : `api/models/products.py`, `frontend/src/components/Maintenance.tsx`
 (`ImportProductsModal.tsx` non utilisé par cet écran).

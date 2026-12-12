@@ -3,8 +3,12 @@
 # Zenith Pharma — Installation Automatique (Ubuntu Desktop)
 # ═══════════════════════════════════════════════════════
 # Ce script installe completement la pharmacie en UNE SEULE commande.
-# Usage : curl -sSL https://raw.githubusercontent.com/TON_COMPTE/fullstack_produits/main/install.sh | bash
-#          OU  bash install.sh (depuis le repo clone)
+# Usage : curl -sSL https://raw.githubusercontent.com/Landry1990/fullstack_produits/main/install.sh | bash
+#          OU  bash install.sh (depuis le repo cloné)
+# Installe dans /opt/zenith-pharma.
+# Options (variables d'environnement) :
+#   UPGRADE=1   → fait aussi un apt-get upgrade complet du système (désactivé par défaut)
+#   BRANCH=xxx  → branche git à installer (défaut : main)
 # ═══════════════════════════════════════════════════════
 
 set -euo pipefail
@@ -13,16 +17,35 @@ export DEBIAN_FRONTEND=noninteractive
 ZENITH_DIR="/opt/zenith-pharma"
 REPO_URL="${REPO_URL:-https://github.com/Landry1990/fullstack_produits.git}"
 BRANCH="${BRANCH:-main}"
+PORTAINER_IMAGE="portainer/portainer-ce:2.45.4"
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+# Journal d'installation (récupérable en cas d'échec chez un client).
+# /tmp car $ZENITH_DIR/logs n'existe pas encore ; copié dans logs/ en fin d'install.
+INSTALL_LOG="/tmp/zenith-install-$(date +%Y%m%d_%H%M%S).log"
+touch "$INSTALL_LOG"
+chmod 600 "$INSTALL_LOG"
+exec > >(tee -a "$INSTALL_LOG") 2>&1
+
 log()  { echo -e "${BLUE}[$(date +%H:%M:%S)]${NC} $*"; }
 ok()   { echo -e "${GREEN}✓${NC} $*"; }
 warn() { echo -e "${YELLOW}⚠${NC} $*"; }
 err()  { echo -e "${RED}✗${NC} $*" >&2; }
+
+# apt-get non interactif : sudo efface DEBIAN_FRONTEND (env_reset), on le repasse
+# explicitement ; NEEDRESTART_MODE=a évite l'écran needrestart (Ubuntu 22.04+) ;
+# Lock::Timeout attend la fin des mises à jour automatiques au lieu d'échouer ;
+# </dev/null empêche apt de lire la suite du script en mode `curl | bash`.
+apt_get() {
+    sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get \
+        -o DPkg::Lock::Timeout=300 \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+        "$@" </dev/null
+}
 
 step() {
     echo ""
@@ -64,6 +87,20 @@ run_with_spinner() {
     return $rc
 }
 
+# Nettoyage en sortie (normale ou sur erreur) : spinner + boucle sudo keepalive
+_SUDO_KEEPALIVE_PID=""
+cleanup() {
+    local rc=$?
+    stop_spinner
+    if [ -n "$_SUDO_KEEPALIVE_PID" ]; then
+        kill "$_SUDO_KEEPALIVE_PID" 2>/dev/null || true
+    fi
+    if [ $rc -ne 0 ]; then
+        err "Installation interrompue (code $rc) — journal complet : $INSTALL_LOG"
+    fi
+}
+trap cleanup EXIT
+
 # ── 0. Vérifier système compatible (Ubuntu ou dérivé) ──
 step "0. Vérification du système"
 if ! grep -qE "ID_LIKE=.*ubuntu|UBUNTU_CODENAME=" /etc/os-release 2>/dev/null; then
@@ -73,6 +110,21 @@ fi
 DISTRO_PRETTY=$(grep PRETTY_NAME /etc/os-release | cut -d'"' -f2)
 ok "Système détecté : $DISTRO_PRETTY"
 
+# Espace disque et RAM : le build des images (Node + Python) peut saturer
+# un petit disque ou être tué (OOM) si la RAM est trop faible.
+DISK_FREE_GB=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
+RAM_TOTAL_MB=$(free -m | awk '/^Mem:/ {print $2}')
+log "Disque libre (/) : ${DISK_FREE_GB} Go | RAM totale : ${RAM_TOTAL_MB} Mo"
+if [ "$DISK_FREE_GB" -lt 5 ]; then
+    err "Espace disque insuffisant (${DISK_FREE_GB} Go libres, minimum 5 Go). Libérez de l'espace puis relancez."
+    exit 1
+elif [ "$DISK_FREE_GB" -lt 15 ]; then
+    warn "Espace disque faible (${DISK_FREE_GB} Go) — 15 Go recommandés (images Docker + sauvegardes)"
+fi
+if [ "$RAM_TOTAL_MB" -lt 2048 ]; then
+    warn "RAM faible (${RAM_TOTAL_MB} Mo) — 4 Go recommandés, le build risque d'échouer (OOM)"
+fi
+
 # Authentifier sudo avant d'utiliser les spinners et garder le cache actif
 step "Authentification sudo"
 if ! sudo -v; then
@@ -81,13 +133,18 @@ if ! sudo -v; then
 fi
 # Rafraîchit le cache sudo toutes les 60s pendant toute la durée du script
 ( while true; do sudo -n true 2>/dev/null; sleep 60; kill -0 "$$" || exit; done ) 2>/dev/null &
+_SUDO_KEEPALIVE_PID=$!
 ok "Authentification sudo OK"
 
 # ── 1. Mise à jour ───────────────────────────────────
-step "1. Mise à jour du système"
-run_with_spinner "Mise à jour des paquets" sudo apt-get update -qq
-run_with_spinner "Mise à niveau du système" sudo apt-get upgrade -y -qq
-ok "Système à jour"
+step "1. Mise à jour de la liste des paquets"
+run_with_spinner "Mise à jour des paquets" apt_get update -qq
+if [ "${UPGRADE:-0}" = "1" ]; then
+    run_with_spinner "Mise à niveau du système" apt_get upgrade -y -qq
+    ok "Système mis à niveau"
+else
+    ok "Liste des paquets à jour (mise à niveau système ignorée — relancer avec UPGRADE=1 pour la faire)"
+fi
 
 # ── 2. Installer Docker ────────────────────────────────
 step "2. Installation de Docker & Docker Compose"
@@ -95,8 +152,8 @@ if command -v docker &>/dev/null && sudo docker compose version &>/dev/null; the
     ok "Docker déjà installé : $(docker --version)"
 else
     warn "Docker non trouvé — installation en cours..."
-    sudo apt-get remove -y docker docker-engine docker.io containerd runc 2>/dev/null || true
-    sudo apt-get install -y -qq ca-certificates curl gnupg lsb-release
+    apt_get remove -y docker docker-engine docker.io containerd runc 2>/dev/null || true
+    apt_get install -y -qq ca-certificates curl gnupg lsb-release
     sudo install -m 0755 -d /etc/apt/keyrings
     curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
     sudo chmod a+r /etc/apt/keyrings/docker.gpg
@@ -106,21 +163,18 @@ else
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
         https://download.docker.com/linux/ubuntu $DOCKER_CODENAME stable" | \
         sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-    sudo apt-get update -qq
-    run_with_spinner "Installation des paquets Docker" sudo apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    apt_get update -qq
+    run_with_spinner "Installation des paquets Docker" apt_get install -y -qq docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    # Le groupe docker ne prend effet qu'à la prochaine session : le script
+    # utilise `sudo docker` partout, donc pas besoin de newgrp ici.
     sudo usermod -aG docker "$USER"
-    # Appliquer immédiatement les droits du groupe docker sans redémarrage
-    # (newgrp dans un subshell pour ne pas bloquer le script)
-    if ! docker ps >/dev/null 2>&1; then
-        warn "Application des droits docker — relance du script avec newgrp..."
-        exec newgrp docker "$0" "$@"
-    fi
     ok "Docker installé"
+    warn "Déconnectez-vous / reconnectez-vous après l'installation pour utiliser 'docker' sans sudo"
 fi
 
 # ── 3. Outils de base ─────────────────────────────────
 step "3. Installation de Git, Python3, htop"
-run_with_spinner "Installation de Git, Python3, htop" sudo apt-get install -y -qq git python3 python3-pip htop
+run_with_spinner "Installation de Git, Python3, htop" apt_get install -y -qq git python3 python3-pip htop
 ok "Outils installés"
 
 # ── 4. Cloner le projet ───────────────────────────────
@@ -192,9 +246,8 @@ DEPLOY_SECRET=$DEPLOY_SECRET
 # TAILSCALE_HOSTNAME=fullstack-app
 EOF
     ok ".env créé avec clés auto-générées"
-    echo -e "${YELLOW}  → IMPORTANT : Copiez ces valeurs dans un endroit sûr :${NC}"
-    echo -e "    DJANGO_SECRET_KEY : ${SECRET_KEY:0:20}..."
-    echo -e "    DEPLOY_SECRET     : ${DEPLOY_SECRET:0:20}..."
+    chmod 600 .env
+    echo -e "${YELLOW}  → Secrets générés dans $ZENITH_DIR/.env — ne jamais les afficher ni les journaliser${NC}"
 fi
 
 # ── 6. Détection CPU & configuration des limites Docker ──
@@ -346,9 +399,13 @@ else
 fi
 
 # Installer le raccourci "Mettre à jour Zenith Pharma" sur le bureau
+# (sudo requis : écrit dans /usr/share/applications et /etc/sudoers.d)
 if [ -f install-desktop-shortcut.sh ]; then
-    bash install-desktop-shortcut.sh 2>/dev/null || true
-    ok "Raccourci de mise à jour installé sur le bureau (sans mot de passe)"
+    if sudo bash install-desktop-shortcut.sh; then
+        ok "Raccourci de mise à jour installé sur le bureau (sans mot de passe)"
+    else
+        warn "Raccourci bureau non installé — relancer : sudo bash $ZENITH_DIR/install-desktop-shortcut.sh"
+    fi
 fi
 
 # Règle sudoers pour permettre docker sans mot de passe (sécurisé)
@@ -363,19 +420,26 @@ if sudo docker ps --format '{{.Names}}' | grep -q '^portainer$'; then
     ok "Portainer déjà installé"
 else
     sudo docker volume create portainer_data 2>/dev/null || true
-    # --no-setup-token : évite de devoir récupérer un jeton dans les logs
+    # Écoute sur 127.0.0.1 UNIQUEMENT : Portainer a accès au socket Docker
+    # (= root sur la machine) ; exposé sur le LAN, n'importe quel poste pourrait
+    # créer le compte admin pendant la fenêtre d'initialisation.
+    # Accès distant : tunnel SSH (ssh -L 9001:localhost:9001 user@serveur).
+    # --no-setup-token : acceptable car accessible uniquement en local
     # --admin-password-timeout 3600 : 1h pour configurer le compte admin (au lieu de 5 min)
-    sudo docker run -d \
+    if sudo docker run -d \
         --name portainer \
-        -p 9001:9000 \
+        -p 127.0.0.1:9001:9000 \
         -v /var/run/docker.sock:/var/run/docker.sock \
         -v portainer_data:/data \
         --restart always \
-        portainer/portainer-ce:latest \
+        "$PORTAINER_IMAGE" \
         --no-setup-token \
-        --admin-password-timeout 3600 2>/dev/null || warn "Portainer non installé"
-    ok "Portainer démarré sur http://localhost:9001"
-    gray "   ⏱️  Vous avez 1 heure pour créer le compte administrateur"
+        --admin-password-timeout 3600 >/dev/null; then
+        ok "Portainer démarré sur http://localhost:9001 (accès local uniquement)"
+        echo -e "${YELLOW}   ⏱️  Vous avez 1 heure pour créer le compte administrateur${NC}"
+    else
+        warn "Portainer non installé (optionnel — l'application fonctionne sans)"
+    fi
 fi
 
 # ── 13. Résumé ────────────────────────────────────────
@@ -390,7 +454,8 @@ echo -e "  ${BLUE}Accès Portainer   :${NC}  http://localhost:9001/"
 echo -e "  ${BLUE}Webhook deploy    :${NC}  http://localhost:9000/deploy"
 echo -e "  ${BLUE}MàJ auto nocturne :${NC}  chaque soir à 02:00 (systemd timer)"
 echo -e "  ${BLUE}Backup auto       :${NC}  horaire + 02h00 + vérif 6h (cron)"
-echo -e "  ${BLUE}Superutilisateur  :${NC}  admin / admin123"
+ADMIN_USER_VAL=$(grep "^DEFAULT_ADMIN_USER=" .env 2>/dev/null | cut -d'=' -f2- || true)
+echo -e "  ${BLUE}Superutilisateur  :${NC}  ${ADMIN_USER_VAL:-admin}  ${YELLOW}(mot de passe : voir DEFAULT_ADMIN_PASSWORD dans .env — changement imposé à la 1re connexion)${NC}"
 echo -e "  ${BLUE}Dossier projet    :${NC}  $ZENITH_DIR"
 
 # Warnings services optionnels
@@ -410,5 +475,10 @@ echo -e "    sudo journalctl -u zenith-nightly-update -f   # logs mise à jour a
 echo -e "    sudo systemctl list-timers                    # voir le timer"
 echo -e "    crontab -l | grep ZENITH-BACKUP               # voir les cron backup"
 echo -e "    ./backup-db.sh                                # backup manuel"
+echo ""
+mkdir -p "$ZENITH_DIR/logs"
+cp "$INSTALL_LOG" "$ZENITH_DIR/logs/" 2>/dev/null || true
+chmod 600 "$ZENITH_DIR/logs/$(basename "$INSTALL_LOG")" 2>/dev/null || true
+echo -e "  ${BLUE}Journal d'install :${NC}  $ZENITH_DIR/logs/$(basename "$INSTALL_LOG")"
 echo ""
 echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"

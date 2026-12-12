@@ -35,13 +35,15 @@ EOF
 
 chmod +x "$DESKTOP_FILE"
 
-# Copier sur les bureaux existants
+# Copier sur les bureaux existants (Ubuntu en français : ~/Bureau)
 for user_home in /home/*; do
-    if [ -d "$user_home/Desktop" ]; then
-        cp "$DESKTOP_FILE" "$user_home/Desktop/" 2>/dev/null || true
-        chown "$(stat -c '%U' "$user_home")":"$(stat -c '%G' "$user_home")" "$user_home/Desktop/zenith-update.desktop" 2>/dev/null || true
-        chmod +x "$user_home/Desktop/zenith-update.desktop" 2>/dev/null || true
-    fi
+    for desktop in "$user_home/Desktop" "$user_home/Bureau"; do
+        if [ -d "$desktop" ]; then
+            cp "$DESKTOP_FILE" "$desktop/" 2>/dev/null || true
+            chown "$(stat -c '%U' "$user_home")":"$(stat -c '%G' "$user_home")" "$desktop/zenith-update.desktop" 2>/dev/null || true
+            chmod +x "$desktop/zenith-update.desktop" 2>/dev/null || true
+        fi
+    done
 done
 
 echo "✅ Raccourci 'Mettre à jour Zenith Pharma' installé sur le bureau"

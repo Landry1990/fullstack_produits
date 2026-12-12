@@ -49,7 +49,6 @@ vi.mock('../../hooks/useProduits', () => ({
   useDeleteProduit: () => ({ mutate: vi.fn(), isPending: false }),
   useAdjustStock: () => ({ mutate: vi.fn(), isPending: false }),
   useRecalculateRotation: () => ({ mutate: vi.fn(), isPending: false }),
-  useImportCsv: () => ({ mutate: vi.fn(), isPending: false }),
   useBulkDelete: () => ({ mutate: vi.fn(), isPending: false }),
 }))
 

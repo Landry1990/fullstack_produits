@@ -177,13 +177,6 @@ const produitService = {
         return response.data;
     },
 
-    importCsv: async (file: File): Promise<unknown> => {
-        const formData = new FormData();
-        formData.append('file', file);
-        const response = await api.post<unknown>('produits-import/import_csv/', formData);
-        return response.data;
-    },
-
     bulkDelete: async (ids: number[]): Promise<{ message: string; count: number }> => {
         const response = await api.post<{ message: string; count: number }>('produits/bulk_delete/', { ids });
         return response.data;

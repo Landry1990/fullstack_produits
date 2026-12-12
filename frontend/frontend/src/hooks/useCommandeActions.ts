@@ -9,6 +9,7 @@ import { getProduitId } from '../types/inventory';
 import commandeService, { type SudoCredentials, type AnnulerReceptionPayload, type TransformationDisponible } from '../services/commandeService';
 import { logger } from '../utils/logger';
 import { buildReceptionPrintHtml, writePrintDocument, type ReceptionGroupBy } from '../utils/print/printHelpers';
+import { generateReceptionPdfDraft, type ReceptionCompanyInfo } from '../utils/print/receptionPdfDraft';
 import { useLicence } from '../context/LicenceContext';
 import { usePharmacySettings } from '../context/PharmacySettingsContext';
 interface UseCommandeActionsProps {
@@ -203,6 +204,31 @@ export function useCommandeActions({
             updateCommandeInCache(queryClient, updated);
             setViewMode('DETAILS');
 
+            // Après clôture réussie : enregistrer automatiquement le bon de
+            // livraison en PDF puis l'afficher dans la fenêtre d'impression
+            // standard. Non bloquant : un échec ici ne remet pas la clôture
+            // en cause.
+            try {
+                const pdf = generateReceptionPdfDraft(updated, getReceptionCompanyInfo());
+                const safeRef = String(updated.numero_facture || updated.id).replace(/[^\w-]+/g, '_');
+                pdf.save(`bon_livraison_${safeRef}.pdf`);
+            } catch (err) {
+                logger.error('Erreur génération PDF bon de livraison:', err);
+                gooeyToast.error(t('orders:messages.print_error'));
+            }
+            try {
+                const printWindow = window.open('about:blank', '_blank');
+                if (printWindow) {
+                    const html = buildReceptionPrintHtml(updated, getReceptionCompanyInfo(), 'inkless', 'none');
+                    writePrintDocument(printWindow, html);
+                    printWindow.focus?.();
+                } else {
+                    gooeyToast.error(t('orders:messages.popup_blocked'));
+                }
+            } catch (err) {
+                logger.error('Erreur affichage bon de livraison:', err);
+            }
+
             // Après clôture réussie, vérifier si des produits peuvent être reconditionnés
             try {
                 const transformations = await commandeService.getTransformationsDisponibles(commande.id);
@@ -282,6 +308,19 @@ export function useCommandeActions({
         }
     };
 
+    const getReceptionCompanyInfo = (): ReceptionCompanyInfo => {
+        const addressLine = [pharmacySettings.address, pharmacySettings.city]
+            .filter(Boolean)
+            .join(', ');
+        return {
+            name: pharmacySettings.pharmacy_name || licence?.pharmacie_nom,
+            address: addressLine || (licence?.pharmacien_nom ? `Pharmacien: ${licence.pharmacien_nom}` : undefined),
+            tel: pharmacySettings.phone || 'N/A',
+            niu: pharmacySettings.niu || 'N/A',
+            rc: pharmacySettings.registre_commerce || 'N/A',
+        };
+    };
+
     const handleImprimerReception = async (commande: Commande, _fournisseurName: string, groupBy: ReceptionGroupBy = 'none') => {
         if (executingAction) return;
         setExecutingAction(true);
@@ -295,18 +334,7 @@ export function useCommandeActions({
         }
 
         try {
-            const addressLine = [pharmacySettings.address, pharmacySettings.city]
-                .filter(Boolean)
-                .join(', ');
-            const companyInfo = {
-                name: pharmacySettings.pharmacy_name || licence?.pharmacie_nom,
-                address: addressLine || (licence?.pharmacien_nom ? `Pharmacien: ${licence.pharmacien_nom}` : undefined),
-                tel: pharmacySettings.phone || 'N/A',
-                niu: pharmacySettings.niu || 'N/A',
-                rc: pharmacySettings.registre_commerce || 'N/A',
-            };
-
-            const html = buildReceptionPrintHtml(commande, companyInfo, 'inkless', groupBy);
+            const html = buildReceptionPrintHtml(commande, getReceptionCompanyInfo(), 'inkless', groupBy);
             writePrintDocument(printWindow, html);
             printWindow.focus?.();
         } catch (err) {

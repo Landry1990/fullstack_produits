@@ -22,7 +22,6 @@ from .fournisseurs import FournisseurViewSet
 from .groupes import GroupeViewSet
 from .historique_achats import HistoriqueAchatsViewSet
 from .historique_ventes import HistoriqueVentesViewSet
-from .import_views import ProductImportView
 from .objectifs import ObjectifViewSet
 from .paiements import PaiementFournisseurViewSet
 from .planning import LeaveRequestViewSet, ShiftConfigViewSet, ShiftScheduleViewSet
@@ -117,7 +116,6 @@ __all__ = [
     'PharmacySettingsView',
     'PosteCaisseViewSet',
     'PosteVenteViewSet',
-    'ProductImportView',
     'ProduitViewSet',
     'PromisViewSet',
     'PromotionViewSet',

@@ -10,6 +10,7 @@ from ...models import AuditLog, Produit, StockLot
 from ...serializers_optimized import ProduitListSerializer
 from ...sudo_utils import validate_sudo_mode
 from django.db.models import Prefetch, Q
+from django.db.models.functions import Upper
 
 
 class ProduitBulkMixin:
@@ -115,13 +116,22 @@ class ProduitBulkMixin:
         if not normalized_cips:
             return Response([])
 
+        # 8 listes IN au lieu de ~8 OR iexact/= par CIP : avec un CSV de
+        # ~1500 lignes, l'ancienne approche générait ~12 000 clauses OR et
+        # explosait le temps de planification Postgres. Sémantique identique :
+        # __iexact sur valeur déjà upper == Upper(colonne) IN (...).
         q = Q()
-        for cip in normalized_cips:
-            q |= Q(cip1__iexact=cip) | Q(cip2__iexact=cip) | Q(cip3__iexact=cip) | Q(cip4__iexact=cip)
-        for cip in numeric_cips:
-            q |= Q(cip1=cip) | Q(cip2=cip) | Q(cip3=cip) | Q(cip4=cip)
+        if normalized_cips:
+            q |= (Q(_cip1_u__in=normalized_cips) | Q(_cip2_u__in=normalized_cips)
+                  | Q(_cip3_u__in=normalized_cips) | Q(_cip4_u__in=normalized_cips))
+        if numeric_cips:
+            q |= (Q(cip1__in=numeric_cips) | Q(cip2__in=numeric_cips)
+                  | Q(cip3__in=numeric_cips) | Q(cip4__in=numeric_cips))
 
-        produits = self.get_queryset().filter(q)
+        produits = self.get_queryset().annotate(
+            _cip1_u=Upper('cip1'), _cip2_u=Upper('cip2'),
+            _cip3_u=Upper('cip3'), _cip4_u=Upper('cip4'),
+        ).filter(q)
         serializer = ProduitListSerializer(produits, many=True, context={'request': request})
         return Response(serializer.data)
 

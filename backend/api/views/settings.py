@@ -403,34 +403,80 @@ class TelegramGetChatIdView(APIView):
         from ..models import PharmacySettings
 
         ps = PharmacySettings.objects.first()
-        bot_token = request.data.get('bot_token') or ((ps.telegram_bot_token or '').strip() if ps else '')
+        stored_token = (ps.telegram_bot_token or '').strip() if ps else ''
+        body_token = (request.data.get('bot_token') or '').strip()
+        if body_token == PharmacySettingsSerializer.MASKED_VALUE:
+            body_token = ''
+        bot_token = body_token or stored_token
+
+        def _error_response(message, http_status):
+            return Response({'status': 'error', 'message': message, 'detail': message}, status=http_status)
 
         if not bot_token:
-            return Response({'status': 'error', 'message': 'Token bot requis'}, status=status.HTTP_400_BAD_REQUEST)
+            return _error_response('Token bot requis', status.HTTP_400_BAD_REQUEST)
+
+        base_url = f"https://api.telegram.org/bot{bot_token}"
+
+        def _extract_chat(update):
+            for key in ('message', 'edited_message', 'channel_post', 'edited_channel_post'):
+                chat = (update.get(key) or {}).get('chat') or {}
+                if chat:
+                    return chat
+            for key in ('my_chat_member', 'chat_member', 'chat_join_request'):
+                chat = (update.get(key) or {}).get('chat') or {}
+                if chat:
+                    return chat
+            return ((update.get('callback_query') or {}).get('message') or {}).get('chat') or {}
+
+        def _get_webhook_url():
+            try:
+                webhook_resp = req_lib.get(f"{base_url}/getWebhookInfo", timeout=10)
+                webhook_data = webhook_resp.json()
+                result = webhook_data.get('result') or {}
+                if webhook_data.get('ok') and isinstance(result, dict):
+                    return result.get('url') or ''
+            except Exception:
+                pass
+            return ''
+
+        def _webhook_response():
+            return Response({
+                'status': 'webhook',
+                'message': 'Un webhook Telegram est déjà configuré sur ce bot : les /start ne remontent pas via getUpdates. Supprimez le webhook ou saisissez le Chat ID manuellement.'
+            })
 
         try:
-            resp = req_lib.get(f"https://api.telegram.org/bot{bot_token}/getUpdates", timeout=10)
+            resp = req_lib.get(f"{base_url}/getUpdates", params={'limit': 100}, timeout=10)
             data = resp.json()
             if not data.get('ok'):
-                return Response({'status': 'error', 'message': data.get('description', 'Erreur bot')}, status=status.HTTP_400_BAD_REQUEST)
+                if resp.status_code == 409 or data.get('error_code') == 409:
+                    if _get_webhook_url():
+                        return _webhook_response()
+                return _error_response(data.get('description', 'Erreur bot'), status.HTTP_400_BAD_REQUEST)
 
-            updates = data.get('result', [])
-            if not updates:
+            updates = data.get('result') or []
+            for update in reversed(updates):
+                chat = _extract_chat(update)
+                if chat.get('id') is not None:
+                    chat_name = chat.get('first_name', '') or chat.get('title', '') or chat.get('username', '')
+                    return Response({'status': 'ok', 'chat_id': str(chat['id']), 'chat_name': chat_name})
+
+            if updates:
                 return Response({
                     'status': 'waiting',
-                    'message': 'Aucun message reçu — envoyez /start à votre bot Telegram d\'abord, puis réessayez.'
+                    'message': 'Aucun chat exploitable dans les updates reçues — envoyez un nouveau /start à votre bot, puis réessayez.'
                 })
 
-            # Prendre le chat_id du dernier message reçu
-            last = updates[-1]
-            chat = last.get('message', {}).get('chat', {}) or last.get('my_chat_member', {}).get('chat', {})
-            chat_id = str(chat.get('id', ''))
-            chat_name = chat.get('first_name', '') or chat.get('title', '')
+            if _get_webhook_url():
+                return _webhook_response()
 
-            return Response({'status': 'ok', 'chat_id': chat_id, 'chat_name': chat_name})
+            return Response({
+                'status': 'waiting',
+                'message': 'Aucun update non lu — envoyez un nouveau /start à votre bot Telegram, puis réessayez. Si un autre processus du bot est déjà lancé, arrêtez-le car il consomme les messages.'
+            })
 
         except Exception as e:
-            return Response({'status': 'error', 'message': str(e)}, status=status.HTTP_502_BAD_GATEWAY)
+            return _error_response(str(e), status.HTTP_502_BAD_GATEWAY)
 
 
 class TelegramRapportFlashView(APIView):

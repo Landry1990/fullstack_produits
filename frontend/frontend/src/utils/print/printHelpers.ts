@@ -399,7 +399,7 @@ export function buildTicketPrintHtml(ticketWidth: number, content: string, style
 </html>`
 }
 
-function _computeReceptionTotals(produits: CommandeProduit[]) {
+export function computeReceptionTotals(produits: CommandeProduit[]) {
   let totalHT = 0;
   let totalTVA = 0;
   let totalLignes = 0;
@@ -440,7 +440,7 @@ export function buildReceptionPrintHtml(commande: Commande, companyInfo: { name?
   const docLocale = getDocumentLocale();
   const docT = i18next.getFixedT(docLang, 'printing');
   const produits = (commande.produits || []) as CommandeProduit[];
-  const { totalHT, totalTVA, totalLignes, totalUnites, totalGratuites, totalMarge } = _computeReceptionTotals(produits);
+  const { totalHT, totalTVA, totalLignes, totalUnites, totalGratuites, totalMarge } = computeReceptionTotals(produits);
   const isInkless = mode === 'inkless';
   const primaryColor = isInkless ? '#334155' : '#0f172a';
   const lightColor = isInkless ? '#94a3b8' : '#64748b';

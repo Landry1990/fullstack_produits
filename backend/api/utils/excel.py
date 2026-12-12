@@ -67,6 +67,35 @@ def _display_value(cell):
     return str(value)
 
 
+def write_pharma_header(ws, PharmacySettings, title, lang=None):
+    """Écrit un en-tête pharmacie (nom, adresse, tél, date d'édition, titre)."""
+    from django.utils import timezone as tz
+
+    from api.utils.currency import get_pharmacy_name
+    from api.utils_doclang import T, format_doc_date, get_document_language
+    if not lang:
+        lang = get_document_language()
+    try:
+        pharmacy = PharmacySettings.objects.get(pk=1)
+        pharma_name = get_pharmacy_name()
+        pharma_address = (
+            f"{pharmacy.address} - {pharmacy.city}".strip(" -")
+            if (pharmacy.address or pharmacy.city) else ""
+        )
+        pharma_phone = T(lang, 'doc_tel', v=pharmacy.phone) if pharmacy.phone else ""
+    except Exception:
+        pharma_name = get_pharmacy_name()
+        pharma_address, pharma_phone = "", ""
+
+    now_time = tz.now()
+    if tz.is_aware(now_time):
+        now_time = tz.localtime(now_time)
+    now_str = format_doc_date(now_time, lang, with_time=True)
+    for line in [pharma_name, pharma_address, pharma_phone, T(lang, 'doc_edited', d=now_str), "", title]:
+        ws.append([line])
+    ws.append([])
+
+
 def fit_excel_columns(ws, min_row=1, max_row=None, max_width=MAX_COLUMN_WIDTH):
     merged = tuple(ws.merged_cells.ranges)
     widths = {}
@@ -77,7 +106,11 @@ def fit_excel_columns(ws, min_row=1, max_row=None, max_width=MAX_COLUMN_WIDTH):
             if any(r.min_row <= cell.row <= r.max_row and r.min_col <= cell.column <= r.max_col for r in merged):
                 continue
             text = _display_value(cell)
-            length = max((len(line) for line in text.splitlines()), default=0)
+            if cell.alignment and cell.alignment.wrap_text:
+                # Texte renvoyé à la ligne : la colonne n'a besoin que du mot le plus long.
+                length = max((len(word) for word in text.split()), default=0)
+            else:
+                length = max((len(line) for line in text.splitlines()), default=0)
             widths[cell.column] = max(widths.get(cell.column, 0), length)
     for column, length in widths.items():
         dimension = ws.column_dimensions[get_column_letter(column)]

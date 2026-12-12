@@ -14,7 +14,6 @@ import { renderRayonOptions } from '../utils/rayon';
 import { productSchema } from '../schemas/productSchema';
 import { Button } from './shadcn/button';
 import { Input } from './shadcn/input';
-import { LocalizedDateInput } from './LocalizedDateInput';
 import { Select } from './shadcn/select';
 import { Checkbox } from './shadcn/checkbox';
 import { ErrorState } from './ui/ErrorState';
@@ -81,6 +80,29 @@ export default function ProduitFormModal({
     }
   }, [tvaList, initialData?.tva]);
 
+  // Garde-fou : form.tva doit correspondre à une option réelle du select.
+  // Sinon le select affiche la première option (ex. 19.25 %) alors que les
+  // calculs HT/marge utilisent une autre valeur (ex. tva '0.00' → HT = TTC).
+  // En édition, un taux stocké absent de la liste est CONSERVÉ (option
+  // temporaire affichée dans le select) : le remplacer silencieusement par
+  // l'option active changerait le régime fiscal du produit à la sauvegarde.
+  useEffect(() => {
+    if (tvaList.length === 0) return;
+    const num = parseFloat(String(form.tva));
+    const match = tvaList.find(t => parseFloat(String(t.taux)) === num);
+    if (match) {
+      if (String(match.taux) !== String(form.tva)) {
+        setForm(p => ({ ...p, tva: String(match.taux) }));
+      }
+      return;
+    }
+    if (isEditMode) return;
+    const target = tvaList.find(t => t.is_active) ?? tvaList[0];
+    if (String(target.taux) !== String(form.tva)) {
+      setForm(p => ({ ...p, tva: String(target.taux) }));
+    }
+  }, [tvaList, form.tva, isEditMode]);
+
   // Fermeture du modal via la touche Échap
   useEffect(() => {
     if (!open) return;
@@ -96,12 +118,8 @@ export default function ProduitFormModal({
       setLoading(false);
       setError(null);
       setCipErrors({});
-      // Convertir le selling_price HT du backend en TTC pour l'affichage
-      const initialTva = parseFloat((initialData?.tva as string) || '0') || 0;
-      const htPrice = normalizeNumberInput(String(initialData?.selling_price ?? ''));
-      const ttcPrice = htPrice > 0 && initialTva > 0
-        ? Math.round(htPrice * (1 + initialTva / 100)).toString()
-        : initialData?.selling_price ?? '';
+      // Produit.selling_price est stocké TTC (prix caisse/rayon) : affichage direct.
+      const ttcPrice = initialData?.selling_price ?? '';
       pristinePriceRef.current = { ttc: String(ttcPrice), ht: initialData?.selling_price ?? '' };
       setForm({
         name: '', type_produit: 'PRODUIT', stock: '0', cost_price: '', cip1: '', cip2: '', cip3: '', cip4: '',
@@ -184,14 +202,19 @@ export default function ProduitFormModal({
   let pourcMarge = 0;
 
   if (costPrice > 0) {
-    // Marge HT = PV HT - PR HT
+    // Marge HT = PV HT - PA HT — marge fiscale réelle (le PV est stocké TTC,
+    // on déduit le HT via la TVA). Pilote l'alerte « vente à perte » : avec
+    // TVA > 0, PV TTC - PA HT > 0 ne garantit pas une marge positive.
     margeHT = sellingPriceHT - costPrice;
 
-    // Coefficient multiplicateur = PV HT / PR HT
-    coefMultiplicateur = sellingPriceHT / costPrice;
+    // Coefficient multiplicateur = PV TTC / PR HT — le coeff commercial
+    // englobe déjà la TVA (PV TTC = PR × coeff ; la TVA n'est qu'indicative
+    // pour déduire le HT).
+    coefMultiplicateur = sellingPriceTTC / costPrice;
 
-    // % Marge = (Marge HT / PV HT) × 100  — harmonisé avec MarginService backend
-    pourcMarge = sellingPriceHT > 0 ? (margeHT / sellingPriceHT) * 100 : 0;
+    // % Marge = (PV TTC - PA HT) / PV TTC × 100 — convention MarginService backend
+    const margeCommerciale = sellingPriceTTC - costPrice;
+    pourcMarge = sellingPriceTTC > 0 ? (margeCommerciale / sellingPriceTTC) * 100 : 0;
   }
 
   // Recalcul bidirectionnel : coef ↔ selling_price (TTC)
@@ -201,14 +224,13 @@ export default function ProduitFormModal({
     setCoefInput(value);
   };
 
-  // Au blur : recalculer le selling_price à partir du coef saisi
+  // Au blur : recalculer le selling_price à partir du coef saisi.
+  // Le coeff englobe la TVA : PV TTC = PR HT × coeff (pas de ×(1+tva)).
   const handleCoefBlur = () => {
     const coef = normalizeNumberInput(coefInput);
     const cp = normalizeNumberInput(form.cost_price);
-    const tva = parseFloat(form.tva) || 0;
     if (cp > 0 && coef > 0) {
-      const sellingHT = cp * coef;
-      const sellingTTC = sellingHT * (1 + tva / 100);
+      const sellingTTC = cp * coef;
       setForm(p => ({ ...p, selling_price: Math.round(sellingTTC).toString() }));
     }
     setCoefInput('');
@@ -222,11 +244,9 @@ export default function ProduitFormModal({
   const handleMarginPercentBlur = () => {
     const margin = normalizeNumberInput(marginPercentInput);
     const cp = normalizeNumberInput(form.cost_price);
-    const tva = parseFloat(form.tva) || 0;
     if (cp > 0 && margin > 0 && margin < 100) {
-      // PV HT = PA HT / (1 - %marge)   avec %marge = (PVHT - PAHT)/PVHT
-      const sellingHT = cp / (1 - margin / 100);
-      const sellingTTC = sellingHT * (1 + tva / 100);
+      // %marge = (PV TTC - PA HT)/PV TTC → PV TTC = PA / (1 - %marge)
+      const sellingTTC = cp / (1 - margin / 100);
       setForm(p => ({ ...p, selling_price: Math.round(sellingTTC).toString() }));
     }
     setMarginPercentInput('');
@@ -236,35 +256,33 @@ export default function ProduitFormModal({
   const handleCostPriceChange = (value: string) => {
     const cp = normalizeNumberInput(value);
     const spTTC = normalizeNumberInput(form.selling_price);
-    const tva = parseFloat(form.tva) || 0;
     if (cp > 0 && spTTC > 0) {
-      // Calculer le coef actuel à partir du selling_price TTC
-      const spHT = tva > 0 ? spTTC / (1 + tva / 100) : spTTC;
-      const currentCoef = spHT / cp;
-      const newSellingHT = cp * currentCoef;
-      const newSellingTTC = newSellingHT * (1 + tva / 100);
+      // Coeff actuel = PV TTC / PR HT (TVA déjà incluse dans le coeff)
+      const currentCoef = spTTC / cp;
+      const newSellingTTC = cp * currentCoef;
       setForm(p => ({ ...p, cost_price: value, selling_price: Math.round(newSellingTTC).toString() }));
     } else {
       setForm(p => ({ ...p, cost_price: value }));
     }
   };
 
-  // Quand l'utilisateur change la TVA → selling_price TTC se recalcule à partir du HT
+  // Quand l'utilisateur change la TVA → le TTC ne bouge pas : la TVA est
+  // indicative, elle ne sert qu'à déduire le HT (marge, compta).
   const handleTvaChange = (value: string) => {
-    const spTTC = normalizeNumberInput(form.selling_price);
-    const oldTva = parseFloat(form.tva) || 0;
-    const newTva = parseFloat(value) || 0;
-    if (spTTC > 0 && oldTva !== newTva) {
-      // Convertir l'ancien TTC en HT, puis recalculer le nouveau TTC
-      const spHT = oldTva > 0 ? spTTC / (1 + oldTva / 100) : spTTC;
-      const newSellingTTC = spHT * (1 + newTva / 100);
-      setForm(p => ({ ...p, tva: value, selling_price: Math.round(newSellingTTC).toString() }));
-    } else {
-      setForm(p => ({ ...p, tva: value }));
-    }
+    setForm(p => ({ ...p, tva: value }));
   };
 
   // Quand l'utilisateur change le selling_price → le coef s'affiche automatiquement (calcul dérivé)
+
+  // Les prix de vente sont entiers (FCFA, pas de centimes) : toute saisie
+  // décimale est arrondie à l'unité au blur — idem pour les valeurs
+  // recalculées via coeff / % marge (Math.round partout).
+  const handleSellingPriceBlur = () => {
+    const v = normalizeNumberInput(form.selling_price);
+    if (v > 0 && !Number.isInteger(v)) {
+      setForm(p => ({ ...p, selling_price: String(Math.round(v)) }));
+    }
+  };
 
   function formatBackendErrors(data: unknown): string {
     if (data == null) return t('common:messages.server_error');
@@ -307,16 +325,15 @@ export default function ProduitFormModal({
 
     try {
       const stockValue = parseInt(form.stock, 10);
-      // Le selling_price saisi est TTC — convertir en HT pour le backend,
-      // sauf si le champ n'a pas été retouché : renvoyer alors le HT d'origine.
+      // Produit.selling_price est TTC — envoyé tel quel. Si le champ n'a pas
+      // été retouché on renvoie la valeur d'origine (évite la normalisation
+      // '13835' → déclenchement à tort du contrôle can_modify_price).
       const sellingTTC = normalizeNumberInput(form.selling_price);
-      const tvaPct = parseFloat(form.tva) || 0;
-      const sellingHT = tvaPct > 0 ? sellingTTC / (1 + tvaPct / 100) : sellingTTC;
       const priceUntouched =
         isEditMode && form.selling_price === pristinePriceRef.current?.ttc;
       const sellingPrice = priceUntouched
         ? normalizeNumberInput(String(pristinePriceRef.current?.ht ?? ''))
-        : Math.round(sellingHT * 100) / 100;
+        : Math.round(sellingTTC);
       const payload = {
         name: form.name.trim().toUpperCase(),
         description: '',
@@ -577,6 +594,28 @@ export default function ProduitFormModal({
                 </div>
               </div>
               <div>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.selling_price')} (TTC)</label>
+                <div className="flex">
+                  <Input type="number" className={`${inputBase} rounded-r-none border-r-0 font-semibold text-indigo-600`} aria-label={t('products:form.selling_price')} value={form.selling_price} onChange={(e) => setForm((p) => ({ ...p, selling_price: e.target.value }))} onBlur={handleSellingPriceBlur} step="1" min="0" required />
+                  <span className="px-3 flex items-center bg-slate-100 border border-slate-200 border-l-0 rounded-r-lg text-slate-500 text-sm font-medium">F</span>
+                </div>
+                {sellingPriceHT > 0 && (
+                  <p className="text-caption text-slate-400 mt-1">HT : {Math.round(sellingPriceHT)} F</p>
+                )}
+              </div>
+              <div>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.tva')}</label>
+                <Select className={selectSm} aria-label={t('products:form.tva')} value={form.tva} onChange={(e) => handleTvaChange(e.target.value)} disabled={loadingTVA}>
+                  {tvaList.map((t) => (
+                    <option key={t.id} value={t.taux}>{t.taux}% {t.libelle ? `(${t.libelle})` : ''}</option>
+                  ))}
+                  {tvaList.length > 0 && form.tva !== '' &&
+                    !tvaList.some(t => parseFloat(String(t.taux)) === tvaRate) && (
+                    <option value={form.tva}>{form.tva}%</option>
+                  )}
+                </Select>
+              </div>
+              <div>
                 <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_coeff')}</label>
                 <Input
                   type="number"
@@ -589,28 +628,6 @@ export default function ProduitFormModal({
                   min="0"
                   placeholder="1.30"
                 />
-              </div>
-              <div>
-                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.selling_price')} (TTC)</label>
-                <div className="flex">
-                  <Input type="number" className={`${inputBase} rounded-r-none border-r-0 font-semibold text-indigo-600`} aria-label={t('products:form.selling_price')} value={form.selling_price} onChange={(e) => setForm((p) => ({ ...p, selling_price: e.target.value }))} step="0.01" required />
-                  <span className="px-3 flex items-center bg-slate-100 border border-slate-200 border-l-0 rounded-r-lg text-slate-500 text-sm font-medium">F</span>
-                </div>
-                {sellingPriceHT > 0 && (
-                  <p className="text-caption text-slate-400 mt-1">HT : {sellingPriceHT.toFixed(2)} F</p>
-                )}
-              </div>
-              <div>
-                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.tva')}</label>
-                <Select className={selectSm} aria-label={t('products:form.tva')} value={form.tva} onChange={(e) => handleTvaChange(e.target.value)} disabled={loadingTVA}>
-                  {tvaList.map((t) => (
-                    <option key={t.id} value={t.taux}>{t.taux}% {t.libelle ? `(${t.libelle})` : ''}</option>
-                  ))}
-                </Select>
-              </div>
-              <div>
-                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:marge_ht_label')}</label>
-                <div className={`${inputSm} flex items-center justify-center font-bold ${margeHT < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{margeHT.toFixed(2)} F</div>
               </div>
               <div>
                 <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_percent')}</label>
@@ -627,17 +644,15 @@ export default function ProduitFormModal({
                   placeholder="20"
                 />
               </div>
+              <div>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:marge_ht_label')}</label>
+                <div className={`${inputSm} flex items-center justify-center font-bold ${margeHT < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{Math.round(margeHT)} F</div>
+              </div>
             </div>
             {costPrice > 0 && sellingPriceTTC > 0 && margeHT < 0 && (
               <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-700" role="alert">
                 <AlertTriangle className="size-4 shrink-0" />
                 <span className="text-xs font-semibold">{t('products:form.negative_margin_warning')}</span>
-              </div>
-            )}
-            {!isService && (
-              <div className="mt-3">
-                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.expiration_date')}</label>
-                <LocalizedDateInput  className={`${inputBase} md:w-1/4`} aria-label={t('products:form.expiration_date')} value={form.expire_date} onChange={(e) => setForm((p) => ({ ...p, expire_date: e.target.value }))} />
               </div>
             )}
           </div>

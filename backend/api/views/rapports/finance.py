@@ -28,7 +28,7 @@ from api.models import (
     Produit,
     StockLot,
 )
-from api.utils.excel import apply_table_borders, style_table_header
+from api.utils.excel import apply_table_borders, style_table_header, write_pharma_header
 from api.utils.validation import parse_id, parse_int
 from api.utils_doclang import T, format_doc_date, get_document_language, payment_mode_label
 from api.views.rapports.pdf_builders import build_rapport_pdf
@@ -37,36 +37,6 @@ from api.views.rapports.tz_utils import parse_api_datetime
 logger = logging.getLogger(__name__)
 
 # ── Helpers privés ────────────────────────────────────────────────────────────
-
-def _write_pharma_header(ws, PharmacySettings, title: str, lang: str | None = None) -> None:
-    """Écrit un en-tête pharmacie dans une feuille Excel."""
-    from django.utils import timezone as tz
-
-    from api.utils_doclang import format_doc_date
-    if not lang:
-        lang = get_document_language()
-    try:
-        pharmacy = PharmacySettings.objects.get(pk=1)
-        from api.utils.currency import get_pharmacy_name
-        pharma_name    = get_pharmacy_name()
-        pharma_address = (
-            f"{pharmacy.address} - {pharmacy.city}".strip(" -")
-            if (pharmacy.address or pharmacy.city) else ""
-        )
-        pharma_phone = T(lang, 'doc_tel', v=pharmacy.phone) if pharmacy.phone else ""
-    except Exception:
-        from api.utils.currency import get_pharmacy_name
-        pharma_name = get_pharmacy_name()
-        pharma_address, pharma_phone = "", ""
-
-    now_time = tz.now()
-    if tz.is_aware(now_time):
-        now_time = tz.localtime(now_time)
-    now_str = format_doc_date(now_time, lang, with_time=True)
-    for line in [pharma_name, pharma_address, pharma_phone, T(lang, 'doc_edited', d=now_str), "", title]:
-        ws.append([line])
-    ws.append([])
-
 
 def _apply_auto_width(ws, min_row=8) -> None:
     """Ajuste la largeur des colonnes en ignorant les cellules fusionnées et l'en-tête."""
@@ -611,7 +581,7 @@ class RapportFinanceMixin:
         ws = wb.active
         assert ws is not None
         ws.title = "Détails Remises"
-        _write_pharma_header(ws, PharmacySettings, "Détail des Remises par Facture")
+        write_pharma_header(ws, PharmacySettings, "Détail des Remises par Facture")
         ws.append(["Facture", "Date", "Client", "Total TTC", "Remise Globale",
                    "Remise Lignes", "Remise Fidélité", "Total Remise", "% / CA", "Vendeur"])
         style_table_header(ws, 8)
@@ -654,7 +624,7 @@ class RapportFinanceMixin:
         ws = wb.active
         assert ws is not None
         ws.title = "Remises"
-        _write_pharma_header(ws, PharmacySettings, "Rapport des Remises par Utilisateur")
+        write_pharma_header(ws, PharmacySettings, "Rapport des Remises par Utilisateur")
         ws.append(["Utilisateur", "Nb Factures", "CA TTC", "Remise Globale",
                    "Remise Lignes", "Remise Fidélité", "Total Remise", "% / CA"])
         style_table_header(ws, 8)
@@ -765,7 +735,7 @@ class RapportFinanceMixin:
         ws = wb.active
         assert ws is not None
         ws.title = T(lang, 'lc_sheet')
-        _write_pharma_header(
+        write_pharma_header(
             ws, PharmacySettings,
             T(lang, 'lc_title', d=db_label, f=df_label),
         )
@@ -821,7 +791,7 @@ class RapportFinanceMixin:
 
         # ── Feuille 2 : Détail des opérations (journal complet) ──
         ws2 = wb.create_sheet(T(lang, 'lc_detail_sheet'))
-        _write_pharma_header(
+        write_pharma_header(
             ws2, PharmacySettings,
             T(lang, 'lc_detail_title', d=db_label, f=df_label),
         )

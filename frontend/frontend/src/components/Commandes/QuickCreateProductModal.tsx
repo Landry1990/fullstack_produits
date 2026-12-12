@@ -67,7 +67,15 @@ export default function QuickCreateProductModal({
         setName(editProduct.name || '');
         setCostPrice(editProduct.cost_price || '');
         setSellingPrice(editProduct.selling_price || '');
-        setTva(String(editProduct.tva ?? '0'));
+        // Garde-fou : le taux doit correspondre à une option du select,
+        // sinon celui-ci affiche la première option mais enregistre une
+        // autre valeur (affiché ≠ enregistré). Un taux stocké absent de la
+        // liste est conservé (option temporaire dans le select) plutôt que
+        // substitué — sinon une édition anodine changerait le régime fiscal.
+        const tvaStr = String(editProduct.tva ?? '0');
+        const matchTva = tvaList.find(t => String(t.taux) === tvaStr)
+          ?? tvaList.find(t => parseFloat(String(t.taux)) === parseFloat(tvaStr));
+        setTva(String(matchTva?.taux ?? tvaStr));
         setRayon(editProduct.rayon ? String(editProduct.rayon) : '');
         setCip1(editProduct.cip1 || '');
         setCip2(editProduct.cip2 || '');
@@ -77,7 +85,7 @@ export default function QuickCreateProductModal({
         setName('');
         setCostPrice('');
         setSellingPrice('');
-        setTva(tvaList.find(t => t.taux === '0')?.taux || '0');
+        setTva(tvaList.find(t => t.taux === '0')?.taux ?? tvaList.find(t => t.is_active)?.taux ?? tvaList[0]?.taux ?? '0');
         setRayon('');
         setCip1('');
         setCip2('');
@@ -110,7 +118,11 @@ export default function QuickCreateProductModal({
       setError(t('products:form.validation.selling_price_positive'));
       return;
     }
-    if (sell < cost) {
+    // selling_price est TTC : comparer au coût en HT pour détecter une
+    // vraie vente à perte (sell >= cost en TTC peut être une perte en HT).
+    const tvaRate = parseFloat(tva) || 0;
+    const sellHT = tvaRate > 0 ? sell / (1 + tvaRate / 100) : sell;
+    if (sellHT < cost) {
       setError(t('products:form.validation.selling_below_cost'));
       return;
     }
@@ -259,6 +271,10 @@ export default function QuickCreateProductModal({
                 {tvaList.map(t => (
                   <option key={t.id} value={t.taux}>{t.taux}%</option>
                 ))}
+                {tvaList.length > 0 && tva !== '' &&
+                  !tvaList.some(t => parseFloat(String(t.taux)) === parseFloat(tva)) && (
+                  <option value={tva}>{tva}%</option>
+                )}
               </Select>
             </div>
             <div>

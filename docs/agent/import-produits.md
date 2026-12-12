@@ -12,7 +12,7 @@
 
 ### Import Produits — Pièges connus
 
-Le workflow UI actuel passe par `maintenance/import_produits/` (dans `PurgeViewSet`), qui invoque la commande `import_excel_csv`. Le fichier `backend/api/views/import_views.py` existe mais n'est pas la route active de l'écran Maintenance.
+Le workflow UI actuel passe par `maintenance/import_produits/` (dans `PurgeViewSet`), qui invoque la commande `import_excel_csv`. Deux implémentations mortes (`views/import_views.py`, `views/produit_import.py`) ont été supprimées le 2026-12-11 — l'écran Maintenance est la seule route d'import.
 
 #### Format attendu
 

@@ -269,8 +269,9 @@ export function useCommandeProductLines(
     const baseCost = normalizeNumberInput(product.cost_price || '0');
     const dirPrice = commandeType === 'DIR' ? Math.round(baseCost).toString() : (product.cost_price || '0');
     const dirMarge = normalizeNumberInput(product.taux_marge || '1.3');
-    const dirTva = normalizeNumberInput(product.tva || '0');
-    const dirSelling = commandeType === 'DIR' ? Math.round(baseCost * dirCoeff * dirMarge * (1 + dirTva / 100)).toString() : (product.selling_price || '0');
+    // PV TTC = coût (× coeff frais DIR) × marge — le coeff de marge englobe
+    // déjà la TVA (même convention que Produit.taux_marge backend).
+    const dirSelling = commandeType === 'DIR' ? Math.round(baseCost * dirCoeff * dirMarge).toString() : (product.selling_price || '0');
 
     const newCommandeProduit: CommandeProduit = {
       id: Date.now(),
@@ -311,8 +312,7 @@ export function useCommandeProductLines(
     const baseCost2 = normalizeNumberInput(product.cost_price || '0');
     const dirPrice2 = commandeType === 'DIR' ? Math.round(baseCost2).toString() : (product.cost_price || '0');
     const dirMarge2 = normalizeNumberInput(product.taux_marge || '1.3');
-    const dirTva2 = normalizeNumberInput(product.tva || '0');
-    const dirSelling2 = commandeType === 'DIR' ? Math.round(baseCost2 * dirCoeff2 * dirMarge2 * (1 + dirTva2 / 100)).toString() : (product.selling_price || '0');
+    const dirSelling2 = commandeType === 'DIR' ? Math.round(baseCost2 * dirCoeff2 * dirMarge2).toString() : (product.selling_price || '0');
 
     const newCommandeProduit: CommandeProduit = {
       id: Date.now(),
@@ -458,11 +458,9 @@ export function useCommandeProductLines(
               const priceFCFA = pEuro * rate;
               newItem.price = Math.round(priceFCFA).toString();
               const marge = normalizeNumberInput(String(newItem.marge || 1));
-              const tva = normalizeNumberInput(String(newItem.tva || 0));
               if (priceFCFA > 0 && !isNaN(marge)) {
                 const costWithFrais = priceFCFA * coeff;
-                const sellingHT = costWithFrais * marge;
-                const sellingTTC = sellingHT * (1 + tva / 100);
+                const sellingTTC = costWithFrais * marge;
                 newItem.selling_price = Math.round(sellingTTC).toString();
               }
             }
@@ -474,29 +472,27 @@ export function useCommandeProductLines(
             newItem.price_cost = newItem.price;
           }
 
-          if (field === 'price' || field === 'marge' || field === 'tva') {
+          // Marge = coefficient commercial PV TTC / PA HT (TVA déjà incluse
+          // dans le coeff — la TVA est indicative et ne change pas le TTC).
+          if (field === 'price' || field === 'marge') {
             const price = normalizeNumberInput(String(newItem.price || 0));
             const marge = normalizeNumberInput(String(newItem.marge || 1));
-            const tva = normalizeNumberInput(String(newItem.tva || 0));
             if (!isNaN(price) && !isNaN(marge) && price > 0) {
               const effectiveCost = commandeType === 'DIR'
                 ? price * normalizeNumberInput(fraisCoefficient || '1.0')
                 : price;
-              const sellingHT = effectiveCost * marge;
-              const sellingTTC = sellingHT * (1 + tva / 100);
+              const sellingTTC = effectiveCost * marge;
               newItem.selling_price = Math.round(sellingTTC).toString();
             }
           }
           if (field === 'selling_price') {
             const price = normalizeNumberInput(String(newItem.price || 0));
             const selling = normalizeNumberInput(String(newItem.selling_price || 0));
-            const tva = normalizeNumberInput(String(newItem.tva || 0));
             if (!isNaN(price) && !isNaN(selling) && price > 0) {
-              const sellingHT = selling / (1 + tva / 100);
               const divisor = commandeType === 'DIR'
                 ? price * normalizeNumberInput(fraisCoefficient || '1.0')
                 : price;
-              newItem.marge = (sellingHT / divisor).toFixed(4);
+              newItem.marge = (selling / divisor).toFixed(4);
             }
           }
           return newItem;

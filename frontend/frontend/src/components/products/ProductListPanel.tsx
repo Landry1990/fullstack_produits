@@ -80,9 +80,20 @@ export const ProductListPanel: React.FC<ProductListPanelProps> = ({
             aria-label={t('products:filters.search_placeholder')}
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
-            className="pl-10"
+            className="pl-10 pr-9"
             autoFocus
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label={t('common:clear')}
+              title={t('common:clear')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            >
+              <X className="size-4" />
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">

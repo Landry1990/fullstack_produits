@@ -36,7 +36,6 @@ views/commandes/promis.py :: produit.stock -= from_rayon
 views/commandes/promis.py :: produit.stock -= promis.quantite
 views/commandes/promis.py :: produit.stock_reserve = (produit.stock_reserve or 0) - from_reserve
 views/commandes/promis.py :: produit.stock_reserve = (produit.stock_reserve or 0) - promis.quantite
-views/import_views.py :: product.stock = stock_val
 views/produit_actions/stock.py :: ).update(quantity_remaining=0, quantity_reserved=0, quantity_free_remaining=0)
 views/produit_actions/stock.py :: lot.quantity_remaining += can_take
 views/produit_actions/stock.py :: lot.quantity_remaining += transfer_qty
@@ -53,8 +52,6 @@ views/produit_actions/stock.py :: stock_lot.quantity_remaining += rayon_lot_chan
 views/produit_actions/stock.py :: stock_lot.quantity_reserved += reserve_lot_change
 views/produit_actions/stock.py :: target_lot.quantity_remaining += rayon_lot_change
 views/produit_actions/stock.py :: target_lot.quantity_reserved += reserve_lot_change
-views/produit_import.py :: new_produit.stock = quantite_int
-views/produit_import.py :: produit.stock = (produit.stock or 0) + quantite_int
 views/stocks/adjustments.py :: lot.quantity_remaining = F('quantity_remaining') + quantity
 views/stocks/adjustments.py :: produit.stock = F('stock') + quantity
 views/stocks/inventaire/validation.py :: prod.stock = totals.get('total_remaining') or 0

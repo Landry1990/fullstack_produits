@@ -578,6 +578,11 @@
             "quantity": "Quantité Totale",
             "nb_purchases": "Nb d'achats"
         },
+        "total_row": "TOTAL ACHATS",
+        "precompte_row": "PRÉCOMPTE 2%",
+        "grand_total_row": "GRAND TOTAL",
+        "sheet_summary": "Achats par Jour",
+        "sheet_details": "Achats par Produit",
         "no_data": "Aucune donnée trouvée pour la période sélectionnée",
         "pagination": {
             "page": "Page"

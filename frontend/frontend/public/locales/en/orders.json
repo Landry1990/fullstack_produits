@@ -578,6 +578,11 @@
             "quantity": "Total Quantity",
             "nb_purchases": "Num. Purchases"
         },
+        "total_row": "TOTAL PURCHASES",
+        "precompte_row": "2% ADVANCE TAX (PRÉCOMPTE)",
+        "grand_total_row": "GRAND TOTAL",
+        "sheet_summary": "Purchases by Day",
+        "sheet_details": "Purchases by Product",
         "no_data": "No data found for the selected period",
         "pagination": {
             "page": "Page"
