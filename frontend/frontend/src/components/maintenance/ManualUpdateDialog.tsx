@@ -41,7 +41,7 @@ export function ManualUpdateDialog({
             <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-2">
               <AlertTriangle className="size-5 text-amber-600 shrink-0" />
               <div>
-                <p className="font-bold text-amber-800">{t('update_modal.sensitive')}</p>
+                <p className="font-normal text-amber-800">{t('update_modal.sensitive')}</p>
                 <p className="text-sm text-amber-700">
                   {t('update_modal.desc')}
                 </p>
@@ -52,7 +52,7 @@ export function ManualUpdateDialog({
 
         <div className="mb-4">
           <label htmlFor="update-admin-password" className="block">
-            <span className="text-sm font-semibold text-slate-700">{t('update_modal.confirm_password')}</span>
+            <span className="text-sm font-normal text-slate-700">{t('update_modal.confirm_password')}</span>
           </label>
           <Input
             id="update-admin-password"

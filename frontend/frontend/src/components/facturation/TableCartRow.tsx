@@ -67,7 +67,7 @@ export default React.memo(function TableCartRow({
     <TableRow
       className={`hover:bg-slate-50/50 group border-b border-slate-100 last:border-0 cursor-pointer transition-colors duration-150
         ${index === selectedIndex ? '!bg-emerald-50/70 border-l-4 border-l-emerald-500 shadow-sm' : ''}
-        ${isReturn ? 'bg-red-50 text-red-600 font-semibold' : ''}
+        ${isReturn ? 'bg-red-50 text-red-600 font-normal' : ''}
         ${flashId === ligne.lineId ? 'animate-pulse bg-emerald-100' : ''}`}
       ref={index === selectedIndex ? (el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) : null}
       onClick={() => onSelectLine?.(index)}
@@ -105,7 +105,7 @@ export default React.memo(function TableCartRow({
                 <input
                    type="number"
                    aria-label={t('facturation:cart.product_status.treatment')}
-                   className="w-8 bg-transparent text-caption font-semibold text-emerald-700 outline-none"
+                   className="w-8 bg-transparent text-caption font-normal text-emerald-700 outline-none"
                    value={ligne.treatment_duration_days || ''}
                    onChange={(e) => updateTreatmentDuration?.(ligne.lineId, normalizeNumberInput(e.target.value) || 0)}
                    min={1}
@@ -181,9 +181,9 @@ export default React.memo(function TableCartRow({
       </TableCell>
       <TableCell className="text-center py-2 hidden md:table-cell">
         {isService ? (
-          <span className="text-caption font-semibold text-violet-600">—</span>
+          <span className="text-caption font-normal text-violet-600">—</span>
         ) : (
-          <div className={`font-mono font-semibold ${
+          <div className={`font-mono font-normal ${
             (ligne.produit.stock ?? 0) <= 0 ? 'text-red-500' :
             (ligne.produit.stock ?? 0) < 5 ? 'text-amber-500' : 'text-emerald-600'
           }`}>
@@ -206,7 +206,7 @@ export default React.memo(function TableCartRow({
           </Button>
         )}
       </TableCell>
-      <TableCell className="text-right font-semibold text-slate-800 pr-2 md:pr-4 py-2">
+      <TableCell className="text-right font-normal text-slate-800 pr-2 md:pr-4 py-2">
         {formatCurrency(normalizeNumberInput(ligne.total_ligne))}
       </TableCell>
       <TableCell className="text-center py-2">

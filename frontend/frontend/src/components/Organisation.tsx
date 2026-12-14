@@ -106,7 +106,7 @@ export default function Organisation({ defaultTab = 'rayons' }: OrganisationProp
       <m.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col">
         <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
            <div>
-              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">{t('organisation.title')}</h1>
+              <h1 className="text-xl font-normal text-slate-900 tracking-tight">{t('organisation.title')}</h1>
               <p className="text-slate-500 text-sm mt-1">{t('organisation.subtitle')}</p>
            </div>
 
@@ -115,7 +115,7 @@ export default function Organisation({ defaultTab = 'rayons' }: OrganisationProp
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-lg font-bold text-sm transition-all ${
+                  className={`flex items-center gap-2 px-5 py-2 rounded-lg font-normal text-sm transition-all ${
                     activeTab === tab.id
                     ? 'bg-white text-slate-800 shadow-sm'
                     : 'text-slate-500 hover:bg-slate-200'

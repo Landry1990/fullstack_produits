@@ -56,7 +56,7 @@ export function InventaireMergeModal({
                         <ArrowUpDown className="h-6 w-6 text-blue-500" />
                     </div>
                     <div>
-                        <h3 className="font-bold text-lg text-slate-800">{t('inventaire.merge.modal_title')}</h3>
+                        <h3 className="font-semibold text-lg text-slate-800">{t('inventaire.merge.modal_title')}</h3>
                         <p className="text-sm text-slate-500 mt-1">
                             {viewMode === 'LIST'
                                 ? t('inventaire.modals.merge_list_desc')
@@ -71,14 +71,14 @@ export function InventaireMergeModal({
                         <div className="flex items-start gap-3 p-3 bg-amber-50 border border-amber-200 rounded-xl">
                             <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                             <div className="text-sm text-amber-800">
-                                <span className="font-bold">{t('inventaire.modals.merge_warning')}</span><br/>
+                                <span className="font-normal">{t('inventaire.modals.merge_warning')}</span><br/>
                                 {t('inventaire.modals.merge_warning_desc')}
                             </div>
                         </div>
                     )}
 
                     <div className="space-y-2">
-                        <label className="text-sm font-bold text-slate-600 flex items-center gap-2">
+                        <label className="text-sm font-normal text-slate-600 flex items-center gap-2">
                             <Database className="h-4 w-4" />
                             {viewMode === 'LIST'
                                 ? t('inventaire.modals.target_inventory')
@@ -128,14 +128,14 @@ export function InventaireMergeModal({
                 <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3 shrink-0">
                     <button
                         type="button"
-                        className="inline-flex items-center justify-center h-9 px-5 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+                        className="inline-flex items-center justify-center h-9 px-5 rounded-xl text-sm font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
                         onClick={() => { setShowMergeModal(false); setSelectedMergeSource(null); }}
                     >
                         {t('common:cancel')}
                     </button>
                     <button
                         type="button"
-                        className="inline-flex items-center justify-center h-9 px-6 rounded-xl text-sm font-black bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700 transition-colors gap-2 disabled:opacity-60"
+                        className="inline-flex items-center justify-center h-9 px-6 rounded-xl text-sm font-normal bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700 transition-colors gap-2 disabled:opacity-60"
                         onClick={handleMerge}
                         disabled={!selectedMergeSource || merging}
                     >

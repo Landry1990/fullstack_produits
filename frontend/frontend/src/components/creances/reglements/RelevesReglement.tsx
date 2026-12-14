@@ -217,7 +217,7 @@ export default function RelevesReglement() {
                             <button
                                 key={s || 'all'}
                                 onClick={() => setStatutFilter(s)}
-                                className={`h-8 px-4 rounded-xl text-caption font-bold uppercase tracking-widest transition-all ${
+                                className={`h-8 px-4 rounded-xl text-caption font-normal uppercase tracking-widest transition-all ${
                                     statutFilter === s
                                         ? s === 'RETARD'
                                             ? 'bg-red-600 text-white shadow-sm'
@@ -254,10 +254,10 @@ export default function RelevesReglement() {
                             {stat.icon}
                         </div>
                         <div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">
                                 {stat.label}
                             </div>
-                            <div className="text-xl font-bold text-slate-800 mt-0.5">
+                            <div className="text-xl font-normal text-slate-800 mt-0.5">
                                 {stat.value}
                             </div>
                         </div>
@@ -273,7 +273,7 @@ export default function RelevesReglement() {
                     </div>
                 ) : visibleReleves.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-40 gap-2 text-slate-400">
-                        <p className="text-sm font-bold">{t('creances:reglements.empty')}</p>
+                        <p className="text-sm font-normal">{t('creances:reglements.empty')}</p>
                         <p className="text-xs">{t('creances:reglements.empty_hint')}</p>
                     </div>
                 ) : (
@@ -294,31 +294,31 @@ export default function RelevesReglement() {
                         <TableBody>
                             {visibleReleves.map(r => (
                                 <TableRow key={r.id}>
-                                    <TableCell className="font-mono text-sm font-bold text-slate-700">
+                                    <TableCell className="font-mono text-sm font-normal text-slate-700">
                                         {r.reference}
                                         {!r.emis && (
-                                            <span className="ml-2 text-caption font-bold uppercase text-slate-400">
+                                            <span className="ml-2 text-caption font-normal uppercase text-slate-400">
                                                 {t('creances:reglements.legacy_badge')}
                                             </span>
                                         )}
                                     </TableCell>
-                                    <TableCell className="text-sm font-bold text-slate-800">{r.client}</TableCell>
+                                    <TableCell className="text-sm font-normal text-slate-800">{r.client}</TableCell>
                                     <TableCell className="text-sm text-slate-500">{fmtDate(r.created_at)}</TableCell>
                                     <TableCell className="text-center">
                                         {r.emis && r.nb_factures != null ? (
-                                            <span className="px-2 py-1 bg-slate-100 rounded-lg font-mono text-xs font-bold text-slate-500">
+                                            <span className="px-2 py-1 bg-slate-100 rounded-lg font-mono text-xs font-normal text-slate-500">
                                                 {r.nb_factures}
                                             </span>
                                         ) : '—'}
                                     </TableCell>
-                                    <TableCell className="text-right font-bold text-sm text-slate-800">
+                                    <TableCell className="text-right font-normal text-sm text-slate-800">
                                         {formatCurrency(Math.round(Number(r.montant_du)))}
                                     </TableCell>
-                                    <TableCell className="text-right font-bold text-sm text-emerald-600">
+                                    <TableCell className="text-right font-normal text-sm text-emerald-600">
                                         {formatCurrency(Math.round(Number(r.montant_paye)))}
                                     </TableCell>
                                     <TableCell className="text-right">
-                                        <span className="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-bold text-sm shadow-sm border border-amber-200">
+                                        <span className="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-normal text-sm shadow-sm border border-amber-200">
                                             {formatCurrency(Math.round(Number(r.reste)))}
                                         </span>
                                     </TableCell>
@@ -328,7 +328,7 @@ export default function RelevesReglement() {
                                                 {t(`creances:reglements.statut_${r.statut.toLowerCase()}`)}
                                             </Badge>
                                             {r.emis && r.statut !== 'SOLDE' && r.jours_retard > 0 && (
-                                                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-bold uppercase tracking-widest">
+                                                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-normal uppercase tracking-widest">
                                                     {t('creances:reglements.retard_days', { count: r.jours_retard })}
                                                 </span>
                                             )}
@@ -339,7 +339,7 @@ export default function RelevesReglement() {
                                             {r.emis && Number(r.reste) > 0 && canSettle && (
                                                 <Button
                                                     size="sm"
-                                                    className="h-7 px-3 text-caption font-bold uppercase"
+                                                    className="h-7 px-3 text-caption font-normal uppercase"
                                                     onClick={() => openSettle(r)}
                                                 >
                                                     <Wallet className="size-3.5 mr-1" />

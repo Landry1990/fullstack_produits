@@ -90,27 +90,27 @@ export default function Creances() {
             <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 min-h-0 flex flex-col gap-3">
             {/* Header Area */}
             <m.div variants={fadeInUp} className="flex flex-col gap-3 shrink-0">
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
-                    <div className="px-4 py-3 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3 bg-white/50">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                    <div className="px-6 py-4 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3 bg-white/50">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
                                 <Wallet className="size-6" />
                             </div>
-                            <div>
-                                <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
+                            <div className="min-w-0">
+                                <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
                                     {t('creances:title')}
                                 </h1>
-                                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                                <p className="text-sm text-slate-500">
                                     {t('creances:subtitle')}
                                 </p>
                             </div>
                         </div>
 
                         <TabsList className="bg-slate-100 h-10">
-                            <TabsTrigger value="facturation" className="text-xs font-bold uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700">
+                            <TabsTrigger value="facturation" className="text-xs font-normal uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700">
                                 {t('creances:tabs.facturation')}
                             </TabsTrigger>
-                            <TabsTrigger value="reglements" className="text-xs font-bold uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700">
+                            <TabsTrigger value="reglements" className="text-xs font-normal uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700">
                                 {t('creances:tabs.reglements')}
                             </TabsTrigger>
                         </TabsList>
@@ -119,17 +119,17 @@ export default function Creances() {
                         {data.filters.selectedClient && data.selectedIds.length > 0 && canCashOut && (
                             <div className="flex items-center gap-3 animate-in fade-in zoom-in duration-300">
                                 <div className="flex flex-col items-end">
-                                    <span className="text-caption font-bold uppercase tracking-widest text-slate-400">{t('creances:selection')}</span>
-                                    <span className="text-sm font-bold text-emerald-600">{t('creances:invoices_count', { count: data.selectedIds.length })}</span>
+                                    <span className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('creances:selection')}</span>
+                                    <span className="text-sm font-normal text-emerald-600">{t('creances:invoices_count', { count: data.selectedIds.length })}</span>
                                 </div>
                                 <div className="h-8 w-px bg-slate-200"></div>
                                 <div className="flex flex-col items-end mr-2">
-                                    <span className="text-caption font-bold uppercase tracking-widest text-slate-400">{t('creances:total_due')}</span>
-                                    <span className="text-sm font-bold text-slate-800">{formatCurrency(Math.round(bulkTotalAmount))}</span>
+                                    <span className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('creances:total_due')}</span>
+                                    <span className="text-sm font-semibold text-slate-800">{formatCurrency(Math.round(bulkTotalAmount))}</span>
                                 </div>
                                 <button
                                     onClick={() => actions.actions.handleBulkPayment()}
-                                    className="inline-flex items-center justify-center h-8 px-6 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors"
+                                    className="inline-flex items-center justify-center h-8 px-6 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors"
                                 >
                                     <DollarSign className="size-4 mr-2" />
                                     {t('creances:pay_selection')}

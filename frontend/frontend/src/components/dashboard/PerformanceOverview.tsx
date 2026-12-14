@@ -164,13 +164,13 @@ export default function PerformanceOverview({
                 <Icon className="size-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-micro sm:text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                <p className="text-micro sm:text-xs font-normal text-slate-500 uppercase tracking-wider leading-tight">
                   {card.title}
                 </p>
-                <p className={`text-base sm:text-lg font-bold text-slate-800 mt-0.5 leading-tight ${card.highlight ? 'xl:text-2xl' : 'xl:text-xl'}`}>
+                <p className={`text-base sm:text-lg font-normal text-slate-800 mt-0.5 leading-tight ${card.highlight ? 'xl:text-2xl' : 'xl:text-xl'}`}>
                   {card.value}
                 </p>
-                <span className={`mt-1 inline-flex items-center gap-0.5 text-micro sm:text-caption font-black px-1.5 py-0.5 rounded ${
+                <span className={`mt-1 inline-flex items-center gap-0.5 text-micro sm:text-caption font-normal px-1.5 py-0.5 rounded ${
                   card.isPositive ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-500'
                 }`}>
                   {card.isPositive ? <ArrowUpRight className="size-2.5" /> : <ArrowDownRight className="size-2.5" />}
@@ -205,8 +205,8 @@ export default function PerformanceOverview({
               <Package className="size-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div className="text-white min-w-0">
-              <h3 className="text-xs sm:text-sm font-black uppercase tracking-wide leading-tight">{t('reappro.alert_title')}</h3>
-              <p className="text-caption sm:text-xs font-bold opacity-75 mt-0.5 truncate">
+              <h3 className="text-xs sm:text-sm font-normal uppercase tracking-wide leading-tight">{t('reappro.alert_title')}</h3>
+              <p className="text-caption sm:text-xs font-normal opacity-75 mt-0.5 truncate">
                 {t('reappro.products_waiting', { count: reapproStats.product_count })} · +{reapproStats.total_units_suggested} {t('reappro.units_to_transfer')}
               </p>
             </div>
@@ -228,8 +228,8 @@ export default function PerformanceOverview({
               <TrendingUp className="size-4" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-slate-700 tracking-tight uppercase">{t('charts.revenue_evolution')}</h2>
-              <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('charts.last_7_days')}</p>
+              <h2 className="text-xs font-normal text-slate-700 tracking-tight uppercase">{t('charts.revenue_evolution')}</h2>
+              <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('charts.last_7_days')}</p>
             </div>
           </div>
           <div className="p-4 sm:p-5 h-64 sm:h-72">
@@ -296,8 +296,8 @@ export default function PerformanceOverview({
               <History className="size-4" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-slate-700 tracking-tight uppercase">{t('hourly_traffic_title')}</h2>
-              <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('hourly_traffic_desc')}</p>
+              <h2 className="text-xs font-normal text-slate-700 tracking-tight uppercase">{t('hourly_traffic_title')}</h2>
+              <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('hourly_traffic_desc')}</p>
             </div>
           </div>
           <div className="p-4 sm:p-5 h-64 sm:h-72">
@@ -343,20 +343,20 @@ export default function PerformanceOverview({
               <Receipt className="size-4" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-slate-700 tracking-tight uppercase">{t('charts.pnl_history_title')}</h2>
-              <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('charts.pnl_history_desc', "Chiffre d'affaires, coûts d'achat et marges par jour")}</p>
+              <h2 className="text-xs font-normal text-slate-700 tracking-tight uppercase">{t('charts.pnl_history_title')}</h2>
+              <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('charts.pnl_history_desc', "Chiffre d'affaires, coûts d'achat et marges par jour")}</p>
             </div>
           </div>
           <div className="p-4 sm:p-5 h-64 sm:h-72 overflow-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50/50">
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-left px-5 py-2">{t('charts.pnl_day')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_ca_ttc')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_cout_achat')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_marge_brute')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_tx_marge')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.pnl_ventes')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-left px-5 py-2">{t('charts.pnl_day')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_ca_ttc')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_cout_achat')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_marge_brute')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-right px-3 py-2">{t('charts.pnl_tx_marge')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.pnl_ventes')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -370,14 +370,14 @@ export default function PerformanceOverview({
                   return (
                     <tr key={label} className={`border-b border-slate-50 ${isToday ? 'bg-emerald-50/30' : ''}`}>
                       <td className="px-5 py-2.5">
-                        <span className="font-bold text-slate-700 text-xs">{label}</span>
-                        {isToday && <span className="ml-2 text-micro font-black uppercase text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">{t('charts.pnl_today')}</span>}
+                        <span className="font-normal text-slate-700 text-xs">{label}</span>
+                        {isToday && <span className="ml-2 text-micro font-normal uppercase text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">{t('charts.pnl_today')}</span>}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-bold text-slate-800 text-xs">{formatCurrencyLocal(ca)}</td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-800 text-xs">{formatCurrencyLocal(ca)}</td>
                       <td className="px-3 py-2.5 text-right text-slate-500 text-xs font-medium">{formatCurrencyLocal(cout)}</td>
-                      <td className="px-3 py-2.5 text-right font-bold text-xs" style={{ color: marge >= 0 ? '#059669' : '#dc2626' }}>{formatCurrencyLocal(marge)}</td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-xs" style={{ color: marge >= 0 ? '#059669' : '#dc2626' }}>{formatCurrencyLocal(marge)}</td>
                       <td className="px-3 py-2.5 text-right">
-                        <span className={`inline-flex items-center gap-0.5 text-xs font-black px-1.5 py-0.5 rounded ${margePct >= 25 ? 'bg-emerald-100 text-emerald-600' : margePct >= 15 ? 'bg-amber-100 text-amber-600' : 'bg-red-100 text-red-600'}`}>
+                        <span className={`inline-flex items-center gap-0.5 text-xs font-normal px-1.5 py-0.5 rounded ${margePct >= 25 ? 'bg-emerald-100 text-emerald-600' : margePct >= 15 ? 'bg-amber-100 text-amber-600' : 'bg-red-100 text-red-600'}`}>
                           {margePct.toFixed(1)}%
                         </span>
                       </td>
@@ -388,19 +388,19 @@ export default function PerformanceOverview({
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-slate-200 bg-slate-50/80">
-                  <td className="px-5 py-3 text-caption font-black uppercase tracking-wider text-slate-500">{t('charts.pnl_total')}</td>
-                  <td className="px-3 py-3 text-right font-black text-slate-800 text-xs">{formatCurrencyLocal(revenueChart.data.reduce((a: number, b: number) => a + b, 0))}</td>
-                  <td className="px-3 py-3 text-right font-bold text-slate-500 text-xs">{formatCurrencyLocal((revenueChart.couts ?? []).reduce((a: number, b: number) => a + b, 0))}</td>
-                  <td className="px-3 py-3 text-right font-black text-xs" style={{ color: '#059669' }}>{formatCurrencyLocal((revenueChart.marges ?? []).reduce((a: number, b: number) => a + b, 0))}</td>
+                  <td className="px-5 py-3 text-caption font-normal uppercase tracking-wider text-slate-500">{t('charts.pnl_total')}</td>
+                  <td className="px-3 py-3 text-right font-semibold text-slate-800 text-xs">{formatCurrencyLocal(revenueChart.data.reduce((a: number, b: number) => a + b, 0))}</td>
+                  <td className="px-3 py-3 text-right font-semibold text-slate-500 text-xs">{formatCurrencyLocal((revenueChart.couts ?? []).reduce((a: number, b: number) => a + b, 0))}</td>
+                  <td className="px-3 py-3 text-right font-semibold text-xs" style={{ color: '#059669' }}>{formatCurrencyLocal((revenueChart.marges ?? []).reduce((a: number, b: number) => a + b, 0))}</td>
                   <td className="px-3 py-3 text-right">
                     {(() => {
                       const totalCa = (revenueChart.couts ?? []).reduce((a: number, b: number) => a + b, 0) + (revenueChart.marges ?? []).reduce((a: number, b: number) => a + b, 0);
                       const totalMarge = (revenueChart.marges ?? []).reduce((a: number, b: number) => a + b, 0);
                       const avgPct = totalCa > 0 ? (totalMarge / totalCa * 100) : 0;
-                      return <span className="inline-flex items-center gap-0.5 text-xs font-black px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-600">{avgPct.toFixed(1)}%</span>;
+                      return <span className="inline-flex items-center gap-0.5 text-xs font-normal px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-600">{avgPct.toFixed(1)}%</span>;
                     })()}
                   </td>
-                  <td className="px-3 py-3 text-center font-bold text-slate-500 text-xs">{(revenueChart.nb_ventes ?? []).reduce((a: number, b: number) => a + b, 0)}</td>
+                  <td className="px-3 py-3 text-center font-normal text-slate-500 text-xs">{(revenueChart.nb_ventes ?? []).reduce((a: number, b: number) => a + b, 0)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -416,30 +416,30 @@ export default function PerformanceOverview({
               <AlertTriangle className="size-4" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-slate-700 tracking-tight uppercase">{t('charts.frequent_stockouts_title')}</h2>
-              <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('charts.frequent_stockouts_desc')}</p>
+              <h2 className="text-xs font-normal text-slate-700 tracking-tight uppercase">{t('charts.frequent_stockouts_title')}</h2>
+              <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('charts.frequent_stockouts_desc')}</p>
             </div>
           </div>
           <div className="p-4 sm:p-5 h-64 sm:h-72 overflow-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50/50">
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-left px-5 py-2">#</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-left px-3 py-2">{t('charts.fs_product')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_ruptures')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_stock_current')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_stock_min')}</th>
-                  <th scope="col" className="text-caption font-black uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_rotation')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-left px-5 py-2">#</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-left px-3 py-2">{t('charts.fs_product')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_ruptures')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_stock_current')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_stock_min')}</th>
+                  <th scope="col" className="text-caption font-normal uppercase tracking-wider text-slate-400 text-center px-3 py-2">{t('charts.fs_rotation')}</th>
                 </tr>
               </thead>
               <tbody>
                 {frequentStockouts.map((item, idx) => (
                   <tr key={item.id} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer" onClick={() => navigate(`/app/produits?search=${encodeURIComponent(item.name)}`)}>
-                    <td className="px-5 py-2.5 text-slate-400 font-black text-xs">{idx + 1}</td>
+                    <td className="px-5 py-2.5 text-slate-400 font-normal text-xs">{idx + 1}</td>
                     <td className="px-3 py-2.5">
                       <Link
                         to={`/app/produits?search=${encodeURIComponent(item.name)}`}
-                        className="font-bold text-slate-800 text-xs leading-tight hover:underline focus-visible:outline-none focus-visible:underline rounded-sm"
+                        className="font-normal text-slate-800 text-xs leading-tight hover:underline focus-visible:outline-none focus-visible:underline rounded-sm"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {item.name}
@@ -447,12 +447,12 @@ export default function PerformanceOverview({
                       {item.cip && <div className="text-caption text-slate-400 font-mono">{item.cip}</div>}
                     </td>
                     <td className="px-3 py-2.5 text-center">
-                      <span className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-black text-xs">
+                      <span className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-normal text-xs">
                         {item.rupture_count}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 text-center">
-                      <span className={`font-bold text-xs ${item.stock <= 0 ? 'text-red-600' : 'text-slate-700'}`}>{item.stock}</span>
+                      <span className={`font-normal text-xs ${item.stock <= 0 ? 'text-red-600' : 'text-slate-700'}`}>{item.stock}</span>
                     </td>
                     <td className="px-3 py-2.5 text-center text-slate-500 text-xs font-medium">{item.stock_minimum}</td>
                     <td className="px-3 py-2.5 text-center text-slate-500 text-xs font-medium">{item.rotation.toFixed(0)}</td>

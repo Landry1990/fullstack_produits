@@ -70,7 +70,7 @@ export default function FournisseursList({ hook }: Props) {
                   </div>
                   {isOpen && (
                   <ul className="absolute z-[100] p-2 shadow-xl bg-white rounded-lg w-52 border border-slate-200 mt-1">
-                    <li className="px-3 py-1.5 text-caption font-semibold uppercase tracking-wider text-slate-500">
+                    <li className="px-3 py-1.5 text-caption font-normal uppercase tracking-wider text-slate-500">
                       {t('common:bulk_actions', { defaultValue: 'Actions Groupées' })}
                     </li>
                     <li>
@@ -109,7 +109,7 @@ export default function FournisseursList({ hook }: Props) {
                     <Truck className="size-5" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-base text-slate-800 leading-none">{t('providers:title')}</h2>
+                    <h2 className="font-normal text-base text-slate-800 leading-none">{t('providers:title')}</h2>
                     <Badge variant="secondary" className="text-caption mt-1">{totalCount}</Badge>
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export default function FournisseursList({ hook }: Props) {
                   }}
                 >
                 {/* Avatar */}
-                <div className={cn("size-9 rounded-lg flex items-center justify-center text-sm font-semibold shrink-0 transition-all",
+                <div className={cn("size-9 rounded-lg flex items-center justify-center text-sm font-normal shrink-0 transition-all",
                   isSelected ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200')}>
                   {getInitials(fournisseur.name)}
                 </div>
@@ -214,7 +214,7 @@ export default function FournisseursList({ hook }: Props) {
                 {/* Info */}
                 <div className="ml-2.5 flex-1 min-w-0">
                   <div className="flex justify-between items-start">
-                    <h3 className={cn("text-sm font-semibold truncate transition-colors", isSelected ? 'text-emerald-700' : 'text-slate-800')}>
+                    <h3 className={cn("text-sm font-normal truncate transition-colors", isSelected ? 'text-emerald-700' : 'text-slate-800')}>
                       {fournisseur.name}
                     </h3>
                   </div>
@@ -233,7 +233,7 @@ export default function FournisseursList({ hook }: Props) {
                 {/* Balance Badge */}
                 {solde !== 0 && (
                   <div className="ml-2 text-right">
-                    <Badge variant="outline" className={cn("text-caption font-semibold font-mono px-2 py-0.5",
+                    <Badge variant="outline" className={cn("text-caption font-normal font-mono px-2 py-0.5",
                       solde > 0 ? 'bg-red-50 text-red-600 border-red-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200')}>
                       {formatCurrency(solde)}
                     </Badge>

@@ -8,6 +8,7 @@ from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -30,6 +31,7 @@ from ...serializers_optimized import (
     CommandeListSerializer,
     CommandeOmnisearchSerializer,
 )
+from ...sudo_utils import validate_sudo_mode
 from ...utils.validation import parse_id
 from .bulk_actions_mixin import CommandeBulkActionsMixin
 from .cloture_mixin import CommandeClotureMixin
@@ -228,8 +230,15 @@ class CommandeViewSet(
         # montant soit visible immédiatement dans la liste.
         self._invalidate_cache()
 
+    def _check_delete_permission(self, request):
+        validation_user, error_response = validate_sudo_mode(request, permission_attr='can_delete_commande')
+        if error_response:
+            raise PermissionDenied(error_response.data.get('detail', 'Permission refusée.'))
+        return validation_user
+
     def perform_destroy(self, instance):
         from django.utils import timezone
+        validation_user = self._check_delete_permission(self.request)
         # Vérification manuelle avant soft delete
         lots = StockLot.objects.filter(commande_produit__commande=instance)
         if FactureProduitAllocation.objects.filter(stock_lot__in=lots).exists():
@@ -253,7 +262,7 @@ class CommandeViewSet(
 
         with transaction.atomic():
             instance.is_active = False
-            instance.deleted_by = self.request.user
+            instance.deleted_by = validation_user
             instance.deleted_at = timezone.now()
             instance.save(update_fields=['is_active', 'deleted_by', 'deleted_at'])
             self._invalidate_cache()

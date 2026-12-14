@@ -2,6 +2,115 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-13 — Sécurité : premier lot de corrections de l’audit
+
+- Vérification sudo limitée à 5 appels/minute par utilisateur connecté et par IP,
+  avec réponse 429 et délai Retry-After ; changement d’IP ou de compte insuffisant
+  pour contourner les compteurs correspondants.
+- Suppression des commandes soumise à `can_delete_commande`, y compris en lot
+  et lors d’une fusion supprimant la source ; validation sudo conservée et
+  validateur enregistré dans `deleted_by` pour les mises en corbeille.
+- Filtrage récursif des champs sensibles dans les nouvelles métadonnées d’audit
+  (tokens, mots de passe, clés et en-têtes sensibles), sans altérer les réglages
+  ni les anciens journaux.
+- 14 nouveaux tests ciblés de non-régression réussis après reproduction des
+  défauts ; 53 tests sécurité/commandes/suppression groupée réussis.
+- Vérification élargie : 173/176 tests réussis ; échecs persistants, également
+  reproduits avec les corrections neutralisées dans le seul processus de test :
+  `test_create_user_with_profile`, `test_update_user_profile_role`,
+  `test_create_doublon_taux_400`.
+- Suite backend complète exécutée : 1 389 tests, 92 échecs, 44 erreurs et 1 ignoré
+  (notamment compteurs documentaires absents, singletons de test et WebSockets) ;
+  suite globale non validée, anomalies restantes à qualifier séparément.
+- Build Vite réussi sans les hooks pre/postbuild pour préserver la version locale ;
+  garde-fous stock/index et `git diff --check` réussis. Ruff indisponible.
+- Fichiers : `backend/api/views/users.py`, `backend/api/audit_helpers.py`,
+  `backend/api/views/commandes/{commandes,bulk_actions_mixin}.py`,
+  `backend/api/tests/test_sensitive_permissions.py`.
+- Aucun changement de modèle, migration, purge historique ou déploiement.
+
+## 2026-12-13 — Rétablissement ciblé du gras : montants et titres de modales
+
+- `font-semibold` rétabli sur tous les affichages de montants : lignes
+  contenant `formatCurrency`/`formatMoney`/`formatFCFA`/`fmt(`/`formatNumber`,
+  `tabular-nums`, `montant`, `solde`, `currency_symbol` (~220+ lignes).
+- Titres de modales : base `DialogTitle` (shadcn `dialog.tsx`) repassée en
+  `font-semibold` + `font-normal` retiré des `DialogTitle className` (33) ;
+  titres `h2/h3/h4` des fichiers `*Modal*`/`*Dialog*`/`*Drawer*` en semibold.
+
+## 2026-12-13 — Suppression du gras sur toute l'application (passe globale)
+
+- Généralisation du traitement validé sur le Journal des Clôtures :
+  `font-bold`/`font-black`/`font-semibold`/`font-extrabold` → `font-normal`
+  partout dans `frontend/frontend/src` — ~3500 occurrences, 312 fichiers
+  `.tsx`/`.ts`. Aucun test ni CSS impacté.
+- ESLint + `tsc --noEmit` : OK.
+
+## 2026-12-13 — Journal des Clôtures : suppression du gras sur toute la page
+
+- Toutes les graisses (`font-bold`, `font-black`, `font-semibold`,
+  `font-extrabold`) remplacées par `font-normal` : libellés, valeurs,
+  en-têtes de tableaux, titres de sections (Performance par caissier,
+  Totaux de la période, tableaux, dialogs de détail).
+- Fichiers : `src/components/HistoriqueClotures.tsx` et tout
+  `src/components/caisse/clotures/` (Header, Stats, Table, SessionsPanel,
+  ClotureDetailDialog, SessionDetailDialog). Première étape avant
+  généralisation à l'ensemble de l'app.
+
+## 2026-12-13 — Harmonisation des en-têtes de pages sur le style Journal des Ventes
+
+- 16 en-têtes alignés sur le style Ventes : carte `rounded-2xl` `px-6 py-4`,
+  titre `text-xl font-bold text-slate-900`, sous-titre `text-sm text-slate-500`
+  (plus d'uppercase tracking-widest), chip icône `bg-emerald-100 p-2.5`,
+  bouton principal en `Button` shadcn emerald.
+- `Creances.tsx`, `divers/GestionDivers.tsx` : ancien style « Rappels » supprimé
+  (icône emerald-50, titre text-2xl, sous-titre uppercase).
+- `HistoriqueVentes.tsx`, `Promotions/PromotionList.tsx` : ajout d'une chip
+  icône (History / Tag) et titre `text-xl`.
+- `caisse/CaisseHeader.tsx`, `caisse/clotures/CloturesHeader.tsx`,
+  `Organisation.tsx`, `Ordonnancier.tsx`, `PlanningOperateurs.tsx` :
+  titres `text-2xl` → `text-xl`, chip Clôtures `rounded-lg` → `rounded-xl`.
+- `AnalyseABC.tsx`, `AnalyseTemporelle.tsx` (emoji ⏱️ → icône Lucide `Timer`),
+  `SystemAdmin.tsx`, `Maintenance.tsx`, `StatistiquesFournisseur.tsx`,
+  `users/GestionUtilisateurs.tsx`, `settings/PharmacySettingsForm.tsx`,
+  `inventaire/editor/InventaireEditor.tsx` : typographie + chips harmonisées,
+  classes DaisyUI (`text-base-content`) remplacées par slate.
+- Aucune logique métier modifiée ; vérifié via ESLint et `tsc --noEmit`.
+
+## 2026-12-13 — Rappels Traitement : en-tête harmonisé sur le style Journal des Ventes
+
+- Carte d'en-tête passée en `rounded-2xl` / `px-6 py-4`, titre `text-xl`,
+  sous-titre en casse normale (au lieu d'uppercase), icône `bg-emerald-100`.
+- Bouton « Nouveau rappel » converti en `Button` shadcn (style Ventes).
+- Ajout du bouton « Masquer » pour replier l'en-tête (comme Journal des Ventes).
+- Fond de page `bg-slate-50`, espacements `p-4 sm:p-6`. Barre Paramètres
+  alignée sur le même style de carte.
+- Fichier : `src/components/RappelsTraitement.tsx`.
+
+## 2026-12-13 — Audit authentification et autorisations des actions sensibles
+
+- Audit du code backend, frontend web, sessions mobiles, WebSockets et configuration
+  de déploiement ; aucune correction applicative ni modification de données métier.
+- Écarts relevés : permissions métier absentes sur certaines routes CRUD, throttle
+  sudo inopérant pour les comptes connectés, politique de mots de passe faible,
+  durée/révocation des sessions incomplète, contrôles WebSocket insuffisants,
+  journalisation des paramètres sensibles et exposition directe du backend à vérifier.
+- Vérifications : 109 tests utilisateurs/permissions/prix/messagerie réussis ;
+  seconde série de 33 tests stock/inventaire/WebSocket : 30 réussis, 1 échec et
+  2 erreurs dans les tests WebSocket qui attendent encore des connexions anonymes.
+- Contrôles ponctuels sans mutation : throttle sudo authentifié sans clé de
+  limitation ; permissions de base CRUD ouvertes aux utilisateurs connectés ;
+  administration système accessible au staff non-superuser ; dépendance des
+  limites par IP à la fiabilité du proxy confirmée.
+
+## 2026-12-12 — Bon de réception : numéro de commande sous la référence
+
+- Ajout du numéro d'ordre interne de la commande sous la référence fournisseur,
+  aligné à droite, pour retrouver facilement la commande dans la liste.
+- Affichage sur le PDF et la version imprimable, libellés français et anglais.
+- Fichiers : `utils/print/receptionPdfDraft.ts`, `utils/print/printHelpers.ts`,
+  `public/locales/{fr,en}/printing.json`, test `receptionOrderNumber.test.ts`.
+
 ## 2026-12-11 — ProduitFormModal : ordre des champs tarification + prix entiers
 
 - Réorganisation : PA HT → PV TTC → TVA → Coeff → % Marge → Marge HT

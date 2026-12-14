@@ -69,7 +69,7 @@ const Promis: React.FC = () => {
                             <PackageOpen className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                            <h1 className="text-xl sm:text-2xl font-normal tracking-tight text-slate-900">
                                 {t('stock:promis.title', 'Promised Products Management')}
                             </h1>
                             <p className="text-xs font-medium text-slate-500 mt-0.5">

@@ -38,7 +38,7 @@ export function MessageRow({ message: m, variant, selected, onSelect }: MessageR
       <div className="flex items-center gap-3 min-w-0">
         <div
           aria-hidden
-          className={`size-9 rounded-full flex items-center justify-center font-bold text-xs uppercase shrink-0 ${
+          className={`size-9 rounded-full flex items-center justify-center font-normal text-xs uppercase shrink-0 ${
             variant === 'supervision'
               ? 'bg-amber-100 text-amber-600'
               : unread
@@ -50,7 +50,7 @@ export function MessageRow({ message: m, variant, selected, onSelect }: MessageR
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className={`font-semibold text-sm truncate ${unread ? 'text-slate-900' : 'text-slate-700'}`}>
+            <span className={`font-normal text-sm truncate ${unread ? 'text-slate-900' : 'text-slate-700'}`}>
               {variant === 'sent' ? m.recipient_name : m.sender_name}
             </span>
             <span className="text-caption text-slate-400 flex items-center gap-1 shrink-0">

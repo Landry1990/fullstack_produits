@@ -161,8 +161,8 @@ export default function StockIntelligence({
                   <CalendarDays className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold text-slate-800 tracking-tight uppercase">{t('alerts.expiry_title')}</h2>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('alerts.expiry_subtitle')}</p>
+                  <h2 className="text-xs font-normal text-slate-800 tracking-tight uppercase">{t('alerts.expiry_title')}</h2>
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('alerts.expiry_subtitle')}</p>
                 </div>
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function StockIntelligence({
               <div className="relative">
                 <select
                   aria-label={t('alerts.expiry_select_label')}
-                  className="w-full rounded-lg border border-slate-200 bg-white h-8 text-caption font-bold uppercase tracking-widest text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all pr-8"
+                  className="w-full rounded-lg border border-slate-200 bg-white h-8 text-caption font-normal uppercase tracking-widest text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all pr-8"
                   value={expirationMonths}
                   onChange={(e) => setExpirationMonths(Number(e.target.value))}
                 >
@@ -190,7 +190,7 @@ export default function StockIntelligence({
                 <EmptyState
                   compact
                   icon={<CalendarDays className="size-6" />}
-                  title={<span className="text-caption font-bold uppercase tracking-widest">{t('alerts.no_expiry_alerts')}</span>}
+                  title={<span className="text-caption font-normal uppercase tracking-widest">{t('alerts.no_expiry_alerts')}</span>}
                   className="border-2 border-dashed border-slate-200 rounded-xl h-full"
                 />
               ) : (
@@ -222,10 +222,10 @@ export default function StockIntelligence({
                       <div className="flex items-center gap-3 flex-1 min-w-0">
                         <div className={`size-1.5 rounded-full shrink-0 ${dotStyle}`}></div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-xs font-bold block truncate">{lot.produit_nom}</span>
+                          <span className="text-xs font-normal block truncate">{lot.produit_nom}</span>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-micro font-bold text-slate-400 uppercase tracking-widest">{t('alerts.lot_label', { lot: lot.lot || t('alerts.na') })}</span>
-                            <span className="text-micro font-bold text-slate-500 uppercase tracking-widest">
+                            <span className="text-micro font-normal text-slate-400 uppercase tracking-widest">{t('alerts.lot_label', { lot: lot.lot || t('alerts.na') })}</span>
+                            <span className="text-micro font-normal text-slate-500 uppercase tracking-widest">
                               {lot.date_expiration
                                 ? t('alerts.exp_label', { date: formatDate(lot.date_expiration) })
                                 : t('alerts.exp_label', { date: t('alerts.na') })}
@@ -234,7 +234,7 @@ export default function StockIntelligence({
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0 ml-3">
-                        <div className="bg-white/50 text-micro font-black px-2 py-1 rounded-lg uppercase tracking-widest whitespace-nowrap border border-current text-slate-500">
+                        <div className="bg-white/50 text-micro font-normal px-2 py-1 rounded-lg uppercase tracking-widest whitespace-nowrap border border-current text-slate-500">
                           {daysUntilExpiry <= 0 ? t('alerts.expired') : formatExpiryDuration(daysUntilExpiry, t)}
                         </div>
                         <ExternalLink className="size-3.5 text-slate-400" />
@@ -245,7 +245,7 @@ export default function StockIntelligence({
               )}
             </div>
             <div className="mt-4 shrink-0">
-              <Link to="/app/perimes" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-bold uppercase tracking-widest rounded-lg border border-slate-200 transition-colors">
+              <Link to="/app/perimes" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-normal uppercase tracking-widest rounded-lg border border-slate-200 transition-colors">
                 {t('alerts.manage_perimes')}
               </Link>
             </div>
@@ -264,14 +264,14 @@ export default function StockIntelligence({
                   <Archive className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold text-slate-800 tracking-tight uppercase">{t('charts.dormant_stock')}</h2>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('charts.dormant_desc')}</p>
+                  <h2 className="text-xs font-normal text-slate-800 tracking-tight uppercase">{t('charts.dormant_stock')}</h2>
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('charts.dormant_desc')}</p>
                 </div>
               </div>
               {dormantTotal > 0 && (
                 <div className="text-right">
-                  <span className="text-sm font-black text-slate-800 block">{formatCurrencyLocal(dormantTotal)}</span>
-                  <span className="text-micro font-bold text-indigo-400 uppercase tracking-wider">{t('charts.immobilized')}</span>
+                  <span className="text-sm font-semibold text-slate-800 block">{formatCurrencyLocal(dormantTotal)}</span>
+                  <span className="text-micro font-normal text-indigo-400 uppercase tracking-wider">{t('charts.immobilized')}</span>
                 </div>
               )}
             </div>
@@ -287,25 +287,25 @@ export default function StockIntelligence({
                     className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors group focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="text-xs font-bold text-slate-700 truncate">{p.name}</span>
+                      <span className="text-xs font-normal text-slate-700 truncate">{p.name}</span>
                       <ExternalLink className="size-3.5 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100" />
                     </div>
                     <div className="flex flex-col items-end shrink-0">
-                      <span className="text-caption font-bold text-slate-700">{t('alerts.units_suffix', { count: p.stock })}</span>
-                      <span className="text-micro font-bold text-slate-400">{formatCurrencyLocal(p.value)}</span>
+                      <span className="text-caption font-normal text-slate-700">{t('alerts.units_suffix', { count: p.stock })}</span>
+                      <span className="text-micro font-semibold text-slate-400">{formatCurrencyLocal(p.value)}</span>
                     </div>
                   </Link>
                 ))
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 text-slate-300 text-center h-full">
                   <Archive className="size-12 mb-2" />
-                  <span className="text-caption font-black uppercase tracking-widest">{t('charts.no_dormant')}</span>
+                  <span className="text-caption font-normal uppercase tracking-widest">{t('charts.no_dormant')}</span>
                 </div>
               )}
             </div>
             
             <div className="mt-4 shrink-0">
-              <Link to="/app/stock-analysis?tab=unsold&days=90" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-bold uppercase tracking-widest gap-2 rounded-lg border border-slate-200 transition-colors">
+              <Link to="/app/stock-analysis?tab=unsold&days=90" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-normal uppercase tracking-widest gap-2 rounded-lg border border-slate-200 transition-colors">
                 {t('charts.see_all_dormant')}
                 <ArrowRight className="size-3" />
               </Link>
@@ -331,14 +331,14 @@ export default function StockIntelligence({
                   <TrendingUp className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold text-slate-700 tracking-tight uppercase">{t('overstock.title')}</h2>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('overstock.subtitle')}</p>
+                  <h2 className="text-xs font-normal text-slate-700 tracking-tight uppercase">{t('overstock.title')}</h2>
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('overstock.subtitle')}</p>
                 </div>
               </div>
               {overstockTotal > 0 && (
                 <div className="text-right">
-                  <span className="text-sm font-black text-slate-800 block">{formatCurrencyLocal(overstockTotal)}</span>
-                  <span className="text-micro font-bold text-orange-400 uppercase tracking-wider">{t('overstock.capital_blocked')}</span>
+                  <span className="text-sm font-semibold text-slate-800 block">{formatCurrencyLocal(overstockTotal)}</span>
+                  <span className="text-micro font-normal text-orange-400 uppercase tracking-wider">{t('overstock.capital_blocked')}</span>
                 </div>
               )}
             </div>
@@ -354,27 +354,27 @@ export default function StockIntelligence({
                     className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-orange-200 transition-colors group focus:outline-none focus:ring-2 focus:ring-orange-500/30"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="text-xs font-black text-orange-600 bg-orange-50 size-6 flex items-center justify-center rounded-lg border border-orange-100 shrink-0">{i + 1}</span>
+                      <span className="text-xs font-normal text-orange-600 bg-orange-50 size-6 flex items-center justify-center rounded-lg border border-orange-100 shrink-0">{i + 1}</span>
                       <div className="min-w-0">
-                        <span className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                        <span className="flex items-center gap-1.5 text-xs font-normal text-slate-700">
                           <span className="truncate">{p.name}</span>
                           <ExternalLink className="size-3.5 shrink-0 text-orange-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100" />
                         </span>
-                        <span className="text-micro font-bold text-orange-500/70 uppercase tracking-widest">
+                        <span className="text-micro font-normal text-orange-500/70 uppercase tracking-widest">
                           {p.excess_qty != null ? t('overstock.excess_qty', { count: p.excess_qty }) : t('overstock.stock_label', { count: p.stock })}
                         </span>
                       </div>
                     </div>
                     <div className="flex flex-col items-end shrink-0 ml-2">
-                      <span className="text-caption font-bold text-slate-700">{formatCurrencyLocal(p.excess_value ?? p.value ?? 0)}</span>
-                      <span className="text-micro font-bold text-orange-500/80 uppercase tracking-widest">{t('overstock.excess_label')}</span>
+                      <span className="text-caption font-semibold text-slate-700">{formatCurrencyLocal(p.excess_value ?? p.value ?? 0)}</span>
+                      <span className="text-micro font-normal text-orange-500/80 uppercase tracking-widest">{t('overstock.excess_label')}</span>
                     </div>
                   </Link>
                 ))
               ) : (
                 <EmptyState
                   icon={<TrendingUp className="size-8" />}
-                  title={<span className="text-caption font-bold uppercase tracking-widest">{t('overstock.none_detected')}</span>}
+                  title={<span className="text-caption font-normal uppercase tracking-widest">{t('overstock.none_detected')}</span>}
                   className="py-12 h-full"
                 />
               )}
@@ -383,7 +383,7 @@ export default function StockIntelligence({
             <div className="mt-4 shrink-0">
               <Link
                 to="/app/stock-analysis?tab=overstock"
-                className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-bold uppercase tracking-widest gap-2 rounded-lg border border-slate-200 transition-colors"
+                className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-normal uppercase tracking-widest gap-2 rounded-lg border border-slate-200 transition-colors"
               >
                 {t('overstock.see_all')}
                 <ArrowRight className="size-3" />
@@ -409,9 +409,9 @@ export default function StockIntelligence({
                   <div className="p-2 bg-emerald-50 text-emerald-500 rounded-xl border border-emerald-100">
                     <ShoppingBag className="size-5" />
                   </div>
-                  <h2 className="text-xs font-bold text-slate-800 tracking-tight uppercase">{t('alerts.promis_title')}</h2>
+                  <h2 className="text-xs font-normal text-slate-800 tracking-tight uppercase">{t('alerts.promis_title')}</h2>
                 </div>
-                <span className="bg-emerald-500 text-white px-2 py-0.5 rounded-lg text-caption font-bold">{promisDisponibles.length}</span>
+                <span className="bg-emerald-500 text-white px-2 py-0.5 rounded-lg text-caption font-normal">{promisDisponibles.length}</span>
               </div>
               <div className="space-y-2 flex-grow overflow-y-auto pr-1 custom-scrollbar h-[300px] 2xl:h-[350px]">
                 {promisDisponibles.slice(0, 5).map((p) => (
@@ -422,15 +422,15 @@ export default function StockIntelligence({
                     className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 transition-colors hover:border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                   >
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-bold text-slate-700 block truncate">{p.produit_nom}</span>
+                      <span className="text-xs font-normal text-slate-700 block truncate">{p.produit_nom}</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-caption font-bold text-emerald-600 uppercase tracking-widest">{p.client.length > 15 ? p.client.substring(0, 15) + '...' : p.client}</span>
+                        <span className="text-caption font-normal text-emerald-600 uppercase tracking-widest">{p.client.length > 15 ? p.client.substring(0, 15) + '...' : p.client}</span>
                         <span className="text-caption text-slate-400">•</span>
-                        <span className="text-caption font-bold text-slate-500">{p.quantite} {t('alerts.units')}</span>
+                        <span className="text-caption font-normal text-slate-500">{p.quantite} {t('alerts.units')}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="bg-emerald-100 text-emerald-600 font-bold text-micro px-2 py-1 rounded-lg uppercase tracking-widest">
+                      <div className="bg-emerald-100 text-emerald-600 font-normal text-micro px-2 py-1 rounded-lg uppercase tracking-widest">
                         {t('alerts.days_left', { count: p.jours_attente })}
                       </div>
                       <ExternalLink className="size-3.5 text-emerald-300" />
@@ -439,7 +439,7 @@ export default function StockIntelligence({
                 ))}
               </div>
               <div className="mt-4 shrink-0">
-                <Link to="/app/promis" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 rounded-lg border border-slate-200 font-bold text-micro uppercase tracking-widest transition-colors">
+                <Link to="/app/promis" className="inline-flex items-center justify-center w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 rounded-lg border border-slate-200 font-normal text-micro uppercase tracking-widest transition-colors">
                   {t('alerts.deliver_promis')}
                 </Link>
               </div>
@@ -463,9 +463,9 @@ export default function StockIntelligence({
                   <div className="p-2 bg-cyan-50 text-cyan-500 rounded-xl border border-cyan-100">
                     <Package className="size-5" />
                   </div>
-                  <h2 className="text-xs font-bold text-slate-800 tracking-tight uppercase">{t('reappro.rayon_title')}</h2>
+                  <h2 className="text-xs font-normal text-slate-800 tracking-tight uppercase">{t('reappro.rayon_title')}</h2>
                 </div>
-                <span className="bg-cyan-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold animate-pulse">
+                <span className="bg-cyan-500 text-white px-2.5 py-1 rounded-lg text-xs font-normal animate-pulse">
                   {reapproStats.product_count}
                 </span>
               </div>
@@ -474,7 +474,7 @@ export default function StockIntelligence({
                 <div className="size-20 bg-cyan-50 rounded-full flex items-center justify-center mb-4 border-4 border-slate-50">
                   <Package className="size-10 text-cyan-500" />
                 </div>
-                <p className="text-sm font-bold text-slate-800 leading-tight">
+                <p className="text-sm font-normal text-slate-800 leading-tight">
                   {t('reappro.products_waiting', '{{count}} produits en attente de transfert', { count: reapproStats.product_count })}
                 </p>
                 <p className="text-caption text-slate-400 font-medium mt-1">
@@ -483,14 +483,14 @@ export default function StockIntelligence({
 
                 {reapproStats.total_units_suggested > 0 && (
                   <div className="mt-4 px-4 py-2 bg-cyan-50 rounded-xl border border-cyan-100">
-                    <span className="text-caption font-bold uppercase tracking-widest text-cyan-600 block">{t('reappro.suggestion_label')}</span>
-                    <span className="text-lg font-bold text-slate-800">+{reapproStats.total_units_suggested} <small className="text-xs">{t('reappro.units_label')}</small></span>
+                    <span className="text-caption font-normal uppercase tracking-widest text-cyan-600 block">{t('reappro.suggestion_label')}</span>
+                    <span className="text-lg font-normal text-slate-800">+{reapproStats.total_units_suggested} <small className="text-xs">{t('reappro.units_label')}</small></span>
                   </div>
                 )}
               </div>
 
               <div className="mt-4 shrink-0">
-                <Link to="/app/reappro-rayon" className="inline-flex items-center justify-center w-full px-3 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg font-bold text-caption uppercase tracking-widest gap-2 transition-colors">
+                <Link to="/app/reappro-rayon" className="inline-flex items-center justify-center w-full px-3 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg font-normal text-caption uppercase tracking-widest gap-2 transition-colors">
                   {t('reappro.go_to_reappro')}
                   <ArrowRight className="size-3.5" />
                 </Link>
@@ -516,12 +516,12 @@ export default function StockIntelligence({
                   <Package className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold text-slate-800 tracking-tight uppercase">{t('alerts.stock_title')}</h2>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('alerts.stock_subtitle')}</p>
+                  <h2 className="text-xs font-normal text-slate-800 tracking-tight uppercase">{t('alerts.stock_title')}</h2>
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('alerts.stock_subtitle')}</p>
                 </div>
               </div>
               {stats && (stats.low_stock?.value || 0) > 0 && (
-                <span className="bg-amber-500 text-amber-950 px-2 py-0.5 rounded-lg text-caption font-bold">{stats.low_stock?.value || 0}</span>
+                <span className="bg-amber-500 text-amber-950 px-2 py-0.5 rounded-lg text-caption font-normal">{stats.low_stock?.value || 0}</span>
               )}
             </div>
             <div className="space-y-3 flex-grow overflow-y-auto pr-1 custom-scrollbar h-[300px] 2xl:h-[350px]">
@@ -529,7 +529,7 @@ export default function StockIntelligence({
                 <EmptyState
                   compact
                   icon={<ShoppingBag className="size-6" />}
-                  title={<span className="text-caption font-bold uppercase tracking-widest">{t('alerts.no_stock_alerts')}</span>}
+                  title={<span className="text-caption font-normal uppercase tracking-widest">{t('alerts.no_stock_alerts')}</span>}
                   className="border-2 border-dashed border-slate-200 rounded-xl h-full"
                 />
               ) : (
@@ -541,16 +541,16 @@ export default function StockIntelligence({
                     aria-label={t('alerts.open_product', { name: item.name })}
                     className={`flex flex-col gap-1 p-3 rounded-xl border transition-colors hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${item.stock <= 0 ? 'bg-red-50/70 border-red-100 hover:border-red-300' : 'bg-slate-50 border-slate-100 hover:border-amber-200'}`}
                   >
-                    <p className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                    <p className="flex items-center gap-1.5 text-xs font-normal text-slate-700">
                       <span className="truncate">{item.name}</span>
                       <ExternalLink className="size-3.5 shrink-0 text-slate-300" />
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className={`text-caption font-bold uppercase tracking-widest ${item.stock <= 0 ? 'text-red-500' : 'text-amber-500'}`}>
+                      <span className={`text-caption font-normal uppercase tracking-widest ${item.stock <= 0 ? 'text-red-500' : 'text-amber-500'}`}>
                         {item.stock <= 0 ? t('alerts.rupture') : t('alerts.remaining_stock', { count: item.stock })}
                       </span>
                       {(item.days_remaining ?? 0) > 0 && item.stock > 0 && (
-                        <span className="text-micro font-bold text-slate-300 uppercase tracking-widest">
+                        <span className="text-micro font-normal text-slate-300 uppercase tracking-widest">
                           {Math.round(item.days_remaining ?? 0)} {t('alerts.remaining_days')}
                         </span>
                       )}
@@ -562,7 +562,7 @@ export default function StockIntelligence({
             <div className="flex gap-2 mt-4 shrink-0">
               {lowStockItems.length > 0 && (
                 <button
-                  className="inline-flex items-center justify-center flex-1 px-3 py-2 bg-blue-600 text-white text-micro font-bold uppercase tracking-widest rounded-lg hover:bg-blue-700 transition-colors"
+                  className="inline-flex items-center justify-center flex-1 px-3 py-2 bg-blue-600 text-white text-micro font-normal uppercase tracking-widest rounded-lg hover:bg-blue-700 transition-colors"
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate('/app/commandes/locales', {
@@ -583,7 +583,7 @@ export default function StockIntelligence({
               )}
               <Link
                 to="/app/stock-analysis?tab=shortage"
-                className="inline-flex items-center justify-center flex-1 px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-bold uppercase tracking-widest rounded-lg border border-slate-200 transition-colors"
+                className="inline-flex items-center justify-center flex-1 px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-micro font-normal uppercase tracking-widest rounded-lg border border-slate-200 transition-colors"
               >
                 {t('alerts.view_all')}
               </Link>

@@ -126,7 +126,7 @@ const LicenceScreen = () => {
                     <div className="inline-flex items-center justify-center size-20 rounded-full bg-red-500/10 mb-4 ring-4 ring-red-500/20">
                         <Lock className="size-10 text-red-400" />
                     </div>
-                    <h1 className="text-3xl font-bold text-white mb-2">{t('licence.locked_title')}</h1>
+                    <h1 className="text-3xl font-normal text-white mb-2">{t('licence.locked_title')}</h1>
                     <p className="text-base-content/50">
                         {status?.message || t('licence.locked_message')}
                     </p>
@@ -178,29 +178,29 @@ const LicenceScreen = () => {
                         <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-6">
                             <div className="flex items-center gap-2 text-blue-400 mb-4">
                                 <Info className="size-5" />
-                                <h3 className="font-bold">{t('licence.details')}</h3>
+                                <h3 className="font-normal">{t('licence.details')}</h3>
                             </div>
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="flex items-center gap-3">
                                     <Hospital className="size-5 text-base-content/60" />
                                     <div>
-                                        <p className="text-caption text-base-content/60 uppercase font-bold">{t('licence.pharmacy')}</p>
+                                        <p className="text-caption text-base-content/60 uppercase font-normal">{t('licence.pharmacy')}</p>
                                         <p className="text-white text-sm">{previewData.pharmacie_nom}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <UserCheck className="size-5 text-base-content/60" />
                                     <div>
-                                        <p className="text-caption text-base-content/60 uppercase font-bold">{t('licence.pharmacist')}</p>
+                                        <p className="text-caption text-base-content/60 uppercase font-normal">{t('licence.pharmacist')}</p>
                                         <p className="text-white text-sm">{previewData.pharmacien_nom}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <ShieldAlert className="size-5 text-base-content/60" />
                                     <div>
-                                        <p className="text-caption text-base-content/60 uppercase font-bold">{t('licence.plan')}</p>
-                                        <p className={`text-sm font-bold ${previewData.plan === 'PREMIUM' ? 'text-amber-400' : 'text-blue-400'}`}>
+                                        <p className="text-caption text-base-content/60 uppercase font-normal">{t('licence.plan')}</p>
+                                        <p className={`text-sm font-normal ${previewData.plan === 'PREMIUM' ? 'text-amber-400' : 'text-blue-400'}`}>
                                             {previewData.plan}
                                         </p>
                                     </div>
@@ -208,7 +208,7 @@ const LicenceScreen = () => {
                                 <div className="flex items-center gap-3">
                                     <Calendar className="size-5 text-base-content/60" />
                                     <div>
-                                        <p className="text-caption text-base-content/60 uppercase font-bold">{t('licence.expires')}</p>
+                                        <p className="text-caption text-base-content/60 uppercase font-normal">{t('licence.expires')}</p>
                                         <p className="text-white text-sm">
                                             {new Date(previewData.exp * 1000).toLocaleDateString(i18n.language)}
                                         </p>
@@ -269,7 +269,7 @@ const LicenceScreen = () => {
                             <button
                                 onClick={handleConfirmActivation}
                                 disabled={loading || !previewData.hardware_match || !sudoPassword || previewData.install_expired}
-                                className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20"
+                                className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white rounded-xl font-normal transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20"
                             >
                                 {loading ? <span className="size-6 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : t('licence.confirm_activation')}
                             </button>

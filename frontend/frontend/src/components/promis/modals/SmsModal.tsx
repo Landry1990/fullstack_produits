@@ -104,7 +104,7 @@ export const SmsModal: React.FC<SmsModalProps> = ({
                     </button>
                     <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 h-9 px-6 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 shadow-sm hover:shadow-md transition-all disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-2 h-9 px-6 bg-blue-600 text-white rounded-xl text-sm font-normal hover:bg-blue-700 shadow-sm hover:shadow-md transition-all disabled:opacity-60"
                         disabled={sendingSms}
                     >
                         {sendingSms ? <span className="size-4 border-2 border-blue-400 border-t-white rounded-full animate-spin" /> : <Send className="size-4" />}

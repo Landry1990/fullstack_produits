@@ -68,12 +68,12 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
             <TypeIcon className={`size-5 ${cfg.color}`} />
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-bold text-slate-900 truncate">{item.nom}</h4>
+            <h4 className="text-sm font-normal text-slate-900 truncate">{item.nom}</h4>
             <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-              <Badge variant="outline" className="text-caption font-semibold">
+              <Badge variant="outline" className="text-caption font-normal">
                 {item.type_objectif_display}
               </Badge>
-              <Badge variant="secondary" className="text-caption font-semibold gap-1">
+              <Badge variant="secondary" className="text-caption font-normal gap-1">
                 {item.mode === 'EQUIPES' ? <Users className="size-2.5" /> : <User className="size-2.5" />}
                 {item.mode_display}
               </Badge>
@@ -86,7 +86,7 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
               {t('dashboard:manager_dashboard.challenges_ended')}
             </Badge>
           ) : (
-            <div className="flex items-center gap-1 text-xs font-semibold text-slate-500">
+            <div className="flex items-center gap-1 text-xs font-normal text-slate-500">
               <CalendarClock className="size-3.5" />
               {t('dashboard:manager_dashboard.challenges_days_left', { count: item.jours_restants })}
             </div>
@@ -96,7 +96,7 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
 
       {/* Progress */}
       <div className="mt-4 space-y-1.5">
-        <div className="flex justify-between text-xs font-semibold text-slate-400">
+        <div className="flex justify-between text-xs font-normal text-slate-400">
           <span>{t('dashboard:manager_dashboard.challenges_progress')}</span>
           <span className={hasObjective ? 'text-slate-600' : 'text-slate-400'}>
             {hasObjective
@@ -114,20 +114,20 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
 
       {/* Top 3 */}
       <div className="mt-4">
-        <p className="text-caption font-bold uppercase tracking-widest text-slate-400 mb-2">
+        <p className="text-caption font-normal uppercase tracking-widest text-slate-400 mb-2">
           {t('dashboard:manager_dashboard.challenges_top3')}
         </p>
         {item.top3.length > 0 ? (
           <Table>
             <TableHeader>
               <TableRow className="border-slate-100 hover:bg-transparent">
-                <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400 w-8">
+                <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400 w-8">
                   {t('dashboard:manager_dashboard.challenges_rank')}
                 </TableHead>
-                <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400">
+                <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400">
                   {t('dashboard:manager_dashboard.challenges_participant')}
                 </TableHead>
-                <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400 text-right">
+                <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400 text-right">
                   {t('dashboard:manager_dashboard.challenges_value')}
                 </TableHead>
               </TableRow>
@@ -136,7 +136,7 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
               {item.top3.map((entry) => (
                 <TableRow key={entry.rang} className="border-slate-50">
                   <TableCell className="py-1.5 px-2">
-                    <span className={`inline-flex items-center justify-center size-5 rounded-full text-caption font-bold ${
+                    <span className={`inline-flex items-center justify-center size-5 rounded-full text-caption font-normal ${
                       entry.rang === 1 ? 'bg-amber-100 text-amber-700'
                       : entry.rang === 2 ? 'bg-slate-100 text-slate-600'
                       : 'bg-orange-50 text-orange-700'
@@ -144,10 +144,10 @@ function ChallengeCard({ item, currencySymbol }: { item: ChallengeSummaryItem; c
                       {entry.rang}
                     </span>
                   </TableCell>
-                  <TableCell className="py-1.5 px-2 text-xs font-semibold text-slate-700 truncate max-w-0">
+                  <TableCell className="py-1.5 px-2 text-xs font-normal text-slate-700 truncate max-w-0">
                     {entry.entity_name}
                   </TableCell>
-                  <TableCell className="py-1.5 px-2 text-xs font-bold text-slate-900 text-right tabular-nums">
+                  <TableCell className="py-1.5 px-2 text-xs font-semibold text-slate-900 text-right tabular-nums">
                     {formatMetric(item, entry.valeur, currencySymbol)}
                   </TableCell>
                 </TableRow>
@@ -183,7 +183,7 @@ export function ChallengesSummary() {
               <Trophy className="size-5 text-emerald-600" />
             </div>
             <div>
-              <CardTitle className="text-base font-bold">
+              <CardTitle className="text-base font-normal">
                 {t('dashboard:manager_dashboard.challenges_title')}
               </CardTitle>
               <CardDescription>

@@ -35,11 +35,11 @@ export default function UserListItem({ user, isSelf, onEdit, onDeactivate, onPri
     <Card className="px-3 py-2">
       <div className="flex flex-col md:flex-row md:items-center gap-2">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm bg-slate-700 shrink-0">
+          <div className="text-white rounded-full w-8 h-8 flex items-center justify-center font-normal text-sm bg-slate-700 shrink-0">
             {user.username.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="font-bold flex items-center gap-2 text-slate-800 truncate">
+            <div className="font-normal flex items-center gap-2 text-slate-800 truncate">
               {user.username}
               {roleBadge}
             </div>

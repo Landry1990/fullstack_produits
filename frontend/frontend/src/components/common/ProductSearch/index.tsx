@@ -124,7 +124,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
               key={mode}
               variant="ghost"
               size="sm"
-              className={cn("h-7 px-3 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all", colorClass)}
+              className={cn("h-7 px-3 text-xs font-normal rounded-lg flex items-center gap-1.5 transition-all", colorClass)}
               onClick={() => handleModeChange(mode)}
             >
               {config.icon}
@@ -148,7 +148,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
             />
             <label
               htmlFor="csv_import"
-              className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 cursor-pointer transition-colors"
+              className="flex items-center gap-1.5 px-2 py-1 text-xs font-normal rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 cursor-pointer transition-colors"
               title={t('facturation:search.csv_import_tooltip')}
             >
               <Upload className="size-3.5" />
@@ -272,7 +272,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
         )}
       >
         <div className="flex-1 min-w-0">
-          <div className="font-semibold text-violet-700 text-sm">{pack.name}</div>
+          <div className="font-normal text-violet-700 text-sm">{pack.name}</div>
           <div className="text-xs text-slate-500 mt-0.5">
             {formatCurrency(Number(pack.value))} • {pack.products_count || pack.pack_items?.length || '?'} {t('facturation:search.products_count')}
           </div>
@@ -299,7 +299,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
         )}
       >
         <div className="flex-1 min-w-0">
-          <div className="font-semibold text-amber-700 text-sm">{dci.nom}</div>
+          <div className="font-normal text-amber-700 text-sm">{dci.nom}</div>
           <div className="text-xs text-slate-500 mt-0.5">
             {dci.produits_count ? `${dci.produits_count} ${t('facturation:search.dci_products_count')}` : ''}
           </div>
@@ -313,7 +313,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
   
   const renderSkeleton = () => (
     <div className="max-h-96 overflow-y-auto space-y-0.5 p-1">
-      <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
+      <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
         {t('facturation:search.tabs_products')}
       </div>
       {[1, 2, 3].map((n) => (
@@ -339,7 +339,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
           <div className="flex items-center justify-between mb-2 p-2 bg-amber-50 rounded-lg border border-amber-100">
             <div className="flex items-center gap-2">
               <FlaskConical className="size-4 text-amber-600" />
-              <span className="font-semibold text-sm text-amber-800">{selectedDci.nom}</span>
+              <span className="font-normal text-sm text-amber-800">{selectedDci.nom}</span>
             </div>
             <Button
               variant="ghost"
@@ -398,7 +398,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
     if (searchMode === 'products' && !searchQuery && recentProducts.length > 0) {
       return (
         <div className="max-h-96 overflow-y-auto space-y-0.5 p-1">
-          <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-500 bg-slate-100 border-y border-slate-200">
+          <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-500 bg-slate-100 border-y border-slate-200">
             {t('facturation:search.recent_label')}
           </div>
           {recentProducts.map((item, idx) => renderProductItem(item, idx))}
@@ -430,7 +430,7 @@ export const ProductSearch: React.FC<ProductSearchProps> = ({
     <div className={cn("flex-1 relative flex flex-col gap-2", compact ? "p-0" : "p-3 md:p-4")}>
       {!compact && (
         <div className="flex justify-between items-center">
-          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider py-0">
+          <label className="text-xs font-normal text-slate-400 uppercase tracking-wider py-0">
             {searchMode === 'packs' ? t('facturation:search.label_pack') : 
              searchMode === 'dci' ? t('facturation:search.label_dci') : 
              t('facturation:search.label')}

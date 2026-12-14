@@ -116,7 +116,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <MessageSquare className="h-5 w-5 text-indigo-600" />
               </div>
@@ -126,7 +126,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
           <div className="p-8 space-y-6">
             <div className="flex flex-col gap-1">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.receipt_header')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.receipt_header')}</span>
               </label>
               <textarea
                 value={formData.receipt_header || ''}
@@ -144,7 +144,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
 
             <div className="flex flex-col gap-1">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.ticket_footer')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.ticket_footer')}</span>
               </label>
               <textarea
                 value={formData.ticket_footer_message || ''}
@@ -162,7 +162,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
 
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-slate-500">{t('labels.show_pharmacist')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.show_pharmacist')}</span>
                 <Checkbox
                   checked={formData.show_pharmacist_on_documents || false}
                   onCheckedChange={(checked) => handleChange('show_pharmacist_on_documents', !!checked)}
@@ -181,7 +181,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       {invSettings && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-2">
           <label className="flex items-center justify-between gap-4" htmlFor="auto-print-ticket">
-            <span className="text-sm font-bold text-slate-500">{t('labels.auto_print_ticket')}</span>
+            <span className="text-sm font-normal text-slate-500">{t('labels.auto_print_ticket')}</span>
             <Checkbox
               id="auto-print-ticket"
               checked={invSettings.auto_print_ticket ?? false}
@@ -189,7 +189,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
             />
           </label>
           <p className="text-xs text-slate-400">{t('hints.auto_print_ticket')}</p>
-          <label htmlFor="ticket-copies" className="block text-sm font-bold text-slate-500 pt-3">
+          <label htmlFor="ticket-copies" className="block text-sm font-normal text-slate-500 pt-3">
             {t('labels.ticket_copies')}
           </label>
           <Select id="ticket-copies" value={invSettings.ticket_copies ?? 1}
@@ -205,13 +205,13 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
           <div className="p-6 p-8">
-            <h3 className="font-bold text-lg flex items-center gap-3 mb-6">
+            <h3 className="font-normal text-lg flex items-center gap-3 mb-6">
               <Printer className="size-6 text-indigo-600" />
               {t('sections.printing_format')}
             </h3>
             <div className="flex flex-col gap-1">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.paper_width')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.paper_width')}</span>
               </label>
               <Select
                 value={formData.ticket_paper_width || 80}
@@ -224,7 +224,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
             </div>
             <div className="flex flex-col gap-1 mt-5">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.document_language')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.document_language')}</span>
               </label>
               <Select
                 value={formData.locale || 'fr-FR'}
@@ -241,7 +241,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
         <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
           <div className="p-6 p-8">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-bold text-lg flex items-center gap-3">
+              <h3 className="font-normal text-lg flex items-center gap-3">
                 <Smartphone className="size-6 text-indigo-600" />
                 {t('sections.multi_pos')}
               </h3>
@@ -258,7 +258,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
             {invSettings?.is_multi_caisse && (
               <div className="mt-6 p-5 bg-indigo-50/50 rounded-xl space-y-4 border border-indigo-100 animate-in zoom-in-95 duration-300">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold">{t('labels.centralized_cash_register')}</span>
+                  <span className="text-sm font-normal">{t('labels.centralized_cash_register')}</span>
                   <Checkbox
                     checked={invSettings?.centralized_cash_register || false}
                     onCheckedChange={(checked) => updateInvSettings({ centralized_cash_register: !!checked })}
@@ -270,7 +270,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
                 {invSettings?.centralized_cash_register && (
                   <>
                     <div className="flex items-center justify-between border-t border-indigo-100 pt-4">
-                      <span className="text-sm font-bold">{t('labels.require_validator_password')}</span>
+                      <span className="text-sm font-normal">{t('labels.require_validator_password')}</span>
                       <Checkbox
                         checked={invSettings?.require_validator_password !== false}
                         onCheckedChange={(checked) => updateInvSettings({ require_validator_password: !!checked })}
@@ -280,7 +280,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
                       {t('hints.require_validator_password')}
                     </p>
                     <div className="flex items-center justify-between border-t border-indigo-100 pt-4">
-                      <span className="text-sm font-bold">{t('labels.sudo_session_minutes')}</span>
+                      <span className="text-sm font-normal">{t('labels.sudo_session_minutes')}</span>
                       <input
                         type="number"
                         min={0}
@@ -311,7 +311,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       {/* Section: Imprimante ESC/POS (QZ Tray) */}
       <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
         <div className="p-6 p-8">
-          <h3 className="font-bold text-lg flex items-center gap-3 mb-6">
+          <h3 className="font-normal text-lg flex items-center gap-3 mb-6">
             <Printer className="size-6 text-indigo-600" />
             {t('sections.qz_tray')}
           </h3>
@@ -321,7 +321,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
 
           <div className="flex flex-col gap-1">
             <label>
-              <span className="text-sm font-bold text-slate-500">{t('labels.qz_printer')}</span>
+              <span className="text-sm font-normal text-slate-500">{t('labels.qz_printer')}</span>
             </label>
             <div className="flex gap-2">
               <Select
@@ -343,7 +343,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
                 type="button"
                 onClick={handleDetectPrinters}
                 disabled={detecting}
-                className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-100 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-normal text-indigo-600 hover:bg-indigo-100 disabled:opacity-50"
               >
                 <RefreshCw className={`size-4 ${detecting ? 'animate-spin' : ''}`} />
                 {t('buttons.detect')}
@@ -352,7 +352,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
           </div>
 
           <div className="mt-5 flex flex-col gap-1">
-            <label htmlFor="qz-label-printer" className="text-sm font-bold text-slate-500">
+            <label htmlFor="qz-label-printer" className="text-sm font-normal text-slate-500">
               {t('labels.label_printer')}
             </label>
             <div className="flex gap-2">
@@ -376,7 +376,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
                 onClick={handleTestLabelPrint}
                 disabled={testingLabelPrint || !labelPrinterName}
                 title={!labelPrinterName ? t('hints.label_printer_test_disabled') : t('buttons.test_print')}
-                className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-600 hover:bg-emerald-100 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-normal text-emerald-600 hover:bg-emerald-100 disabled:opacity-50"
               >
                 <Printer className={`size-4 ${testingLabelPrint ? 'animate-pulse' : ''}`} />
                 {t('buttons.test')}
@@ -386,14 +386,14 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
           </div>
 
           <div className="mt-5 flex items-center justify-between">
-            <span className="text-sm font-bold text-slate-500">{t('labels.open_drawer')}</span>
+            <span className="text-sm font-normal text-slate-500">{t('labels.open_drawer')}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleTestDrawer}
                 disabled={testingDrawer}
                 title={t('hints.test_drawer', { defaultValue: 'Envoie uniquement l\'impulsion d\'ouverture, sans imprimer' })}
-                className="inline-flex items-center gap-1 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-600 hover:bg-amber-100 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl bg-amber-50 px-3 py-2 text-sm font-normal text-amber-600 hover:bg-amber-100 disabled:opacity-50"
               >
                 {t('buttons.test_drawer', { defaultValue: 'Tester le tiroir' })}
               </button>
@@ -409,7 +409,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
               type="button"
               onClick={handleTestPrint}
               disabled={testingPrint}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-normal text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               {t('buttons.test_print')}
             </button>

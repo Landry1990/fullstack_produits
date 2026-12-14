@@ -157,7 +157,7 @@ function GestionVitrine({
         >
           <div className="flex items-center gap-2">
             <CheckCircle className="size-5 text-primary" />
-            <span className="font-semibold text-sm">
+            <span className="font-normal text-sm">
               {t('gestion.selected_count', { count: selectedIds.size })}
             </span>
           </div>
@@ -211,12 +211,12 @@ function GestionVitrine({
                     aria-label={t('common:maintenance.select_all')}
                   />
                 </TableHead>
-                <TableHead className="w-[30%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('gestion.table.product')}</TableHead>
-                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('gestion.table.rayon')}</TableHead>
-                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('gestion.table.stock')}</TableHead>
-                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('gestion.table.pharmacy_price')}</TableHead>
-                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('gestion.table.public_price')}</TableHead>
-                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('gestion.table.online')}</TableHead>
+                <TableHead className="w-[30%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('gestion.table.product')}</TableHead>
+                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('gestion.table.rayon')}</TableHead>
+                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('gestion.table.stock')}</TableHead>
+                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('gestion.table.pharmacy_price')}</TableHead>
+                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('gestion.table.public_price')}</TableHead>
+                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('gestion.table.online')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -257,7 +257,7 @@ function GestionVitrine({
                       />
                     </TableCell>
                     <TableCell className="px-3 py-2">
-                      <div className="font-bold whitespace-nowrap text-sm">{product.name}</div>
+                      <div className="font-normal whitespace-nowrap text-sm">{product.name}</div>
                       <div className="text-xs text-base-content/40">{product.cip1}</div>
                     </TableCell>
                     <TableCell className="px-3 py-2">
@@ -457,7 +457,7 @@ function SimulateurClient() {
       {/* Colonne Recherche */}
       <m.div variants={fadeInUp} className="lg:col-span-2 space-y-4 order-1 lg:order-none">
         <Card className="p-8 shadow-lg hover:-translate-y-1 transition-transform">
-          <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+          <h2 className="text-xl font-normal mb-4 flex items-center gap-2">
             <Search className="size-6 text-primary" />
             {t('simulateur.search_title')}
           </h2>
@@ -498,7 +498,7 @@ function SimulateurClient() {
                     onMouseEnter={() => setHighlightedIndex(index)}
                   >
                     <div className="text-left flex-1 min-w-0">
-                      <div className={`font-bold text-base truncate ${index === highlightedIndex ? 'text-primary-content' : 'text-base-content'}`}>
+                      <div className={`font-normal text-base truncate ${index === highlightedIndex ? 'text-primary-content' : 'text-base-content'}`}>
                         {p.name}
                       </div>
                       <div className="flex flex-wrap gap-2 items-center mt-1">
@@ -519,7 +519,7 @@ function SimulateurClient() {
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className={`font-bold font-mono ${index === highlightedIndex ? 'text-primary-content' : 'text-emerald-600'}`}>
+                      <div className={`font-normal font-mono ${index === highlightedIndex ? 'text-primary-content' : 'text-emerald-600'}`}>
                         {formatCurrency(getUnitPrice(p))}
                       </div>
                       <div className={`text-xs ${index === highlightedIndex ? 'text-primary-content/80' : 'text-base-content/40'}`}>
@@ -548,7 +548,7 @@ function SimulateurClient() {
           <div className="bg-primary/5 p-5 border-b border-primary/10">
             <div className="flex justify-between items-center">
               <div>
-                <span className="font-bold text-base">{t('simulateur.my_list')}</span>
+                <span className="font-normal text-base">{t('simulateur.my_list')}</span>
                 {cart.length > 0 && (
                   <div className="text-xs text-base-content/60 mt-0.5">
                     {cartCount} {cartCount > 1 ? t('simulateur.items') : t('simulateur.item')}
@@ -558,7 +558,7 @@ function SimulateurClient() {
               <div className="flex items-center gap-2">
                 <div className="text-right mr-2">
                   <div className="text-xs text-base-content/60 uppercase tracking-wide">{t('simulateur.total')}</div>
-                  <div className="text-lg font-bold font-mono text-emerald-600 leading-none">{formatCurrency(cartTotal)}</div>
+                  <div className="text-lg font-semibold font-mono text-emerald-600 leading-none">{formatCurrency(cartTotal)}</div>
                 </div>
                 <div className="p-2 bg-primary/10 rounded-xl text-primary">
                   <ShoppingCart className="size-5" />
@@ -612,7 +612,7 @@ function SimulateurClient() {
                       >
                         −
                       </Button>
-                      <span className="w-6 text-center text-sm font-semibold">{item.quantity}</span>
+                      <span className="w-6 text-center text-sm font-normal">{item.quantity}</span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -641,7 +641,7 @@ function SimulateurClient() {
               <div className="mt-4 pt-4 border-t border-base-200 space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-base-content/60">{t('simulateur.total')}</span>
-                  <span className="text-xl font-bold font-mono text-emerald-600">{formatCurrency(cartTotal)}</span>
+                  <span className="text-xl font-semibold font-mono text-emerald-600">{formatCurrency(cartTotal)}</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <Button
@@ -671,7 +671,7 @@ function SimulateurClient() {
       {/* Version imprimable — visible uniquement à l'impression
           (classe body.vitrine-printing + @media print dans index.css) */}
       <div className="vitrine-print-area hidden print:block text-black">
-        <h1 className="text-xl font-bold">{t('title')} — {t('simulateur.my_list')}</h1>
+        <h1 className="text-xl font-normal">{t('title')} — {t('simulateur.my_list')}</h1>
         <p className="text-sm mt-1">{new Date().toLocaleDateString()}</p>
         <table className="w-full mt-4 text-sm border-collapse">
           <thead>
@@ -696,7 +696,7 @@ function SimulateurClient() {
             ))}
           </tbody>
           <tfoot>
-            <tr className="font-bold">
+            <tr className="font-normal">
               <td className="py-2" colSpan={3}>{t('simulateur.total')}</td>
               <td className="text-right py-2">{formatCurrency(cartTotal)}</td>
             </tr>
@@ -832,7 +832,7 @@ export default function Vitrine() {
     >
       <m.div variants={fadeInUp} className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-2xl lg:text-3xl font-normal flex items-center gap-2">
             <Globe className="size-6 lg:size-8 text-emerald-500" />
             {t('title')}
           </h1>
@@ -848,7 +848,7 @@ export default function Vitrine() {
               <div className="text-xs text-base-content/60 font-medium uppercase tracking-wider">
                 {t('online_count')}
               </div>
-              <div className="text-xl font-bold leading-none">{formatNumber(publicCount)}</div>
+              <div className="text-xl font-semibold leading-none">{formatNumber(publicCount)}</div>
             </div>
           </Card>
 

@@ -30,8 +30,8 @@ const StatsList = memo(({ title, data, type, t }: StatsListProps) => {
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div className={`p-4 border-b border-slate-100 flex items-center gap-3 ${bgColorClass}`}>
                 <Icon className={`h-5 w-5 ${colorClass}`} />
-                <h3 className="font-bold text-sm text-slate-700">{title}</h3>
-                <span className={`ml-auto text-xs font-bold ${colorClass} bg-white/70 px-2 py-1 rounded-full border ${borderClass}`}>
+                <h3 className="font-normal text-sm text-slate-700">{title}</h3>
+                <span className={`ml-auto text-xs font-normal ${colorClass} bg-white/70 px-2 py-1 rounded-full border ${borderClass}`}>
                     {data?.length || 0}
                 </span>
             </div>
@@ -44,16 +44,16 @@ const StatsList = memo(({ title, data, type, t }: StatsListProps) => {
                 ) : (
                     data.slice(0, 50).map((p, i) => (
                         <div key={`${type}-${p.produit_nom}-${p.ecart}`} className="group grid grid-cols-[28px_minmax(0,1fr)_auto_auto] items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 border-b border-slate-50 hover:bg-slate-50 transition-colors last:border-0">
-                            <div className="size-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500">
+                            <div className="size-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-normal text-slate-500">
                                 {i + 1}
                             </div>
-                            <div className="min-w-0 font-bold text-sm text-slate-700 group-hover:text-emerald-600 transition-colors truncate" title={p.produit_nom}>
+                            <div className="min-w-0 font-normal text-sm text-slate-700 group-hover:text-emerald-600 transition-colors truncate" title={p.produit_nom}>
                                 {p.produit_nom}
                             </div>
-                            <div className={`text-xs font-bold tabular-nums whitespace-nowrap ${colorClass}`}>
+                            <div className={`text-xs font-semibold tabular-nums whitespace-nowrap ${colorClass}`}>
                                 {p.ecart > 0 ? '+' : ''}{p.ecart} {t('common:units_short')}
                             </div>
-                            <div className={`text-right font-mono font-bold tabular-nums whitespace-nowrap ${colorClass}`}>
+                            <div className={`text-right font-mono font-semibold tabular-nums whitespace-nowrap ${colorClass}`}>
                                 {p.valeur > 0 ? '+' : ''}{formatCurrency(p.valeur)}
                             </div>
                         </div>
@@ -113,7 +113,7 @@ export const InventaireAnalysisTab: React.FC<InventaireAnalysisTabProps> = ({
                 <div className="flex justify-center gap-3">
                     <button
                         type="button"
-                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl gap-2 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-emerald-600 transition-all"
+                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl gap-2 text-sm font-normal text-slate-500 hover:bg-slate-100 hover:text-emerald-600 transition-all"
                         onClick={handlePrintEcartsFrontend}
                     >
                         <Download className="h-5 w-5" />
@@ -121,7 +121,7 @@ export const InventaireAnalysisTab: React.FC<InventaireAnalysisTabProps> = ({
                     </button>
                     <button
                         type="button"
-                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl gap-2 text-sm font-bold text-brand-telegram border border-brand-telegram/30 hover:bg-brand-telegram/10 hover:border-brand-telegram transition-all disabled:opacity-60"
+                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl gap-2 text-sm font-normal text-brand-telegram border border-brand-telegram/30 hover:bg-brand-telegram/10 hover:border-brand-telegram transition-all disabled:opacity-60"
                         onClick={handleSendTelegram}
                         disabled={sendingTelegram}
                         title={t('common:telegram.inventory_report')}

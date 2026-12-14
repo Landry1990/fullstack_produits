@@ -52,7 +52,7 @@ function SidebarActions({
               onCheckedChange={(v) => setIsRetrocession?.(!!v)}
               className="border-amber-300 data-[state=checked]:bg-amber-500 data-[state=checked]:border-amber-500"
             />
-            <span className="text-xs uppercase font-semibold text-slate-500 group-hover:text-amber-600 transition-colors">{t('facturation:actions.retrocession_mode')}</span>
+            <span className="text-xs uppercase font-normal text-slate-500 group-hover:text-amber-600 transition-colors">{t('facturation:actions.retrocession_mode')}</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer group">
             <Checkbox
@@ -60,7 +60,7 @@ function SidebarActions({
               onCheckedChange={(v) => setIsFactureA4?.(!!v)}
               className="border-blue-300 data-[state=checked]:bg-blue-500 data-[state=checked]:border-blue-500"
             />
-            <span className="text-xs uppercase font-semibold text-slate-500 group-hover:text-blue-600 transition-colors">{t('facturation:actions.format_a4')}</span>
+            <span className="text-xs uppercase font-normal text-slate-500 group-hover:text-blue-600 transition-colors">{t('facturation:actions.format_a4')}</span>
           </label>
       </div>
 
@@ -70,7 +70,7 @@ function SidebarActions({
             variant="outline"
             onClick={onProforma}
             disabled={!isValid || loading}
-            className="h-9 text-xs font-semibold uppercase tracking-wide border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            className="h-9 text-xs font-normal uppercase tracking-wide border-slate-200 hover:border-slate-300 hover:bg-slate-50"
           >
             {t('facturation:actions.proforma')}
           </Button>
@@ -78,7 +78,7 @@ function SidebarActions({
             variant="outline"
             onClick={onSuspend}
             disabled={!isValid || loading}
-            className="h-9 text-xs font-semibold uppercase tracking-wide border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300"
+            className="h-9 text-xs font-normal uppercase tracking-wide border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300"
           >
             {t('facturation:actions.suspend_short')}
           </Button>
@@ -112,7 +112,7 @@ function SidebarActions({
           ) : (
             <CreditCard className="size-5" />
           )}
-          <span className="text-sm xl:text-base font-bold uppercase tracking-wider">{t('facturation:actions.pay')}</span>
+          <span className="text-sm xl:text-base font-normal uppercase tracking-wider">{t('facturation:actions.pay')}</span>
         </div>
         <kbd className="absolute right-3 px-1.5 py-0.5 bg-emerald-700 rounded text-caption font-mono text-white/80">F9</kbd>
       </Button>
@@ -121,7 +121,7 @@ function SidebarActions({
       <Button
         variant="ghost"
         onClick={onCancel}
-        className="h-8 text-xs text-slate-400 hover:text-red-600 hover:bg-red-50 uppercase font-semibold tracking-wide"
+        className="h-8 text-xs text-slate-400 hover:text-red-600 hover:bg-red-50 uppercase font-normal tracking-wide"
       >
         {t('facturation:actions.cancel')}
       </Button>
@@ -155,12 +155,12 @@ function FooterActions({
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="gap-2 h-10 sm:h-11 border-slate-200">
               <Menu className="size-4 sm:size-5" />
-              <span className="hidden sm:inline uppercase text-xs font-semibold tracking-wider">{t('common:actions_title')}</span>
+              <span className="hidden sm:inline uppercase text-xs font-normal tracking-wider">{t('common:actions_title')}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" side="top" className="w-64 mb-2">
             {/* MODES SECTION */}
-            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-semibold">{t('facturation:actions.modes_section')}</div>
+            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-normal">{t('facturation:actions.modes_section')}</div>
             <DropdownMenuItem className="flex items-center justify-between py-2">
                 <span className="text-xs font-medium uppercase">{t('facturation:actions.retrocession_mode')}</span>
                 <Checkbox
@@ -181,31 +181,31 @@ function FooterActions({
             <DropdownMenuSeparator />
 
             {/* DOCUMENTS SECTION */}
-            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-semibold">{t('facturation:actions.documents_section')}</div>
+            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-normal">{t('facturation:actions.documents_section')}</div>
             <DropdownMenuItem onClick={onScanOrdonnance} className="gap-2 py-2 text-emerald-600 focus:text-emerald-700">
               <Camera className="size-4" />
-              <span className="text-xs uppercase font-semibold">{t('facturation:actions.scan_ordonnance')}</span>
+              <span className="text-xs uppercase font-normal">{t('facturation:actions.scan_ordonnance')}</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onProforma} disabled={!isValid || loading} className="gap-2 py-2">
               <FileText className="size-4 text-blue-500" />
-              <span className="text-xs uppercase font-semibold">{t('facturation:actions.proforma')}</span>
+              <span className="text-xs uppercase font-normal">{t('facturation:actions.proforma')}</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onBonDeLivraison} disabled={!isValid || loading} className="gap-2 py-2">
               <Truck className="size-4 text-blue-500" />
-              <span className="text-xs uppercase font-semibold">{t('facturation:actions.delivery_note')}</span>
+              <span className="text-xs uppercase font-normal">{t('facturation:actions.delivery_note')}</span>
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
 
             {/* SALES MANAGEMENT */}
-            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-semibold">{t('facturation:actions.sales_management_section')}</div>
+            <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-normal">{t('facturation:actions.sales_management_section')}</div>
             <DropdownMenuItem
               onClick={onSuspend}
               disabled={!isValid || loading}
               className="gap-2 py-2 text-amber-600 focus:text-amber-700"
             >
               <Pause className="size-4" />
-              <span className="text-xs uppercase font-semibold">{t('facturation:actions.suspend_short')}</span>
+              <span className="text-xs uppercase font-normal">{t('facturation:actions.suspend_short')}</span>
               <div className="ml-auto flex gap-1">
                   <kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-micro font-mono text-slate-600">F7</kbd>
               </div>
@@ -215,7 +215,7 @@ function FooterActions({
               className="gap-2 py-2 text-red-600 focus:text-red-700 focus:bg-red-50"
             >
               <X className="size-4" />
-              <span className="text-xs uppercase font-semibold">{t('facturation:actions.cancel')}</span>
+              <span className="text-xs uppercase font-normal">{t('facturation:actions.cancel')}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -239,7 +239,7 @@ function FooterActions({
           ) : (
             <CreditCard className="size-4 sm:size-5" />
           )}
-          <span className="font-bold text-xs sm:text-base uppercase tracking-wider">{t('facturation:actions.pay')}</span>
+          <span className="font-normal text-xs sm:text-base uppercase tracking-wider">{t('facturation:actions.pay')}</span>
           <kbd className="hidden sm:flex px-2 py-0.5 bg-emerald-700 rounded text-caption font-mono text-white/80">F9</kbd>
         </Button>
         </div>

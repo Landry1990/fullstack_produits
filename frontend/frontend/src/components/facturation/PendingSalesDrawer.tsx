@@ -158,7 +158,7 @@ export default function PendingSalesDrawer({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden p-0 gap-0 flex flex-col">
         <DialogHeader className="px-4 py-4 border-b border-slate-200 shrink-0">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-base font-bold flex items-center gap-2">
+            <DialogTitle className="text-base flex items-center gap-2">
               <Clock className="size-5 text-amber-500" />
               {t('facturation:pending_sales.title')}
               {ventesEnAttente.length > 0 && (
@@ -209,12 +209,12 @@ export default function PendingSalesDrawer({
                         <div className="flex items-center gap-2 min-w-0">
                           <span
                             title={vente.vendeurName || t('facturation:pending_sales.unknown_vendor')}
-                            className={`shrink-0 text-[10px] font-black size-6 rounded-full flex items-center justify-center border ${vendeur.bg} ${vendeur.text} ${vendeur.border}`}
+                            className={`shrink-0 text-[10px] font-normal size-6 rounded-full flex items-center justify-center border ${vendeur.bg} ${vendeur.text} ${vendeur.border}`}
                           >
                             {getInitials(vente.vendeurName || '')}
                           </span>
                           <div className="min-w-0">
-                            <h4 className="font-bold text-sm text-slate-800 truncate">
+                            <h4 className="font-semibold text-sm text-slate-800 truncate">
                               {vente.clientName || vente.manualClientName || t('facturation:pending_sales.unspecified_client')}
                             </h4>
                             <p className="text-caption text-slate-400 truncate">
@@ -265,10 +265,10 @@ export default function PendingSalesDrawer({
 
                       <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
                         <div className="text-sm">
-                          <span className="text-slate-400 text-caption uppercase font-bold tracking-wider">
+                          <span className="text-slate-400 text-caption uppercase font-normal tracking-wider">
                             {t('facturation:pending_sales.total')}
                           </span>
-                          <p className="font-black text-emerald-600 tabular-nums">
+                          <p className="font-semibold text-emerald-600 tabular-nums">
                             {formatCurrency(totalNet)}
                           </p>
                         </div>
@@ -291,7 +291,7 @@ export default function PendingSalesDrawer({
                               onClick={() => onMerge(vente.id)}
                               variant="outline"
                               size="sm"
-                              className="h-8 px-2.5 rounded-md border-sky-200 text-sky-700 hover:bg-sky-50 text-xs font-bold"
+                              className="h-8 px-2.5 rounded-md border-sky-200 text-sky-700 hover:bg-sky-50 text-xs font-normal"
                               title={t('facturation:pending_sales.merge')}
                             >
                               <GitMerge className="size-3.5 mr-1" />
@@ -302,7 +302,7 @@ export default function PendingSalesDrawer({
                           <Button
                             onClick={() => onRestore(vente.id)}
                             size="sm"
-                            className="h-8 px-3 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+                            className="h-8 px-3 text-xs font-normal bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
                             <RefreshCcw className="size-3.5 mr-1.5" />
                             {t('common:restore')}

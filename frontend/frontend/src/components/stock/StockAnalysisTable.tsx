@@ -122,7 +122,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                             {headers.map((h, i) => (
                                 <TableHead
                                     key={h}
-                                    className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                                    className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${widths[i]} ${
                                         i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                                     }`}
                                 >
@@ -175,7 +175,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                         {headers.map((h, i) => (
                             <TableHead
                                 key={h}
-                                className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                                className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${widths[i]} ${
                                     i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                                 }`}
                             >
@@ -206,7 +206,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                     </TableCell>
                                 )}
                                 <TableCell className="px-3 py-2">
-                                    <div className="font-semibold text-slate-900 truncate text-sm" title={item.name}>{item.name}</div>
+                                    <div className="font-normal text-slate-900 truncate text-sm" title={item.name}>{item.name}</div>
                                     <div className="text-caption text-slate-500 mt-0.5">
                                         CIP: {item.cip || item.id}
                                     </div>
@@ -224,7 +224,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                         </TableCell>
                                         <TableCell className="px-3 py-2 font-mono text-xs text-slate-600">
                                             {item.derniere_vente ? new Date(item.derniere_vente).toLocaleDateString(i18n.language) : (
-                                                <span className="text-red-600 font-semibold">{t('stock:analyse.messages.never_sold')}</span>
+                                                <span className="text-red-600 font-normal">{t('stock:analyse.messages.never_sold')}</span>
                                             )}
                                         </TableCell>
                                         <TableCell className="px-3 py-2 text-center">
@@ -235,7 +235,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                         <TableCell className="px-3 py-2 text-right font-mono text-xs text-slate-600">
                                             {formatCurrency(Math.round(item.cost_price))}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-right font-semibold text-red-600 text-sm">
+                                        <TableCell className="px-3 py-2 text-right font-normal text-red-600 text-sm">
                                             {formatCurrency(Math.round(item.value))}
                                         </TableCell>
                                     </>
@@ -245,13 +245,13 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                             {Number(item.rotation || 0).toFixed(0)}
                                             <span className="text-caption text-slate-400 ml-1">/ {t('stock:analyse.per_month')}</span>
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-center font-semibold text-slate-700 text-sm">
+                                        <TableCell className="px-3 py-2 text-center font-normal text-slate-700 text-sm">
                                             {item.threshold}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-center font-semibold text-red-600 text-sm">
+                                        <TableCell className="px-3 py-2 text-center font-normal text-red-600 text-sm">
                                             +{item.excess_qty}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-right font-semibold text-red-600 text-sm">
+                                        <TableCell className="px-3 py-2 text-right font-normal text-red-600 text-sm">
                                             {formatCurrency(Math.round(item.value))}
                                         </TableCell>
                                     </>
@@ -261,7 +261,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                             {Math.ceil(item.rotation_moyenne || 0)}
                                             <span className="text-caption text-slate-400 ml-1">/ {t('stock:analyse.per_month')}</span>
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-center font-semibold text-sm">
+                                        <TableCell className="px-3 py-2 text-center font-normal text-sm">
                                             <span className={`text-xs ${
                                                 (item.days_until_stockout || 0) < 7 ? 'text-red-600' :
                                                 (item.days_until_stockout || 0) < 14 ? 'text-amber-600' : 'text-blue-600'
@@ -272,7 +272,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                         <TableCell className="px-3 py-2 text-center">
                                             {getUrgencyBadge(item.urgency || '')}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-right font-semibold text-red-600 text-sm">
+                                        <TableCell className="px-3 py-2 text-right font-normal text-red-600 text-sm">
                                             {formatCurrency(Math.round(item.value))}
                                         </TableCell>
                                     </>

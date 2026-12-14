@@ -54,9 +54,9 @@ export function SubstitutionModal({ produitId, produitName, onSelect, onClose }:
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-base-300">
-                  <th className="text-left py-2 px-3 font-bold">{t('substitution.product')}</th>
-                  <th className="text-left py-2 px-3 font-bold">{t('substitution.stock')}</th>
-                  <th className="text-left py-2 px-3 font-bold">{t('substitution.price')}</th>
+                  <th className="text-left py-2 px-3 font-normal">{t('substitution.product')}</th>
+                  <th className="text-left py-2 px-3 font-normal">{t('substitution.stock')}</th>
+                  <th className="text-left py-2 px-3 font-normal">{t('substitution.price')}</th>
                   <th></th>
                 </tr>
               </thead>

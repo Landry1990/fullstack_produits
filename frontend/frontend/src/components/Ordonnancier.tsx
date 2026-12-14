@@ -97,7 +97,7 @@ const OrdonnancierPage: React.FC = () => {
             {/* Header */}
             <m.div variants={fadeInUp} className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t('title')}</h1>
+                  <h1 className="text-xl font-normal text-slate-900 tracking-tight">{t('title')}</h1>
                   <p className="text-slate-500 text-sm mt-1">{t('subtitle')}</p>
                 </div>
                 <div className="flex gap-2">
@@ -117,8 +117,8 @@ const OrdonnancierPage: React.FC = () => {
                     <m.div variants={fadeInUp} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-center">
                         <div className="flex justify-between items-start">
                             <div>
-                                <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">{t('stats.total_entries')}</h3>
-                                <p className="text-2xl font-bold mt-1 text-emerald-600">{stats.total_entries}</p>
+                                <h3 className="text-slate-500 text-xs font-normal uppercase tracking-wider">{t('stats.total_entries')}</h3>
+                                <p className="text-2xl font-normal mt-1 text-emerald-600">{stats.total_entries}</p>
                                 <p className="text-xs text-slate-500 mt-1">{t('stats.total_entries_desc')}</p>
                             </div>
                             <div className="p-3 bg-emerald-100 rounded-lg text-emerald-600">
@@ -129,8 +129,8 @@ const OrdonnancierPage: React.FC = () => {
                     <m.div variants={fadeInUp} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-center">
                         <div className="flex justify-between items-start">
                             <div>
-                                <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">{t('stats.delivered_meds')}</h3>
-                                <p className="text-2xl font-bold mt-1 text-blue-600">{stats.total_medicaments}</p>
+                                <h3 className="text-slate-500 text-xs font-normal uppercase tracking-wider">{t('stats.delivered_meds')}</h3>
+                                <p className="text-2xl font-normal mt-1 text-blue-600">{stats.total_medicaments}</p>
                                 <p className="text-xs text-slate-500 mt-1">{t('stats.delivered_meds_desc')}</p>
                             </div>
                             <div className="p-3 bg-blue-100 rounded-lg text-blue-600">
@@ -141,8 +141,8 @@ const OrdonnancierPage: React.FC = () => {
                     <m.div variants={fadeInUp} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex flex-col justify-center">
                         <div className="flex justify-between items-start">
                             <div>
-                                <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">{t('stats.under_surveillance')}</h3>
-                                <p className="text-2xl font-bold mt-1 text-amber-600">{stats.surveillance_count}</p>
+                                <h3 className="text-slate-500 text-xs font-normal uppercase tracking-wider">{t('stats.under_surveillance')}</h3>
+                                <p className="text-2xl font-normal mt-1 text-amber-600">{stats.surveillance_count}</p>
                                 <p className="text-xs text-slate-500 mt-1">{t('stats.under_surveillance_desc')}</p>
                             </div>
                             <div className="p-3 bg-amber-100 rounded-lg text-amber-600">
@@ -157,7 +157,7 @@ const OrdonnancierPage: React.FC = () => {
             <m.div variants={fadeInUp} className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.date_start')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.date_start')}</label>
                         <div className="relative">
                             <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                             <LocalizedDateInput
@@ -168,7 +168,7 @@ const OrdonnancierPage: React.FC = () => {
                         </div>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.date_end')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.date_end')}</label>
                         <div className="relative">
                             <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                             <LocalizedDateInput
@@ -179,7 +179,7 @@ const OrdonnancierPage: React.FC = () => {
                         </div>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.patient')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.patient')}</label>
                         <div className="relative">
                             <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                             <input
@@ -192,7 +192,7 @@ const OrdonnancierPage: React.FC = () => {
                         </div>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.prescriber')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.prescriber')}</label>
                         <div className="relative">
                             <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                             <input
@@ -205,7 +205,7 @@ const OrdonnancierPage: React.FC = () => {
                         </div>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.product')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.product')}</label>
                         <div className="relative">
                             <Pill className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                             <input
@@ -218,7 +218,7 @@ const OrdonnancierPage: React.FC = () => {
                         </div>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.surveillance')}</label>
+                        <label className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('filters.surveillance')}</label>
                         <select
                             className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
                             value={filterSurveillance}
@@ -238,12 +238,12 @@ const OrdonnancierPage: React.FC = () => {
                     <table className="min-w-full table-fixed divide-y divide-slate-200">
                         <thead className="bg-slate-100 sticky top-0 z-10">
                             <tr>
-                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('table.order_num')}</th>
-                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-28">{t('table.date')}</th>
-                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-[25%]">{t('table.patient')}</th>
-                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-[25%]">{t('table.prescriber')}</th>
-                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.meds')}</th>
-                                <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('table.action')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('table.order_num')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-28">{t('table.date')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-[25%]">{t('table.patient')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-[25%]">{t('table.prescriber')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.meds')}</th>
+                                <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('table.action')}</th>
                             </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-slate-200">
@@ -282,7 +282,7 @@ const OrdonnancierPage: React.FC = () => {
                                             <div className="flex flex-col gap-1.5">
                                                 {entry.lignes.map(ligne => (
                                                     <div key={ligne.id} className="text-sm flex items-center gap-1.5">
-                                                        <span className="font-semibold text-slate-700">{ligne.produit_nom}</span>
+                                                        <span className="font-normal text-slate-700">{ligne.produit_nom}</span>
                                                         <span className="text-slate-500">x{ligne.quantite}</span>
                                                         {ligne.surveillance_category !== 'NONE' && (
                                                             <Badge variant="destructive" className={cn(ligne.surveillance_category !== 'RENFORCEE' && 'bg-amber-100 text-amber-700 border-transparent shadow-none text-caption h-5 px-1.5')}>
@@ -294,7 +294,7 @@ const OrdonnancierPage: React.FC = () => {
                                             </div>
                                         </td>
                                         <td className="px-3 py-2 whitespace-nowrap text-center">
-                                            <div className="inline-flex items-center justify-center size-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold" title={t('table.recorded_by') + ': ' + (entry.enregistre_par_nom || '?')}>
+                                            <div className="inline-flex items-center justify-center size-8 rounded-full bg-slate-100 text-slate-600 text-xs font-normal" title={t('table.recorded_by') + ': ' + (entry.enregistre_par_nom || '?')}>
                                                 {entry.enregistre_par_nom?.substring(0, 2).toUpperCase() || '?'}
                                             </div>
                                         </td>

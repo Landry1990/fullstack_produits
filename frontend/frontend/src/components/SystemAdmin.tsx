@@ -456,14 +456,18 @@ export default function SystemAdmin() {
       <m.div variants={staggerContainer} className="max-w-5xl mx-auto">
 
         {/* Header */}
-        <m.div variants={fadeInUp} className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <Server className="w-6 h-6 text-indigo-600" />
-            {t('title')}
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            {t('subtitle')}
-          </p>
+        <m.div variants={fadeInUp} className="mb-6 flex items-center gap-3 min-w-0">
+          <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
+            <Server className="size-6" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
+              {t('title')}
+            </h1>
+            <p className="text-sm text-slate-500">
+              {t('subtitle')}
+            </p>
+          </div>
         </m.div>
 
         {/* Tabs */}

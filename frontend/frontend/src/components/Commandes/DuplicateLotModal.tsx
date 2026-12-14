@@ -45,7 +45,7 @@ export default function DuplicateLotModal({
                     </div>
                     <div className="flex-1 min-w-0">
                         <DialogTitle asChild>
-                            <h3 className="font-bold text-slate-800 text-sm">{t('orders:duplicate_lot.title')}</h3>
+                            <h3 className="font-semibold text-slate-800 text-sm">{t('orders:duplicate_lot.title')}</h3>
                         </DialogTitle>
                         <p className="text-xs text-slate-500 truncate mt-0.5">{product.name}</p>
                     </div>

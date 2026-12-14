@@ -227,18 +227,18 @@ export default function TransferCommandeModal({
                                             {hasPriceInfo && (
                                                 <>
                                                     <span className="text-slate-400">→</span>
-                                                    <span className={newPrice < currentPrice ? 'text-emerald-600 font-semibold' : newPrice > currentPrice ? 'text-red-600 font-semibold' : ''}>
+                                                    <span className={newPrice < currentPrice ? 'text-emerald-600 font-normal' : newPrice > currentPrice ? 'text-red-600 font-normal' : ''}>
                                                         {formatCurrency(newPrice)}
                                                     </span>
                                                     {priceDiff !== 0 && (
-                                                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-caption font-bold ${priceDiff > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                                                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-caption font-normal ${priceDiff > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
                                                             {priceDiff > 0 ? '+' : ''}{formatCurrency(priceDiff * quantity)}
                                                         </span>
                                                     )}
                                                 </>
                                             )}
                                             {!hasPriceInfo && transferTargetFournisseur && !loadingCatalogue && (
-                                                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-bold bg-slate-100 text-slate-600">{t('orders:transfer_modal.unknown_price')}</span>
+                                                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-normal bg-slate-100 text-slate-600">{t('orders:transfer_modal.unknown_price')}</span>
                                             )}
                                         </div>
                                     </div>
@@ -252,17 +252,17 @@ export default function TransferCommandeModal({
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                                 <div>
                                     <div className="text-xs text-slate-500 uppercase">{t('orders:transfer_modal.current_cost')}</div>
-                                    <div className="font-bold">{formatCurrency(transferCalc.totalCurrentCost)}</div>
+                                    <div className="font-semibold">{formatCurrency(transferCalc.totalCurrentCost)}</div>
                                 </div>
                                 <div>
                                     <div className="text-xs text-slate-500 uppercase">{t('orders:transfer_modal.new_cost')}</div>
-                                    <div className="font-bold">{formatCurrency(transferCalc.totalNewCost)}</div>
+                                    <div className="font-semibold">{formatCurrency(transferCalc.totalNewCost)}</div>
                                 </div>
                                 <div>
                                     <div className="text-xs text-slate-500 uppercase">
                                         {transferCalc.isGain ? t('orders:transfer_modal.savings') : t('orders:transfer_modal.overspend')}
                                     </div>
-                                    <div className={`font-bold text-lg ${transferCalc.isGain ? 'text-emerald-600' : transferCalc.difference < 0 ? 'text-red-600' : ''}`}>
+                                    <div className={`font-normal text-lg ${transferCalc.isGain ? 'text-emerald-600' : transferCalc.difference < 0 ? 'text-red-600' : ''}`}>
                                         {transferCalc.isGain ? '+' : ''}{formatCurrency(transferCalc.difference)}
                                     </div>
                                 </div>

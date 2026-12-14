@@ -57,7 +57,7 @@ export default function CashForceClosePanel({ t }: CashForceClosePanelProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold flex items-center gap-2">
+          <h2 className="text-lg font-normal flex items-center gap-2">
             <Store className="size-5 text-indigo-600" />
             {t('cash.force_close.title')}
           </h2>
@@ -84,17 +84,17 @@ export default function CashForceClosePanel({ t }: CashForceClosePanelProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-500">{t('cash.force_close.name')}</TableHead>
-              <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-500">{t('cash.force_close.seller')}</TableHead>
-              <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-500">{t('cash.force_close.opened_at')}</TableHead>
-              <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-500 text-right">{t('cash.force_close.actions')}</TableHead>
+              <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('cash.force_close.name')}</TableHead>
+              <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('cash.force_close.seller')}</TableHead>
+              <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('cash.force_close.opened_at')}</TableHead>
+              <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-500 text-right">{t('cash.force_close.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {postes.map((poste) => (
               <TableRow key={poste.id} className="border-b border-slate-100">
                 <TableCell className="py-3">
-                  <div className="font-semibold text-slate-800">{poste.nom}</div>
+                  <div className="font-normal text-slate-800">{poste.nom}</div>
                   <div className="text-xs text-slate-500">
                     {poste.caisse_nom || poste.caisse_code || t('cash.force_close.pos_mode')}
                   </div>

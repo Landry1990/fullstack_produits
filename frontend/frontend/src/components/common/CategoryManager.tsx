@@ -687,7 +687,7 @@ export default function CategoryManager({
                  <div className="p-2 bg-slate-100 rounded-xl text-slate-600">
                     {icon}
                  </div>
-                 <h2 className="text-xl font-bold tracking-tight text-slate-800">
+                 <h2 className="text-xl font-normal tracking-tight text-slate-800">
                     {type === 'rayon' ? t('stock:organisation.tabs.rayons') :
                      type === 'forme' ? t('stock:organisation.tabs.formes') :
                      t('stock:organisation.tabs.groupes')}
@@ -715,7 +715,7 @@ export default function CategoryManager({
                    </button>
                  )}
                  <button
-                   className="inline-flex items-center justify-center size-8 bg-emerald-600 text-white rounded-full text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
+                   className="inline-flex items-center justify-center size-8 bg-emerald-600 text-white rounded-full text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm"
                    onClick={() => {
                      setEditingCategory(null);
                      setEntries([{ id: generateUUID(), name: '', code: '', description: '', parent: '' }]);
@@ -780,7 +780,7 @@ export default function CategoryManager({
                        <LayoutGrid size={16} className={selectedCategory?.id === cat.id ? 'text-white' : 'text-slate-400'} aria-hidden="true" />
                        <span className="font-medium truncate">{getCategoryName(cat)}</span>
                        {cat.code && (
-                         <span className={`shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black tracking-wider ${
+                         <span className={`shrink-0 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-normal tracking-wider ${
                            selectedCategory?.id === cat.id ? 'bg-white/20 text-white' : 'bg-amber-50 text-amber-600 border border-amber-200'
                          }`}>
                            {cat.code}
@@ -788,7 +788,7 @@ export default function CategoryManager({
                        )}
                     </button>
                     <div className={`flex gap-2 items-center pr-3 transition-opacity ${selectedCategory?.id === cat.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                       <span className={`inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-bold tabular-nums ${
+                       <span className={`inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-semibold tabular-nums ${
                          selectedCategory?.id === cat.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
                        }`} title={t('stock:organisation.category_manager.count_total_tooltip')}>
                          {cat.produits_count_total ?? cat.produits_count ?? 0}
@@ -865,7 +865,7 @@ export default function CategoryManager({
                           {...dragProps(child)}
                           className={`w-full flex items-center justify-between rounded-xl transition-all group text-sm cursor-pointer ${
                             selectedCategory?.id === child.id
-                            ? 'bg-emerald-50 text-emerald-700 font-semibold'
+                            ? 'bg-emerald-50 text-emerald-700 font-normal'
                             : 'hover:bg-slate-100 text-slate-600'
                           } ${dropTargetId === child.id && dragId !== child.id ? 'ring-2 ring-emerald-400' : ''} ${dragId === child.id ? 'opacity-40' : ''}`}
                         >
@@ -877,13 +877,13 @@ export default function CategoryManager({
                           >
                             <span className="truncate">↳ {getCategoryName(child)}</span>
                             {child.code && (
-                              <span className="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-black tracking-wider bg-amber-50 text-amber-600 border border-amber-200">
+                              <span className="shrink-0 inline-flex items-center px-1 py-0.5 rounded text-[10px] font-normal tracking-wider bg-amber-50 text-amber-600 border border-amber-200">
                                 {child.code}
                               </span>
                             )}
                           </button>
                           <div className={`flex gap-2 items-center pr-2 ${selectedCategory?.id === child.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity`}>
-                             <span className="inline-flex items-center justify-center min-w-5 h-4.5 px-1 rounded text-[10px] font-bold tabular-nums bg-slate-100 text-slate-500" title={t('stock:organisation.category_manager.count_total_tooltip')}>
+                             <span className="inline-flex items-center justify-center min-w-5 h-4.5 px-1 rounded text-[10px] font-semibold tabular-nums bg-slate-100 text-slate-500" title={t('stock:organisation.category_manager.count_total_tooltip')}>
                                {child.produits_count_total ?? child.produits_count ?? 0}
                              </span>
                              <DropdownMenu>
@@ -952,27 +952,27 @@ export default function CategoryManager({
                <div className="p-6 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-transparent">
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                      <div>
-                        <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">
+                        <div className="flex items-center gap-2 text-xs font-normal text-emerald-600 uppercase tracking-widest mb-1">
                            <LayoutGrid size={12} />
                            {t('stock:organisation.category_manager.details_title', { type })}
                         </div>
-                        <h1 className="text-3xl font-black text-slate-800">{getCategoryName(selectedCategory)}</h1>
+                        <h1 className="text-3xl font-normal text-slate-800">{getCategoryName(selectedCategory)}</h1>
                         {selectedCategory.description && (
                            <p className="mt-2 text-slate-500 max-w-2xl">{selectedCategory.description}</p>
                         )}
                         <div className="mt-2 flex flex-wrap gap-2">
                            {selectedCategory.parent_name && (
-                              <div className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border border-slate-200 text-slate-500">{t('stock:organisation.category_manager.parent_label')}: {selectedCategory.parent_name}</div>
+                              <div className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-normal border border-slate-200 text-slate-500">{t('stock:organisation.category_manager.parent_label')}: {selectedCategory.parent_name}</div>
                            )}
                            {selectedCategory.code && (
-                              <div className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-black tracking-wider bg-amber-50 text-amber-600 border border-amber-200">{t('stock:organisation.category_manager.code_label')}: {selectedCategory.code}</div>
+                              <div className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-normal tracking-wider bg-amber-50 text-amber-600 border border-amber-200">{t('stock:organisation.category_manager.code_label')}: {selectedCategory.code}</div>
                            )}
                         </div>
                      </div>
                      <div className="flex gap-2">
                         <button
                            onClick={handleExportExcel}
-                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-bold hover:bg-emerald-100 transition-all"
+                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-normal hover:bg-emerald-100 transition-all"
                            title={t('common:export_csv_title')}
                         >
                            <Download size={18} />
@@ -980,14 +980,14 @@ export default function CategoryManager({
                         </button>
                         <button
                           onClick={() => setIsAddProductModalOpen(true)}
-                          className="inline-flex items-center gap-2 px-5 py-2 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-2 px-5 py-2 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm"
                         >
                           <Plus size={18} />
                           {t('stock:organisation.category_manager.add_products_btn')}
                         </button>
                         <button
                           onClick={() => { setOrganizerTarget({id: selectedCategory.id, name: getCategoryName(selectedCategory)}); setIsOrganizerOpen(true); }}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 text-purple-700 text-sm font-bold hover:bg-purple-100 transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 text-purple-700 text-sm font-normal hover:bg-purple-100 transition-all"
                           title={t('stock:organisation.smart_organizer.title')}
                         >
                           <Sparkles size={18} />
@@ -1028,14 +1028,14 @@ export default function CategoryManager({
                            <table className="w-full text-sm">
                               <thead className="bg-slate-50 sticky top-0 z-10">
                                  <tr className="border-b border-slate-200 text-left">
-                                    <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:category.col_product')}</th>
+                                    <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:category.col_product')}</th>
                                     {showRayonColumn && (
-                                       <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-36">{t('products:category.col_rayon')}</th>
+                                       <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-36">{t('products:category.col_rayon')}</th>
                                     )}
-                                    <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 w-28">{t('products:category.col_cip')}</th>
-                                    <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:category.col_stock')}</th>
-                                    <th className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-24">{t('products:category.col_price')}</th>
-                                    <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500 w-14">{t('products:category.col_action')}</th>
+                                    <th className="px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 w-28">{t('products:category.col_cip')}</th>
+                                    <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:category.col_stock')}</th>
+                                    <th className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-24">{t('products:category.col_price')}</th>
+                                    <th className="px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500 w-14">{t('products:category.col_action')}</th>
                                  </tr>
                               </thead>
                               <tbody className="divide-y divide-slate-100">
@@ -1046,12 +1046,12 @@ export default function CategoryManager({
                                              <div className="size-9 bg-white rounded-lg flex items-center justify-center border border-slate-100 shadow-sm">
                                                 <Package size={16} className="text-slate-300" />
                                              </div>
-                                             <div className="font-semibold text-slate-800 truncate">{p.name}</div>
+                                             <div className="font-normal text-slate-800 truncate">{p.name}</div>
                                           </div>
                                        </td>
                                        {showRayonColumn && (
                                           <td className="px-3 py-2">
-                                             <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold truncate max-w-40 ${
+                                             <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-normal truncate max-w-40 ${
                                                p.rayon === selectedCategory?.id
                                                  ? 'bg-emerald-50 text-emerald-600'
                                                  : 'bg-sky-50 text-sky-600'
@@ -1062,11 +1062,11 @@ export default function CategoryManager({
                                        )}
                                        <td className="px-3 py-2 font-mono text-slate-400">{p.cip1}</td>
                                        <td className="px-3 py-2 text-center">
-                                          <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md font-bold text-xs ${p.stock <= p.stock_alert ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
+                                          <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md font-normal text-xs ${p.stock <= p.stock_alert ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
                                              {p.stock}
                                           </span>
                                        </td>
-                                       <td className="px-3 py-2 text-right font-bold text-slate-700">
+                                       <td className="px-3 py-2 text-right font-normal text-slate-700">
                                           {formatCurrency(normalizeNumberInput(p.selling_price))}
                                        </td>
                                        <td className="px-3 py-2 text-center">
@@ -1102,7 +1102,7 @@ export default function CategoryManager({
                   <div className="absolute inset-0 bg-emerald-100 blur-3xl rounded-full scale-150 animate-pulse"></div>
                   <LayoutGrid size={120} strokeWidth={1} className="relative text-slate-200" />
                </div>
-               <h3 className="text-2xl font-black mb-2 text-slate-400 tracking-tight">{t('stock:organisation.category_manager.select_item', { type })}</h3>
+               <h3 className="text-2xl font-normal mb-2 text-slate-400 tracking-tight">{t('stock:organisation.category_manager.select_item', { type })}</h3>
                <p className="text-sm font-medium text-slate-400">{t('stock:organisation.category_manager.select_item_hint')}</p>
             </div>
          )}
@@ -1124,7 +1124,7 @@ export default function CategoryManager({
            {entries.map((entry, idx) => (
               <div key={entry.id} className="space-y-3 p-4 rounded-xl border border-slate-100 bg-slate-50/50">
                  <div className="flex items-center justify-between">
-                    <label htmlFor={`cat-entry-name-${entry.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <label htmlFor={`cat-entry-name-${entry.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-400">
                        {t('stock:organisation.category_manager.name_label', { type })}
                        {!editingCategory && entries.length > 1 && (
                          <span className="ml-1 text-slate-300 normal-case font-normal">#{idx + 1}</span>
@@ -1155,7 +1155,7 @@ export default function CategoryManager({
 
                  {type === 'rayon' && (
                     <div>
-                       <label htmlFor={`cat-entry-code-${entry.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.code_label')}</label>
+                       <label htmlFor={`cat-entry-code-${entry.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.code_label')}</label>
                        <Input
                          id={`cat-entry-code-${entry.id}`}
                          type="text"
@@ -1171,7 +1171,7 @@ export default function CategoryManager({
 
                  {hasHierarchy && (
                     <div>
-                       <label htmlFor={`cat-entry-parent-${entry.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.parent_label')}</label>
+                       <label htmlFor={`cat-entry-parent-${entry.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.parent_label')}</label>
                        <select
                          id={`cat-entry-parent-${entry.id}`}
                          className="w-full rounded-xl border border-slate-200 bg-white h-12 px-3 text-sm font-medium text-slate-700 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
@@ -1188,7 +1188,7 @@ export default function CategoryManager({
 
                  {hasDescription && (
                     <div>
-                       <label htmlFor={`cat-entry-desc-${entry.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.description_label')}</label>
+                       <label htmlFor={`cat-entry-desc-${entry.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.description_label')}</label>
                        <Textarea
                          id={`cat-entry-desc-${entry.id}`}
                          className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm font-medium text-slate-700 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 resize-none"
@@ -1204,7 +1204,7 @@ export default function CategoryManager({
            {!editingCategory && (
               <button
                 type="button"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-dashed border-emerald-300 text-emerald-600 text-sm font-bold hover:bg-emerald-50 transition-colors w-full justify-center"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-dashed border-emerald-300 text-emerald-600 text-sm font-normal hover:bg-emerald-50 transition-colors w-full justify-center"
                 onClick={() => setEntries(prev => [...prev, { id: generateUUID(), name: '', code: '', description: '', parent: '' }])}
               >
                  <Plus size={16} />
@@ -1214,7 +1214,7 @@ export default function CategoryManager({
 
            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button type="button" className="inline-flex items-center h-9 px-5 text-slate-600 hover:bg-slate-100 rounded-xl text-sm font-medium transition-colors" onClick={() => setIsModalOpen(false)}>{t('stock:organisation.category_manager.cancel')}</button>
-              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                  {saving && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                  {editingCategory
                    ? t('stock:organisation.category_manager.save')
@@ -1265,19 +1265,19 @@ export default function CategoryManager({
                         return (
                         <div key={p.id} className="bg-white rounded-xl p-4 flex items-center justify-between shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
                            <div className="overflow-hidden">
-                              <h5 className="font-bold truncate text-slate-800">{p.name}</h5>
+                              <h5 className="font-normal truncate text-slate-800">{p.name}</h5>
                               <div className="flex items-center gap-2 min-w-0">
                                  <p className="text-xs text-slate-400 shrink-0">{p.cip1}</p>
                                  {!currentCatId ? (
-                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-400 truncate">
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-normal bg-slate-100 text-slate-400 truncate">
                                        {t('stock:organisation.category_manager.assignment_none')}
                                     </span>
                                  ) : alreadyHere ? (
-                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-600 truncate">
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-normal bg-emerald-50 text-emerald-600 truncate">
                                        {currentName}
                                     </span>
                                  ) : (
-                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-600 truncate" title={t('stock:organisation.category_manager.will_move_tooltip', { from: currentName })}>
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-normal bg-amber-50 text-amber-600 truncate" title={t('stock:organisation.category_manager.will_move_tooltip', { from: currentName })}>
                                        {currentName} · {t('stock:organisation.category_manager.will_move_tag')}
                                     </span>
                                  )}
@@ -1345,7 +1345,7 @@ export default function CategoryManager({
                 })}
               </p>
               <div>
-                <label htmlFor="delete-move-destination" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <label htmlFor="delete-move-destination" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">
                   {t('stock:organisation.category_manager.delete_move_destination', { type })}
                 </label>
                 <select
@@ -1375,7 +1375,7 @@ export default function CategoryManager({
                   type="button"
                   onClick={handleConfirmDeleteMove}
                   disabled={movingBusy}
-                  className="inline-flex items-center gap-2 h-9 px-6 bg-red-600 text-white rounded-xl text-sm font-bold hover:bg-red-700 transition-colors shadow-sm disabled:opacity-50"
+                  className="inline-flex items-center gap-2 h-9 px-6 bg-red-600 text-white rounded-xl text-sm font-normal hover:bg-red-700 transition-colors shadow-sm disabled:opacity-50"
                 >
                   {movingBusy && <Loader2 className="size-4 animate-spin" />}
                   {t('stock:organisation.category_manager.delete_move_confirm')}
@@ -1399,8 +1399,8 @@ export default function CategoryManager({
            <div className="flex items-center gap-3">
               <div className="flex-1 min-w-0 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
                  <LayoutGrid size={14} className="text-slate-400 shrink-0" />
-                 <span className="text-sm font-bold text-slate-700 truncate">{mergeSource ? getCategoryName(mergeSource) : ''}</span>
-                 <span className="ml-auto shrink-0 inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-bold tabular-nums bg-slate-200 text-slate-600">
+                 <span className="text-sm font-normal text-slate-700 truncate">{mergeSource ? getCategoryName(mergeSource) : ''}</span>
+                 <span className="ml-auto shrink-0 inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-semibold tabular-nums bg-slate-200 text-slate-600">
                     {mergeProductCount ?? '…'}
                  </span>
               </div>
@@ -1409,14 +1409,14 @@ export default function CategoryManager({
                 mergeTargetId ? 'border-amber-300 bg-amber-50' : 'border-dashed border-slate-300 bg-white'
               }`}>
                  <LayoutGrid size={14} className={mergeTargetId ? 'text-amber-500' : 'text-slate-300'} />
-                 <span className={`text-sm font-bold truncate ${mergeTargetId ? 'text-amber-700' : 'text-slate-400'}`}>
+                 <span className={`text-sm font-normal truncate ${mergeTargetId ? 'text-amber-700' : 'text-slate-400'}`}>
                     {mergeTargetId ? getCategoryName(categories.find(c => c.id === parseInt(mergeTargetId))!) : t('stock:organisation.category_manager.merge_target_placeholder', { type })}
                  </span>
               </div>
            </div>
 
            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <label className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">
                  {t('stock:organisation.category_manager.merge_target_label')}
               </label>
               <div className="relative mb-2">
@@ -1451,7 +1451,7 @@ export default function CategoryManager({
                         {c.parent_name ? <span className="text-slate-400 font-normal">{c.parent_name} › </span> : null}
                         {getCategoryName(c)}
                      </span>
-                     <span className="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-bold tabular-nums bg-slate-100 text-slate-500">
+                     <span className="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-md text-[10px] font-semibold tabular-nums bg-slate-100 text-slate-500">
                         {c.produits_count ?? 0}
                      </span>
                    </button>
@@ -1474,7 +1474,7 @@ export default function CategoryManager({
                 </p>
               )}
               {mergeSource && (
-                <p className="text-sm text-amber-800 font-bold">
+                <p className="text-sm text-amber-800 font-normal">
                    {t('stock:organisation.category_manager.merge_warning', { name: getCategoryName(mergeSource) })}
                 </p>
               )}
@@ -1485,7 +1485,7 @@ export default function CategoryManager({
               <button
                 disabled={!mergeTargetId || merging}
                 onClick={handleMerge}
-                className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-amber-600 text-white rounded-xl text-sm font-bold hover:bg-amber-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-amber-600 text-white rounded-xl text-sm font-normal hover:bg-amber-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {merging && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                 <Merge size={16} />
@@ -1516,14 +1516,14 @@ export default function CategoryManager({
                    checked={excludeZeroStock}
                    onChange={e => setExcludeZeroStock(e.target.checked)}
                  />
-                 <span className="text-sm font-bold text-slate-500">{t('stock:organisation.category_manager.exclude_zero_stock')}</span>
+                 <span className="text-sm font-normal text-slate-500">{t('stock:organisation.category_manager.exclude_zero_stock')}</span>
               </label>
            </div>
 
            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button className="inline-flex items-center h-9 px-5 text-slate-600 hover:bg-slate-100 rounded-xl text-sm font-medium transition-colors" onClick={() => setIsPrintModalOpen(false)}>{t('stock:organisation.category_manager.cancel')}</button>
               <button
-                className="inline-flex items-center gap-2 h-9 px-8 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 h-9 px-8 bg-blue-600 text-white rounded-xl text-sm font-normal hover:bg-blue-700 transition-colors shadow-sm"
                 onClick={handleConfirmPrint}
               >
                 <Printer size={18} />

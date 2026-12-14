@@ -110,7 +110,7 @@ const StockAnalysis = () => {
                             <PackageSearch className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                            <h1 className="text-xl sm:text-2xl font-normal tracking-tight text-slate-900">
                                 {t('stock:analyse.title')}
                             </h1>
                             <p className="text-xs font-medium text-slate-500 mt-0.5">
@@ -246,7 +246,7 @@ const StockAnalysis = () => {
                                             <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                                                 {t('stock:analyse.articles')}
                                             </p>
-                                            <p className="text-xl font-bold text-slate-900">{data.total_items}</p>
+                                            <p className="text-xl font-normal text-slate-900">{data.total_items}</p>
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -262,7 +262,7 @@ const StockAnalysis = () => {
                                                  activeTab === 'overstock' ? t('stock:analyse.value_overstock') :
                                                  t('stock:analyse.value_total')}
                                             </p>
-                                            <p className="text-xl font-bold text-red-600">
+                                            <p className="text-xl font-normal text-red-600">
                                                 {formatCurrency(Math.round(data.total_value))}
                                             </p>
                                         </div>
@@ -279,7 +279,7 @@ const StockAnalysis = () => {
                                                 <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                                                     {t('stock:analyse.shortage.rupture_count', 'En rupture')}
                                                 </p>
-                                                <p className="text-xl font-bold text-red-700">{data.rupture_count ?? 0}</p>
+                                                <p className="text-xl font-normal text-red-700">{data.rupture_count ?? 0}</p>
                                             </div>
                                         </CardContent>
                                     </Card>
@@ -295,7 +295,7 @@ const StockAnalysis = () => {
                                                 <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                                                     {t('stock:analyse.shortage.critical_count', 'Alertes critiques')}
                                                 </p>
-                                                <p className="text-xl font-bold text-amber-600">{data.critical_count ?? 0}</p>
+                                                <p className="text-xl font-normal text-amber-600">{data.critical_count ?? 0}</p>
                                             </div>
                                         </CardContent>
                                     </Card>
@@ -331,7 +331,7 @@ const StockAnalysis = () => {
                                             onPageChange={(p) => setPage(p)}
                                             size="xs"
                                         />
-                                        <span className="min-w-[3rem] text-center text-sm font-semibold text-slate-900">
+                                        <span className="min-w-[3rem] text-center text-sm font-normal text-slate-900">
                                             {page}
                                         </span>
                                     </div>
@@ -349,11 +349,11 @@ const StockAnalysis = () => {
                         <Card className="bg-slate-900 text-white border-slate-800 shadow-2xl">
                             <CardContent className="p-4 flex items-center justify-between gap-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="size-10 rounded-lg bg-emerald-600 flex items-center justify-center font-bold">
+                                    <div className="size-10 rounded-lg bg-emerald-600 flex items-center justify-center font-normal">
                                         {selectedItems.size}
                                     </div>
                                     <div>
-                                        <p className="text-sm font-semibold">{t('stock:analyse.shortage.selected')}</p>
+                                        <p className="text-sm font-normal">{t('stock:analyse.shortage.selected')}</p>
                                         <p className="text-xs text-slate-400">{t('stock:analyse.ready_to_order')}</p>
                                     </div>
                                 </div>

@@ -213,7 +213,7 @@ export default function DashboardShadcn() {
       <div className="h-full min-h-0 bg-slate-50 p-3">
         <Card className="border-red-200 bg-red-50">
           <CardContent className="p-6 flex items-center justify-between gap-3 text-red-700">
-            <span className="font-semibold">{error}</span>
+            <span className="font-normal">{error}</span>
             <Button variant="outline" size="sm" onClick={() => refetchInit()} className="shrink-0">
               <RefreshCw className="size-4" />
               {t('common:refresh')}
@@ -237,7 +237,7 @@ export default function DashboardShadcn() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-slate-900 tracking-tight truncate">
+                <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
                   {licence?.pharmacie_nom || t('title')}
                 </h1>
                 {daysRemaining !== null && (

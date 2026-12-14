@@ -130,7 +130,7 @@ const BMICalculator: React.FC = () => {
             <Calculator className="size-5 md:w-6 md:h-6" />
           </div>
           <div>
-            <h2 className="text-xl md:text-2xl font-black text-base-content dark:text-white tracking-tight">{t('bmi.title')}</h2>
+            <h2 className="text-xl md:text-2xl font-normal text-base-content dark:text-white tracking-tight">{t('bmi.title')}</h2>
             <p className="text-base-content/60 dark:text-white/50 text-caption md:text-sm font-medium">{t('bmi.subtitle')}</p>
           </div>
         </div>
@@ -139,14 +139,14 @@ const BMICalculator: React.FC = () => {
         <div className="flex bg-base-200 p-1 rounded-xl md:rounded-2xl border border-base-300">
           <button
             onClick={() => setActiveTab('adult')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-bold transition-all ${activeTab === 'adult' ? 'bg-base-100 dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-normal transition-all ${activeTab === 'adult' ? 'bg-base-100 dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
           >
             <User className="size-4" />
             {t('bmi.tab_adult')}
           </button>
           <button
             onClick={() => setActiveTab('child')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-bold transition-all ${activeTab === 'child' ? 'bg-base-100 dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-normal transition-all ${activeTab === 'child' ? 'bg-base-100 dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
           >
             <Baby className="size-4" />
             {t('bmi.tab_child')}
@@ -160,7 +160,7 @@ const BMICalculator: React.FC = () => {
           {activeTab === 'adult' ? (
             <div className="space-y-4">
               <label className="block">
-                <span className="text-caption md:text-xs font-black text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.weight')}</span>
+                <span className="text-caption md:text-xs font-normal text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.weight')}</span>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-base-content/30 group-focus-within:text-primary transition-colors">
                     <Scale className="size-4 md:w-5 md:h-5" />
@@ -171,13 +171,13 @@ const BMICalculator: React.FC = () => {
                     value={weight}
                     onChange={(e) => setWeight(e.target.value === '' ? '' : parseFloat(e.target.value))}
                     placeholder={t('bmi.weight_placeholder')}
-                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 pl-10 md:pl-12 pr-4 text-base-content text-lg md:text-xl font-bold placeholder:text-base-content/10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 pl-10 md:pl-12 pr-4 text-base-content text-lg md:text-xl font-normal placeholder:text-base-content/10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
                   />
                 </div>
               </label>
 
               <label className="block">
-                <span className="text-caption md:text-xs font-black text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.height')}</span>
+                <span className="text-caption md:text-xs font-normal text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.height')}</span>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-base-content/30 group-focus-within:text-primary transition-colors">
                     <Ruler className="size-4 md:w-5 md:h-5" />
@@ -188,7 +188,7 @@ const BMICalculator: React.FC = () => {
                     value={height}
                     onChange={(e) => setHeight(e.target.value === '' ? '' : parseFloat(e.target.value))}
                     placeholder={t('bmi.height_placeholder')}
-                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 pl-10 md:pl-12 pr-4 text-base-content text-lg md:text-xl font-bold placeholder:text-base-content/10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 pl-10 md:pl-12 pr-4 text-base-content text-lg md:text-xl font-normal placeholder:text-base-content/10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
                   />
                 </div>
               </label>
@@ -196,7 +196,7 @@ const BMICalculator: React.FC = () => {
           ) : (
             <div className="space-y-4">
               <div className="block">
-                <label htmlFor="bmi-age" className="text-caption md:text-xs font-black text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.age')}</label>
+                <label htmlFor="bmi-age" className="text-caption md:text-xs font-normal text-base-content/50 uppercase tracking-widest mb-2 block">{t('bmi.age')}</label>
                 <div className="flex gap-2">
                   <div className="relative group flex-1">
                   <input
@@ -206,14 +206,14 @@ const BMICalculator: React.FC = () => {
                     value={age}
                     onChange={(e) => setAge(e.target.value === '' ? '' : parseFloat(e.target.value))}
                     placeholder={t('bmi.age_placeholder', 'Ex: 4')}
-                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 px-4 text-base-content text-lg md:text-xl font-bold focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                    className="w-full bg-base-200 border border-base-300 rounded-xl md:rounded-2xl py-3 md:py-4 px-4 text-base-content text-lg md:text-xl font-normal focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
                   />
                   </div>
                   <select
                     aria-label={t('bmi.age_unit')}
                     value={ageUnit}
                     onChange={(e) => setAgeUnit(e.target.value as 'months' | 'years')}
-                    className="bg-base-200 border border-base-300 rounded-xl md:rounded-2xl px-4 text-xs font-bold text-base-content focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="bg-base-200 border border-base-300 rounded-xl md:rounded-2xl px-4 text-xs font-normal text-base-content focus:outline-none focus:ring-2 focus:ring-primary/50"
                   >
                     <option value="years">{t('bmi.age_unit_years')}</option>
                     <option value="months">{t('bmi.age_unit_months')}</option>
@@ -236,10 +236,10 @@ const BMICalculator: React.FC = () => {
           {activeTab === 'adult' ? (
             result ? (
               <div className={`flex-1 rounded-2xl md:rounded-3xl border p-6 md:p-8 flex flex-col items-center justify-center text-center transition-all duration-500 shadow-lg ${result.color}`}>
-                <div className="text-5xl md:text-[64px] font-black leading-none mb-2 tracking-tighter">{result.value}</div>
-                <div className="text-caption font-black uppercase tracking-[0.2em] mb-4 text-base-content/70">{t('bmi.your_bmi')}</div>
+                <div className="text-5xl md:text-[64px] font-normal leading-none mb-2 tracking-tighter">{result.value}</div>
+                <div className="text-caption font-normal uppercase tracking-[0.2em] mb-4 text-base-content/70">{t('bmi.your_bmi')}</div>
                 <div className="h-px w-10 md:w-12 bg-current text-base-content/20 mb-4 md:mb-6"></div>
-                <div className="text-lg md:text-xl font-bold mb-2 md:mb-3">{result.category}</div>
+                <div className="text-lg md:text-xl font-normal mb-2 md:mb-3">{result.category}</div>
                 <p className="text-xs md:text-sm font-medium opacity-80 leading-relaxed max-w-[280px]">{result.description}</p>
                 <div className="mt-6 md:mt-8 w-full">
                   <div className="h-1.5 md:h-2 w-full bg-base-100/10 rounded-full overflow-hidden flex">
@@ -265,13 +265,13 @@ const BMICalculator: React.FC = () => {
           ) : (
             childWeightResult ? (
               <div className="flex-1 rounded-2xl md:rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6 md:p-8 flex flex-col items-center justify-center text-center transition-all duration-500 shadow-lg">
-                <div className="text-5xl md:text-[64px] font-black leading-none mb-2 tracking-tighter text-emerald-500">
+                <div className="text-5xl md:text-[64px] font-normal leading-none mb-2 tracking-tighter text-emerald-500">
                   {childWeightResult} <span className="text-2xl md:text-3xl">{t('bmi.unit_kg', 'kg')}</span>
                 </div>
-                <div className="text-caption font-black uppercase tracking-[0.2em] mb-4 text-emerald-500/60">{t('bmi.estimated_weight')}</div>
+                <div className="text-caption font-normal uppercase tracking-[0.2em] mb-4 text-emerald-500/60">{t('bmi.estimated_weight')}</div>
                 <div className="h-px w-10 md:w-12 bg-emerald-500/20 mb-4 md:mb-6"></div>
                 <div className="p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/10">
-                  <p className="text-xs md:text-sm font-bold text-success">
+                  <p className="text-xs md:text-sm font-normal text-success">
                     {age} {ageUnit === 'years' ? t('bmi.age_unit_years') : t('bmi.age_unit_months')}
                   </p>
                 </div>
@@ -287,15 +287,15 @@ const BMICalculator: React.FC = () => {
           {/* Reference Table (Only for Adult BMI) */}
           {activeTab === 'adult' && (
             <div className="pharma-card p-5 md:p-6">
-              <h3 className="text-micro md:text-caption font-black text-base-content/40 uppercase tracking-[0.2em] mb-3 md:mb-4">{t('bmi.oms_classification')}</h3>
+              <h3 className="text-micro md:text-caption font-normal text-base-content/40 uppercase tracking-[0.2em] mb-3 md:mb-4">{t('bmi.oms_classification')}</h3>
               <div className="grid grid-cols-1 gap-1 md:gap-2">
                 {bmiRanges.map((range) => (
                   <div key={range.label} className="flex items-center justify-between p-2 md:p-2.5 rounded-lg md:rounded-xl hover:bg-base-200 transition-colors">
                     <div className="flex items-center gap-2 md:gap-3">
                       <div className={`size-1.5 md:w-2 md:h-2 rounded-full ${range.color}`}></div>
-                      <span className="text-caption md:text-xs font-semibold text-base-content/70">{range.text}</span>
+                      <span className="text-caption md:text-xs font-normal text-base-content/70">{range.text}</span>
                     </div>
-                    <span className="text-micro md:text-caption font-black text-base-content/40 tabular-nums">{range.label}</span>
+                    <span className="text-micro md:text-caption font-semibold text-base-content/40 tabular-nums">{range.label}</span>
                   </div>
                 ))}
               </div>

@@ -22,7 +22,7 @@ export function RestoreOverlay({ restoring, restoreProgress, t }: RestoreOverlay
       <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md mx-4 p-6">
         <div className="flex items-center gap-3 mb-4">
           <RotateCcw className="w-6 h-6 text-red-500 animate-spin" aria-hidden="true" />
-          <h3 id="restore-overlay-title" className="text-lg font-bold text-gray-900">{t('restore_in_progress')}</h3>
+          <h3 id="restore-overlay-title" className="text-lg font-normal text-gray-900">{t('restore_in_progress')}</h3>
         </div>
         <p id="restore-overlay-desc" className="text-xs text-gray-500 mb-4">{t('restore_do_not_close')}</p>
         <div

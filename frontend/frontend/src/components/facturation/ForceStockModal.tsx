@@ -54,7 +54,7 @@ export default function ForceStockModal({ product, onClose, onSubstitute, onForc
         aria-modal="true"
         aria-labelledby="force-stock-modal-title"
       >
-        <h3 id="force-stock-modal-title" className="font-bold text-lg mb-2 text-slate-800">
+        <h3 id="force-stock-modal-title" className="font-semibold text-lg mb-2 text-slate-800">
           {t('common:force_stock.title', { produit: product.name })}
         </h3>
         <p className="text-sm text-slate-600 mb-4">

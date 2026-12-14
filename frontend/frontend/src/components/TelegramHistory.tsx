@@ -117,7 +117,7 @@ const TelegramHistory: React.FC = () => {
                 <div className="flex items-center gap-3">
                     <div className="p-2.5 bg-sky-600 text-white rounded-xl"><Send className="size-5" /></div>
                     <div>
-                        <h2 className="text-2xl font-black text-slate-800">{t('title')}</h2>
+                        <h2 className="text-2xl font-normal text-slate-800">{t('title')}</h2>
                         <p className="text-sm text-slate-500">{t('subtitle')}</p>
                     </div>
                 </div>
@@ -152,14 +152,14 @@ const TelegramHistory: React.FC = () => {
                         className="w-full h-9 pl-8 text-xs"
                     />
                 </div>
-                <label className="text-caption font-black uppercase text-slate-500">
+                <label className="text-caption font-normal uppercase text-slate-500">
                     {t('filters.type_label')}
                     <Select value={filterType} onChange={e => { setFilterType(e.target.value); setPage(1); }} className="mt-1 h-9 text-xs">
                         <option value="">{t('filters.all_types')}</option>
                         {TYPES.map(type => <option key={type} value={type}>{t(`types.${type}`)}</option>)}
                     </Select>
                 </label>
-                <label className="text-caption font-black uppercase text-slate-500">
+                <label className="text-caption font-normal uppercase text-slate-500">
                     {t('filters.status_label')}
                     <Select value={filterStatus} onChange={e => { setFilterStatus(e.target.value); setPage(1); }} className="mt-1 h-9 text-xs">
                         <option value="">{t('filters.all_status')}</option>
@@ -168,7 +168,7 @@ const TelegramHistory: React.FC = () => {
                 </label>
             </m.div>
 
-            <m.div variants={fadeInUp} className="flex gap-2 items-center mb-2 text-xs font-black text-slate-500 uppercase">
+            <m.div variants={fadeInUp} className="flex gap-2 items-center mb-2 text-xs font-normal text-slate-500 uppercase">
                 <Send className="size-3.5" />
                 <span className="text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full">{count} {t('view.items')}</span>
             </m.div>
@@ -194,7 +194,7 @@ const TelegramHistory: React.FC = () => {
                         ) : logs.length === 0 ? (
                             <TableRow>
                                 <TableCell colSpan={5} className="text-center py-12">
-                                    <p className="font-bold text-slate-500">{t('view.empty_title')}</p>
+                                    <p className="font-normal text-slate-500">{t('view.empty_title')}</p>
                                     <p className="text-sm text-slate-400">{t('view.empty_subtitle')}</p>
                                 </TableCell>
                             </TableRow>
@@ -204,7 +204,7 @@ const TelegramHistory: React.FC = () => {
                                 <TableRow key={log.id}>
                                     <TableCell>
                                         <div className="flex flex-col gap-1">
-                                            <span className="font-bold text-sm">{formatDateTime(log.created_at)}</span>
+                                            <span className="font-normal text-sm">{formatDateTime(log.created_at)}</span>
                                             <span className="text-xs flex items-center gap-1 text-slate-500">
                                                 <User className="size-3" /> {log.sent_by_name || t('view.system_user')}
                                             </span>
@@ -212,7 +212,7 @@ const TelegramHistory: React.FC = () => {
                                     </TableCell>
                                     <TableCell>
                                         <div className="flex flex-col gap-1">
-                                            <span className="font-bold text-sm">{log.recipient_name || t('view.unknown_recipient')}</span>
+                                            <span className="font-normal text-sm">{log.recipient_name || t('view.unknown_recipient')}</span>
                                             <span className="text-xs flex items-center gap-1 font-mono text-slate-500">
                                                 <Hash className="size-3 text-sky-500" /> {log.recipient_chat_id}
                                             </span>
@@ -236,10 +236,10 @@ const TelegramHistory: React.FC = () => {
                                         </div>
                                     </TableCell>
                                     <TableCell>
-                                        <Badge variant="outline" className="font-semibold border-transparent bg-slate-100 text-slate-600">{log.type_display}</Badge>
+                                        <Badge variant="outline" className="font-normal border-transparent bg-slate-100 text-slate-600">{log.type_display}</Badge>
                                     </TableCell>
                                     <TableCell>
-                                        <Badge variant="outline" className={`gap-1 font-bold ${statusCfg.classes}`}>
+                                        <Badge variant="outline" className={`gap-1 font-normal ${statusCfg.classes}`}>
                                             {statusCfg.icon}
                                             {log.status_display}
                                         </Badge>

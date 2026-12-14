@@ -39,10 +39,10 @@ export const ProductResultContent: React.FC<ProductResultContentProps> = ({
       <div className="flex items-center gap-2">
         <div className={cn(
           "truncate text-sm",
-          active ? 'text-white font-bold' :
+          active ? 'text-white font-normal' :
           isNegativeStock ? 'text-red-600 font-medium' :
           isZeroStock ? 'text-slate-500 font-normal' :
-          'text-slate-800 font-bold'
+          'text-slate-800 font-normal'
         )}>{product.name}</div>
         {badges}
       </div>
@@ -55,11 +55,11 @@ export const ProductResultContent: React.FC<ProductResultContentProps> = ({
         {(product.rayon_path || product.rayon_name) && <span className="truncate">{product.rayon_path || product.rayon_name}</span>}
         {extraMeta}
         <span className={cn(
-          active ? 'text-blue-100 font-semibold' :
-          isService ? 'text-violet-600 font-semibold' :
-          isNegativeStock ? 'text-red-500 font-semibold' :
+          active ? 'text-blue-100 font-normal' :
+          isService ? 'text-violet-600 font-normal' :
+          isNegativeStock ? 'text-red-500 font-normal' :
           isZeroStock ? 'text-slate-400' :
-          'text-emerald-600 font-semibold'
+          'text-emerald-600 font-normal'
         )}>
           {isService
             ? t('products:form.service_badge')
@@ -68,7 +68,7 @@ export const ProductResultContent: React.FC<ProductResultContentProps> = ({
               : `${t('facturation:search.stock_label')} ${stock}`}
         </span>
         {showPrice && product.selling_price !== undefined && product.selling_price !== null && (
-          <span className={cn("font-bold", active ? 'text-white' : 'text-emerald-700')}>
+          <span className={cn("font-normal", active ? 'text-white' : 'text-emerald-700')}>
             {formatCurrency(Number(product.selling_price))}
           </span>
         )}

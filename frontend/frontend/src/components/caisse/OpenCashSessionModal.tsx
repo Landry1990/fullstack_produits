@@ -163,7 +163,7 @@ export const OpenCashSessionModal: React.FC<OpenCashSessionModalProps> = ({
               <Monitor className="size-5" />
             </div>
             <div>
-              <DialogTitle className="text-xl font-bold text-slate-900">
+              <DialogTitle className="text-xl text-slate-900">
                 {t('cash_session.open_title')}
               </DialogTitle>
               <DialogDescription className="text-sm text-slate-500 mt-1">
@@ -232,7 +232,7 @@ export const OpenCashSessionModal: React.FC<OpenCashSessionModalProps> = ({
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="font-bold text-slate-900 truncate">{caisse.nom}</p>
+                            <p className="font-normal text-slate-900 truncate">{caisse.nom}</p>
                             {isSelected && (
                               <div className="size-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
                                 <Check className="size-3" />
@@ -258,7 +258,7 @@ export const OpenCashSessionModal: React.FC<OpenCashSessionModalProps> = ({
               </div>
 
               <div className="w-full">
-                <label htmlFor="open-session-fond" className="block py-1 text-xs font-semibold text-slate-700">
+                <label htmlFor="open-session-fond" className="block py-1 text-xs font-normal text-slate-700">
                   {t('cash_session.initial_amount')}
                 </label>
                 <div className="relative">

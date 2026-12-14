@@ -619,7 +619,7 @@ export default function Perimes() {
             <AlertTriangle className="size-5 lg:size-6" />
           </div>
           <div>
-            <h1 className="text-base lg:text-xl font-bold tracking-tight text-slate-800">{t('perimes.title')}</h1>
+            <h1 className="text-base lg:text-xl font-normal tracking-tight text-slate-800">{t('perimes.title')}</h1>
             <p className="text-label font-medium text-slate-400 uppercase tracking-widest hidden lg:block">{t('perimes.subtitle')}</p>
           </div>
         </div>
@@ -628,20 +628,20 @@ export default function Perimes() {
             <TabsList className="bg-slate-100">
               <TabsTrigger value="dashboard" className="gap-1.5 text-xs" aria-label={t('perimes.tabs.dashboard')}>
                 <BarChart2 className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline font-semibold">{t('perimes.tabs.dashboard')}</span>
+                <span className="hidden sm:inline font-normal">{t('perimes.tabs.dashboard')}</span>
               </TabsTrigger>
               <TabsTrigger value="list" className="gap-1.5 text-xs" aria-label={t('perimes.tabs.list')}>
                 <List className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline font-semibold">{t('perimes.tabs.list')}</span>
+                <span className="hidden sm:inline font-normal">{t('perimes.tabs.list')}</span>
               </TabsTrigger>
               <TabsTrigger value="shelf" className="gap-1.5 text-xs" aria-label={t('perimes.tabs.shelf')}>
                 <Pin className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline font-semibold">{t('perimes.tabs.shelf')}</span>
+                <span className="hidden sm:inline font-normal">{t('perimes.tabs.shelf')}</span>
                 {shelfLots.length > 0 && <Badge variant="secondary" className="bg-amber-100 text-amber-700">{shelfLots.length}</Badge>}
               </TabsTrigger>
               <TabsTrigger value="history" className="gap-1.5 text-xs" aria-label={t('perimes.tabs.history')}>
                 <History className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline font-semibold">{t('perimes.tabs.history')}</span>
+                <span className="hidden sm:inline font-normal">{t('perimes.tabs.history')}</span>
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -693,7 +693,7 @@ export default function Perimes() {
                         <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center"><Banknote className="size-5 lg:size-6 text-red-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.valeur_perimes')}</p>
-                          <p className="text-lg lg:text-2xl font-bold text-red-600">{formatCurrency(stats.perimes.valeur_cout)}</p>
+                          <p className="text-lg lg:text-2xl font-semibold text-red-600">{formatCurrency(stats.perimes.valeur_cout)}</p>
                           <p className="text-xs text-slate-400">{t('perimes.stats.lots_count', { count: stats.perimes.count_lots })}</p>
                         </div>
                       </div>
@@ -706,7 +706,7 @@ export default function Perimes() {
                         <div className="size-10 lg:size-12 rounded-full bg-amber-100 flex items-center justify-center"><TrendingDown className="size-5 lg:size-6 text-amber-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.manque_gagner')}</p>
-                          <p className="text-lg lg:text-2xl font-bold text-amber-600">{formatCurrency(stats.perimes.valeur_vente_perdue)}</p>
+                          <p className="text-lg lg:text-2xl font-semibold text-amber-600">{formatCurrency(stats.perimes.valeur_vente_perdue)}</p>
                           <p className="text-xs text-slate-400">{t('perimes.stats.at_sale_price')}</p>
                         </div>
                       </div>
@@ -719,7 +719,7 @@ export default function Perimes() {
                         <div className="size-10 lg:size-12 rounded-full bg-blue-100 flex items-center justify-center"><BarChart3 className="size-5 lg:size-6 text-blue-600" /></div>
                         <div>
                           <p className="text-xs lg:text-sm text-slate-500">{t('perimes.stats.taux_perte')}</p>
-                          <p className="text-lg lg:text-2xl font-bold text-blue-600">{stats.indicateurs.taux_perte_pct}%</p>
+                          <p className="text-lg lg:text-2xl font-normal text-blue-600">{stats.indicateurs.taux_perte_pct}%</p>
                           <p className="text-xs text-slate-400">{t('perimes.stats.vs_ca')} ({formatCurrency(stats.indicateurs.ca_periode)})</p>
                         </div>
                       </div>
@@ -737,10 +737,10 @@ export default function Perimes() {
                       {(['30j', '60j', '90j'] as const).map((key, i) => (
                         <div key={key} className={cn("border-2 rounded-xl p-3 lg:p-4", getUrgencyClass(stats.previsions[key].valeur_vente))}>
                           <div className="flex items-center justify-between mb-2">
-                            <span className="font-bold text-slate-700">{t('common:count_days', { count: [30, 60, 90][i] })}</span>
+                            <span className="font-normal text-slate-700">{t('common:count_days', { count: [30, 60, 90][i] })}</span>
                             <Badge variant="outline" className="bg-white/80 text-slate-600">{t('perimes.prevision.lots_count', { count: stats.previsions[key].count_lots })}</Badge>
                           </div>
-                          <p className="text-lg lg:text-xl font-bold text-slate-800">{formatCurrency(stats.previsions[key].valeur_vente)}</p>
+                          <p className="text-lg lg:text-xl font-semibold text-slate-800">{formatCurrency(stats.previsions[key].valeur_vente)}</p>
                           <p className="text-xs text-slate-500 mt-1">{t('perimes.prevision.potential_risk')}</p>
                         </div>
                       ))}
@@ -759,12 +759,12 @@ export default function Perimes() {
                         <Table className="w-full text-sm">
                           <TableHeader>
                             <TableRow className="bg-slate-50 hover:bg-slate-50">
-                              <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.product')}</TableHead>
-                              <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.lot')}</TableHead>
-                              <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.expiration')}</TableHead>
-                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.qty')}</TableHead>
-                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.value_cost')}</TableHead>
-                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.table.value_sale')}</TableHead>
+                              <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.product')}</TableHead>
+                              <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.lot')}</TableHead>
+                              <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.expiration')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.qty')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.value_cost')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.table.value_sale')}</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
@@ -785,7 +785,7 @@ export default function Perimes() {
                                 <TableCell className="px-4 py-2.5">
                                   <Badge variant="outline" className="bg-red-50 text-red-500 border-red-200">{item.date_expiration ? formatDate(item.date_expiration) : '-'}</Badge>
                                 </TableCell>
-                                <TableCell className="text-right font-bold px-4 py-2.5 text-slate-700">{item.quantity}</TableCell>
+                                <TableCell className="text-right font-normal px-4 py-2.5 text-slate-700">{item.quantity}</TableCell>
                                 <TableCell className="text-right px-4 py-2.5 text-red-500 font-medium">{formatCurrency(item.valeur_cout)}</TableCell>
                                 <TableCell className="text-right px-4 py-2.5 text-amber-600 font-medium">{formatCurrency(item.valeur_vente)}</TableCell>
                               </TableRow>
@@ -856,12 +856,12 @@ export default function Perimes() {
                      <>
                         <div className="flex items-center gap-2">
                            <div className="p-1.5 lg:p-2 bg-red-50 text-red-500 rounded-lg"><AlertTriangle className="size-4 lg:size-5" /></div>
-                           <h2 className="font-bold text-base lg:text-lg tracking-tight text-slate-800">{t('perimes.risk_lots')}</h2>
+                           <h2 className="font-normal text-base lg:text-lg tracking-tight text-slate-800">{t('perimes.risk_lots')}</h2>
                            <Badge variant="secondary" className="bg-slate-100 text-slate-500">{lots.length}</Badge>
                         </div>
                         <div className="flex gap-3 items-center">
                            <div className="flex items-center gap-2 bg-slate-50 p-1 px-3 rounded-xl border border-slate-200">
-                             <span className="text-caption font-bold text-slate-400 uppercase">{t('common:filters')}</span>
+                             <span className="text-caption font-normal text-slate-400 uppercase">{t('common:filters')}</span>
                              <div className="h-4 w-px bg-slate-200 mx-1"></div>
                              <label className="flex items-center gap-2 cursor-pointer">
                                <Checkbox
@@ -869,11 +869,11 @@ export default function Perimes() {
                                  onCheckedChange={(checked) => setShowExpiredOnly(checked === true)}
                                  className="data-[state=checked]:bg-red-500 data-[state=checked]:border-red-500"
                                />
-                               <span className="text-label font-semibold text-slate-500">{t('stock:perimes.show_expired_only')}</span>
+                               <span className="text-label font-normal text-slate-500">{t('stock:perimes.show_expired_only')}</span>
                              </label>
                              {!showExpiredOnly && (
                                <select
-                                 className="rounded-lg border border-slate-200 bg-white h-7 px-2 text-label font-bold text-slate-700 focus:outline-none focus:border-red-400 transition-all"
+                                 className="rounded-lg border border-slate-200 bg-white h-7 px-2 text-label font-normal text-slate-700 focus:outline-none focus:border-red-400 transition-all"
                                  aria-label={t('common:filters')}
                                  value={filterDays}
                                  onChange={(e) => setFilterDays(parseInt(e.target.value))}
@@ -886,7 +886,7 @@ export default function Perimes() {
                              )}
                              <div className="h-4 w-px bg-slate-200 mx-1"></div>
                              <select
-                               className="rounded-lg border border-slate-200 bg-white h-7 px-2 text-label font-bold text-slate-700 focus:outline-none focus:border-red-400 transition-all"
+                               className="rounded-lg border border-slate-200 bg-white h-7 px-2 text-label font-normal text-slate-700 focus:outline-none focus:border-red-400 transition-all"
                                aria-label={t('perimes.group_by')}
                                value={groupMode}
                                onChange={(e) => setGroupMode(e.target.value as typeof groupMode)}
@@ -925,7 +925,7 @@ export default function Perimes() {
               ) : (
                 <Table className="w-full text-xs">
                   <TableHeader className="bg-slate-50 sticky top-0 z-30 border-b border-slate-100">
-                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-black hover:bg-slate-50">
+                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-normal hover:bg-slate-50">
                       <TableHead className="py-3 px-4 w-12 text-center">
                         <Checkbox
                           checked={selectedLotIds.size === lots.filter(l => l.quantity_remaining > 0).length && lots.filter(l => l.quantity_remaining > 0).length > 0}
@@ -946,7 +946,7 @@ export default function Perimes() {
                   <TableBody>
                     {displayRows.map((row) => row.kind === 'header' ? (
                       <TableRow key={row.key} className="bg-slate-100/80 hover:bg-slate-100/80">
-                        <TableCell colSpan={8} className="py-1.5 px-4 text-caption font-black uppercase tracking-widest text-slate-500">
+                        <TableCell colSpan={8} className="py-1.5 px-4 text-caption font-normal uppercase tracking-widest text-slate-500">
                           {row.label} · {row.count}
                         </TableCell>
                       </TableRow>
@@ -965,7 +965,7 @@ export default function Perimes() {
                           <button
                             type="button"
                             onClick={() => openProduct(row.lot.produit)}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-normal text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                             aria-label={t('perimes.view_product', { name: row.lot.produit_nom })}
                           >
                             <span className="truncate">{row.lot.produit_nom}</span>
@@ -981,7 +981,7 @@ export default function Perimes() {
                             )}
                           </div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center font-mono text-label font-bold text-slate-500">
+                        <TableCell className="py-2.5 px-4 text-center font-mono text-label font-normal text-slate-500">
                           {row.lot.lot || '-'}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-center">
@@ -990,7 +990,7 @@ export default function Perimes() {
                             {formatDate(row.lot.date_expiration || '')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs font-semibold text-slate-500 truncate max-w-[140px]" title={row.lot.fournisseur_nom}>
+                        <TableCell className="py-2.5 px-4 text-xs font-normal text-slate-500 truncate max-w-[140px]" title={row.lot.fournisseur_nom}>
                           {row.lot.fournisseur ? (
                             <button
                               type="button"
@@ -1004,11 +1004,11 @@ export default function Perimes() {
                           ) : row.lot.fournisseur_nom}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-right">
-                          <div className={cn("font-black text-sm", row.lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
+                          <div className={cn("font-normal text-sm", row.lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
                             {row.lot.quantity_remaining}
                           </div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-right text-red-500 font-mono font-black text-xs">
+                        <TableCell className="py-2.5 px-4 text-right text-red-500 font-mono font-normal text-xs">
                           {formatCurrency(Number(row.lot.price_cost || 0) * row.lot.quantity_remaining)}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-center">
@@ -1038,7 +1038,7 @@ export default function Perimes() {
                                 {t('perimes.table.exit_btn')}
                               </Button>
                             ) : row.lot.quantity_remaining <= 0 ? (
-                            <span className="text-caption font-black text-slate-400 uppercase tracking-widest flex items-center justify-center gap-1">
+                            <span className="text-caption font-normal text-slate-400 uppercase tracking-widest flex items-center justify-center gap-1">
                               <Check className="size-3" />
                               {t('perimes.table.sorti')}
                             </span>
@@ -1095,7 +1095,7 @@ export default function Perimes() {
                 ) : (
                   <div className="flex items-center gap-2">
                     <div className="p-1.5 lg:p-2 bg-amber-50 text-amber-600 rounded-lg"><Pin className="size-4 lg:size-5" /></div>
-                    <h2 className="font-bold text-base lg:text-lg tracking-tight text-slate-800">{t('perimes.shelf.title')}</h2>
+                    <h2 className="font-normal text-base lg:text-lg tracking-tight text-slate-800">{t('perimes.shelf.title')}</h2>
                     <Badge variant="secondary" className="bg-slate-100 text-slate-500">{shelfLots.length}</Badge>
                     <p className="text-xs text-slate-400 hidden lg:block">{t('perimes.shelf.hint')}</p>
                   </div>
@@ -1114,7 +1114,7 @@ export default function Perimes() {
               ) : (
                 <Table className="w-full text-xs">
                   <TableHeader className="bg-slate-50 sticky top-0 z-30 border-b border-slate-100">
-                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-black hover:bg-slate-50">
+                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-normal hover:bg-slate-50">
                       <TableHead className="py-3 px-4 w-12 text-center">
                         <Checkbox
                           checked={selectedShelfIds.size === shelfLots.length && shelfLots.length > 0}
@@ -1147,7 +1147,7 @@ export default function Perimes() {
                           <button
                             type="button"
                             onClick={() => openProduct(lot.produit)}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-normal text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                             aria-label={t('perimes.view_product', { name: lot.produit_nom })}
                           >
                             <span className="truncate">{lot.produit_nom}</span>
@@ -1155,7 +1155,7 @@ export default function Perimes() {
                           </button>
                           <div className="text-caption font-mono text-slate-400">#{lot.produit}</div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center font-mono text-label font-bold text-slate-500">
+                        <TableCell className="py-2.5 px-4 text-center font-mono text-label font-normal text-slate-500">
                           {lot.lot || '-'}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-center">
@@ -1164,11 +1164,11 @@ export default function Perimes() {
                             {formatDate(lot.date_expiration || '')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs font-semibold text-slate-500 truncate max-w-[140px]" title={lot.fournisseur_nom}>
+                        <TableCell className="py-2.5 px-4 text-xs font-normal text-slate-500 truncate max-w-[140px]" title={lot.fournisseur_nom}>
                           {lot.fournisseur_nom}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-right">
-                          <div className={cn("font-black text-sm", lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
+                          <div className={cn("font-normal text-sm", lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
                             {lot.quantity_remaining}
                           </div>
                         </TableCell>
@@ -1201,7 +1201,7 @@ export default function Perimes() {
                <CardContent className="p-3 lg:p-4 flex flex-wrap gap-2 lg:gap-4 items-center justify-between">
                 <div className="flex flex-wrap gap-2 lg:gap-4 items-center">
                     <div className="flex flex-col gap-1">
-                        <span className="text-caption font-bold text-slate-400 uppercase pl-1">{t('common:from')}</span>
+                        <span className="text-caption font-normal text-slate-400 uppercase pl-1">{t('common:from')}</span>
                         <LocalizedDateInput
                             className="h-9 w-auto"
                             aria-label={t('common:from')}
@@ -1210,7 +1210,7 @@ export default function Perimes() {
                         />
                     </div>
                     <div className="flex flex-col gap-1">
-                        <span className="text-caption font-bold text-slate-400 uppercase pl-1">{t('common:to')}</span>
+                        <span className="text-caption font-normal text-slate-400 uppercase pl-1">{t('common:to')}</span>
                         <LocalizedDateInput
                             className="h-9 w-auto"
                             aria-label={t('common:to')}
@@ -1252,7 +1252,7 @@ export default function Perimes() {
                      <div className="size-10 lg:size-12 rounded-full bg-red-100 flex items-center justify-center"><Banknote className="size-5 lg:size-6 text-red-600" /></div>
                      <div>
                        <p className="text-xs lg:text-sm text-slate-500">{t('perimes.history.total_valorization')}</p>
-                       <p className="text-lg lg:text-2xl font-bold text-red-600">
+                       <p className="text-lg lg:text-2xl font-normal text-red-600">
                          {formatCurrency(adjustments.reduce((sum, a) => sum + (a.valorisation || 0), 0))}
                        </p>
                        <p className="text-xs text-slate-400">{t('perimes.history.operations_count', { count: adjustments.length })}</p>
@@ -1279,14 +1279,14 @@ export default function Perimes() {
                    <Table className="w-full text-sm">
                      <TableHeader>
                        <TableRow className="bg-slate-50 hover:bg-slate-50">
-                         <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.date')}</TableHead>
-                         <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.product')}</TableHead>
-                         <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.lot')}</TableHead>
-                         <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.qty')}</TableHead>
-                         <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.value')}</TableHead>
-                         <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.user')}</TableHead>
-                         <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.history.table.details')}</TableHead>
-                         <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('common:actions_title')}</TableHead>
+                         <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.date')}</TableHead>
+                         <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.product')}</TableHead>
+                         <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.lot')}</TableHead>
+                         <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.qty')}</TableHead>
+                         <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.value')}</TableHead>
+                         <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.user')}</TableHead>
+                         <TableHead className="text-left px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('perimes.history.table.details')}</TableHead>
+                         <TableHead className="text-right px-4 py-3 text-caption font-normal uppercase tracking-widest text-slate-400">{t('common:actions_title')}</TableHead>
                        </TableRow>
                      </TableHeader>
                      <TableBody>
@@ -1294,12 +1294,12 @@ export default function Perimes() {
                          <TableRow key={adj.id} className="hover:bg-slate-50 transition-colors">
                            <TableCell className="text-xs px-4 py-2.5 text-slate-500">{formatDate(adj.created_at)}</TableCell>
                            <TableCell className="px-4 py-2.5">
-                             <div className="font-bold text-xs text-slate-800">{adj.produit_name}</div>
+                             <div className="font-normal text-xs text-slate-800">{adj.produit_name}</div>
                              <div className="text-caption text-slate-400 font-mono">{adj.produit_cip}</div>
                            </TableCell>
                            <TableCell className="font-mono text-label px-4 py-2.5 text-slate-500">{adj.lot_number || '-'}</TableCell>
-                           <TableCell className="text-right font-bold text-red-500 px-4 py-2.5">{adj.quantity_change}</TableCell>
-                           <TableCell className="text-right font-bold px-4 py-2.5 text-slate-700">{formatCurrency(adj.valorisation)}</TableCell>
+                           <TableCell className="text-right font-normal text-red-500 px-4 py-2.5">{adj.quantity_change}</TableCell>
+                           <TableCell className="text-right font-semibold px-4 py-2.5 text-slate-700">{formatCurrency(adj.valorisation)}</TableCell>
                            <TableCell className="text-xs px-4 py-2.5 text-slate-500">{adj.user_name}</TableCell>
                            <TableCell className="text-xs truncate max-w-[150px] px-4 py-2.5 text-slate-500" title={adj.reason_detail}>
                              {t(`stock:ajustements.filters.reasons.${adj.reason_type}`, { defaultValue: adj.reason_type_display })} {adj.reason_detail ? `- ${adj.reason_detail}` : ''}

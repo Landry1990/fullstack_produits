@@ -114,7 +114,7 @@ export function BackupsTab({
           <button
             onClick={onRunBackup}
             disabled={runningBackup}
-            className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
+            className="flex items-center gap-2 px-3 py-1.5 text-sm font-normal bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
           >
             <Play className={`w-3.5 h-3.5 ${runningBackup ? 'animate-pulse' : ''}`} />
             {runningBackup ? t('in_progress') : t('new_backup')}
@@ -132,7 +132,7 @@ export function BackupsTab({
 
       {backupOutput && (
         <div className={`rounded-xl border px-4 py-3 text-sm ${backupError ? 'border-red-100 bg-red-50 text-red-700' : 'border-emerald-100 bg-emerald-50 text-emerald-700'}`}>
-          <div className="flex items-center gap-2 font-semibold mb-1">
+          <div className="flex items-center gap-2 font-normal mb-1">
             {backupError ? <XCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
             {backupError ? t('backup_error') : t('backup_success')}
           </div>
@@ -143,7 +143,7 @@ export function BackupsTab({
       {/* Configuration des sauvegardes */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-5 py-4">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
+          <h3 className="text-xs font-normal uppercase tracking-wider text-gray-400 flex items-center gap-2">
             <HardDrive className="w-4 h-4" />
             {t('backup_settings')}
           </h3>
@@ -153,7 +153,7 @@ export function BackupsTab({
               <button
                 onClick={onSaveBackupSettings}
                 disabled={savingBackupSettings}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-normal bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
               >
                 {savingBackupSettings ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                 {savingBackupSettings ? t('saving') : t('save')}
@@ -167,7 +167,7 @@ export function BackupsTab({
             {/* Activer backup auto */}
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-gray-700">{t('auto_backup')}</p>
+                <p className="text-sm font-normal text-gray-700">{t('auto_backup')}</p>
                 <p className="text-xs text-gray-400">{t('auto_backup_desc')}</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -184,7 +184,7 @@ export function BackupsTab({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Heure de backup */}
               <div>
-                <label htmlFor="backup-trigger-time" className="block text-xs font-semibold text-gray-500 mb-1">{t('trigger_time')}</label>
+                <label htmlFor="backup-trigger-time" className="block text-xs font-normal text-gray-500 mb-1">{t('trigger_time')}</label>
                 <input
                   id="backup-trigger-time"
                   type="time"
@@ -196,7 +196,7 @@ export function BackupsTab({
 
               {/* Intervalle */}
               <div>
-                <label htmlFor="backup-interval" className="block text-xs font-semibold text-gray-500 mb-1">{t('interval')}</label>
+                <label htmlFor="backup-interval" className="block text-xs font-normal text-gray-500 mb-1">{t('interval')}</label>
                 <select
                   id="backup-interval"
                   value={backupSettings.backup_interval_minutes}
@@ -214,7 +214,7 @@ export function BackupsTab({
 
               {/* Rétention */}
               <div>
-                <label htmlFor="backup-retention" className="block text-xs font-semibold text-gray-500 mb-1">{t('retention')}</label>
+                <label htmlFor="backup-retention" className="block text-xs font-normal text-gray-500 mb-1">{t('retention')}</label>
                 <input
                   id="backup-retention"
                   type="number"
@@ -232,7 +232,7 @@ export function BackupsTab({
 
             {/* Chemin secondaire */}
             <div>
-              <label htmlFor="backup-secondary-path" className="block text-xs font-semibold text-gray-500 mb-1">{t('secondary_path')}</label>
+              <label htmlFor="backup-secondary-path" className="block text-xs font-normal text-gray-500 mb-1">{t('secondary_path')}</label>
               <div className="flex gap-2">
                 <input
                   id="backup-secondary-path"
@@ -257,11 +257,11 @@ export function BackupsTab({
 
             {/* Destinations externes (USB, disque dur, réseau) */}
             <div className="border-t border-gray-100 pt-4 mt-2">
-              <p className="text-sm font-semibold text-gray-700 mb-1">{t('external_destinations')}</p>
+              <p className="text-sm font-normal text-gray-700 mb-1">{t('external_destinations')}</p>
               <p className="text-xs text-gray-400 mb-3">{t('external_destinations_desc')}</p>
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="backup-ext-1" className="block text-xs font-semibold text-gray-500 mb-1">{t('external_destination_1')}</label>
+                  <label htmlFor="backup-ext-1" className="block text-xs font-normal text-gray-500 mb-1">{t('external_destination_1')}</label>
                   <div className="flex gap-2">
                     <input
                       id="backup-ext-1"
@@ -278,7 +278,7 @@ export function BackupsTab({
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="backup-ext-2" className="block text-xs font-semibold text-gray-500 mb-1">{t('external_destination_2')}</label>
+                  <label htmlFor="backup-ext-2" className="block text-xs font-normal text-gray-500 mb-1">{t('external_destination_2')}</label>
                   <div className="flex gap-2">
                     <input
                       id="backup-ext-2"
@@ -295,7 +295,7 @@ export function BackupsTab({
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="backup-ext-3" className="block text-xs font-semibold text-gray-500 mb-1">{t('external_destination_3')}</label>
+                  <label htmlFor="backup-ext-3" className="block text-xs font-normal text-gray-500 mb-1">{t('external_destination_3')}</label>
                   <div className="flex gap-2">
                     <input
                       id="backup-ext-3"
@@ -318,7 +318,7 @@ export function BackupsTab({
             <div className="border-t border-gray-100 pt-4 mt-2">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="text-sm font-semibold text-gray-700">{t('cloud_backup')}</p>
+                  <p className="text-sm font-normal text-gray-700">{t('cloud_backup')}</p>
                   <p className="text-xs text-gray-400">{t('cloud_backup_desc')}</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
@@ -336,7 +336,7 @@ export function BackupsTab({
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="backup-cloud-endpoint" className="block text-xs font-semibold text-gray-500 mb-1">{t('endpoint')}</label>
+                      <label htmlFor="backup-cloud-endpoint" className="block text-xs font-normal text-gray-500 mb-1">{t('endpoint')}</label>
                       <input
                         id="backup-cloud-endpoint"
                         type="text"
@@ -347,7 +347,7 @@ export function BackupsTab({
                       />
                     </div>
                     <div>
-                      <label htmlFor="backup-cloud-bucket" className="block text-xs font-semibold text-gray-500 mb-1">{t('bucket')}</label>
+                      <label htmlFor="backup-cloud-bucket" className="block text-xs font-normal text-gray-500 mb-1">{t('bucket')}</label>
                       <input
                         id="backup-cloud-bucket"
                         type="text"
@@ -361,7 +361,7 @@ export function BackupsTab({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="backup-cloud-access-key" className="block text-xs font-semibold text-gray-500 mb-1">{t('access_key')}</label>
+                      <label htmlFor="backup-cloud-access-key" className="block text-xs font-normal text-gray-500 mb-1">{t('access_key')}</label>
                       <input
                         id="backup-cloud-access-key"
                         type="text"
@@ -372,7 +372,7 @@ export function BackupsTab({
                       />
                     </div>
                     <div>
-                      <label htmlFor="backup-cloud-secret-key" className="block text-xs font-semibold text-gray-500 mb-1">{t('secret_key')}</label>
+                      <label htmlFor="backup-cloud-secret-key" className="block text-xs font-normal text-gray-500 mb-1">{t('secret_key')}</label>
                       <input
                         id="backup-cloud-secret-key"
                         type="password"
@@ -386,7 +386,7 @@ export function BackupsTab({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="backup-cloud-region" className="block text-xs font-semibold text-gray-500 mb-1">{t('region')}</label>
+                      <label htmlFor="backup-cloud-region" className="block text-xs font-normal text-gray-500 mb-1">{t('region')}</label>
                       <input
                         id="backup-cloud-region"
                         type="text"
@@ -397,7 +397,7 @@ export function BackupsTab({
                       />
                     </div>
                     <div>
-                      <label htmlFor="backup-cloud-prefix" className="block text-xs font-semibold text-gray-500 mb-1">{t('folder_prefix')}</label>
+                      <label htmlFor="backup-cloud-prefix" className="block text-xs font-normal text-gray-500 mb-1">{t('folder_prefix')}</label>
                       <input
                         id="backup-cloud-prefix"
                         type="text"
@@ -420,7 +420,7 @@ export function BackupsTab({
               <button
                 onClick={onSaveBackupSettings}
                 disabled={savingBackupSettings}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-normal bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
               >
                 {savingBackupSettings ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                 {savingBackupSettings ? t('saving') : t('save')}
@@ -436,7 +436,7 @@ export function BackupsTab({
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-5 py-4">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <p className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+            <p className="text-sm font-normal text-gray-700 flex items-center gap-2">
               <Upload className="w-4 h-4 text-indigo-600" />
               {t('restore_title')}
             </p>
@@ -454,7 +454,7 @@ export function BackupsTab({
           <button
             onClick={() => { if (restoreFile) { setRestoreTarget(null); setShowRestoreConfirm(true); } }}
             disabled={restoring || !restoreFile}
-            className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all disabled:opacity-60"
+            className="flex items-center gap-2 px-3 py-1.5 text-sm font-normal bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all disabled:opacity-60"
           >
             <RotateCcw className={`w-3.5 h-3.5 ${restoring ? 'animate-spin' : ''}`} />
             {restoring ? t('restoring') : t('restore')}
@@ -465,7 +465,7 @@ export function BackupsTab({
       {/* Restauration depuis backup existant */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-gray-400">{t('restore_file_list')}</h2>
+          <h2 className="text-xs font-normal uppercase tracking-wider text-gray-400">{t('restore_file_list')}</h2>
         </div>
 
         {loadingBackups ? (
@@ -488,7 +488,7 @@ export function BackupsTab({
                 <div className="flex items-center gap-3 min-w-0">
                   <Database className={`w-4 h-4 shrink-0 ${i === 0 ? 'text-emerald-500' : 'text-gray-300'}`} />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-gray-700 truncate">
+                    <p className="text-sm font-normal text-gray-700 truncate">
                       {backup.filename}
                       {i === 0 && <span className="ml-2 text-xs text-emerald-600 font-normal">• {t('most_recent')}</span>}
                     </p>
@@ -515,7 +515,7 @@ export function BackupsTab({
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
+                  <span className={`text-xs font-normal px-2 py-1 rounded-full ${
                     backup.age_hours < 2 ? 'bg-emerald-50 text-emerald-600'
                     : backup.age_hours < 24 ? 'bg-amber-50 text-amber-600'
                     : 'bg-red-50 text-red-600'
@@ -525,7 +525,7 @@ export function BackupsTab({
                   <button
                     onClick={() => { setRestoreFile(null); setRestoreTarget(backup.filename); setShowRestoreConfirm(true); }}
                     disabled={restoring}
-                    className="flex items-center gap-1 px-2 py-1 text-xs font-semibold bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-all border border-red-200"
+                    className="flex items-center gap-1 px-2 py-1 text-xs font-normal bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-all border border-red-200"
                     title={t('restore')}
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -541,7 +541,7 @@ export function BackupsTab({
       {/* Résultat de restauration */}
       {(restoreOutput || restoreError) && (
         <div className={`rounded-xl border px-4 py-3 text-sm ${restoreError ? 'border-red-100 bg-red-50 text-red-700' : 'border-emerald-100 bg-emerald-50 text-emerald-700'}`}>
-          <div className="flex items-center gap-2 font-semibold mb-1">
+          <div className="flex items-center gap-2 font-normal mb-1">
             {restoreError ? <XCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
             {restoreError ? t('restore_error') : t('restore_success')}
           </div>
@@ -563,12 +563,12 @@ export function BackupsTab({
           >
             <div className="flex items-center gap-3 mb-4">
               <AlertTriangle className="w-6 h-6 text-red-500" aria-hidden="true" />
-              <h3 id="restore-confirm-title" className="text-lg font-bold text-gray-900">{t('confirm_restore')}</h3>
+              <h3 id="restore-confirm-title" className="text-lg font-normal text-gray-900">{t('confirm_restore')}</h3>
             </div>
 
             {/* Warning explicite */}
             <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
-              <p className="text-sm text-red-700 font-semibold mb-1">
+              <p className="text-sm text-red-700 font-normal mb-1">
                 {t('restore_warning')}
               </p>
               <p className="text-xs text-red-600">
@@ -579,7 +579,7 @@ export function BackupsTab({
             <p className="text-sm text-gray-600 mb-2">
               {t('selected_file')}
             </p>
-            <p className="text-sm font-mono font-semibold text-red-600 bg-red-50 p-2 rounded mb-2">
+            <p className="text-sm font-mono font-normal text-red-600 bg-red-50 p-2 rounded mb-2">
               {restoreFile ? restoreFile.name : restoreTarget}
             </p>
 
@@ -619,14 +619,14 @@ export function BackupsTab({
             <div className="flex gap-3 justify-end flex-wrap">
               <button
                 onClick={() => setShowRestoreConfirm(false)}
-                className="px-4 py-2 text-sm font-semibold text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
+                className="px-4 py-2 text-sm font-normal text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
               >
                 {t('cancel')}
               </button>
               <button
                 onClick={onBackupBeforeRestore}
                 disabled={restoring}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-60"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-normal bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-60"
               >
                 <Database className="w-3.5 h-3.5" />
                 {restoring ? t('in_progress') : t('backup_then_restore')}
@@ -634,7 +634,7 @@ export function BackupsTab({
               <button
                 onClick={onRestore}
                 disabled={restoring}
-                className="px-4 py-2 text-sm font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60"
+                className="px-4 py-2 text-sm font-normal bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60"
               >
                 {restoring ? t('restoring') : t('restore_without_backup')}
               </button>
@@ -646,7 +646,7 @@ export function BackupsTab({
       {/* ── Section WAL / PITR ── */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-5 py-4">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
+          <h3 className="text-xs font-normal uppercase tracking-wider text-gray-400 flex items-center gap-2">
             <Archive className="w-4 h-4" />
             {t('wal_title')}
           </h3>
@@ -665,11 +665,11 @@ export function BackupsTab({
             {/* Statut archivage */}
             <div className="flex items-center gap-3">
               {walStatus.archive_active ? (
-                <span className="flex items-center gap-2 text-sm font-semibold text-emerald-600">
+                <span className="flex items-center gap-2 text-sm font-normal text-emerald-600">
                   <CheckCircle2 className="w-4 h-4" /> {t('wal_archive_active')}
                 </span>
               ) : (
-                <span className="flex items-center gap-2 text-sm font-semibold text-red-600">
+                <span className="flex items-center gap-2 text-sm font-normal text-red-600">
                   <XCircle className="w-4 h-4" /> {t('wal_archive_inactive')}
                 </span>
               )}
@@ -679,32 +679,32 @@ export function BackupsTab({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="bg-gray-50 rounded-lg p-3">
                 <p className="text-xs text-gray-400">{t('wal_files')}</p>
-                <p className="text-lg font-bold text-gray-700">{walStatus.wal_count}</p>
+                <p className="text-lg font-normal text-gray-700">{walStatus.wal_count}</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-3">
                 <p className="text-xs text-gray-400">{t('wal_size')}</p>
-                <p className="text-lg font-bold text-gray-700">{walStatus.wal_size_mb} MB</p>
+                <p className="text-lg font-normal text-gray-700">{walStatus.wal_size_mb} MB</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-3">
                 <p className="text-xs text-gray-400">{t('wal_oldest')}</p>
-                <p className="text-xs font-semibold text-gray-700">{walStatus.oldest_wal || '—'}</p>
+                <p className="text-xs font-normal text-gray-700">{walStatus.oldest_wal || '—'}</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-3">
                 <p className="text-xs text-gray-400">{t('wal_newest')}</p>
-                <p className="text-xs font-semibold text-gray-700">{walStatus.newest_wal || '—'}</p>
+                <p className="text-xs font-normal text-gray-700">{walStatus.newest_wal || '—'}</p>
               </div>
             </div>
 
             {/* Base backups */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-semibold text-gray-700">
+                <p className="text-sm font-normal text-gray-700">
                   {t('wal_base_backups')}: {walStatus.base_backups_count}
                 </p>
                 <button
                   onClick={onBaseBackup}
                   disabled={runningBaseBackup}
-                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
+                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-normal bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-all disabled:opacity-60"
                 >
                   <Zap className={`w-3.5 h-3.5 ${runningBaseBackup ? 'animate-pulse' : ''}`} />
                   {runningBaseBackup ? t('in_progress') : t('wal_create_base_backup')}
@@ -738,7 +738,7 @@ export function BackupsTab({
               </div>
               <div className="flex items-end gap-3">
                 <div className="flex-1">
-                  <label htmlFor="pitr-target-time" className="block text-xs font-semibold text-gray-500 mb-1">
+                  <label htmlFor="pitr-target-time" className="block text-xs font-normal text-gray-500 mb-1">
                     {t('pitr_target_time')}
                   </label>
                   <input
@@ -753,7 +753,7 @@ export function BackupsTab({
                 <button
                   onClick={onPitrRestore}
                   disabled={runningPitr || walStatus.base_backups_count === 0}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all disabled:opacity-60"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-normal bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all disabled:opacity-60"
                 >
                   <RotateCcw className={`w-3.5 h-3.5 ${runningPitr ? 'animate-spin' : ''}`} />
                   {runningPitr ? t('pitr_restoring') : t('pitr_restore')}
@@ -786,7 +786,7 @@ export function BackupsTab({
 
       {/* Info cron */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-5 py-4">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">{t('scheduling.title')}</h3>
+        <h3 className="text-xs font-normal uppercase tracking-wider text-gray-400 mb-3">{t('scheduling.title')}</h3>
         <div className="space-y-2 text-sm text-gray-600">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />

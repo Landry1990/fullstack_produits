@@ -46,7 +46,7 @@ export function RestoreConfirmDialog({
               <ShieldAlert className="size-5 text-red-600 shrink-0" />
               <span className="text-sm text-red-700">
                 {t('confirm_msg')}
-                <div className="font-mono mt-1 font-bold text-xs">{fileName}</div>
+                <div className="font-mono mt-1 font-normal text-xs">{fileName}</div>
               </span>
             </div>
           </DialogDescription>
@@ -54,7 +54,7 @@ export function RestoreConfirmDialog({
 
         <div className="mb-4">
           <label htmlFor="restore-password" className="block">
-            <span className="text-sm font-semibold text-slate-700">{t('password_label')}</span>
+            <span className="text-sm font-normal text-slate-700">{t('password_label')}</span>
           </label>
           <Input
             id="restore-password"

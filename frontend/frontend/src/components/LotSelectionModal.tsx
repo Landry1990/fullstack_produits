@@ -135,7 +135,7 @@ export default function LotSelectionModal({
                 {isAuto && <div className="size-2 bg-blue-600 rounded-full"></div>}
               </div>
               <div className="flex-1">
-                <div className="font-bold text-sm text-blue-700">🚀 {t('stock:lot_selection.auto_fefo')}</div>
+                <div className="font-normal text-sm text-blue-700">🚀 {t('stock:lot_selection.auto_fefo')}</div>
                 <div className="text-xs text-slate-500">{t('stock:lot_selection.auto_fefo_desc')}</div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function LotSelectionModal({
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-sm">
                 <thead className="bg-slate-100/50">
-                  <tr className="text-left text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <tr className="text-left text-xs font-normal uppercase tracking-wider text-slate-500">
                     <th className="px-4 py-3">{t('stock:lot_selection.col_lot')}</th>
                     <th className="px-4 py-3">{t('stock:lot_selection.col_expiry')}</th>
                     <th className="px-4 py-3 text-right">{t('stock:lot_selection.col_stock')}</th>
@@ -158,8 +158,8 @@ export default function LotSelectionModal({
                     let expiryColor = 'text-emerald-600'
                     if (expire) {
                       const days = Math.ceil((expire.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
-                      if (days < 0) expiryColor = 'text-red-600 font-bold'
-                      else if (days < 30) expiryColor = 'text-amber-500 font-bold'
+                      if (days < 0) expiryColor = 'text-red-600 font-normal'
+                      else if (days < 30) expiryColor = 'text-amber-500 font-normal'
                     }
                     const allocation = allocations.find(a => String(a.lotId) === String(lot.id))
                     const allocatedQty = allocation?.quantity || 0
@@ -174,7 +174,7 @@ export default function LotSelectionModal({
                           {lot.date_expiration ? (() => { const d = new Date(lot.date_expiration); return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(-2)}`; })() : 'N/A'}
                         </td>
                         <td className="px-4 py-3 text-right font-medium text-slate-700">{lot.quantity_remaining}</td>
-                        <td className="px-4 py-3 text-right whitespace-nowrap font-bold text-slate-800">{formatPrice(Number(lot.selling_price))} F</td>
+                        <td className="px-4 py-3 text-right whitespace-nowrap font-normal text-slate-800">{formatPrice(Number(lot.selling_price))} F</td>
                         <td className="px-4 py-3 text-center">
                           <input
                             type="number"
@@ -203,7 +203,7 @@ export default function LotSelectionModal({
             <div className="mt-3 flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div className="text-sm">
                 <span className="font-medium text-slate-600">{t('stock:lot_selection.allocated')} </span>
-                <span className={`font-bold ${isValid ? 'text-emerald-600' : 'text-amber-600'}`}>{totalAllocated}</span>
+                <span className={`font-normal ${isValid ? 'text-emerald-600' : 'text-amber-600'}`}>{totalAllocated}</span>
                 <span className="text-slate-500"> / {quantity}</span>
               </div>
               {!isValid && !isAuto && (
@@ -217,7 +217,7 @@ export default function LotSelectionModal({
 
         <div className="flex justify-end gap-3 pt-4">
           <button
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-normal text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors"
             onClick={handleResetFEFO}
             disabled={isAuto}
             type="button"
@@ -226,14 +226,14 @@ export default function LotSelectionModal({
             {t('stock:lot_selection.fefo')}
           </button>
           <button
-            className="px-6 py-2.5 text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+            className="px-6 py-2.5 text-sm font-normal text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
             onClick={onClose}
             type="button"
           >
             {t('common:close')}
           </button>
           <button
-            className="px-6 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2.5 text-sm font-normal text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={handleConfirm}
             disabled={!isAuto && !isValid}
             type="button"

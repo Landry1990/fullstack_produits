@@ -152,10 +152,10 @@ export default function TraceurLots() {
                         <History className="size-4 lg:size-5" />
                     </div>
                     <div>
-                        <h1 className="text-lg lg:text-2xl font-black tracking-tight text-slate-800">
+                        <h1 className="text-lg lg:text-2xl font-normal tracking-tight text-slate-800">
                             {t('stock:lot_tracer.title')}
                         </h1>
-                        <p className="text-caption lg:text-xs font-semibold text-slate-400 uppercase tracking-widest hidden lg:block">
+                        <p className="text-caption lg:text-xs font-normal text-slate-400 uppercase tracking-widest hidden lg:block">
                             {t('stock:lot_tracer.subtitle')}
                         </p>
                     </div>
@@ -220,7 +220,7 @@ export default function TraceurLots() {
                                                 <TableCell>{formatDate(lot.date_reception)}</TableCell>
                                                 <TableCell className="text-right">{lot.quantity_initial}</TableCell>
                                                 <TableCell className="text-right">
-                                                    <span className={cn('font-semibold', depleted ? 'text-slate-400' : 'text-emerald-700')}>
+                                                    <span className={cn('font-normal', depleted ? 'text-slate-400' : 'text-emerald-700')}>
                                                         {lot.quantity_remaining}
                                                     </span>
                                                     {depleted && (
@@ -229,7 +229,7 @@ export default function TraceurLots() {
                                                 </TableCell>
                                                 <TableCell>
                                                     {lot.date_expiration ? (
-                                                        <span className={cn(expired && 'text-red-600 font-semibold')}>
+                                                        <span className={cn(expired && 'text-red-600 font-normal')}>
                                                             {formatDate(lot.date_expiration)}
                                                             {expired && <Badge variant="destructive" className="ml-2">{t('stock:lot_tracer.expired_badge')}</Badge>}
                                                         </span>
@@ -293,7 +293,7 @@ export default function TraceurLots() {
                                                     {t(`stock:lot_tracer.mouvements.types.${mvt.type}`)}
                                                 </Badge>
                                             </TableCell>
-                                            <TableCell className={cn('text-right font-semibold', mvt.quantite > 0 ? 'text-emerald-700' : 'text-red-600')}>
+                                            <TableCell className={cn('text-right font-normal', mvt.quantite > 0 ? 'text-emerald-700' : 'text-red-600')}>
                                                 {mvt.quantite > 0 ? `+${mvt.quantite}` : mvt.quantite}
                                             </TableCell>
                                             <TableCell className="text-right">{mvt.solde_apres}</TableCell>

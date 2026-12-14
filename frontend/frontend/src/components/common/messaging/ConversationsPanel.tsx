@@ -73,7 +73,7 @@ function ConversationThread({ peer, currentUser, onZoomAttachment, onBack }: Con
     <section className="flex-1 min-w-0 min-h-0 flex flex-col" aria-label={t('conversations.thread', { name: peer.peer_name })}>
       <div className="flex items-center gap-2 border-b border-slate-200 p-3">
         <Button variant="ghost" size="sm" onClick={onBack} aria-label={t('detail.back')}><ArrowLeft size={16} /></Button>
-        <h4 className="font-semibold truncate">{peer.peer_name}</h4>
+        <h4 className="font-normal truncate">{peer.peer_name}</h4>
       </div>
       <div ref={scrollRef} onScroll={(event) => { const node = event.currentTarget; atBottom.current = node.scrollHeight - node.scrollTop - node.clientHeight < 80; }} className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
         {canLoadOlder && <Button variant="outline" size="sm" disabled={older.isFetching} onClick={() => void older.fetchNextPage()}>{t('conversations.load_older')}</Button>}
@@ -109,7 +109,7 @@ export function ConversationsPanel({ currentUser, onZoomAttachment, initialPeer 
   return (
     <div className="flex flex-1 min-w-0 min-h-0 overflow-hidden">
       <aside className={`w-full md:w-64 lg:w-72 shrink-0 border-r border-slate-200 p-3 overflow-y-auto ${peer ? 'hidden md:block' : ''}`}>
-        <h4 className="font-semibold mb-3">{t('conversations.title')}</h4>
+        <h4 className="font-normal mb-3">{t('conversations.title')}</h4>
         <Input aria-label={t('search_placeholder')} placeholder={t('search_placeholder')} value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} />
         <p className="text-xs text-slate-500 my-3">{t('conversations.broadcast_help')}</p>
         {list.isLoading && <p role="status">{t('common:loading')}</p>}
@@ -118,7 +118,7 @@ export function ConversationsPanel({ currentUser, onZoomAttachment, initialPeer 
         <div className="space-y-2">
           {list.data?.results.map((conversation) => (
             <button key={conversation.peer_id} type="button" onClick={() => setPeer(conversation)} aria-current={peer?.peer_id === conversation.peer_id ? 'true' : undefined} className={`w-full text-left p-3 rounded-xl border cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 ${peer?.peer_id === conversation.peer_id ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200 hover:bg-slate-50'}`}>
-              <div className="flex items-center gap-2"><span className="font-semibold truncate flex-1">{conversation.peer_name}</span>{conversation.unread_count > 0 && <Badge variant="destructive">{conversation.unread_count}</Badge>}</div>
+              <div className="flex items-center gap-2"><span className="font-normal truncate flex-1">{conversation.peer_name}</span>{conversation.unread_count > 0 && <Badge variant="destructive">{conversation.unread_count}</Badge>}</div>
               <p className="text-xs truncate text-slate-600 mt-1">{conversation.last_content}</p>
               <time className="text-xs text-slate-500">{formatDateTime(conversation.last_created_at)}</time>
             </button>

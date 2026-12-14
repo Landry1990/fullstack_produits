@@ -103,7 +103,7 @@ export const ClientCreditsList: React.FC<ClientCreditsListProps> = ({
                             <RotateCcw className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-xl font-bold text-slate-800">{t('list.title')}</h1>
+                            <h1 className="text-xl font-normal text-slate-800">{t('list.title')}</h1>
                             <p className="text-sm text-slate-500">{t('list.description')}</p>
                         </div>
                     </div>
@@ -153,13 +153,13 @@ export const ClientCreditsList: React.FC<ClientCreditsListProps> = ({
                     <Table className="w-full table-fixed text-sm">
                         <TableHeader>
                             <TableRow className="bg-slate-50 hover:bg-slate-50">
-                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.number')}</TableHead>
-                                <TableHead className="w-28 px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.date')}</TableHead>
-                                <TableHead className="w-44 px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.client')}</TableHead>
-                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.invoice')}</TableHead>
-                                <TableHead className="w-40 px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.amount')}</TableHead>
-                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.status')}</TableHead>
-                                <TableHead className="w-28 px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">{t('list.columns.actions')}</TableHead>
+                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.number')}</TableHead>
+                                <TableHead className="w-28 px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.date')}</TableHead>
+                                <TableHead className="w-44 px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.client')}</TableHead>
+                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.invoice')}</TableHead>
+                                <TableHead className="w-40 px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.amount')}</TableHead>
+                                <TableHead className="w-32 px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.status')}</TableHead>
+                                <TableHead className="w-28 px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">{t('list.columns.actions')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -190,7 +190,7 @@ export const ClientCreditsList: React.FC<ClientCreditsListProps> = ({
                                 credits.map((credit) => (
                                     <TableRow key={credit.id} className="hover:bg-slate-50/70 transition-colors border-b border-slate-100 last:border-0">
                                         <TableCell className="px-4 py-3">
-                                            <span className="font-mono font-semibold text-sm text-slate-700 truncate block">{credit.numero}</span>
+                                            <span className="font-mono font-normal text-sm text-slate-700 truncate block">{credit.numero}</span>
                                         </TableCell>
                                         <TableCell className="px-4 py-3 text-sm text-slate-600 whitespace-nowrap">
                                             {credit.date ? formatDate(credit.date) : '—'}
@@ -205,7 +205,7 @@ export const ClientCreditsList: React.FC<ClientCreditsListProps> = ({
                                                 '—'
                                             )}
                                         </TableCell>
-                                        <TableCell className="pl-4 pr-8 py-3 text-right text-sm font-semibold text-red-600 whitespace-nowrap">
+                                        <TableCell className="pl-4 pr-8 py-3 text-right text-sm font-normal text-red-600 whitespace-nowrap">
                                             -{formatCurrency(credit.montant_total)}
                                         </TableCell>
                                         <TableCell className="px-4 py-3">{getStatusBadge(credit.statut)}</TableCell>

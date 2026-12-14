@@ -246,6 +246,7 @@ class CommandeBulkActionsMixin:
         """
         import logging
         logger = logging.getLogger(__name__)
+        validation_user = self._check_delete_permission(request)
 
         ids = request.data.get('ids', [])
         if not ids:
@@ -296,7 +297,7 @@ class CommandeBulkActionsMixin:
 
                 cmd.is_active = False
                 cmd.deleted_at = timezone.now()
-                cmd.deleted_by = request.user
+                cmd.deleted_by = validation_user
                 cmd.save(update_fields=['is_active', 'deleted_at', 'deleted_by'])
                 deleted_ids.append(cmd.id)
 
@@ -341,6 +342,7 @@ class CommandeBulkActionsMixin:
         - Si un produit existe déjà dans la cible, les quantités sont additionnées.
         - La commande source est ensuite SUPPRIMÉE.
         """
+        self._check_delete_permission(request)
         target_commande = self.get_object()
         source_id = request.data.get('source_commande_id')
         

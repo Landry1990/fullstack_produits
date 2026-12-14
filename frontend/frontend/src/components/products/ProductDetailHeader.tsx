@@ -52,13 +52,13 @@ export const ProductDetailHeader: React.FC<ProductDetailHeaderProps> = ({
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-bold text-slate-900 uppercase leading-tight break-words min-w-0" title={produit.name}>
+            <h2 className="text-lg font-normal text-slate-900 uppercase leading-tight break-words min-w-0" title={produit.name}>
               {produit.name}
             </h2>
             {produit.is_active === false && <Badge variant="ghost" className="px-2 py-0 text-[10px]">{t('products:table.inactive_badge')}</Badge>}
             {produit.is_supplier_exclusive && <Badge variant="success" className="px-2 py-0 text-[10px]">{t('products:table.exclusive_badge_full')}</Badge>}
             {produit.is_service && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-violet-50 text-violet-600">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-normal bg-violet-50 text-violet-600">
                 {t('products:form.service_badge')}
               </span>
             )}
@@ -76,8 +76,8 @@ export const ProductDetailHeader: React.FC<ProductDetailHeaderProps> = ({
       <div className="flex flex-wrap gap-2">
         {produit.is_service ? (
           <div className="flex-1 min-w-[110px] rounded-xl border bg-violet-50 border-violet-200 text-violet-700 px-3 py-2">
-            <div className="text-caption font-bold uppercase tracking-wider opacity-75">{t('products:form.service_badge')}</div>
-            <div className="text-2xl font-black leading-tight">—</div>
+            <div className="text-caption font-normal uppercase tracking-wider opacity-75">{t('products:form.service_badge')}</div>
+            <div className="text-2xl font-normal leading-tight">—</div>
           </div>
         ) : (
           <>
@@ -86,22 +86,22 @@ export const ProductDetailHeader: React.FC<ProductDetailHeaderProps> = ({
               ((produit.total_stock ?? produit.stock) ?? 0) <= (produit.stock_minimum ?? 0) ? 'bg-amber-50 border-amber-200 text-amber-700' :
               'bg-emerald-50 border-emerald-200 text-emerald-700'
             }`}>
-              <div className="text-caption font-bold uppercase tracking-wider opacity-75">
+              <div className="text-caption font-normal uppercase tracking-wider opacity-75">
                 {produit.has_reserve_storage ? t('common:rayon') : t('common:stock')}
               </div>
-              <div className="text-2xl font-black tabular-nums leading-tight">{produit.stock ?? 0}</div>
+              <div className="text-2xl font-semibold tabular-nums leading-tight">{produit.stock ?? 0}</div>
             </div>
             {produit.has_reserve_storage && (
               <div className="flex-1 min-w-[110px] rounded-xl border bg-slate-50 border-slate-200 text-slate-700 px-3 py-2">
-                <div className="text-caption font-bold uppercase tracking-wider opacity-75">{t('products:detail.reserve_label')}</div>
-                <div className="text-2xl font-black tabular-nums leading-tight">{produit.stock_reserve ?? 0}</div>
+                <div className="text-caption font-normal uppercase tracking-wider opacity-75">{t('products:detail.reserve_label')}</div>
+                <div className="text-2xl font-semibold tabular-nums leading-tight">{produit.stock_reserve ?? 0}</div>
               </div>
             )}
             <div className="flex-1 min-w-[110px] rounded-xl border bg-slate-50 border-slate-200 text-slate-700 px-3 py-2">
-              <div className="text-caption font-bold uppercase tracking-wider opacity-75">{t('products:detail.general.alert_threshold')}</div>
-              <div className="text-2xl font-black tabular-nums leading-tight">{produit.stock_minimum ?? 0}</div>
+              <div className="text-caption font-normal uppercase tracking-wider opacity-75">{t('products:detail.general.alert_threshold')}</div>
+              <div className="text-2xl font-semibold tabular-nums leading-tight">{produit.stock_minimum ?? 0}</div>
               {Number(produit.rotation_moyenne) > 0 && (
-                <div className="text-[10px] font-semibold opacity-75 leading-tight">
+                <div className="text-[10px] font-normal opacity-75 leading-tight">
                   {t('products:detail.general.coverage_days', {
                     days: Math.round((produit.stock_minimum ?? 0) / (Number(produit.rotation_moyenne) / 30)),
                   })}
@@ -111,8 +111,8 @@ export const ProductDetailHeader: React.FC<ProductDetailHeaderProps> = ({
           </>
         )}
         <div className="flex-1 min-w-[110px] rounded-xl border bg-indigo-50 border-indigo-200 text-indigo-700 px-3 py-2">
-          <div className="text-caption font-bold uppercase tracking-wider opacity-75">{t('products:detail.price.selling')}</div>
-          <div className="text-2xl font-black tabular-nums leading-tight">{formatCurrency(Math.round(Number(produit.selling_price || 0)))}</div>
+          <div className="text-caption font-normal uppercase tracking-wider opacity-75">{t('products:detail.price.selling')}</div>
+          <div className="text-2xl font-semibold tabular-nums leading-tight">{formatCurrency(Math.round(Number(produit.selling_price || 0)))}</div>
         </div>
       </div>
 

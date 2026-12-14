@@ -106,7 +106,7 @@ function FournisseurCombobox({
                             tabIndex={0}
                             className={cn(
                                 "px-3 py-2 text-sm cursor-pointer border-b border-slate-100 last:border-0 hover:bg-indigo-50 transition-colors",
-                                String(f.id) === value && "bg-indigo-50 font-semibold text-indigo-700"
+                                String(f.id) === value && "bg-indigo-50 font-normal text-indigo-700"
                             )}
                             onMouseDown={(e) => { e.preventDefault(); selectFournisseur(f); }}
                             onKeyDown={(e) => {
@@ -362,7 +362,7 @@ export default function CommandeForm({
                   <ArrowLeft className="size-4" />
                 </Button>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-800">
+                  <h3 className="font-normal text-sm text-slate-800">
                       {viewMode === 'EDIT' && selectedCommande
                         ? t('orders:form.edit_title', { id: selectedCommande.numero_facture || selectedCommande.id })
                         : t('orders:form.new_title')}
@@ -404,7 +404,7 @@ export default function CommandeForm({
                 <div className="flex flex-wrap items-end gap-2">
                   {/* Fournisseur */}
                   <div className="flex-1 min-w-[150px]">
-                    <label htmlFor="fournisseur-select" className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1">
+                    <label htmlFor="fournisseur-select" className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1">
                       {t('orders:form.provider_label')}
                     </label>
                     <FournisseurCombobox
@@ -421,7 +421,7 @@ export default function CommandeForm({
 
                   {/* Facture */}
                   <div className="w-32">
-                    <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1">{t('orders:form.invoice_label')}</label>
+                    <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1">{t('orders:form.invoice_label')}</label>
                     <Input
                       type="text"
                       placeholder={t('orders:form.invoice_placeholder')}
@@ -443,13 +443,13 @@ export default function CommandeForm({
                         disabled={isClosedOrder}
                         className="data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
                       />
-                      <label htmlFor="mise-en-place" className="text-xs font-semibold text-slate-600 whitespace-nowrap cursor-pointer select-none">
+                      <label htmlFor="mise-en-place" className="text-xs font-normal text-slate-600 whitespace-nowrap cursor-pointer select-none">
                         {t('orders:form.mise_en_place_label')}
                       </label>
                     </div>
                     {isMiseEnPlace && (
                       <div className="flex flex-col">
-                        <span className="text-caption font-semibold text-indigo-600 uppercase">
+                        <span className="text-caption font-normal text-indigo-600 uppercase">
                           {t('orders:form.delai_negocie_label')}
                         </span>
                         <Input
@@ -475,7 +475,7 @@ export default function CommandeForm({
                           disabled={isClosedOrder}
                           className="data-[state=checked]:bg-emerald-600 data-[state=checked]:border-emerald-600"
                         />
-                        <label htmlFor="paye-a-la-cloture" className="text-xs font-semibold text-emerald-700 whitespace-nowrap cursor-pointer select-none">
+                        <label htmlFor="paye-a-la-cloture" className="text-xs font-normal text-emerald-700 whitespace-nowrap cursor-pointer select-none">
                           {t('orders:form.paye_a_la_cloture_label')}
                         </label>
                       </div>
@@ -486,11 +486,11 @@ export default function CommandeForm({
                   {commandeType === 'DIR' && (
                     <div className="flex items-center gap-2 border-l border-slate-200 pl-2">
                       <div className="flex flex-col">
-                        <span className="text-caption font-semibold text-blue-600 uppercase">{t('orders:form.rate_short')}</span>
+                        <span className="text-caption font-normal text-blue-600 uppercase">{t('orders:form.rate_short')}</span>
                         <Input type="number" step="0.001" className="w-20 h-7 text-sm px-2" value={tauxChange} onChange={(e) => setTauxChange(e.target.value)} aria-label={t('orders:form.rate_short')} disabled={isClosedOrder} />
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-caption font-semibold text-blue-600 uppercase">{t('orders:form.coeff_short')}</span>
+                        <span className="text-caption font-normal text-blue-600 uppercase">{t('orders:form.coeff_short')}</span>
                         <Input type="number" step="0.01" className="w-14 h-7 text-sm px-2" value={fraisCoefficient} onChange={(e) => setFraisCoefficient(e.target.value)} aria-label={t('orders:form.coefficient')} disabled={isClosedOrder} />
                       </div>
                     </div>
@@ -593,44 +593,44 @@ export default function CommandeForm({
                 <div className="flex flex-wrap gap-2 items-center">
                     {/* PRIX A HT */}
                     <div className="hidden md:flex flex-col items-end">
-                        <span className="text-caption uppercase font-bold text-slate-500 -mb-1">{t('orders:price_purchase_ht')}</span>
-                        <span className="text-sm font-bold text-slate-700">{formatCurrency(orderTotals?.totalBuyHT || 0)}</span>
+                        <span className="text-caption uppercase font-normal text-slate-500 -mb-1">{t('orders:price_purchase_ht')}</span>
+                        <span className="text-sm font-semibold text-slate-700">{formatCurrency(orderTotals?.totalBuyHT || 0)}</span>
                     </div>
 
                     {/* TVA A */}
                     <div className="hidden md:flex flex-col items-end border-l pl-2 border-slate-200">
-                        <span className="text-caption uppercase font-bold text-slate-500 -mb-1">{t('orders:price_tva')}</span>
-                        <span className="text-sm font-bold text-slate-500">{formatCurrency(orderTotals?.totalBuyTVA || 0)}</span>
+                        <span className="text-caption uppercase font-normal text-slate-500 -mb-1">{t('orders:price_tva')}</span>
+                        <span className="text-sm font-semibold text-slate-500">{formatCurrency(orderTotals?.totalBuyTVA || 0)}</span>
                     </div>
 
                     {/* PRIX A TTC */}
                     <div className="flex flex-col items-end border-l pl-2 border-slate-200">
-                        <span className="text-caption uppercase font-bold text-slate-500 -mb-1">{t('orders:price_purchase_ttc')}</span>
-                        <span className="text-base font-black leading-none text-slate-800">{formatCurrency(orderTotals?.totalBuyTTC || 0)}</span>
+                        <span className="text-caption uppercase font-normal text-slate-500 -mb-1">{t('orders:price_purchase_ttc')}</span>
+                        <span className="text-base font-semibold leading-none text-slate-800">{formatCurrency(orderTotals?.totalBuyTTC || 0)}</span>
                     </div>
 
                     {showSaleMargin && (
                         <>
                             {/* PRIX V TTC */}
                             <div className="flex flex-col items-end border-l pl-2 border-slate-200">
-                                <span className="text-caption uppercase font-bold text-emerald-600 -mb-1">{t('orders:price_selling_ttc')}</span>
-                                <span className="text-base font-black leading-none text-emerald-600">{formatCurrency(orderTotals?.totalTTC || 0)}</span>
+                                <span className="text-caption uppercase font-normal text-emerald-600 -mb-1">{t('orders:price_selling_ttc')}</span>
+                                <span className="text-base font-semibold leading-none text-emerald-600">{formatCurrency(orderTotals?.totalTTC || 0)}</span>
                             </div>
 
                             {/* MARGE */}
                             <div className="hidden sm:flex flex-col items-end border-l pl-2 border-slate-200">
-                                <span className="text-caption uppercase font-bold text-slate-500 -mb-1">{t('orders:margin')}</span>
-                                <span className={cn("text-sm font-bold", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalMarginValue || 0)}</span>
+                                <span className="text-caption uppercase font-normal text-slate-500 -mb-1">{t('orders:margin')}</span>
+                                <span className={cn("text-sm font-semibold", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalMarginValue || 0)}</span>
                             </div>
                         </>
                     )}
 
                     {/* COEFF */}
                     <div className="hidden lg:flex flex-col items-end border-l pl-2 border-slate-200">
-                        <span className="text-caption uppercase font-bold text-slate-500 -mb-1">{t('orders:form.coeff_label')}</span>
+                        <span className="text-caption uppercase font-normal text-slate-500 -mb-1">{t('orders:form.coeff_label')}</span>
                         <div className="flex items-baseline gap-1">
-                            <span className={cn("text-sm font-bold", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>x{orderTotals?.globalMargin || '1.00'}</span>
-                            <span className={cn("text-caption font-semibold", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
+                            <span className={cn("text-sm font-normal", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>x{orderTotals?.globalMargin || '1.00'}</span>
+                            <span className={cn("text-caption font-normal", (Number(orderTotals?.globalMargin || 0)) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
                         </div>
                     </div>
                 </div>

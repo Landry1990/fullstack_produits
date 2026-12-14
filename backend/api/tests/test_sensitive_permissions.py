@@ -1,9 +1,13 @@
+from copy import deepcopy
+from unittest.mock import patch
+
 from django.core.cache import cache
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from api.models import ClotureCaisse, PharmacySettings, PosteCaisse, PosteVente
+from api.audit_helpers import log_audit
+from api.models import AuditLog, ClotureCaisse, Commande, PharmacySettings, PosteCaisse, PosteVente
 
 from .factories import TestDataFactory
 
@@ -132,6 +136,194 @@ class CashClosurePermissionTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual([row['user_id'] for row in response.data], [self.viewer.pk])
         self.assertEqual(self.client.get(reverse('cloturecaisse-performances-caissiers'), {'user_id': self.other.pk}).data, [])
+
+
+class SudoVerificationThrottleTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.operator = TestDataFactory.create_user(username='sudo-throttle-operator')
+        cls.other = TestDataFactory.create_user(username='sudo-throttle-other')
+        cls.admin = TestDataFactory.create_superuser(username='sudo-throttle-admin', password='SudoTestPass99')
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.client.force_authenticate(user=self.operator)
+        self.url = reverse('user-verify-password')
+
+    def verify(self, password='incorrect', ip='192.0.2.21'):
+        return self.client.post(self.url, {'password': password}, format='json',
+                                REMOTE_ADDR=ip, HTTP_X_FORWARDED_FOR=ip)
+
+    def test_connected_user_is_limited_even_when_ip_changes(self):
+        for index in range(5):
+            self.assertEqual(self.verify(ip=f'192.0.2.{index + 30}').status_code, 403)
+        response = self.verify('SudoTestPass99', ip='192.0.2.99')
+        self.assertEqual(response.status_code, 429)
+        self.assertGreater(int(response['Retry-After']), 0)
+
+    def test_switching_users_does_not_bypass_ip_limit(self):
+        for _ in range(5):
+            self.assertEqual(self.verify().status_code, 403)
+        self.client.force_authenticate(user=self.other)
+        self.assertEqual(self.verify('SudoTestPass99').status_code, 429)
+
+    def test_another_user_on_another_ip_can_still_validate(self):
+        for _ in range(5):
+            self.verify()
+        self.client.force_authenticate(user=self.other)
+        response = self.verify('SudoTestPass99', ip='192.0.2.22')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['user']['id'], self.admin.pk)
+
+    def test_validation_resumes_after_rate_limit_window(self):
+        with patch('rest_framework.throttling.SimpleRateThrottle.timer', return_value=1000):
+            for _ in range(5):
+                self.verify()
+            self.assertEqual(self.verify().status_code, 429)
+        with patch('rest_framework.throttling.SimpleRateThrottle.timer', return_value=1061):
+            self.assertEqual(self.verify('SudoTestPass99').status_code, 200)
+
+
+class OrderDeletionPermissionTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.operator = TestDataFactory.create_user(username='order-delete-operator')
+        cls.admin = TestDataFactory.create_superuser(username='order-delete-admin', password='DeleteTestPass99')
+        cls.supplier = TestDataFactory.create_fournisseur()
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.client.force_authenticate(user=self.operator)
+
+    def delete_order(self, mode, **credentials):
+        order = TestDataFactory.create_commande(fournisseur=self.supplier, status=Commande.Status.EN_PREPARATION)
+        if mode == 'single':
+            response = self.client.delete(reverse('commande-detail', args=[order.pk]), credentials, format='json')
+        elif mode == 'bulk':
+            response = self.client.post(reverse('commande-bulk-delete'), {'ids': [order.pk], **credentials}, format='json')
+        else:
+            target = TestDataFactory.create_commande(fournisseur=self.supplier, status=Commande.Status.EN_PREPARATION)
+            response = self.client.post(reverse('commande-merge', args=[target.pk]),
+                                        {'source_commande_id': order.pk, **credentials}, format='json')
+        return order, response
+
+    def assert_order_untouched(self, order):
+        self.assertTrue(Commande.objects.filter(pk=order.pk).exists())
+        order.refresh_from_db()
+        self.assertTrue(order.is_active)
+        self.assertIsNone(order.deleted_by_id)
+        self.assertIsNone(order.deleted_at)
+
+    def test_ordinary_user_cannot_delete_single_order(self):
+        order, response = self.delete_order('single')
+        self.assertEqual(response.status_code, 403)
+        self.assert_order_untouched(order)
+
+    def test_ordinary_user_cannot_bulk_delete_orders(self):
+        order, response = self.delete_order('bulk')
+        self.assertEqual(response.status_code, 403)
+        self.assert_order_untouched(order)
+
+    def test_ordinary_user_cannot_delete_order_through_merge(self):
+        order, response = self.delete_order('merge')
+        self.assertEqual(response.status_code, 403)
+        self.assert_order_untouched(order)
+
+    def test_permission_holder_can_delete_on_all_paths(self):
+        profile = self.operator.profile
+        profile.can_delete_commande = True
+        profile.save(update_fields=['can_delete_commande'])
+        for mode, expected in (('single', 204), ('bulk', 200), ('merge', 200)):
+            with self.subTest(mode=mode):
+                order, response = self.delete_order(mode)
+                self.assertEqual(response.status_code, expected, response.data)
+                if mode != 'merge':
+                    order.refresh_from_db()
+                    self.assertFalse(order.is_active)
+                    self.assertEqual(order.deleted_by_id, self.operator.pk)
+                else:
+                    self.assertFalse(Commande.objects.filter(pk=order.pk).exists())
+
+    def test_superuser_can_delete_on_all_paths(self):
+        self.client.force_authenticate(user=self.admin)
+        for mode, expected in (('single', 204), ('bulk', 200), ('merge', 200)):
+            with self.subTest(mode=mode):
+                _, response = self.delete_order(mode)
+                self.assertEqual(response.status_code, expected, response.data)
+
+    def test_valid_sudo_can_delete_and_records_validator(self):
+        for mode, expected in (('single', 204), ('bulk', 200), ('merge', 200)):
+            with self.subTest(mode=mode):
+                order, response = self.delete_order(mode, validated_by_id=self.admin.pk, sudo_password='DeleteTestPass99')
+                self.assertEqual(response.status_code, expected, response.data)
+                if mode != 'merge':
+                    order.refresh_from_db()
+                    self.assertEqual(order.deleted_by_id, self.admin.pk)
+
+    def test_validator_id_without_password_cannot_delete(self):
+        for mode in ('single', 'bulk', 'merge'):
+            with self.subTest(mode=mode):
+                order, response = self.delete_order(mode, validated_by_id=self.admin.pk)
+                self.assertIn(response.status_code, (400, 403))
+                self.assert_order_untouched(order)
+
+    def test_wrong_sudo_password_cannot_delete(self):
+        for mode in ('single', 'bulk', 'merge'):
+            with self.subTest(mode=mode):
+                order, response = self.delete_order(mode, validated_by_id=self.admin.pk, sudo_password='incorrect')
+                self.assertEqual(response.status_code, 403)
+                self.assert_order_untouched(order)
+
+
+class AuditSecretRedactionTests(APITestCase):
+    def test_helper_redacts_nested_credentials_without_mutating_input(self):
+        details = {
+            'city': 'Yaoundé',
+            'telegram_bot_token': 'fake-telegram-value',
+            'whatsapp_access_token': 'fake-whatsapp-value',
+            'cloud_backup_access_key': 'fake-access-value',
+            'cloud_backup_secret_key': 'fake-secret-value',
+            'sudo': {'sudo_password': 'fake-sudo-value', 'validated_by_id': 123},
+            'items': [{'Authorization': 'fake-header-value', 'amount': 42},
+                      {'apiKey': 'fake-api-value', 'password': 'fake-password-value'}],
+        }
+        original = deepcopy(details)
+        entry = log_audit(None, AuditLog.Action.UPDATE, 'PharmacySettings', 1, 'Test de filtrage', details)
+        self.assertIsNotNone(entry)
+        entry.refresh_from_db()
+        self.assertEqual(entry.details, {
+            'city': 'Yaoundé',
+            'telegram_bot_token': '[REDACTED]',
+            'whatsapp_access_token': '[REDACTED]',
+            'cloud_backup_access_key': '[REDACTED]',
+            'cloud_backup_secret_key': '[REDACTED]',
+            'sudo': {'sudo_password': '[REDACTED]', 'validated_by_id': 123},
+            'items': [{'Authorization': '[REDACTED]', 'amount': 42},
+                      {'apiKey': '[REDACTED]', 'password': '[REDACTED]'}],
+        })
+        self.assertEqual(details, original)
+
+    def test_settings_update_does_not_copy_stored_secrets_into_audit(self):
+        admin = TestDataFactory.create_superuser(username='audit-settings-admin')
+        self.client.force_authenticate(user=admin)
+        PharmacySettings.objects.update_or_create(pk=1, defaults={
+            'telegram_bot_token': 'fake-stored-telegram',
+            'whatsapp_access_token': 'fake-stored-whatsapp',
+            'cloud_backup_access_key': 'fake-stored-access',
+            'cloud_backup_secret_key': 'fake-stored-secret',
+        })
+        response = self.client.put(reverse('pharmacy-settings'), {'city': 'Douala'}, format='json')
+        self.assertEqual(response.status_code, 200)
+        entry = AuditLog.objects.filter(model_name='PharmacySettings', action=AuditLog.Action.UPDATE).latest('pk')
+        for field in ('telegram_bot_token', 'whatsapp_access_token', 'cloud_backup_access_key', 'cloud_backup_secret_key'):
+            with self.subTest(field=field):
+                self.assertEqual(entry.details[field], '[REDACTED]')
+        self.assertEqual(entry.details['city'], 'Douala')
+        settings = PharmacySettings.objects.get(pk=1)
+        self.assertEqual(settings.telegram_bot_token, 'fake-stored-telegram')
+        self.assertEqual(response.data['telegram_bot_token'], 'fake-stored-telegram')
 
 
 class SettingsPermissionTests(APITestCase):

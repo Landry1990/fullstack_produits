@@ -161,7 +161,7 @@ function ConfigTab() {
           </label>
 
           <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
-            <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300">{t('config.team_section')}</h4>
+            <h4 className="text-sm font-normal text-slate-700 dark:text-slate-300">{t('config.team_section')}</h4>
             <div>
               <label htmlFor="cfg-team-mode" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{t('config.team_mode')}</label>
               <Select id="cfg-team-mode" value={form.team_mode ?? 'INDIVIDUAL'} onChange={e => update('team_mode', e.target.value as TeamMode)}>
@@ -295,7 +295,7 @@ function TeamsTab() {
     <div className="space-y-4 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200">{t('teams.title')}</h3>
+          <h3 className="text-lg font-normal text-slate-800 dark:text-slate-200">{t('teams.title')}</h3>
           <p className="text-sm text-slate-500 dark:text-slate-400">{t('teams.subtitle')}</p>
         </div>
         <Button size="sm" onClick={openCreate}>
@@ -324,7 +324,7 @@ function TeamsTab() {
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 rounded-full" style={{ backgroundColor: team.color }} />
                   <div>
-                    <div className="font-semibold text-slate-800 dark:text-slate-200">{team.name}</div>
+                    <div className="font-normal text-slate-800 dark:text-slate-200">{team.name}</div>
                     <div className="text-xs text-slate-400">{t('teams.default_shift')}: {t(`shift_types.${team.default_shift === 'MATIN' ? 'MORNING' : team.default_shift === 'NUIT' ? 'NIGHT' : team.default_shift === 'GARDE' ? 'GUARD' : 'REST'}`)}</div>
                   </div>
                 </div>
@@ -445,11 +445,11 @@ function StatsPanel({ scheduleId }: { scheduleId: number }) {
           <table className="w-full table-fixed text-sm">
             <thead>
               <tr className="border-b border-slate-100 dark:border-slate-800">
-                <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stats.operator')}</th>
+                <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stats.operator')}</th>
                 {(['MATIN', 'NUIT', 'GARDE', 'REPOS', 'CONGE'] as const).map(st => {
                   const Icon = shiftIcons[st];
                   return (
-                    <th key={st} className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <th key={st} className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">
                       <div className="flex items-center justify-center gap-1">
                         <Icon size={12} />
                         {t(SHIFT_STYLES[st].labelKey)}
@@ -457,7 +457,7 @@ function StatsPanel({ scheduleId }: { scheduleId: number }) {
                     </th>
                   );
                 })}
-                <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stats.total_work')}</th>
+                <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stats.total_work')}</th>
               </tr>
             </thead>
             <tbody>
@@ -465,11 +465,11 @@ function StatsPanel({ scheduleId }: { scheduleId: number }) {
                 <tr key={s.user_id} className="border-b border-slate-50 dark:border-slate-800/50">
                   <td className="py-2 px-3 font-medium text-slate-700 dark:text-slate-300">{s.full_name}</td>
                   {(['MATIN', 'NUIT', 'GARDE', 'REPOS', 'CONGE'] as const).map(st => (
-                    <td key={st} className={`text-center py-2 px-3 font-semibold ${shiftColors[st]}`}>
+                    <td key={st} className={`text-center py-2 px-3 font-normal ${shiftColors[st]}`}>
                       {s[st] > 0 ? s[st] : '—'}
                     </td>
                   ))}
-                  <td className="text-center py-2 px-3 font-bold text-slate-700 dark:text-slate-300">{s.total_work}</td>
+                  <td className="text-center py-2 px-3 font-normal text-slate-700 dark:text-slate-300">{s.total_work}</td>
                 </tr>
               ))}
             </tbody>
@@ -646,7 +646,7 @@ function PlanningTab({ isAdmin }: { isAdmin: boolean }) {
           {viewMode === 'month' ? (
             <>
               <Button variant="ghost" size="icon" onClick={prevMonth} aria-label={t('common:previous')}><ChevronLeft size={18} aria-hidden="true" /></Button>
-              <h3 className="text-lg font-semibold capitalize text-slate-800 dark:text-slate-200 min-w-[180px] text-center">
+              <h3 className="text-lg font-normal capitalize text-slate-800 dark:text-slate-200 min-w-[180px] text-center">
                 {getMonthName(currentMonth, locale)}
               </h3>
               <Button variant="ghost" size="icon" onClick={nextMonth} aria-label={t('common:next')}><ChevronRight size={18} aria-hidden="true" /></Button>
@@ -654,7 +654,7 @@ function PlanningTab({ isAdmin }: { isAdmin: boolean }) {
           ) : (
             <>
               <Button variant="ghost" size="icon" onClick={prevWeek} aria-label={t('common:previous')}><ChevronLeft size={18} aria-hidden="true" /></Button>
-              <h3 className="text-lg font-semibold capitalize text-slate-800 dark:text-slate-200 min-w-[180px] text-center">
+              <h3 className="text-lg font-normal capitalize text-slate-800 dark:text-slate-200 min-w-[180px] text-center">
                 {getWeekLabel(days[0], days[6], locale)}
               </h3>
               <Button variant="ghost" size="icon" onClick={nextWeek} aria-label={t('common:next')}><ChevronRight size={18} aria-hidden="true" /></Button>
@@ -795,7 +795,7 @@ function PlanningTab({ isAdmin }: { isAdmin: boolean }) {
           <table className="w-full table-fixed text-sm border-collapse">
             <thead>
               <tr className="bg-slate-50 dark:bg-slate-800/50">
-                <th className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 min-w-[140px]">
+                <th className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 dark:text-slate-300 min-w-[140px]">
                   {t('planning.operator')}
                 </th>
                 {days.map(day => {
@@ -803,7 +803,7 @@ function PlanningTab({ isAdmin }: { isAdmin: boolean }) {
                   return (
                     <th
                       key={day.toISOString()}
-                      className={`px-1 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide min-w-[40px] ${isWeekend ? 'text-red-400' : 'text-slate-500 dark:text-slate-400'}`}
+                      className={`px-1 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide min-w-[40px] ${isWeekend ? 'text-red-400' : 'text-slate-500 dark:text-slate-400'}`}
                     >
                       <div className="text-caption uppercase">{getWeekdayShort(day, locale)}</div>
                       <div className="text-sm">{day.getDate()}</div>
@@ -918,7 +918,7 @@ function PlanningTab({ isAdmin }: { isAdmin: boolean }) {
                   key={mode}
                   type="button"
                   onClick={() => setCopyMode(mode)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                     copyMode === mode
                       ? 'bg-emerald-600 text-white'
                       : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400'
@@ -1017,19 +1017,19 @@ function LeavesTab({ isAdmin }: { isAdmin: boolean }) {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Card className="p-4">
             <div className="text-xs text-slate-500 mb-1">{t('leaves.annual_days')}</div>
-            <div className="text-2xl font-bold text-slate-800 dark:text-slate-200">{balance.annual_days}{t('leaves.days_count')}</div>
+            <div className="text-2xl font-normal text-slate-800 dark:text-slate-200">{balance.annual_days}{t('leaves.days_count')}</div>
           </Card>
           <Card className="p-4">
             <div className="text-xs text-slate-500 mb-1">{t('leaves.used_days')}</div>
-            <div className="text-2xl font-bold text-amber-600">{balance.used_days}{t('leaves.days_count')}</div>
+            <div className="text-2xl font-normal text-amber-600">{balance.used_days}{t('leaves.days_count')}</div>
           </Card>
           <Card className="p-4">
             <div className="text-xs text-slate-500 mb-1">{t('leaves.pending_days')}</div>
-            <div className="text-2xl font-bold text-blue-600">{balance.pending_days}{t('leaves.days_count')}</div>
+            <div className="text-2xl font-normal text-blue-600">{balance.pending_days}{t('leaves.days_count')}</div>
           </Card>
           <Card className="p-4">
             <div className="text-xs text-slate-500 mb-1">{t('leaves.remaining_days')}</div>
-            <div className="text-2xl font-bold text-emerald-600">{balance.remaining_days}{t('leaves.days_count')}</div>
+            <div className="text-2xl font-normal text-emerald-600">{balance.remaining_days}{t('leaves.days_count')}</div>
           </Card>
         </div>
       )}
@@ -1163,7 +1163,7 @@ export default function PlanningOperateurs() {
       <Card className="flex flex-col flex-1 min-h-0">
         {/* Header */}
         <div className="p-6 border-b border-slate-100 dark:border-slate-800">
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">{t('title')}</h1>
+          <h1 className="text-xl font-normal text-slate-900 dark:text-slate-100 tracking-tight">{t('title')}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {t('subtitle')}
           </p>

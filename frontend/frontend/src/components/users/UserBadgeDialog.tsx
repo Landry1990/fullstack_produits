@@ -91,7 +91,7 @@ export default function UserBadgeDialog({ isOpen, onClose, user }: Props) {
     >
       <form id="badge-print-form" onSubmit={(e) => { e.preventDefault(); handlePrint(); }} className="space-y-5 px-6 py-5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="badge-password" className="text-sm font-bold text-slate-500">
+          <label htmlFor="badge-password" className="text-sm font-normal text-slate-500">
             {t('badge.password_label')}
           </label>
           <input
@@ -106,12 +106,12 @@ export default function UserBadgeDialog({ isOpen, onClose, user }: Props) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-bold text-slate-500">{t('badge.format_label')}</span>
+          <span className="text-sm font-normal text-slate-500">{t('badge.format_label')}</span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setFormat('qr')}
-              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${format === 'qr' ? 'border-indigo-300 bg-indigo-50 text-indigo-600' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}`}
+              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-normal transition-colors ${format === 'qr' ? 'border-indigo-300 bg-indigo-50 text-indigo-600' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}`}
             >
               <QrCode className="size-4" />
               {t('badge.format_qr')}
@@ -119,7 +119,7 @@ export default function UserBadgeDialog({ isOpen, onClose, user }: Props) {
             <button
               type="button"
               onClick={() => setFormat('code128')}
-              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${format === 'code128' ? 'border-indigo-300 bg-indigo-50 text-indigo-600' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}`}
+              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-normal transition-colors ${format === 'code128' ? 'border-indigo-300 bg-indigo-50 text-indigo-600' : 'border-slate-200 text-slate-500 hover:bg-slate-50'}`}
             >
               <Barcode className="size-4" />
               {t('badge.format_barcode')}

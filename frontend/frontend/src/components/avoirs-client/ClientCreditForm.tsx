@@ -236,7 +236,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     {/* Invoice origin search */}
                     <div className="relative space-y-2">
-                        <label htmlFor="invoice-search" className="block text-xs font-bold uppercase tracking-wider text-slate-600">{t('form.invoice_origin')}</label>
+                        <label htmlFor="invoice-search" className="block text-xs font-normal uppercase tracking-wider text-slate-600">{t('form.invoice_origin')}</label>
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                             <Input
@@ -279,7 +279,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                             </ul>
                         )}
                         {selectedInvoice && (
-                            <p className="text-xs font-semibold text-emerald-600">
+                            <p className="text-xs font-normal text-emerald-600">
                                 {t('form.selected_invoice')}: {selectedInvoice.numero_facture}
                             </p>
                         )}
@@ -287,7 +287,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
 
                     {/* Client */}
                     <div className="space-y-2">
-                        <label htmlFor="client-display" className="block text-xs font-bold uppercase tracking-wider text-slate-600">{t('form.client')}</label>
+                        <label htmlFor="client-display" className="block text-xs font-normal uppercase tracking-wider text-slate-600">{t('form.client')}</label>
                         <Input
                             id="client-display"
                             value={selectedInvoice?.client_name || t('list.no_client')}
@@ -299,7 +299,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
 
                     {/* Motif */}
                     <div className="space-y-2">
-                        <label htmlFor="type-motif" className="block text-xs font-bold uppercase tracking-wider text-slate-600">{t('form.type_motif')}</label>
+                        <label htmlFor="type-motif" className="block text-xs font-normal uppercase tracking-wider text-slate-600">{t('form.type_motif')}</label>
                         <Select
                             id="type-motif"
                             value={typeMotif}
@@ -316,7 +316,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
 
                     {/* Notes */}
                     <div className="space-y-2">
-                        <label htmlFor="notes" className="block text-xs font-bold uppercase tracking-wider text-slate-600">{t('form.notes')}</label>
+                        <label htmlFor="notes" className="block text-xs font-normal uppercase tracking-wider text-slate-600">{t('form.notes')}</label>
                         <Textarea
                             id="notes"
                             value={notes}
@@ -334,9 +334,9 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 px-5 py-4">
                     <div className="flex items-center gap-3">
-                        <h3 className="text-sm font-bold uppercase tracking-tight text-slate-800">{t('form.lines_title')}</h3>
+                        <h3 className="text-sm font-normal uppercase tracking-tight text-slate-800">{t('form.lines_title')}</h3>
                         {lines.length > 0 && (
-                            <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                            <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-normal text-emerald-700">
                                 {lines.length}
                             </span>
                         )}
@@ -381,7 +381,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                             </Button>
                             <div className="grid grid-cols-1 gap-4 xl:grid-cols-12 xl:items-end">
                                 <div className="relative space-y-1.5 xl:col-span-5">
-                                    <label htmlFor={`credit-product-${line.id}`} className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('form.product')}</label>
+                                    <label htmlFor={`credit-product-${line.id}`} className="block text-xs font-normal text-slate-500 uppercase tracking-wider">{t('form.product')}</label>
                                     {line.produit ? (
                                         <div className="flex h-11 items-center justify-between rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium">
                                             <span className="truncate">{line.produit_nom}</span>
@@ -443,7 +443,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                                     )}
                                 </div>
                                 <div className="space-y-1.5 xl:col-span-1">
-                                    <label htmlFor={`credit-qty-${line.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.quantity')}</label>
+                                    <label htmlFor={`credit-qty-${line.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.quantity')}</label>
                                     <Input
                                         id={`credit-qty-${line.id}`}
                                         type="number"
@@ -455,7 +455,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                                     />
                                 </div>
                                 <div className="space-y-1.5 xl:col-span-2">
-                                    <label htmlFor={`credit-price-${line.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.unit_price')}</label>
+                                    <label htmlFor={`credit-price-${line.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.unit_price')}</label>
                                     <Input
                                         id={`credit-price-${line.id}`}
                                         type="number"
@@ -468,7 +468,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                                     />
                                 </div>
                                 <div className="space-y-1.5 xl:col-span-2">
-                                    <label htmlFor={`credit-discount-${line.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.discount')}</label>
+                                    <label htmlFor={`credit-discount-${line.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.discount')}</label>
                                     <Input
                                         id={`credit-discount-${line.id}`}
                                         type="number"
@@ -481,7 +481,7 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                                     />
                                 </div>
                                 <div className="space-y-1.5 xl:col-span-1">
-                                    <label htmlFor={`credit-vat-${line.id}`} className="block text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.vat')}</label>
+                                    <label htmlFor={`credit-vat-${line.id}`} className="block text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.vat')}</label>
                                     <Input
                                         id={`credit-vat-${line.id}`}
                                         type="number"
@@ -494,8 +494,8 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                                     />
                                 </div>
                                 <div className="space-y-1.5 xl:col-span-1">
-                                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.total')}</span>
-                                    <div className="flex h-11 items-center justify-end whitespace-nowrap font-black text-red-600">
+                                    <span className="block text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.total')}</span>
+                                    <div className="flex h-11 items-center justify-end whitespace-nowrap font-normal text-red-600">
                                         -{formatCurrency(getLineTotal(line))}
                                     </div>
                                 </div>
@@ -528,8 +528,8 @@ export const ClientCreditForm: React.FC<ClientCreditFormProps> = ({
                 )}
 
                 <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">{t('form.total')}</span>
-                    <span className="text-xl font-black text-red-600">-{formatCurrency(total)}</span>
+                    <span className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('form.total')}</span>
+                    <span className="text-xl font-semibold text-red-600">-{formatCurrency(total)}</span>
                 </div>
             </div>
 

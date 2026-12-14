@@ -75,17 +75,17 @@ export default function UserHeader() {
               aria-haspopup="true"
             >
               <div className="relative">
-                <div className="size-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-md ring-2 ring-gray-200 overflow-hidden">
+                <div className="size-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-normal text-sm shadow-md ring-2 ring-gray-200 overflow-hidden">
                   {user.username.charAt(0).toUpperCase()}
                 </div>
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-caption font-bold min-w-4 h-4 px-1 flex items-center justify-center rounded-full ring-2 ring-white">
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-caption font-normal min-w-4 h-4 px-1 flex items-center justify-center rounded-full ring-2 ring-white">
                     {unreadCount}
                   </span>
                 )}
               </div>
               <div className="hidden sm:block text-left mr-1">
-                <p className="text-sm font-semibold text-slate-700 leading-none mb-1">
+                <p className="text-sm font-normal text-slate-700 leading-none mb-1">
                   {user.username}
                 </p>
                 <p className="text-caption uppercase tracking-wider text-slate-400 font-medium">
@@ -106,13 +106,13 @@ export default function UserHeader() {
                 className="absolute top-full right-0 mt-2 w-64 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50"
               >
                 <div className="p-4 border-b border-slate-100 bg-slate-50">
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{t('common:account')}</p>
+                  <p className="text-xs font-normal text-slate-400 uppercase tracking-widest mb-2">{t('common:account')}</p>
                   <div className="flex items-center gap-3">
                     <div className="size-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                       <UserIcon size={20} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-700 truncate">{user.username}</p>
+                      <p className="text-sm font-normal text-slate-700 truncate">{user.username}</p>
                       <p className="text-xs text-slate-400 truncate">{user.email || t('sidebar:roles.user')}</p>
                     </div>
                   </div>
@@ -125,7 +125,7 @@ export default function UserHeader() {
                   >
                     <MessageSquare size={18} />
                     <span className="flex-1">{t('common:messages_label')}</span>
-                    {unreadCount > 0 && <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">{unreadCount}</span>}
+                    {unreadCount > 0 && <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-normal text-white bg-red-500 rounded-full">{unreadCount}</span>}
                   </button>
 
                   {/* Sélecteur de thème : Clair / Sombre / Système */}
@@ -148,7 +148,7 @@ export default function UserHeader() {
                           key={pref}
                           onClick={() => setThemePreference(pref)}
                           aria-pressed={themePreference === pref}
-                          className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold transition-all ${themePreference === pref ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                          className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-normal transition-all ${themePreference === pref ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
                         >
                           <Icon size={12} />
                           {label}
@@ -166,7 +166,7 @@ export default function UserHeader() {
                       ? <Bell size={18} className="text-emerald-600" />
                       : <BellOff size={18} className="text-slate-400" />}
                     <span className="flex-1">{t('common:popup_alerts')}</span>
-                    <span className={`text-xs font-bold ${popupAlertsEnabled ? 'text-emerald-600' : 'text-slate-400'}`}>
+                    <span className={`text-xs font-normal ${popupAlertsEnabled ? 'text-emerald-600' : 'text-slate-400'}`}>
                       {popupAlertsEnabled ? t('common:enabled') : t('common:disabled')}
                     </span>
                   </button>
@@ -185,13 +185,13 @@ export default function UserHeader() {
                   <div className="flex items-center gap-2 p-2 mt-1">
                     <button
                       onClick={() => switchLanguage('fr')}
-                      className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${i18n.language === 'fr' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                      className={`flex-1 py-1.5 rounded-lg text-xs font-normal transition-all ${i18n.language === 'fr' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
                     >
                       FR
                     </button>
                     <button
                       onClick={() => switchLanguage('en')}
-                      className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${i18n.language === 'en' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                      className={`flex-1 py-1.5 rounded-lg text-xs font-normal transition-all ${i18n.language === 'en' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
                     >
                       EN
                     </button>
@@ -205,7 +205,7 @@ export default function UserHeader() {
                       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-amber-50 hover:text-amber-600 transition-colors text-left"
                     >
                       <Key size={18} />
-                      <span className="font-semibold">{t('common:update_license')}</span>
+                      <span className="font-normal">{t('common:update_license')}</span>
                     </button>
                   )}
                   <button 
@@ -213,7 +213,7 @@ export default function UserHeader() {
                     className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-red-500 hover:bg-red-50 transition-colors text-left"
                   >
                     <LogOut size={18} />
-                    <span className="font-semibold">{t('common:logout')}</span>
+                    <span className="font-normal">{t('common:logout')}</span>
                   </button>
                 </div>
               </m.div>

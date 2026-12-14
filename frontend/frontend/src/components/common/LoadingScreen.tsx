@@ -36,7 +36,7 @@ export function LoadingScreen({
             <Card className="border-slate-200 shadow-lg">
                 <CardContent className="flex flex-col items-center gap-4 p-8">
                     <Loader2 className={`${sizeClasses[size]} animate-spin text-emerald-600`} aria-hidden="true" />
-                    <p className="text-sm font-black uppercase tracking-widest text-slate-500 animate-pulse">
+                    <p className="text-sm font-normal uppercase tracking-widest text-slate-500 animate-pulse">
                         {message || t('loading')}
                     </p>
                 </CardContent>

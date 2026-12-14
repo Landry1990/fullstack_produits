@@ -87,7 +87,7 @@ export default function TicketPreviewModal({
         aria-labelledby="ticket-preview-modal-title"
       >
         <div className="bg-slate-50 p-3 flex justify-between items-center border-b border-slate-200">
-          <h3 id="ticket-preview-modal-title" className="font-bold text-lg text-slate-800">{t('common:receipt')}</h3>
+          <h3 id="ticket-preview-modal-title" className="font-semibold text-lg text-slate-800">{t('common:receipt')}</h3>
           <button className="inline-flex items-center justify-center size-8 rounded-full text-slate-400 hover:bg-slate-100 transition-colors" onClick={onClose} aria-label={t('common:close')}>
             <X className="size-4" />
           </button>

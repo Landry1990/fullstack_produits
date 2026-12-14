@@ -88,7 +88,7 @@ export function MorningRecapPanel() {
         <div className="pointer-events-auto rounded-xl shadow-xl bg-white border border-slate-200 overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 text-white">
                 <AlarmClock className="size-4" />
-                <span className="flex-1 text-sm font-bold">{t('dashboard:morning_recap.title')}</span>
+                <span className="flex-1 text-sm font-normal">{t('dashboard:morning_recap.title')}</span>
                 <button onClick={dismiss} className="shrink-0 text-slate-300 hover:text-white transition-colors" aria-label={t('common:close')}>
                     <X className="size-4" />
                 </button>
@@ -106,7 +106,7 @@ export function MorningRecapPanel() {
                                 <Icon className={`size-4 ${item.color.split(' ')[0]}`} />
                             </span>
                             <span className="flex-1 min-w-0">
-                                <span className="block text-xs font-semibold text-slate-700 leading-snug">{item.title}</span>
+                                <span className="block text-xs font-normal text-slate-700 leading-snug">{item.title}</span>
                                 {item.sub && <span className="block text-caption text-slate-400 truncate mt-0.5">{item.sub}</span>}
                             </span>
                             <ExternalLink className="size-3.5 shrink-0 text-slate-300" />

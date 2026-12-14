@@ -78,21 +78,21 @@ export default React.memo(function SidebarCartRow({
       <div className="flex justify-between items-start gap-2">
         <div className="flex-1 min-w-0">
            <div className="flex items-center gap-1.5">
-             <h4 className={`text-sm font-semibold line-clamp-2 leading-tight ${isReturn ? 'text-red-600' : 'text-slate-800'}`} title={ligne.produit.name}>
+             <h4 className={`text-sm font-normal line-clamp-2 leading-tight ${isReturn ? 'text-red-600' : 'text-slate-800'}`} title={ligne.produit.name}>
                {ligne.produit.name}
              </h4>
              {isService && <Badge variant="secondary" className="text-caption h-4 px-1 bg-violet-100 text-violet-700 border-violet-200">{t('products:form.service_badge')}</Badge>}
              {ligne.isPromis && <Badge variant="secondary" className="text-caption h-4 px-1 bg-amber-100 text-amber-700 border-amber-200">{t('facturation:cart_extra.promis')}</Badge>}
            </div>
            {ligne.produit.stock !== undefined && !isService && (
-              <div className={`text-xs leading-none mt-1 ${ligne.produit.stock <= 0 ? 'text-red-500 font-semibold' : 'text-slate-400'}`}>
+              <div className={`text-xs leading-none mt-1 ${ligne.produit.stock <= 0 ? 'text-red-500 font-normal' : 'text-slate-400'}`}>
                 {t('facturation:cart_extra.stock_label')} {ligne.produit.stock}
               </div>
            )}
         </div>
 
         <div className="flex items-start shrink-0 gap-2">
-           <span className="text-sm font-bold text-slate-900 font-mono whitespace-nowrap">
+           <span className="text-sm font-normal text-slate-900 font-mono whitespace-nowrap">
               {formatCurrency(normalizeNumberInput(ligne.total_ligne))}
            </span>
            <Button
@@ -134,9 +134,9 @@ export default React.memo(function SidebarCartRow({
                 onReturnFocus()
               }
             }}
-             className="w-12 h-9 bg-transparent px-1 text-sm text-center font-semibold text-slate-700 focus:bg-white focus:outline-none"
+             className="w-12 h-9 bg-transparent px-1 text-sm text-center font-normal text-slate-700 focus:bg-white focus:outline-none"
            />
-           <div className="flex items-center h-9 px-1.5 bg-slate-50 border-l border-slate-200 text-caption font-semibold text-slate-400">
+           <div className="flex items-center h-9 px-1.5 bg-slate-50 border-l border-slate-200 text-caption font-normal text-slate-400">
               <span className="mr-1">×</span>
               <input
                  type="text"
@@ -153,13 +153,13 @@ export default React.memo(function SidebarCartRow({
                    }
                  }}
                  disabled={!canModifyPrice}
-                 className={`w-16 bg-transparent text-sm text-left font-semibold border-none focus:outline-none focus:text-slate-800 ${!canModifyPrice ? 'text-slate-400 cursor-not-allowed' : 'text-slate-600'}`}
+                 className={`w-16 bg-transparent text-sm text-left font-normal border-none focus:outline-none focus:text-slate-800 ${!canModifyPrice ? 'text-slate-400 cursor-not-allowed' : 'text-slate-600'}`}
                  title={!canModifyPrice ? t('facturation:messages.price_modification_forbidden') : t('facturation:cart.edit_price')}
               />
            </div>
            {/* Champ de Remise */}
            <div className="flex items-center h-9 px-1.5 bg-amber-50 border-l border-amber-200 text-caption w-14 focus-within:bg-amber-100">
-              <span className="text-amber-500 font-bold mr-0.5">-</span>
+              <span className="text-amber-500 font-normal mr-0.5">-</span>
               <input
                  type="text"
                  inputMode="decimal"
@@ -175,7 +175,7 @@ export default React.memo(function SidebarCartRow({
                    }
                  }}
                  disabled={!canDoRemise}
-                 className={`w-full bg-transparent text-sm text-left font-semibold focus:outline-none placeholder-amber-300 ${!canDoRemise ? 'text-slate-400 cursor-not-allowed' : 'text-amber-600 focus:text-amber-700'}`}
+                 className={`w-full bg-transparent text-sm text-left font-normal focus:outline-none placeholder-amber-300 ${!canDoRemise ? 'text-slate-400 cursor-not-allowed' : 'text-amber-600 focus:text-amber-700'}`}
                  placeholder={t('facturation:cart_extra.rem_placeholder')}
                  title={!canDoRemise ? t('facturation:messages.discount_modification_forbidden') : t('facturation:cart.discount_amount')}
               />
@@ -188,7 +188,7 @@ export default React.memo(function SidebarCartRow({
            variant="outline"
            size="sm"
            onClick={(e) => { e.stopPropagation(); onOpenLotModal(ligne.produit, ligne.lotId || null, ligne.quantite, ligne.lotAllocations || null, ligne.lineId); }}
-           className={`h-9 px-2 text-label font-semibold uppercase transition-colors shrink min-w-0 gap-1.5
+           className={`h-9 px-2 text-label font-normal uppercase transition-colors shrink min-w-0 gap-1.5
              ${ligne.lotStale
                ? 'bg-red-50 text-red-600 border-red-300 hover:bg-red-100 hover:border-red-400'
                : (ligne.lotId || ligne.lotAllocations?.length)

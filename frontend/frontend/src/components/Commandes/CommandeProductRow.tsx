@@ -124,12 +124,12 @@ export function CommandeProductRow({
                     <div className="font-medium text-sm">
                         <div className="flex min-w-0 items-center gap-1">
                             {/* Repère de position — l'ordre est chronologique (id croissant) */}
-                            <span className="shrink-0 w-6 text-[10px] font-black text-slate-400 tabular-nums select-none">
+                            <span className="shrink-0 w-6 text-[10px] font-semibold text-slate-400 tabular-nums select-none">
                                 {String(lineNumber ?? index + 1).padStart(2, '0')}
                             </span>
                             {cheaperSupplier && (
                                 <span
-                                    className="shrink-0 inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200"
+                                    className="shrink-0 inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-normal text-emerald-700 border border-emerald-200"
                                     title={t('orders:product_table.cheaper_tooltip')}
                                 >
                                     ↓ {cheaperSupplier.name} {formatCurrency(Math.round(cheaperSupplier.price))}
@@ -150,7 +150,7 @@ export function CommandeProductRow({
                                     className="group relative z-50 inline-flex shrink-0"
                                     title={t('orders:product_table.exclusivity_tooltip', { provider: supplierName || t('orders:product_table.specific_provider') })}
                                 >
-                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-bold bg-emerald-100 text-emerald-600">
+                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-normal bg-emerald-100 text-emerald-600">
                                         E
                                     </span>
                                 </div>
@@ -160,7 +160,7 @@ export function CommandeProductRow({
                                     className="group relative z-50 inline-flex shrink-0"
                                     title={t('orders:product_table.promis_tooltip', { count: activePromisCount })}
                                 >
-                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-bold bg-amber-100 text-amber-600">
+                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-normal bg-amber-100 text-amber-600">
                                         P
                                     </span>
                                 </div>
@@ -170,7 +170,7 @@ export function CommandeProductRow({
                                     className="group relative z-50 inline-flex shrink-0"
                                     title={t('orders:product_table.forced_tooltip')}
                                 >
-                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-bold bg-rose-100 text-rose-600">
+                                    <span className="inline-flex items-center justify-center size-4 rounded text-[8px] font-normal bg-rose-100 text-rose-600">
                                         F
                                     </span>
                                 </div>
@@ -181,19 +181,19 @@ export function CommandeProductRow({
 
                 {/* CIP Column */}
                 <TableCell className="pl-2 py-0.5 hidden lg:table-cell">
-                    <span className="text-sm font-mono font-bold text-slate-600">{cip}</span>
+                    <span className="text-sm font-mono font-normal text-slate-600">{cip}</span>
                 </TableCell>
 
                 {/* Stock Actuel */}
                 <TableCell className="text-center py-0.5 bg-amber-50/20 hidden lg:table-cell">
-                    <span className={`text-xs font-bold px-1 rounded ${currentStock <= 0 ? 'text-red-600 bg-red-50' : 'text-amber-600'}`}>
+                    <span className={`text-xs font-normal px-1 rounded ${currentStock <= 0 ? 'text-red-600 bg-red-50' : 'text-amber-600'}`}>
                         {currentStock}
                     </span>
                 </TableCell>
 
                 {/* Rotation moyenne / mois */}
                 <TableCell className="text-center py-0.5 bg-blue-50/20 hidden lg:table-cell">
-                    <span className={`text-xs font-bold px-1 rounded ${rotation > 0 ? 'text-blue-600' : 'text-slate-400'}`}>
+                    <span className={`text-xs font-normal px-1 rounded ${rotation > 0 ? 'text-blue-600' : 'text-slate-400'}`}>
                         {rotation > 0 ? rotation.toFixed(1) : '-'}
                     </span>
                 </TableCell>
@@ -209,7 +209,7 @@ export function CommandeProductRow({
                         onChange={(e) => updateCommandeProduitField(index, 'quantity', e.target.value)}
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, 0)}
                         onFocus={handleSelectAll}
-                        className={`h-8 px-2 text-sm w-full text-right font-bold focus:bg-white focus:text-indigo-600 ${!fieldsConfig[0].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                        className={`h-8 px-2 text-sm w-full text-right font-normal focus:bg-white focus:text-indigo-600 ${!fieldsConfig[0].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                         autoFocus={focusedField?.row === index && focusedField?.field === 0}
                         readOnly={!fieldsConfig[0].editable}
                         tabIndex={!fieldsConfig[0].editable ? -1 : 0}
@@ -233,7 +233,7 @@ export function CommandeProductRow({
                         }}
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, 1)}
                         onFocus={handleSelectAll}
-                        className={`h-8 px-2 text-xs w-full text-center font-bold bg-emerald-50 focus:bg-emerald-100 focus:text-emerald-600 ${!fieldsConfig[1].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                        className={`h-8 px-2 text-xs w-full text-center font-normal bg-emerald-50 focus:bg-emerald-100 focus:text-emerald-600 ${!fieldsConfig[1].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                         placeholder="0"
                         autoFocus={focusedField?.row === index && focusedField?.field === 1}
                         readOnly={!fieldsConfig[1].editable}
@@ -278,7 +278,7 @@ export function CommandeProductRow({
                 </TableCell>
 
                 {/* Montant = qty × price */}
-                <TableCell className="text-right py-0.5 font-bold text-indigo-600 font-mono">
+                <TableCell className="text-right py-0.5 font-normal text-indigo-600 font-mono">
                     {(() => {
                         const qty = Number(p.quantity || 0);
                         const price = Number(p.price || 0);
@@ -319,7 +319,7 @@ export function CommandeProductRow({
                             onKeyDown={(e) => handleTableFieldKeyDown(e, index, (commandeType === 'DIR' ? 5 : 4))}
                             onFocus={(e) => { handleSelectAll(e); setIsMargeFocused(true); }}
                             onBlur={() => setIsMargeFocused(false)}
-                            className={`h-8 px-2 text-sm w-full text-right font-bold focus:bg-white ${margeForComparison >= marginThreshold ? 'text-emerald-600' : 'text-amber-600 bg-amber-50 border-amber-300'} ${!fieldsConfig[4].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                            className={`h-8 px-2 text-sm w-full text-right font-normal focus:bg-white ${margeForComparison >= marginThreshold ? 'text-emerald-600' : 'text-amber-600 bg-amber-50 border-amber-300'} ${!fieldsConfig[4].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                             autoFocus={focusedField?.row === index && focusedField?.field === 4}
                             readOnly={!fieldsConfig[4].editable}
                             tabIndex={!fieldsConfig[4].editable ? -1 : 0}
@@ -344,7 +344,7 @@ export function CommandeProductRow({
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, (commandeType === 'DIR' ? 6 : 5))}
                         onFocus={handleSelectAll}
                         onBlur={() => handleSellingPriceBlur?.(index)}
-                        className={`h-8 px-2 text-sm w-full text-right font-bold focus:bg-white focus:text-indigo-600 ${!fieldsConfig[5].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                        className={`h-8 px-2 text-sm w-full text-right font-normal focus:bg-white focus:text-indigo-600 ${!fieldsConfig[5].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                         autoFocus={focusedField?.row === index && focusedField?.field === 5}
                         readOnly={!fieldsConfig[5].editable}
                         tabIndex={!fieldsConfig[5].editable ? -1 : 0}

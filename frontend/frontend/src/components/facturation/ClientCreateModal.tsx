@@ -47,7 +47,7 @@ export default function ClientCreateModal({
       <form onSubmit={handleCreateClient} className="p-6 space-y-5">
         {/* Nom — seul champ obligatoire */}
         <div>
-          <label htmlFor="ccm-name" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{t('create_client.name')} *</label>
+          <label htmlFor="ccm-name" className="block text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">{t('create_client.name')} *</label>
           <input
             id="ccm-name"
             type="text"
@@ -62,7 +62,7 @@ export default function ClientCreateModal({
 
         {/* Téléphone — facultatif */}
         <div>
-          <label htmlFor="ccm-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{t('create_client.phone')}</label>
+          <label htmlFor="ccm-phone" className="block text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">{t('create_client.phone')}</label>
           <input
             id="ccm-phone"
             type="tel"
@@ -75,7 +75,7 @@ export default function ClientCreateModal({
 
         {/* Email — facultatif */}
         <div>
-          <label htmlFor="ccm-email" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{t('create_client.email')}</label>
+          <label htmlFor="ccm-email" className="block text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">{t('create_client.email')}</label>
           <input
             id="ccm-email"
             type="email"
@@ -88,7 +88,7 @@ export default function ClientCreateModal({
 
         {/* Adresse — facultative */}
         <div>
-          <label htmlFor="ccm-address" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{t('create_client.address')}</label>
+          <label htmlFor="ccm-address" className="block text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">{t('create_client.address')}</label>
           <textarea
             id="ccm-address"
             value={newClientForm.address}
@@ -100,10 +100,10 @@ export default function ClientCreateModal({
 
         {/* Actions */}
         <div className="flex justify-end gap-3 pt-2">
-          <button type="button" className="inline-flex items-center justify-center h-9 px-6 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors" onClick={onClose}>
+          <button type="button" className="inline-flex items-center justify-center h-9 px-6 rounded-xl text-sm font-normal text-slate-600 hover:bg-slate-100 transition-colors" onClick={onClose}>
             {t('create_client.cancel')}
           </button>
-          <button type="submit" className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors" disabled={isCreatingClient}>
+          <button type="submit" className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors" disabled={isCreatingClient}>
             {isCreatingClient ? (
               <div className="animate-spin rounded-full size-4 border-b-2 border-white"></div>
             ) : (

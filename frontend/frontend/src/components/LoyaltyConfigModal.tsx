@@ -128,7 +128,7 @@ export default function LoyaltyConfigModal({ isOpen, onClose }: Props) {
                     <form onSubmit={handleSave} className="space-y-5">
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label htmlFor="amount_per_point" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <label htmlFor="amount_per_point" className="text-xs font-normal uppercase tracking-wider text-slate-500">
                                     {t('clients:loyalty.amount_per_point')}
                                 </label>
                                 <Input
@@ -143,7 +143,7 @@ export default function LoyaltyConfigModal({ isOpen, onClose }: Props) {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="point_value" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <label htmlFor="point_value" className="text-xs font-normal uppercase tracking-wider text-slate-500">
                                     {t('clients:loyalty.point_value')}
                                 </label>
                                 <Input
@@ -158,10 +158,10 @@ export default function LoyaltyConfigModal({ isOpen, onClose }: Props) {
                             </div>
 
                             <div className="p-3 bg-slate-50 rounded-lg border border-slate-100">
-                                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">{t('clients:loyalty.auto_reward')}</p>
+                                <p className="text-xs font-normal uppercase tracking-wider text-slate-500 mb-3">{t('clients:loyalty.auto_reward')}</p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <label htmlFor="auto_reward_threshold" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        <label htmlFor="auto_reward_threshold" className="text-xs font-normal uppercase tracking-wider text-slate-500">
                                             {t('clients:loyalty.threshold')}
                                         </label>
                                         <Input
@@ -174,13 +174,13 @@ export default function LoyaltyConfigModal({ isOpen, onClose }: Props) {
                                         />
                                         <p className="text-xs text-slate-400">{t('clients:loyalty.threshold_hint')}</p>
                                         {thresholdAmount && (
-                                            <p className="text-xs text-emerald-600 font-semibold">
+                                            <p className="text-xs text-emerald-600 font-normal">
                                                 {t('clients:loyalty.threshold_amount', { amount: thresholdAmount })}
                                             </p>
                                         )}
                                     </div>
                                     <div className="space-y-2">
-                                        <label htmlFor="auto_reward_percent" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        <label htmlFor="auto_reward_percent" className="text-xs font-normal uppercase tracking-wider text-slate-500">
                                             {t('clients:loyalty.discount')}
                                         </label>
                                         <Input

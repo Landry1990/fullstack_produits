@@ -84,8 +84,8 @@ const HelpOverview: React.FC<HelpOverviewProps> = ({
             </div>
             <div className="bg-base-200/50 rounded-xl p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-base-content">{t('overview.progress')}</span>
-                <span className="text-sm font-bold text-primary">{completedCount}/{totalGuides}</span>
+                <span className="text-sm font-normal text-base-content">{t('overview.progress')}</span>
+                <span className="text-sm font-normal text-primary">{completedCount}/{totalGuides}</span>
               </div>
               <Progress value={progress} />
               <p className="text-xs text-base-content/50">
@@ -128,7 +128,7 @@ const HelpOverview: React.FC<HelpOverviewProps> = ({
                 <Icon className={`size-6 ${card.colorClass}`} />
                 <ChevronRight className={`size-4 text-base-content/30 group-hover:${card.colorClass} transition-colors`} />
               </div>
-              <h3 className="font-bold text-base-content text-sm mb-1">
+              <h3 className="font-normal text-base-content text-sm mb-1">
                 {t(`overview.sections.${card.id}.title`)}
               </h3>
               <p className="text-xs text-base-content/60 leading-snug">

@@ -69,10 +69,10 @@ export default function AlertMessageModal({ isOpen, onClose, target, onSuccess }
                     />
                 </div>
                 <div className="flex justify-end gap-3 mt-4">
-                    <button className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors" onClick={onClose} disabled={loading}>
+                    <button className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-normal text-slate-600 hover:bg-slate-100 transition-colors" onClick={onClose} disabled={loading}>
                         {t('facturation:alert_message.cancel')}
                     </button>
-                    <button className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-semibold bg-amber-500 text-white shadow-sm hover:bg-amber-600 transition-colors" onClick={handleSave} disabled={loading} autoFocus>
+                    <button className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-normal bg-amber-500 text-white shadow-sm hover:bg-amber-600 transition-colors" onClick={handleSave} disabled={loading} autoFocus>
                         {loading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : t('facturation:alert_message.save')}
                     </button>
                 </div>

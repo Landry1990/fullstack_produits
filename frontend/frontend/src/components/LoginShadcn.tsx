@@ -176,7 +176,7 @@ export default function LoginShadcn() {
               <ZenithLogo variant={1} size={80} />
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight mb-2">
+            <h1 className="text-3xl font-normal tracking-tight mb-2">
               {licenceLoading && !licence
                 ? <span className={cn('inline-block rounded-lg animate-pulse w-40 h-8', isDark ? 'bg-slate-700' : 'bg-slate-200')} />
                 : (licence?.pharmacie_nom || 'Zenith')
@@ -207,7 +207,7 @@ export default function LoginShadcn() {
                 </div>
                 <div className="text-left min-w-0">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                    <h4 className="font-normal text-sm text-slate-900 dark:text-slate-100">
                       {t('features.multi_postes')}
                     </h4>
                     <span className={cn(
@@ -238,7 +238,7 @@ export default function LoginShadcn() {
                   <Shield className="size-5" />
                 </div>
                 <div className="text-left min-w-0">
-                  <h4 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                  <h4 className="font-normal text-sm text-slate-900 dark:text-slate-100">
                     {t('features.advanced_security')}
                   </h4>
                   <p className={cn(
@@ -280,7 +280,7 @@ export default function LoginShadcn() {
                 )}>
                   <ZenithLogo variant={1} size={48} />
                 </div>
-                <h1 className="text-xl font-bold">{licence?.pharmacie_nom || 'Zenith'}</h1>
+                <h1 className="text-xl font-normal">{licence?.pharmacie_nom || 'Zenith'}</h1>
                 <p className={cn(
                   "text-sm",
                   isDark ? 'text-slate-400' : 'text-slate-500'
@@ -290,12 +290,12 @@ export default function LoginShadcn() {
               {/* Greeting */}
               <div className="mb-6">
                 <p className={cn(
-                  "text-xs font-bold uppercase tracking-wider mb-1",
+                  "text-xs font-normal uppercase tracking-wider mb-1",
                   isDark ? 'text-emerald-400' : 'text-emerald-600'
                 )}>
                   {greeting}
                 </p>
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{t('title')}</h2>
+                <h2 className="text-2xl font-normal text-slate-900 dark:text-white">{t('title')}</h2>
                 <p className={cn(
                   "text-sm mt-1.5",
                   isDark ? 'text-slate-400' : 'text-slate-600'
@@ -322,7 +322,7 @@ export default function LoginShadcn() {
                 <div className="space-y-5 animate-in fade-in slide-in-from-top-2 duration-300">
                   <div>
                     <label className={cn(
-                      "text-sm font-bold",
+                      "text-sm font-normal",
                       isDark ? 'text-slate-200' : 'text-slate-800'
                     )}>
                       {t('password')}
@@ -401,7 +401,7 @@ export default function LoginShadcn() {
                     type="submit"
                     disabled={loading}
                     className={cn(
-                      "w-full py-3 h-auto text-base font-semibold rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2",
+                      "w-full py-3 h-auto text-base font-normal rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2",
                       isDark
                         ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 focus-visible:ring-offset-slate-950'
                         : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20 focus-visible:ring-offset-white'

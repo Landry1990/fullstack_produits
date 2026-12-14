@@ -109,7 +109,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                                 <Database className="h-6 w-6 text-emerald-600" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-lg text-slate-800">
+                                <h3 className="font-normal text-lg text-slate-800">
                                     {t('inventaire.lot_modal.title', { name: selectedProductForLot.name })}
                                 </h3>
                                 <p className="text-sm text-slate-500 mt-1">
@@ -155,7 +155,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                                                     : 'bg-white border-slate-200'}`}
                                         >
                                             <div className="flex-1 min-w-0">
-                                                <div className="font-bold font-mono text-base text-slate-800">{lot.lot}</div>
+                                                <div className="font-normal font-mono text-base text-slate-800">{lot.lot}</div>
                                                 <div className="text-caption text-slate-400 mt-0.5">
                                                     {t('common:exp')}: {formatDate(lot.date_expiration) !== '-' ? formatDate(lot.date_expiration) : t('common:not_available')} • {lot.quantity_remaining} {t('common:units_short')}.
                                                 </div>
@@ -165,7 +165,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                                                     id={`lot-input-${idx}`}
                                                     type="number"
                                                     aria-label={t('stock:lot_selection.qty_lot_aria', { lot: lot.lot })}
-                                                    className="w-full h-10 text-center font-mono font-bold text-sm rounded-lg border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+                                                    className="w-full h-10 text-center font-mono font-normal text-sm rounded-lg border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                                                     value={lotQuantities[lot.id.toString()] ?? ''}
                                                     onChange={e => setLotQuantities(prev => ({ ...prev, [lot.id.toString()]: e.target.value }))}
                                                     onFocus={(e) => { setSelectedLotIndex(idx); e.currentTarget.select(); }}
@@ -216,7 +216,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                                     className="w-full flex items-center justify-between p-3 rounded-xl border border-dashed border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition-all group focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                                 >
                                     <div className="text-left">
-                                        <div className="font-bold text-sm text-slate-700 group-hover:text-emerald-600 transition-colors">{t('inventaire.lot_modal.btn_new')}</div>
+                                        <div className="font-normal text-sm text-slate-700 group-hover:text-emerald-600 transition-colors">{t('inventaire.lot_modal.btn_new')}</div>
                                         <div className="text-caption text-slate-400">{t('inventaire.lot_modal.desc_new')}</div>
                                     </div>
                                     <Plus className="h-4 w-4 text-slate-300 group-hover:text-emerald-500 transition-all" />
@@ -228,7 +228,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                             <button
                                 type="button"
                                 id="lot-cancel-btn"
-                                className="inline-flex items-center justify-center h-10 flex-1 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400/30"
+                                className="inline-flex items-center justify-center h-10 flex-1 rounded-xl text-sm font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400/30"
                                 onClick={closeLotModal}
                                 onKeyDown={e => {
                                     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
@@ -248,7 +248,7 @@ export const InventaireProductSearch: React.FC<InventaireProductSearchProps> = (
                             <button
                                 type="button"
                                 id="lot-confirm-btn"
-                                className="inline-flex items-center justify-center h-10 flex-[2] rounded-xl text-sm font-black bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                                className="inline-flex items-center justify-center h-10 flex-[2] rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                                 onClick={handleMultiLotConfirm}
                                 disabled={loadingLots}
                                 onKeyDown={e => {

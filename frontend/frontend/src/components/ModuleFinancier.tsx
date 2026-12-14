@@ -143,7 +143,7 @@ export default function ModuleFinancier() {
         {/* Header */}
         <m.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-4 py-2.5">
           <div>
-            <h1 className="text-xl font-bold text-slate-800">
+            <h1 className="text-xl font-normal text-slate-800">
               {t('title', 'Module Financier')}
             </h1>
             <p className="hidden xl:block text-xs text-slate-500">
@@ -177,7 +177,7 @@ export default function ModuleFinancier() {
               <h3 className="text-xs font-medium text-emerald-700">
                 {t('kpis.avg_basket', 'Panier Moyen')}
               </h3>
-              <p className="text-xl font-bold text-slate-800">{formatMoneyFull(kpis.panier_moyen.mois)}</p>
+              <p className="text-xl font-semibold text-slate-800">{formatMoneyFull(kpis.panier_moyen.mois)}</p>
               <p className="text-xs text-slate-500">
                 {t('kpis.annual')}: {formatMoneyFull(kpis.panier_moyen.annee)}
               </p>
@@ -190,7 +190,7 @@ export default function ModuleFinancier() {
               <h3 className="text-xs font-medium text-blue-700">
                 {t('kpis.margin_rate', 'Taux de Marge')}
               </h3>
-              <p className="text-xl font-bold text-slate-800">{kpis.taux_marge}%</p>
+              <p className="text-xl font-normal text-slate-800">{kpis.taux_marge}%</p>
               <p className="text-xs text-slate-500">
                 {kpis.nb_ventes_mois} {t('charts.sales_count', 'ventes ce mois')}
               </p>
@@ -203,7 +203,7 @@ export default function ModuleFinancier() {
               <h3 className="text-xs font-medium text-purple-700">
                 {t('kpis.dsi', 'Jours Stock (DSI)')}
               </h3>
-              <p className="text-xl font-bold text-slate-800">{kpis.dsi} {t('days_suffix')}</p>
+              <p className="text-xl font-normal text-slate-800">{kpis.dsi} {t('days_suffix')}</p>
               <p className="text-xs text-slate-500">
                 {t('common:stock')}: {formatMoneyFull(kpis.stock_value)}
               </p>
@@ -218,7 +218,7 @@ export default function ModuleFinancier() {
               <h3 className={`text-xs font-medium ${kpis.croissance_mensuelle >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
                 {t('kpis.growth', 'Croissance Mensuelle')}
               </h3>
-              <p className="text-xl font-bold text-slate-800">
+              <p className="text-xl font-normal text-slate-800">
                 {kpis.croissance_mensuelle >= 0 ? '+' : ''}{kpis.croissance_mensuelle}%
               </p>
               <p className="text-xs text-slate-500">
@@ -234,7 +234,7 @@ export default function ModuleFinancier() {
         <div className="p-0">
           <div className="bg-indigo-50 p-4 flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h2 className="text-xl font-bold flex items-center gap-2">
+              <h2 className="text-xl font-normal flex items-center gap-2">
                 <span className="text-2xl">📊</span>
                 {t('variance.title')}
               </h2>
@@ -248,7 +248,7 @@ export default function ModuleFinancier() {
                   <button
                     key={d}
                     onClick={() => setVariancePeriod(d)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-normal transition-all ${
                       variancePeriod === d
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'text-slate-500 hover:bg-slate-50'
@@ -259,7 +259,7 @@ export default function ModuleFinancier() {
                 ))}
               </div>
               {varianceReport && (
-                <div className={`px-4 py-2 rounded-lg font-bold text-lg ${varianceReport.variance_pct >= 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-600'}`}>
+                <div className={`px-4 py-2 rounded-lg font-normal text-lg ${varianceReport.variance_pct >= 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-600'}`}>
                   {varianceReport.variance_pct >= 0 ? '+' : ''}{varianceReport.variance_pct}%
                 </div>
               )}
@@ -274,19 +274,19 @@ export default function ModuleFinancier() {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 bg-slate-100 rounded-xl">
-                    <p className="text-xs uppercase font-bold text-slate-400 mb-1">{varianceReport?.period1?.label || t('variance.current_period')}</p>
-                    <p className="text-2xl font-black">{Number(varianceReport?.period1?.stats?.margin_pct || 0).toFixed(1)}%</p>
+                    <p className="text-xs uppercase font-normal text-slate-400 mb-1">{varianceReport?.period1?.label || t('variance.current_period')}</p>
+                    <p className="text-2xl font-normal">{Number(varianceReport?.period1?.stats?.margin_pct || 0).toFixed(1)}%</p>
                     <p className="text-xs text-slate-500">{formatMoney(Number(varianceReport?.period1?.stats?.margin || 0))} {t('variance.profit')}</p>
                   </div>
                   <div className="p-4 bg-slate-100 rounded-xl">
-                    <p className="text-xs uppercase font-bold text-slate-400 mb-1">{varianceReport?.period2?.label || t('variance.baseline')}</p>
-                    <p className="text-2xl font-black">{Number(varianceReport?.period2?.stats?.margin_pct || 0).toFixed(1)}%</p>
+                    <p className="text-xs uppercase font-normal text-slate-400 mb-1">{varianceReport?.period2?.label || t('variance.baseline')}</p>
+                    <p className="text-2xl font-normal">{Number(varianceReport?.period2?.stats?.margin_pct || 0).toFixed(1)}%</p>
                     <p className="text-xs text-slate-500">{formatMoney(Number(varianceReport?.period2?.stats?.margin || 0))} {t('variance.profit')}</p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-bold text-sm uppercase tracking-wider text-slate-400">{t('variance.key_insights')}</h3>
+                  <h3 className="font-normal text-sm uppercase tracking-wider text-slate-400">{t('variance.key_insights')}</h3>
                   {varianceReport.insights.map((insight) => {
                     const text = isEnglish ? insight.en : insight.fr;
                     return (
@@ -300,7 +300,7 @@ export default function ModuleFinancier() {
 
               {/* Right: Suspicious Products */}
               <div className="bg-slate-100/50 rounded-2xl p-4 border border-slate-200">
-                <h3 className="font-bold text-sm uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                <h3 className="font-normal text-sm uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
                   <span className="text-amber-600">🚩</span>
                   {t('variance.atypical_margins')}
                 </h3>
@@ -310,9 +310,9 @@ export default function ModuleFinancier() {
                     <table className="w-full text-xs table-fixed">
                       <thead>
                         <tr className="text-slate-400">
-                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('variance.product')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('variance.margin')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('variance.cost_pmp')}</th>
+                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('variance.product')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('variance.margin')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('variance.cost_pmp')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -327,7 +327,7 @@ export default function ModuleFinancier() {
                           return (
                             <tr key={productId} className="hover:bg-slate-200/50 transition-colors border-b border-slate-200">
                               <td className="font-medium max-w-[150px] truncate px-3 py-2">{String(productName)}</td>
-                              <td className={`text-right font-bold px-3 py-2 ${marginPct > 80 ? 'text-purple-500' : 'text-orange-500'}`}>
+                              <td className={`text-right font-normal px-3 py-2 ${marginPct > 80 ? 'text-purple-500' : 'text-orange-500'}`}>
                                 {marginPct.toFixed(1)}%
                               </td>
                               <td className="text-right text-slate-500 px-3 py-2">{formatMoney(pmp)}</td>
@@ -383,7 +383,7 @@ export default function ModuleFinancier() {
           {activeChart === 'ca' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-lg font-normal">
                   {t('charts.ca_12_months', 'Chiffre d\'Affaires (12 derniers mois)')}
                 </h3>
                 {caEvolution && (
@@ -435,7 +435,7 @@ export default function ModuleFinancier() {
           {activeChart === 'marges' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-lg font-normal">
                   {t('charts.margin_evolution', 'Évolution des Marges')}
                 </h3>
                 {margesData && (
@@ -467,7 +467,7 @@ export default function ModuleFinancier() {
           {activeChart === 'predictions' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-lg font-normal">
                   {t('charts.predictions_3m', 'Prédictions CA (3 prochains mois)')}
                 </h3>
                 {predictions && (
@@ -527,7 +527,7 @@ export default function ModuleFinancier() {
         <div className="bg-white rounded-xl shadow-lg">
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">
+              <h3 className="text-lg font-normal">
                 {t('charts.repartition', 'Répartition CA')}
               </h3>
               <Select
@@ -573,7 +573,7 @@ export default function ModuleFinancier() {
         <div className="bg-white rounded-xl shadow-lg">
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">
+              <h3 className="text-lg font-normal">
                 {t('top_products', 'Top Produits')}
               </h3>
               <Select
@@ -592,17 +592,17 @@ export default function ModuleFinancier() {
                 <table className="w-full text-sm table-fixed">
                   <thead>
                     <tr className="text-slate-400 text-xs">
-                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 w-12">#</th>
-                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('marge_produit.ca')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">%</th>
+                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 w-12">#</th>
+                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('marge_produit.ca')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">%</th>
                     </tr>
                   </thead>
                   <tbody>
                     {topProducts.data.map((product, index) => (
                       <tr key={product.id} className="border-b border-slate-100 hover:bg-slate-50">
-                        <td className="font-bold text-indigo-600 px-3 py-2">{index + 1}</td>
+                        <td className="font-normal text-indigo-600 px-3 py-2">{index + 1}</td>
                         <td className="max-w-[150px] truncate px-3 py-2" title={product.nom}>
                           {product.nom}
                         </td>
@@ -625,7 +625,7 @@ export default function ModuleFinancier() {
       <m.div variants={fadeInUp} className="bg-white rounded-xl shadow-lg">
         <div className="p-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-lg font-normal">
               {t('category_analysis', 'Analyse par Catégorie')}
             </h3>
             <div className="flex gap-2">
@@ -683,11 +683,11 @@ export default function ModuleFinancier() {
                 <table className="w-full text-sm table-fixed">
                   <thead className="sticky top-0 z-10 bg-white">
                     <tr className="text-slate-400 text-xs">
-                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{categoryType === 'rayon' ? t('category.rayon', 'Rayon') : categoryType === 'groupe' ? t('category.groupe', 'Groupe') : t('category.forme', 'Forme')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('marge_produit.ca')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('margin_rate', 'Taux')}</th>
-                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">%</th>
+                      <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{categoryType === 'rayon' ? t('category.rayon', 'Rayon') : categoryType === 'groupe' ? t('category.groupe', 'Groupe') : t('category.forme', 'Forme')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('marge_produit.ca')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('margin_rate', 'Taux')}</th>
+                      <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">%</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -717,15 +717,15 @@ export default function ModuleFinancier() {
             <div className="mt-4 flex gap-4 flex-wrap">
               <div className="bg-slate-100 rounded-lg p-3">
                 <div className="text-xs text-slate-400">{t('category.total_ca', 'CA Total')}</div>
-                <div className="text-lg font-bold text-indigo-600">{formatMoneyFull(categoryAnalysis.total_ca)}</div>
+                <div className="text-lg font-semibold text-indigo-600">{formatMoneyFull(categoryAnalysis.total_ca)}</div>
               </div>
               <div className="bg-slate-100 rounded-lg p-3">
                 <div className="text-xs text-slate-400">{t('category.total_margin', 'Marge Totale')}</div>
-                <div className="text-lg font-bold text-emerald-600">{formatMoneyFull(categoryAnalysis.total_marge)}</div>
+                <div className="text-lg font-semibold text-emerald-600">{formatMoneyFull(categoryAnalysis.total_marge)}</div>
               </div>
               <div className="bg-slate-100 rounded-lg p-3">
                 <div className="text-xs text-slate-400">{t('category.global_rate', 'Taux Marge Global')}</div>
-                <div className="text-lg font-bold">{categoryAnalysis.taux_marge_global}%</div>
+                <div className="text-lg font-normal">{categoryAnalysis.taux_marge_global}%</div>
               </div>
             </div>
           )}
@@ -737,7 +737,7 @@ export default function ModuleFinancier() {
       {/* Margin Analysis Section */}
       <m.div variants={fadeInUp} className="bg-white rounded-xl shadow-lg">
         <div className="p-6">
-          <h3 className="text-lg font-semibold mb-4">
+          <h3 className="text-lg font-normal mb-4">
             {t('margin_analysis', 'Analyse Avancée et Opportunités')}
           </h3>
           
@@ -749,7 +749,7 @@ export default function ModuleFinancier() {
               {/* Opportunités Moyenne Marge */}
               <div className="bg-slate-100 rounded-xl">
                 <div className="p-4">
-                  <h4 className="text-sm font-bold flex items-center gap-2">
+                  <h4 className="text-sm font-normal flex items-center gap-2">
                     <span className="text-amber-600">⚠️</span>
                     {t('analysis.opportunities', 'Faible Marge / Fort Volume')}
                   </h4>
@@ -761,9 +761,9 @@ export default function ModuleFinancier() {
                     <table className="w-full text-xs table-fixed">
                       <thead>
                         <tr className="text-slate-400">
-                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('analysis.gain', 'Gain Pot.')}</th>
+                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('analysis.gain', 'Gain Pot.')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -780,7 +780,7 @@ export default function ModuleFinancier() {
                                 <td className="max-w-[120px] truncate px-3 py-2" title={itemName}>
                                   {itemName}
                                 </td>
-                                <td className="text-right text-amber-600 font-bold px-3 py-2">
+                                <td className="text-right text-amber-600 font-normal px-3 py-2">
                                   {tauxMarge}%
                                 </td>
                                 <td className="text-right text-emerald-600 px-3 py-2">
@@ -801,7 +801,7 @@ export default function ModuleFinancier() {
               {/* Stock Dormant */}
               <div className="bg-slate-100 rounded-xl">
                 <div className="p-4">
-                  <h4 className="text-sm font-bold flex items-center gap-2">
+                  <h4 className="text-sm font-normal flex items-center gap-2">
                     <span className="text-red-600">🛑</span>
                     {t('analysis.dormant', 'Forte Marge / Faible Rotation')}
                   </h4>
@@ -813,9 +813,9 @@ export default function ModuleFinancier() {
                     <table className="w-full text-xs table-fixed">
                       <thead>
                         <tr className="text-slate-400">
-                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('analysis.price', 'Prix')}</th>
+                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('margin', 'Marge')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('analysis.price', 'Prix')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -832,7 +832,7 @@ export default function ModuleFinancier() {
                                 <td className="max-w-[120px] truncate px-3 py-2" title={itemName}>
                                   {itemName}
                                 </td>
-                                <td className="text-right text-emerald-600 font-bold px-3 py-2">
+                                <td className="text-right text-emerald-600 font-normal px-3 py-2">
                                   {tauxMarge}%
                                 </td>
                                 <td className="text-right px-3 py-2">
@@ -853,7 +853,7 @@ export default function ModuleFinancier() {
               {/* Suggestions Prix */}
               <div className="bg-slate-100 rounded-xl">
                 <div className="p-4">
-                  <h4 className="text-sm font-bold flex items-center gap-2">
+                  <h4 className="text-sm font-normal flex items-center gap-2">
                     <span className="text-emerald-600">💡</span>
                     {t('analysis.price_opt', 'Optimisation Prix (+5%)')}
                   </h4>
@@ -865,9 +865,9 @@ export default function ModuleFinancier() {
                     <table className="w-full text-xs table-fixed">
                       <thead>
                         <tr className="text-slate-400">
-                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('analysis.current_price', 'Actuel')}</th>
-                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('analysis.suggested_price', 'Suggéré')}</th>
+                          <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('product', 'Produit')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('analysis.current_price', 'Actuel')}</th>
+                          <th className="text-right px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('analysis.suggested_price', 'Suggéré')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -884,10 +884,10 @@ export default function ModuleFinancier() {
                                 <td className="max-w-[120px] truncate px-3 py-2" title={itemName}>
                                   {itemName}
                                 </td>
-                                <td className="text-right text-red-600 font-bold px-3 py-2">
+                                <td className="text-right text-red-600 font-normal px-3 py-2">
                                   {tauxActuel}%
                                 </td>
-                                <td className="text-right text-emerald-600 font-bold px-3 py-2">
+                                <td className="text-right text-emerald-600 font-normal px-3 py-2">
                                   {formatMoney(prixSuggere)}
                                 </td>
                               </tr>
@@ -914,7 +914,7 @@ export default function ModuleFinancier() {
       {/* Supplier Analysis Section */}
       <m.div variants={fadeInUp} className="bg-white rounded-xl shadow-lg">
         <div className="p-6">
-          <h3 className="text-lg font-semibold mb-4">
+          <h3 className="text-lg font-normal mb-4">
             {t('supplier_analysis', 'Analyse Fournisseurs')}
           </h3>
 
@@ -925,12 +925,12 @@ export default function ModuleFinancier() {
               <table className="w-full text-sm table-fixed">
                 <thead>
                   <tr className="text-slate-400 text-xs">
-                    <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 w-12">#</th>
-                    <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('supplier.name', 'Fournisseur')}</th>
-                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('supplier.score', 'Score Global')}</th>
-                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('supplier.volume', 'Volume (30%)')}</th>
-                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('supplier.quality', 'Qualité (30%)')}</th>
-                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('supplier.regularity', 'Régularité (40%)')}</th>
+                    <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 w-12">#</th>
+                    <th className="text-left px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('supplier.name', 'Fournisseur')}</th>
+                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('supplier.score', 'Score Global')}</th>
+                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('supplier.volume', 'Volume (30%)')}</th>
+                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('supplier.quality', 'Qualité (30%)')}</th>
+                    <th className="text-center px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('supplier.regularity', 'Régularité (40%)')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -946,11 +946,11 @@ export default function ModuleFinancier() {
                     const supplierId = item.id || `supplier-${item.nom}`;
                     return (
                       <tr key={supplierId} className="border-b border-slate-100 hover:bg-slate-50">
-                        <td className="font-bold px-3 py-2">{index + 1}</td>
+                        <td className="font-normal px-3 py-2">{index + 1}</td>
                         <td className="px-3 py-2">{supplierName}</td>
                         <td className="text-center px-3 py-2">
                           <div className="flex flex-col items-center">
-                            <div className={`text-xs font-bold ${
+                            <div className={`text-xs font-normal ${
                               scoreGlobal >= 80 ? 'text-emerald-600' :
                               scoreGlobal >= 50 ? 'text-amber-600' : 'text-red-600'
                             }`}>
@@ -995,26 +995,26 @@ export default function ModuleFinancier() {
       {caEvolution && (
         <m.div variants={fadeInUp} className="bg-white rounded-xl shadow-lg">
           <div className="p-6">
-            <h3 className="text-lg font-semibold mb-4">
+            <h3 className="text-lg font-normal mb-4">
               {t('summary', 'Résumé Annuel')}
             </h3>
             <div className="flex flex-col lg:flex-row gap-4 w-full">
               <div className="bg-slate-100 rounded-lg p-4 flex-1">
                 <div className="text-xs text-slate-400">{t('summary_stats.total_ca_12m', 'CA Total (12 mois)')}</div>
-                <div className="text-xl font-bold text-indigo-600">{formatMoneyFull(caEvolution.total_current)}</div>
+                <div className="text-xl font-semibold text-indigo-600">{formatMoneyFull(caEvolution.total_current)}</div>
                 <div className="text-xs text-slate-400">{t('summary_stats.vs_n1', { amount: formatMoneyFull(caEvolution.total_n1) })}</div>
               </div>
               {margesData && (
                 <div className="bg-slate-100 rounded-lg p-4 flex-1">
                   <div className="text-xs text-slate-400">{t('summary_stats.total_margin', 'Marge Totale')}</div>
-                  <div className="text-xl font-bold text-emerald-600">{formatMoneyFull(margesData.total_marge)}</div>
+                  <div className="text-xl font-semibold text-emerald-600">{formatMoneyFull(margesData.total_marge)}</div>
                   <div className="text-xs text-slate-400">{t('summary_stats.avg_rate', { rate: margesData.taux_moyen })}</div>
                 </div>
               )}
               {kpis && (
                 <div className="bg-slate-100 rounded-lg p-4 flex-1">
                   <div className="text-xs text-slate-400">{t('summary_stats.annual_ca', 'CA Annuel')}</div>
-                  <div className="text-xl font-bold">{formatMoneyFull(kpis.ca_annee)}</div>
+                  <div className="text-xl font-semibold">{formatMoneyFull(kpis.ca_annee)}</div>
                   <div className="text-xs text-slate-400">{t('summary_stats.sales_count', { count: kpis.nb_ventes_annee })}</div>
                 </div>
               )}

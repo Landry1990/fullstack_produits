@@ -41,7 +41,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
             <div className="flex-1 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-4">
                 {/* Search */}
                 <div className="space-y-1.5">
-                    <label className="text-caption font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                    <label className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                         <Search className="size-3" /> {t('ajustements.filters.search_label')}
                     </label>
                     <div className="relative group">
@@ -59,7 +59,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
 
                 {/* Dates */}
                 <div className="space-y-1.5">
-                    <label className="text-caption font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                    <label className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                         <Calendar className="size-3" /> {t('ajustements.filters.date_start')}
                     </label>
                     <LocalizedDateInput
@@ -71,7 +71,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
                 </div>
 
                 <div className="space-y-1.5">
-                    <label className="text-caption font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                    <label className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                         <Calendar className="size-3" /> {t('ajustements.filters.date_end')}
                     </label>
                     <LocalizedDateInput
@@ -84,14 +84,14 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
 
                 {/* Motif */}
                 <div className="space-y-1.5">
-                    <label className="text-caption font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                    <label className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                         <Filter className="size-3" /> {t('ajustements.filters.reason_label')}
                     </label>
                     <select
                         value={filterReasonType}
                         onChange={(e) => onReasonTypeChange(e.target.value)}
                         aria-label={t('ajustements.filters.reason_label')}
-                        className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                        className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                     >
                         <option value="">{t('ajustements.filters.all_reasons')}</option>
                         <option value="INVENTAIRE">{t('ajustements.filters.reasons.INVENTAIRE')}</option>
@@ -110,7 +110,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
                 <button
                     onClick={onRefresh}
                     disabled={loading}
-                    className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-bold gap-2 shadow-sm w-full sm:w-auto bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-normal gap-2 shadow-sm w-full sm:w-auto bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors"
                 >
                     {loading ? <span className="animate-spin rounded-full size-4 border-b-2 border-white"></span> : <RotateCcw className="size-4" />}
                     {t('ajustements.filters.refresh')}
@@ -118,7 +118,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
                 <button
                     onClick={onExport}
                     disabled={loading}
-                    className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-bold gap-2 shadow-sm w-full sm:w-auto bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-normal gap-2 shadow-sm w-full sm:w-auto bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 disabled:opacity-60 transition-colors"
                 >
                     <Search className="size-4" />
                     {t('ajustements.filters.export')}
@@ -126,7 +126,7 @@ export const AjustementsFilters: React.FC<AjustementsFiltersProps> = ({
                 {hasFilters && (
                     <button
                         onClick={onReset}
-                        className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-bold gap-2 w-full sm:w-auto text-red-500 hover:bg-red-50 transition-colors"
+                        className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-normal gap-2 w-full sm:w-auto text-red-500 hover:bg-red-50 transition-colors"
                     >
                         <RotateCcw className="size-4" />
                         {t('ajustements.filters.reset')}

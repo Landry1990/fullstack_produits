@@ -91,7 +91,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
             maxWidth="max-w-3xl"
         >
             <div className="space-y-4 p-6">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-xs font-normal text-slate-400 uppercase tracking-widest">
                     {t('creances:controle.subtitle')}
                 </p>
 
@@ -101,7 +101,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                         {t('creances:loading')}
                     </div>
                 ) : error ? (
-                    <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm font-semibold text-red-700">{error}</div>
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm font-normal text-red-700">{error}</div>
                 ) : rows.length === 0 ? (
                     <div className="bg-white border border-dashed border-slate-200 rounded-xl p-10 text-center">
                         <p className="text-slate-400 italic text-sm">{t('creances:controle.empty')}</p>
@@ -111,11 +111,11 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                         <div className="flex items-center justify-between px-1">
                             <button
                                 onClick={toggleAll}
-                                className="text-xs font-bold uppercase tracking-widest text-emerald-700 hover:text-emerald-800"
+                                className="text-xs font-normal uppercase tracking-widest text-emerald-700 hover:text-emerald-800"
                             >
                                 {allChecked ? t('creances:controle.uncheck_all') : t('creances:controle.check_all')}
                             </button>
-                            <span className="text-xs font-bold text-slate-500">
+                            <span className="text-xs font-normal text-slate-500">
                                 {t('creances:controle.checked_count', { count: checkedIds.size, total: rows.length })}
                             </span>
                         </div>
@@ -125,12 +125,12 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                                 <thead className="sticky top-0 bg-slate-50">
                                     <tr className="border-b border-slate-200">
                                         <th className="w-10 px-3 py-3"></th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.invoice')}</th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.date')}</th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.beneficiary')}</th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.total')}</th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.paid')}</th>
-                                        <th className="text-micro font-bold uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.remaining')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.invoice')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.date')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3">{t('creances:controle.headers.beneficiary')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.total')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.paid')}</th>
+                                        <th className="text-micro font-normal uppercase text-slate-400 tracking-widest px-3 py-3 text-right">{t('creances:controle.headers.remaining')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-sm">
@@ -150,12 +150,12 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                                                     aria-label={f.numero_facture}
                                                 />
                                             </td>
-                                            <td className="px-3 py-3 font-mono font-bold text-slate-700">{f.numero_facture}</td>
+                                            <td className="px-3 py-3 font-mono font-normal text-slate-700">{f.numero_facture}</td>
                                             <td className="px-3 py-3 text-slate-500">{formatDate(f.date)}</td>
                                             <td className="px-3 py-3 text-slate-600">{f.ayant_droit || '—'}</td>
                                             <td className="px-3 py-3 text-right font-semibold text-slate-700 tabular-nums">{formatCurrency(Number(f.montant_total))}</td>
                                             <td className="px-3 py-3 text-right text-emerald-600 tabular-nums">{formatCurrency(Number(f.montant_paye))}</td>
-                                            <td className="px-3 py-3 text-right font-bold text-amber-600 tabular-nums">{formatCurrency(Number(f.reste_a_payer))}</td>
+                                            <td className="px-3 py-3 text-right font-semibold text-amber-600 tabular-nums">{formatCurrency(Number(f.reste_a_payer))}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -163,8 +163,8 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                         </div>
 
                         <div className="flex items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
-                            <span className="font-bold text-slate-500 uppercase tracking-widest text-caption">{t('creances:controle.selection_totals')}</span>
-                            <div className="flex gap-5 font-bold tabular-nums">
+                            <span className="font-normal text-slate-500 uppercase tracking-widest text-caption">{t('creances:controle.selection_totals')}</span>
+                            <div className="flex gap-5 font-semibold tabular-nums">
                                 <span className="text-slate-700">{formatCurrency(totalTtc)}</span>
                                 <span className="text-emerald-600">{formatCurrency(totalPaye)}</span>
                                 <span className="text-amber-600">{formatCurrency(totalReste)}</span>
@@ -174,7 +174,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                         <div className="pt-1 flex gap-3">
                             <button
                                 onClick={onClose}
-                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
                             >
                                 {t('creances:details_modal.close')}
                             </button>
@@ -183,7 +183,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                                 <button
                                     disabled={payableIds.length === 0}
                                     onClick={() => onTransfer(payableIds)}
-                                    className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-bold uppercase tracking-widest bg-blue-600 text-white gap-2 shadow-md shadow-blue-200 hover:bg-blue-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-normal uppercase tracking-widest bg-blue-600 text-white gap-2 shadow-md shadow-blue-200 hover:bg-blue-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <Wallet className="size-4" />
                                     {t('creances:controle.transfer')}
@@ -192,7 +192,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                             <button
                                 disabled={checkedIds.size === 0}
                                 onClick={() => onGenerate([...checkedIds], false)}
-                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-bold uppercase tracking-widest bg-slate-700 text-white gap-2 shadow-md hover:bg-slate-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-normal uppercase tracking-widest bg-slate-700 text-white gap-2 shadow-md hover:bg-slate-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 <FileText className="size-4" />
                                 {t('creances:controle.generate_simple')}
@@ -200,7 +200,7 @@ export const ControleFacturesModal: React.FC<ControleFacturesModalProps> = ({
                             <button
                                 disabled={checkedIds.size === 0}
                                 onClick={() => onGenerate([...checkedIds], true)}
-                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white gap-2 shadow-md shadow-emerald-200 hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="inline-flex items-center justify-center h-9 px-5 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white gap-2 shadow-md shadow-emerald-200 hover:bg-emerald-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 <List className="size-4" />
                                 {t('creances:controle.generate_detailed')}

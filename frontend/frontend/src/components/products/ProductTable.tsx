@@ -76,8 +76,8 @@ export const ProductTable: React.FC<ProductTableProps> = (props) => {
                       aria-label={t('common:maintenance.select_all')}
                     />
                   </th>
-                  <th scope="col" className="py-2.5 px-3 text-left text-caption font-semibold uppercase tracking-wider w-32">{t('products:table.cip')}</th>
-                  <th scope="col" className="py-2.5 px-3 text-left text-caption font-semibold uppercase tracking-wider">{t('products:table.product')}</th>
+                  <th scope="col" className="py-2.5 px-3 text-left text-caption font-normal uppercase tracking-wider w-32">{t('products:table.cip')}</th>
+                  <th scope="col" className="py-2.5 px-3 text-left text-caption font-normal uppercase tracking-wider">{t('products:table.product')}</th>
                 </tr>
               </TableHeader>
               <TableBody className="bg-base-100 divide-y divide-base-200">
@@ -125,9 +125,9 @@ export const ProductTable: React.FC<ProductTableProps> = (props) => {
                       <td className="py-3 px-3">
                         <div
                           className={`text-sm flex items-center flex-wrap gap-2 ${
-                            stock < 0 ? 'text-error font-semibold' :
+                            stock < 0 ? 'text-error font-normal' :
                             stock === 0 ? 'text-base-content/50 font-medium' :
-                            'text-base-content font-semibold'
+                            'text-base-content font-normal'
                           }`}
                           title={produit.name}
                         >
@@ -189,7 +189,7 @@ export const ProductTable: React.FC<ProductTableProps> = (props) => {
 
                     <div className="flex-1 min-w-0 pr-1 py-0.5">
                        <div className="flex items-center justify-between w-full mb-0.5">
-                          <div className={`text-sm font-semibold truncate tracking-tight ${stock < 0 ? 'text-error' : stock === 0 ? 'text-base-content/50' : 'text-base-content'}`}>
+                          <div className={`text-sm font-normal truncate tracking-tight ${stock < 0 ? 'text-error' : stock === 0 ? 'text-base-content/50' : 'text-base-content'}`}>
                              {produit.name}
                           </div>
                        </div>
@@ -206,13 +206,13 @@ export const ProductTable: React.FC<ProductTableProps> = (props) => {
                         <div className="flex items-center justify-between w-full pt-1.5 border-t border-base-200">
                           <div className="flex items-center gap-1">
                              <span className="text-caption text-base-content/50 font-medium uppercase">{t('products:table.stock')}</span>
-                             <span className={`text-xs font-semibold ${stock < 0 ? 'text-red-500' : stock === 0 ? 'text-base-content/50' : 'text-base-content'}`}>
+                             <span className={`text-xs font-normal ${stock < 0 ? 'text-red-500' : stock === 0 ? 'text-base-content/50' : 'text-base-content'}`}>
                                 {stock}
                              </span>
                           </div>
 
                           <div className="text-right">
-                              <span className="text-sm font-semibold text-primary tracking-tight">
+                              <span className="text-sm font-normal text-primary tracking-tight">
                                   {formatCurrency(Math.round(Number(produit.selling_price || 0)))}
                               </span>
                           </div>

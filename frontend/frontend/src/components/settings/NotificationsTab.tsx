@@ -11,7 +11,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 flex items-center justify-between bg-brand-whatsapp/5">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-brand-whatsapp/20 rounded-lg">
                 <Smartphone className="h-5 w-5 text-brand-whatsapp" />
               </div>
@@ -30,7 +30,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-1">
-                <label><span className="text-sm font-bold text-slate-500">{t('labels.whatsapp_phone_id')}</span></label>
+                <label><span className="text-sm font-normal text-slate-500">{t('labels.whatsapp_phone_id')}</span></label>
                 <Input
                   type="text"
                   value={formData.whatsapp_phone_id || ''}
@@ -40,7 +40,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label><span className="text-sm font-bold text-slate-500">{t('labels.whatsapp_account_id')}</span></label>
+                <label><span className="text-sm font-normal text-slate-500">{t('labels.whatsapp_account_id')}</span></label>
                 <Input
                   type="text"
                   value={formData.whatsapp_business_id || ''}
@@ -52,7 +52,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
             </div>
 
             <div className="flex flex-col gap-1">
-              <label><span className="text-sm font-bold text-slate-500">{t('labels.whatsapp_token')}</span></label>
+              <label><span className="text-sm font-normal text-slate-500">{t('labels.whatsapp_token')}</span></label>
               <textarea
                 value={formData.whatsapp_access_token || ''}
                 onChange={(e) => handleChange('whatsapp_access_token', e.target.value)}
@@ -63,7 +63,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
             </div>
 
             <div className="flex flex-col gap-1 max-w-lg">
-              <label><span className="text-sm font-bold text-slate-500">{t('labels.pharmacist_whatsapp')}</span></label>
+              <label><span className="text-sm font-normal text-slate-500">{t('labels.pharmacist_whatsapp')}</span></label>
               <div className="flex gap-4">
                 <Input
                   type="text"
@@ -93,7 +93,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 flex items-center justify-between bg-brand-telegram/5">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-brand-telegram/20 rounded-lg">
                 <Bell className="h-5 w-5 text-brand-telegram" />
               </div>
@@ -111,7 +111,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
             </div>
 
             <div className="flex flex-col gap-1">
-              <label><span className="text-sm font-bold text-slate-500">{t('labels.telegram_bot_token')}</span></label>
+              <label><span className="text-sm font-normal text-slate-500">{t('labels.telegram_bot_token')}</span></label>
               <Input
                 type="text"
                 value={formData.telegram_bot_token || ''}
@@ -122,7 +122,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
             </div>
 
             <div className="flex flex-col gap-1">
-              <label><span className="text-sm font-bold text-slate-500">{t('labels.telegram_chat_id')}</span></label>
+              <label><span className="text-sm font-normal text-slate-500">{t('labels.telegram_chat_id')}</span></label>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Input
                   type="text"
@@ -137,7 +137,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
                     variant="outline"
                     onClick={handleGetChatId}
                     disabled={gettingChatId || !formData.telegram_enabled}
-                    className="h-12 px-6 rounded-xl flex-1 font-bold border-blue-500 text-blue-600 hover:bg-blue-50"
+                    className="h-12 px-6 rounded-xl flex-1 font-normal border-blue-500 text-blue-600 hover:bg-blue-50"
                   >
                     {gettingChatId ? <Loader2 className="size-5 animate-spin" /> : t('buttons.get_chat_id')}
                   </Button>
@@ -145,7 +145,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
                     type="button"
                     onClick={handleTestTelegram}
                     disabled={testingTelegram || !formData.telegram_enabled}
-                    className="h-12 px-8 rounded-xl shadow-lg shadow-blue-500/20 font-bold bg-blue-600 hover:bg-blue-700"
+                    className="h-12 px-8 rounded-xl shadow-lg shadow-blue-500/20 font-normal bg-blue-600 hover:bg-blue-700"
                   >
                     {testingTelegram ? <Loader2 className="size-5 animate-spin" /> : t('buttons.test')}
                   </Button>

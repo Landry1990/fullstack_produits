@@ -82,7 +82,7 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
             {/* Challenge summary */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <div>
-                    <span className="text-slate-500 block text-caption font-bold uppercase tracking-wider">
+                    <span className="text-slate-500 block text-caption font-normal uppercase tracking-wider">
                         {t('challenges:form.date_debut')}
                     </span>
                     <span className="font-medium text-sm">
@@ -92,7 +92,7 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                     </span>
                 </div>
                 <div>
-                    <span className="text-slate-500 block text-caption font-bold uppercase tracking-wider">
+                    <span className="text-slate-500 block text-caption font-normal uppercase tracking-wider">
                         {t('challenges:form.date_fin')}
                     </span>
                     <span className="font-medium text-sm">
@@ -102,7 +102,7 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                     </span>
                 </div>
                 <div>
-                    <span className="text-slate-500 block text-caption font-bold uppercase tracking-wider">
+                    <span className="text-slate-500 block text-caption font-normal uppercase tracking-wider">
                         {t('challenges:type_objectif')}
                     </span>
                     <span className="font-medium text-sm">
@@ -110,7 +110,7 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                     </span>
                 </div>
                 <div>
-                    <span className="text-slate-500 block text-caption font-bold uppercase tracking-wider">
+                    <span className="text-slate-500 block text-caption font-normal uppercase tracking-wider">
                         {t('challenges:mode')}
                     </span>
                     <span className="font-medium text-sm">
@@ -129,34 +129,34 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                     <Table className="w-full">
                         <TableHeader>
                             <TableRow className="bg-slate-50 hover:bg-slate-50 sticky top-0 z-10">
-                                <TableHead className="w-[8%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">
+                                <TableHead className="w-[8%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">
                                     {t('challenges:classement.rang')}
                                 </TableHead>
-                                <TableHead className="px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">
+                                <TableHead className="px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">
                                     {isTeamMode
                                         ? t('challenges:classement_entity_equipe')
                                         : t('challenges:classement_entity_vendeur')}
                                 </TableHead>
-                                <TableHead className="px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">
+                                <TableHead className="px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">
                                     {t('challenges:classement.nb_boites')}
                                 </TableHead>
-                                <TableHead className="px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">
+                                <TableHead className="px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">
                                     {t('challenges:classement.ca')}
                                 </TableHead>
-                                <TableHead className="px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">
+                                <TableHead className="px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">
                                     {t('challenges:classement.nb_ventes')}
                                 </TableHead>
                                 {typeObjectif === 'POINTS' && (
-                                    <TableHead className="px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-amber-600">
+                                    <TableHead className="px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-amber-600">
                                         {t('challenges:classement_points')}
                                     </TableHead>
                                 )}
                                 {hasObjectif && (
                                     <>
-                                        <TableHead className="px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">
+                                        <TableHead className="px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">
                                             {t('challenges:classement_objectif')}
                                         </TableHead>
-                                        <TableHead className="px-4 py-3 text-center text-caption font-bold uppercase tracking-wider text-slate-500">
+                                        <TableHead className="px-4 py-3 text-center text-caption font-normal uppercase tracking-wider text-slate-500">
                                             {t('challenges:classement_progression')}
                                         </TableHead>
                                     </>
@@ -179,20 +179,20 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                                                 {medal ? (
                                                     <span
                                                         className={cn(
-                                                            'inline-flex items-center justify-center size-7 rounded-full font-bold text-xs',
+                                                            'inline-flex items-center justify-center size-7 rounded-full font-normal text-xs',
                                                             medal.className
                                                         )}
                                                     >
                                                         {medal.icon ?? entry.rang}
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center justify-center size-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">
+                                                    <span className="inline-flex items-center justify-center size-7 rounded-full bg-slate-100 text-slate-600 font-normal text-xs">
                                                         {entry.rang}
                                                     </span>
                                                 )}
                                             </div>
                                         </TableCell>
-                                        <TableCell className="px-4 py-3 text-sm font-semibold text-slate-700">
+                                        <TableCell className="px-4 py-3 text-sm font-normal text-slate-700">
                                             <div className="flex items-center gap-2">
                                                 {isTeamMode && (
                                                     <Users className="size-3.5 text-slate-400 shrink-0" />
@@ -203,14 +203,14 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                                         <TableCell className="px-4 py-3 text-right text-sm font-medium text-slate-700">
                                             {formatNumber(entry.nb_boites)}
                                         </TableCell>
-                                        <TableCell className="px-4 py-3 text-right text-sm font-bold text-slate-800">
+                                        <TableCell className="px-4 py-3 text-right text-sm font-normal text-slate-800">
                                             {formatCurrency(entry.ca)}
                                         </TableCell>
                                         <TableCell className="px-4 py-3 text-right text-sm text-slate-600">
                                             {formatNumber(entry.nb_ventes)}
                                         </TableCell>
                                         {typeObjectif === 'POINTS' && (
-                                            <TableCell className="px-4 py-3 text-right text-sm font-bold text-amber-700">
+                                            <TableCell className="px-4 py-3 text-right text-sm font-normal text-amber-700">
                                                 {formatNumber(entry.points ?? 0)}
                                             </TableCell>
                                         )}
@@ -237,7 +237,7 @@ const ChallengeClassement: React.FC<Props> = ({ challengeId }) => {
                                                             />
                                                         </div>
                                                         <div className="flex items-center gap-1">
-                                                            <span className="text-caption font-bold text-slate-600">
+                                                            <span className="text-caption font-normal text-slate-600">
                                                                 {(entry.progression ?? 0).toFixed(0)}%
                                                             </span>
                                                             {entry.atteint ? (

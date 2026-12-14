@@ -46,7 +46,7 @@ export default function FeatureHub({ category }: FeatureHubProps) {
       className="mx-auto w-full max-w-6xl space-y-8 p-4 sm:p-6"
     >
       <m.header variants={fadeInUp} className="space-y-1">
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100 sm:text-2xl">
+        <h1 className="text-xl font-normal text-slate-800 dark:text-slate-100 sm:text-2xl">
           {t(`hub.${category}_title`)}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -60,7 +60,7 @@ export default function FeatureHub({ category }: FeatureHubProps) {
           <m.section key={item.key} variants={fadeInUp} aria-labelledby={`hub-section-${item.key}`} className="space-y-3">
             <h2
               id={`hub-section-${item.key}`}
-              className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+              className="text-xs font-normal uppercase tracking-wider text-slate-500 dark:text-slate-400"
             >
               {t(item.labelKey, item.labelFallback ?? '')}
             </h2>
@@ -68,7 +68,7 @@ export default function FeatureHub({ category }: FeatureHubProps) {
               groups.map((grp, gi) => (
                 <div key={grp.group ?? gi} className={cn(gi > 0 && 'mt-5')}>
                   {grp.group && (
-                    <h3 className="mb-2 text-micro font-semibold uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/80">
+                    <h3 className="mb-2 text-micro font-normal uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/80">
                       {t(`menu_groups.${grp.group}`)}
                     </h3>
                   )}

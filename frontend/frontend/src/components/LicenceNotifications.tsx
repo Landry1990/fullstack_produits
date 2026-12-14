@@ -130,7 +130,7 @@ function LicenceToastContent({ notification, onDismiss }: LicenceToastContentPro
           {notification.message}
         </div>
         {notification.days_remaining !== null && (
-          <div className="mt-2 text-xs font-semibold opacity-80">
+          <div className="mt-2 text-xs font-normal opacity-80">
             {notification.days_remaining === 0
               ? t('licence.expires_today')
               : notification.days_remaining === 1

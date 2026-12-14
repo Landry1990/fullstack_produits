@@ -150,7 +150,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
           </div>
           <div className="p-4 flex items-center justify-between bg-base-100">
             <div>
-              <h3 className="font-bold text-base-content">{activeVideo.title}</h3>
+              <h3 className="font-normal text-base-content">{activeVideo.title}</h3>
               <div className="flex items-center gap-1 text-xs text-base-content/50 mt-0.5">
                 <Clock className="size-3" />
                 <span>{activeVideo.duration}</span>
@@ -168,7 +168,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setActiveCategory(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-normal border transition-colors ${
             activeCategory === null && !search
               ? 'bg-primary text-white border-primary'
               : 'bg-base-100 border-base-200 text-base-content/70 hover:bg-base-200'
@@ -182,7 +182,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-normal border transition-colors ${
                 activeCategory === cat.id && !search
                   ? `${cat.bg} ${cat.color} border-transparent`
                   : 'bg-base-100 border-base-200 text-base-content/70 hover:bg-base-200'
@@ -224,7 +224,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
                   <div className="size-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
                     <div className="text-center">
                       <Play className="size-8 text-white/20 mx-auto mb-1" />
-                      <span className="text-caption text-white/30 font-bold uppercase tracking-wider">
+                      <span className="text-caption text-white/30 font-normal uppercase tracking-wider">
                         {t('training.soon')}
                       </span>
                     </div>
@@ -237,7 +237,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
                     </div>
                   </div>
                 )}
-                <div className="absolute bottom-2 right-2 bg-black/70 text-white text-caption font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+                <div className="absolute bottom-2 right-2 bg-black/70 text-white text-caption font-normal px-1.5 py-0.5 rounded flex items-center gap-1">
                   <Clock className="size-2.5" />
                   {video.duration}
                 </div>
@@ -248,7 +248,7 @@ const HelpVideos: React.FC<HelpVideosProps> = ({ search }) => {
                 )}
               </div>
               <div className="p-3 flex items-center justify-between gap-2">
-                <p className="text-sm font-bold text-base-content leading-snug">{video.title}</p>
+                <p className="text-sm font-normal text-base-content leading-snug">{video.title}</p>
               </div>
             </button>
           ))}

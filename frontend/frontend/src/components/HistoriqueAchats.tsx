@@ -297,7 +297,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
           {/* Header */}
           <m.div variants={fadeInUp} className="flex flex-col gap-3 mb-4 sm:mb-5 shrink-0">
             <div>
-              <h1 className="text-lg sm:text-xl font-bold text-slate-800 flex flex-col sm:flex-row sm:items-center gap-2">
+              <h1 className="text-lg sm:text-xl font-normal text-slate-800 flex flex-col sm:flex-row sm:items-center gap-2">
                 <span className="inline-flex items-center gap-2">
                   <Calendar className="size-5 text-blue-600" />
                   {t('history.title')}
@@ -306,13 +306,13 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                   {forcedType === 'LOC' ? t('history.subtitle_local') : forcedType === 'DIR' ? t('history.subtitle_direct') : t('history.subtitle_daily')}
                 </span>
               </h1>
-              <p className="text-caption text-slate-400 mt-0.5 uppercase tracking-wider font-semibold">{totalCount} {t('history.results_found')}</p>
+              <p className="text-caption text-slate-400 mt-0.5 uppercase tracking-wider font-normal">{totalCount} {t('history.results_found')}</p>
             </div>
 
             <div className="w-full max-w-full overflow-x-auto pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
               <div className="flex bg-slate-200/70 p-1 rounded-xl no-print w-max min-w-full sm:min-w-0 sm:w-auto gap-1">
                 <button
-                  className={`h-8 px-4 rounded-lg text-xs font-bold uppercase transition-all whitespace-nowrap ${
+                  className={`h-8 px-4 rounded-lg text-xs font-normal uppercase transition-all whitespace-nowrap ${
                     activeTab === 'summary' ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-300'
                   }`}
                   onClick={() => setActiveTab('summary')}
@@ -320,7 +320,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                   {t('tabs.purchase_summary')}
                 </button>
                 <button
-                  className={`h-8 px-4 rounded-lg text-xs font-bold uppercase transition-all whitespace-nowrap ${
+                  className={`h-8 px-4 rounded-lg text-xs font-normal uppercase transition-all whitespace-nowrap ${
                     activeTab === 'details' ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-300'
                   }`}
                   onClick={() => setActiveTab('details')}
@@ -338,7 +338,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                 <div className="relative w-full">
                   <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                   <LocalizedDateInput
-                    className="w-full h-9 pl-10 pr-4 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    className="w-full h-9 pl-10 pr-4 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                     value={dateDebut}
                     onChange={(e) => setDateDebut(e.target.value)}
                     aria-label={t('common:from')}
@@ -347,7 +347,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                 <div className="relative w-full">
                   <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                   <LocalizedDateInput
-                    className="w-full h-9 pl-10 pr-4 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    className="w-full h-9 pl-10 pr-4 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                     value={dateFin}
                     onChange={(e) => setDateFin(e.target.value)}
                     aria-label={t('common:to')}
@@ -357,7 +357,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
 
               <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto lg:min-w-[280px]">
                 <select
-                  className="w-full h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+                  className="w-full h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
                   value={selectedSupplier}
                   onChange={(e) => setSelectedSupplier(e.target.value)}
                   aria-label={t('history.all_providers')}
@@ -428,10 +428,10 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                   <Package className="size-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest leading-none mb-1">
                     {activeTab === 'summary' ? t('history.columns.nb_orders') : t('history.columns.nb_products')}
                   </p>
-                  <p className="text-xl font-black text-slate-800 leading-none">{totalDisplayCount}</p>
+                  <p className="text-xl font-normal text-slate-800 leading-none">{totalDisplayCount}</p>
                 </div>
               </div>
             </m.div>
@@ -441,9 +441,9 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                   <TrendingUp className="size-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-caption font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{t('history.columns.total_purchase')}</p>
-                  <p className="text-xl font-black text-slate-800 leading-none">
-                    {formatMoney(totalDisplayAmount)} <span className="text-xs font-bold text-slate-400 ml-0.5">{t('common:currency_symbol')}</span>
+                  <p className="text-caption font-normal text-slate-400 uppercase tracking-widest leading-none mb-1">{t('history.columns.total_purchase')}</p>
+                  <p className="text-xl font-normal text-slate-800 leading-none">
+                    {formatMoney(totalDisplayAmount)} <span className="text-xs font-semibold text-slate-400 ml-0.5">{t('common:currency_symbol')}</span>
                   </p>
                 </div>
               </div>
@@ -456,7 +456,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
             <div className={`overflow-auto flex-1 rounded-xl border border-slate-200 bg-white shadow-sm transition-opacity duration-300 ${loading ? 'opacity-60 pointer-events-none' : 'opacity-100'}`}>
               <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
                 <thead>
-                  <tr className="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                  <tr className="bg-slate-50 text-xs font-normal text-slate-500 uppercase tracking-wide">
                     {activeTab === 'summary' ? (
                       <>
                         <th className="sticky top-0 z-30 w-24 px-3 py-2 whitespace-nowrap text-left border-b border-slate-200 bg-slate-50">{t('history.columns.date')}</th>
@@ -495,7 +495,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                           <td className="w-24 px-3 py-2">
                             <div className="flex items-center gap-3">
                               <div className={`size-1.5 rounded-full ${i === 0 ? 'bg-blue-500' : 'bg-slate-200'}`} />
-                              <span className="text-sm font-bold text-slate-600">
+                              <span className="text-sm font-normal text-slate-600">
                                 {summaryRow.date ? formatDate(summaryRow.date) : '---'}
                               </span>
                             </div>
@@ -503,7 +503,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                           <td className="px-3 py-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <Truck className="size-3.5 text-slate-400 shrink-0" />
-                              <span className="text-sm font-semibold text-slate-700 truncate">
+                              <span className="text-sm font-normal text-slate-700 truncate">
                                 {summaryRow.fournisseur_name || '—'}
                               </span>
                             </div>
@@ -514,21 +514,21 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                             </span>
                           </td>
                           <td className="w-36 px-3 py-2 text-center">
-                            <span className="inline-flex items-center justify-center h-7 px-3 rounded-full bg-slate-100 text-slate-600 text-xs font-black group-hover:bg-blue-100 group-hover:text-blue-700 transition-colors">
+                            <span className="inline-flex items-center justify-center h-7 px-3 rounded-full bg-slate-100 text-slate-600 text-xs font-normal group-hover:bg-blue-100 group-hover:text-blue-700 transition-colors">
                               {summaryRow.nb_commandes}
                             </span>
                           </td>
                           <td className="w-40 px-3 py-2 text-right">
-                            <span className="text-base font-black text-slate-800 group-hover:text-blue-600 transition-colors">
+                            <span className="text-base font-normal text-slate-800 group-hover:text-blue-600 transition-colors">
                               {formatMoney(normalizeNumber(summaryRow.total_achat))}
                             </span>
-                            <span className="text-caption font-bold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
+                            <span className="text-caption font-semibold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
                           </td>
                         </>
                       ) : (
                         <>
                           <td className="w-[28%] px-3 py-2">
-                            <div className="font-bold text-sm text-slate-700 group-hover:text-blue-600 transition-colors">{detailRow.produit__name}</div>
+                            <div className="font-normal text-sm text-slate-700 group-hover:text-blue-600 transition-colors">{detailRow.produit__name}</div>
                           </td>
                           <td className="w-28 px-3 py-2">
                             <div className="font-mono text-xs text-slate-400">{detailRow.produit__cip1}</div>
@@ -536,7 +536,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                           <td className="px-3 py-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <Truck className="size-3.5 text-slate-400 shrink-0" />
-                              <span className="text-xs font-semibold text-slate-600 truncate">
+                              <span className="text-xs font-normal text-slate-600 truncate">
                                 {detailRow.commande__fournisseur__name || '—'}
                               </span>
                             </div>
@@ -547,16 +547,16 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                             </span>
                           </td>
                           <td className="w-20 px-3 py-2 text-center">
-                            <span className="inline-flex items-center justify-center h-6 px-2.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">{detailRow.total_quantite}</span>
+                            <span className="inline-flex items-center justify-center h-6 px-2.5 rounded-full bg-slate-100 text-slate-600 text-xs font-normal">{detailRow.total_quantite}</span>
                           </td>
                           <td className="w-20 px-3 py-2 text-center">
-                            <span className="text-xs font-bold text-slate-500">{detailRow.nb_commandes}</span>
+                            <span className="text-xs font-normal text-slate-500">{detailRow.nb_commandes}</span>
                           </td>
                           <td className="w-32 px-3 py-2 text-right">
-                            <span className="text-sm font-black text-slate-800">
+                            <span className="text-sm font-normal text-slate-800">
                               {formatMoney(normalizeNumber(detailRow.total_achat))}
                             </span>
-                            <span className="text-caption font-bold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
+                            <span className="text-caption font-semibold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
                           </td>
                         </>
                       )}
@@ -581,27 +581,27 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
                   const ncols = activeTab === 'summary' ? 5 : 7;
                   const amountCell = (amount: number, strong = false) => (
                     <td className="px-3 py-2 text-right whitespace-nowrap">
-                      <span className={`${strong ? 'text-base' : 'text-sm'} font-black ${strong ? 'text-blue-700' : 'text-slate-800'}`}>
+                      <span className={`${strong ? 'text-base' : 'text-sm'} font-normal ${strong ? 'text-blue-700' : 'text-slate-800'}`}>
                         {formatMoney(amount)}
                       </span>
-                      <span className="text-caption font-bold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
+                      <span className="text-caption font-semibold text-slate-400 ml-1">{t('common:currency_symbol')}</span>
                     </td>
                   );
                   return (
                     <tfoot className="border-t-2 border-slate-200">
                       <tr className="bg-slate-50">
-                        <td colSpan={ncols - 2} className="px-3 py-2 text-sm font-black text-slate-700 uppercase">{t('history.total_row')}</td>
-                        <td className="px-3 py-2 text-center text-sm font-black text-slate-600">
+                        <td colSpan={ncols - 2} className="px-3 py-2 text-sm font-normal text-slate-700 uppercase">{t('history.total_row')}</td>
+                        <td className="px-3 py-2 text-center text-sm font-normal text-slate-600">
                           {activeTab === 'summary' ? globalTotals.nb_commandes_global : ''}
                         </td>
                         {amountCell(totalAchats)}
                       </tr>
                       <tr className="bg-slate-50/60">
-                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-bold text-slate-500 uppercase">{t('history.precompte_row')}</td>
+                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-normal text-slate-500 uppercase">{t('history.precompte_row')}</td>
                         {amountCell(precompte)}
                       </tr>
                       <tr className="bg-blue-50 border-t border-blue-200">
-                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-black text-blue-700 uppercase">{t('history.grand_total_row')}</td>
+                        <td colSpan={ncols - 1} className="px-3 py-2 text-sm font-normal text-blue-700 uppercase">{t('history.grand_total_row')}</td>
                         {amountCell(totalAchats + precompte, true)}
                       </tr>
                     </tfoot>
@@ -613,7 +613,7 @@ const HistoriqueAchats = ({ forcedType }: HistoriqueAchatsProps) => {
             {/* Pagination Component */}
             {totalPages > 1 && (
               <div className="flex items-center justify-between mt-5 px-2 shrink-0 no-print">
-                <div className="text-caption font-bold text-slate-400 uppercase tracking-widest">
+                <div className="text-caption font-normal text-slate-400 uppercase tracking-widest">
                   {t('history.pagination.page')} {page} <span className="mx-1 text-slate-300">/</span> {totalPages}
                 </div>
                 <PaginationControls

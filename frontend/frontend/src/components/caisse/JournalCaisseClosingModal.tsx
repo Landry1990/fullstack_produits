@@ -70,8 +70,8 @@ export default function JournalCaisseClosingModal({ state }: Props) {
       <DialogContent hideCloseButton size="md" className="p-0 gap-0 overflow-hidden rounded-2xl border border-slate-200 shadow-2xl max-h-[90vh] flex flex-col bg-white">
         {/* Header */}
         <div className="bg-emerald-600 px-4 py-3 text-white shrink-0">
-          <DialogTitle className="font-black text-lg tracking-tight">{t('closing.title')}</DialogTitle>
-          <DialogDescription className="text-emerald-100 text-caption mt-0.5 font-bold uppercase tracking-widest">{t('closing.security')}</DialogDescription>
+          <DialogTitle className="text-lg tracking-tight">{t('closing.title')}</DialogTitle>
+          <DialogDescription className="text-emerald-100 text-caption mt-0.5 font-normal uppercase tracking-widest">{t('closing.security')}</DialogDescription>
         </div>
 
         {/* Content */}
@@ -81,7 +81,7 @@ export default function JournalCaisseClosingModal({ state }: Props) {
               {/* === RÉPARTITION PHARMACIE / DIVERS === */}
               {(closingTotals.total_ca_pharmacie !== undefined || closingTotals.total_ca_divers !== undefined) && (
                 <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                  <div className="px-3 py-1.5 bg-slate-50 text-caption font-bold uppercase tracking-wider text-slate-500">
+                  <div className="px-3 py-1.5 bg-slate-50 text-caption font-normal uppercase tracking-wider text-slate-500">
                     {t('closing.sales_breakdown')}
                   </div>
                   <div className="px-3 py-2 space-y-0.5">
@@ -90,7 +90,7 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                         <span className="inline-block size-2 rounded-full bg-emerald-500" />
                         {t('closing.pharmacy_sales')}
                       </span>
-                      <span className="font-bold text-emerald-600">{formatCurrencyLocal(Math.round(closingTotals.total_ca_pharmacie ?? closingTotals.total_ventes))}</span>
+                      <span className="font-semibold text-emerald-600">{formatCurrencyLocal(Math.round(closingTotals.total_ca_pharmacie ?? closingTotals.total_ventes))}</span>
                     </div>
                     {(closingTotals.total_ca_divers ?? 0) > 0 && (
                       <div className="flex justify-between text-xs">
@@ -98,12 +98,12 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                           <span className="inline-block size-2 rounded-full bg-violet-500" />
                           {t('closing.diverse_sales')}
                         </span>
-                        <span className="font-bold text-violet-600">{formatCurrencyLocal(Math.round(closingTotals.total_ca_divers ?? 0))}</span>
+                        <span className="font-semibold text-violet-600">{formatCurrencyLocal(Math.round(closingTotals.total_ca_divers ?? 0))}</span>
                       </div>
                     )}
                     <div className="flex justify-between text-xs pt-1 mt-1 border-t border-dashed border-slate-200">
-                      <span className="font-bold text-slate-600">{t('closing.total_sales')}</span>
-                      <span className="font-black text-slate-800">{formatCurrencyLocal(Math.round(closingTotals.total_ventes))}</span>
+                      <span className="font-normal text-slate-600">{t('closing.total_sales')}</span>
+                      <span className="font-semibold text-slate-800">{formatCurrencyLocal(Math.round(closingTotals.total_ventes))}</span>
                     </div>
                   </div>
                 </div>
@@ -111,7 +111,7 @@ export default function JournalCaisseClosingModal({ state }: Props) {
 
               {/* === VENTES PAR MODE === */}
               <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                <div className="px-3 py-1.5 bg-slate-50 text-caption font-bold uppercase tracking-wider text-slate-500">
+                <div className="px-3 py-1.5 bg-slate-50 text-caption font-normal uppercase tracking-wider text-slate-500">
                   {t('closing.sales_by_method')}
                 </div>
                 <div className="px-3 py-2 space-y-0.5">
@@ -119,7 +119,7 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                     .flatMap(([k, v]) => (!k.startsWith('__') && k !== 'mouvements_audit' && (v as number) !== 0) ? [(
                       <div key={k} className="flex justify-between text-xs">
                         <span className="text-slate-500 capitalize">{getModeLabel(k)}</span>
-                        <span className="font-bold">{formatCurrencyLocal(Math.round(v as number))}</span>
+                        <span className="font-semibold">{formatCurrencyLocal(Math.round(v as number))}</span>
                       </div>
                     )] : [])}
                   {(!closingTotals.details || Object.keys(closingTotals.details).filter(k => !k.startsWith('__')).length === 0) && (
@@ -131,8 +131,8 @@ export default function JournalCaisseClosingModal({ state }: Props) {
               {/* === FOND DE CAISSE === */}
               {fondDeCaisse > 0 && (
                 <div className="flex justify-between items-center px-3 py-2 bg-sky-50 border border-sky-200 rounded-xl">
-                  <span className="text-caption font-bold text-sky-600 uppercase">{t('closing.initial_fund')}</span>
-                  <span className="text-xs font-black text-sky-600">+{formatCurrencyLocal(Math.round(fondDeCaisse))}</span>
+                  <span className="text-caption font-normal text-sky-600 uppercase">{t('closing.initial_fund')}</span>
+                  <span className="text-xs font-semibold text-sky-600">+{formatCurrencyLocal(Math.round(fondDeCaisse))}</span>
                 </div>
               )}
 
@@ -141,14 +141,14 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                 <div className="flex gap-2 text-xs">
                   {closingTotals.total_entrees > 0 && (
                     <div className="flex-1 px-2 py-1.5 bg-emerald-50/50 border border-emerald-200 rounded-lg text-center">
-                      <div className="text-caption text-emerald-600/60 uppercase font-bold">{t('closing.db_entries')}</div>
-                      <div className="font-black text-emerald-600">+{formatCurrencyLocal(Math.round(closingTotals.total_entrees))}</div>
+                      <div className="text-caption text-emerald-600/60 uppercase font-normal">{t('closing.db_entries')}</div>
+                      <div className="font-semibold text-emerald-600">+{formatCurrencyLocal(Math.round(closingTotals.total_entrees))}</div>
                     </div>
                   )}
                   {closingTotals.total_sorties > 0 && (
                     <div className="flex-1 px-2 py-1.5 bg-red-50/50 border border-red-200 rounded-lg text-center">
-                      <div className="text-caption text-red-600/60 uppercase font-bold">{t('closing.db_exits')}</div>
-                      <div className="font-black text-red-600">-{formatCurrencyLocal(Math.round(closingTotals.total_sorties))}</div>
+                      <div className="text-caption text-red-600/60 uppercase font-normal">{t('closing.db_exits')}</div>
+                      <div className="font-semibold text-red-600">-{formatCurrencyLocal(Math.round(closingTotals.total_sorties))}</div>
                     </div>
                   )}
                 </div>
@@ -157,9 +157,9 @@ export default function JournalCaisseClosingModal({ state }: Props) {
               {/* === AJOUTER MOUVEMENT MANUEL === */}
               <div className="bg-white border border-slate-200 rounded-xl px-3 py-2 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <div className="text-caption font-bold uppercase tracking-wider text-slate-500">{t('closing.add_movement')}</div>
+                  <div className="text-caption font-normal uppercase tracking-wider text-slate-500">{t('closing.add_movement')}</div>
                   {userName && (
-                    <div className="flex items-center gap-1 text-caption text-slate-400 font-bold">
+                    <div className="flex items-center gap-1 text-caption text-slate-400 font-normal">
                       <UserIcon className="size-3" />
                       {userName}
                     </div>
@@ -211,23 +211,23 @@ export default function JournalCaisseClosingModal({ state }: Props) {
               {/* === LISTE MOUVEMENTS MANUELS === */}
               {manualMovements.length > 0 && (
                 <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                  <div className="px-3 py-1.5 bg-slate-50 text-caption font-bold uppercase tracking-wider text-slate-500">
+                  <div className="px-3 py-1.5 bg-slate-50 text-caption font-normal uppercase tracking-wider text-slate-500">
                     {t('closing.manual_movements', { count: manualMovements.length })}
                   </div>
                   <div className="divide-y divide-slate-200">
                     {manualMovements.map(m => (
                       <div key={m.id} className="flex justify-between items-center px-3 py-1.5 text-xs">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className={cn("inline-flex items-center rounded-md px-1.5 py-0.5 text-caption font-bold shrink-0", m.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white')}>
+                          <span className={cn("inline-flex items-center rounded-md px-1.5 py-0.5 text-caption font-normal shrink-0", m.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white')}>
                             {m.type === 'ENTREE' ? '+' : '-'}
                           </span>
                           <div className="min-w-0">
                             <div className="text-slate-700 truncate">{m.motif}</div>
-                            {'caissier' in m && typeof m.caissier === 'string' && <div className="text-caption text-slate-400 font-bold">{m.caissier}</div>}
+                            {'caissier' in m && typeof m.caissier === 'string' && <div className="text-caption text-slate-400 font-normal">{m.caissier}</div>}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={cn("font-bold", m.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600')}>
+                          <span className={cn("font-normal", m.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600')}>
                             {m.type === 'ENTREE' ? '+' : '-'}{formatCurrencyLocal(Math.round(m.montant))}
                           </span>
                           <Button
@@ -251,17 +251,17 @@ export default function JournalCaisseClosingModal({ state }: Props) {
               {computed && (
                 <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl" title={t('closing.theoretical_formula')}>
                   <div className="flex items-baseline gap-2 min-w-0">
-                    <span className="text-caption font-black text-emerald-600/60 uppercase tracking-widest whitespace-nowrap">{t('closing.theoretical_amount')}</span>
+                    <span className="text-caption font-normal text-emerald-600/60 uppercase tracking-widest whitespace-nowrap">{t('closing.theoretical_amount')}</span>
                     <span className="text-caption text-emerald-400 font-mono truncate">{t('closing.theoretical_formula')}</span>
                   </div>
-                  <span className="text-xl font-black text-emerald-600 whitespace-nowrap">{formatCurrencyLocal(Math.round(computed.totalTheorique))}</span>
+                  <span className="text-xl font-semibold text-emerald-600 whitespace-nowrap">{formatCurrencyLocal(Math.round(computed.totalTheorique))}</span>
                 </div>
               )}
 
               {/* === MONTANT RÉEL === */}
               <div className="w-full">
                 <label htmlFor="closing-real-amount" className="block pb-0.5">
-                  <span className="text-caption font-black text-slate-500 uppercase">{t('closing.real_amount')}</span>
+                  <span className="text-caption font-normal text-slate-500 uppercase">{t('closing.real_amount')}</span>
                 </label>
                 <div className="relative flex gap-2">
                   {billetageObligatoire ? (
@@ -282,15 +282,15 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                       <div
                         id="closing-real-amount"
                         aria-hidden="true"
-                        className="w-full h-10 px-4 rounded-lg bg-slate-100 border border-slate-200 font-black text-xl text-center text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all cursor-pointer flex items-center justify-center"
+                        className="w-full h-10 px-4 rounded-lg bg-slate-100 border border-slate-200 font-normal text-xl text-center text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all cursor-pointer flex items-center justify-center"
                       >
                         {actualAmount ? actualAmount : (
-                          <span className="text-xs font-semibold text-slate-400">
+                          <span className="text-xs font-normal text-slate-400">
                             {t('caisse:journal.closing.breakdown_placeholder')}
                           </span>
                         )}
                       </div>
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-slate-300 pointer-events-none">{t('currency_symbol')}</span>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-semibold text-slate-300 pointer-events-none">{t('currency_symbol')}</span>
                     </div>
                   ) : (
                     <div className="relative flex-1">
@@ -299,11 +299,11 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                         type="number"
                         min={0}
                         placeholder={t('caisse:journal.closing.real_amount_placeholder')}
-                        className="w-full h-10 px-4 rounded-lg bg-slate-100 border border-slate-200 font-black text-xl text-center text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all"
+                        className="w-full h-10 px-4 rounded-lg bg-slate-100 border border-slate-200 font-normal text-xl text-center text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all"
                         value={actualAmount}
                         onChange={(e) => { setActualAmount(e.target.value); setBreakdown(null); setBilletage(null); }}
                       />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-slate-300 pointer-events-none">{t('currency_symbol')}</span>
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 font-semibold text-slate-300 pointer-events-none">{t('currency_symbol')}</span>
                     </div>
                   )}
                   <Button
@@ -318,14 +318,14 @@ export default function JournalCaisseClosingModal({ state }: Props) {
                   </Button>
                 </div>
                 {!billetageObligatoire && (
-                  <p className="mt-0.5 text-caption text-slate-400 font-bold">
+                  <p className="mt-0.5 text-caption text-slate-400 font-normal">
                     {t('caisse:journal.closing.breakdown_optional_hint')}
                   </p>
                 )}
                 {computed && computed.gap !== null && (
                   <div className="mt-2 flex items-center justify-between px-3 py-1.5 bg-slate-100 rounded-lg">
-                    <span className="text-caption font-bold text-slate-600 uppercase">{t('closing.cash_gap')}</span>
-                    <span className={cn("text-xs font-black", computed.gap >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                    <span className="text-caption font-normal text-slate-600 uppercase">{t('closing.cash_gap')}</span>
+                    <span className={cn("text-xs font-normal", computed.gap >= 0 ? 'text-emerald-600' : 'text-red-600')}>
                       {computed.gap >= 0 ? '+' : ''}{formatCurrencyLocal(Math.round(computed.gap))}
                     </span>
                   </div>
@@ -340,7 +340,7 @@ export default function JournalCaisseClosingModal({ state }: Props) {
           <div
             role="status"
             className={cn(
-              "flex items-start gap-2 rounded-lg border px-3 py-2 text-caption font-bold",
+              "flex items-start gap-2 rounded-lg border px-3 py-2 text-caption font-normal",
               detectedShift?.hasActiveSession || !actualAmount
                 ? "border-amber-200 bg-amber-50 text-amber-800"
                 : "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -358,17 +358,17 @@ export default function JournalCaisseClosingModal({ state }: Props) {
             </span>
           </div>
           <Button
-            className="w-full h-10 rounded-xl font-black shadow-md shadow-emerald-200 bg-emerald-600 hover:bg-emerald-700"
+            className="w-full h-10 rounded-xl font-normal shadow-md shadow-emerald-200 bg-emerald-600 hover:bg-emerald-700"
             onClick={handleCloseCaisse}
             disabled={loading || !actualAmount || detectedShift?.hasActiveSession}
           >
             {loading ? <div className="animate-spin rounded-full size-5 border-b-2 border-white" /> : t('closing.confirm')}
           </Button>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <Button variant="outline" className="h-9 border-slate-300 font-bold flex items-center justify-center gap-2" onClick={() => handleImprimerCloture()}>
+            <Button variant="outline" className="h-9 border-slate-300 font-normal flex items-center justify-center gap-2" onClick={() => handleImprimerCloture()}>
               <Printer className="size-4" /> {t('closing.ticket')}
             </Button>
-            <Button variant="ghost" className="h-9 font-bold text-slate-500" onClick={() => { setIsClosingModalOpen(false); setManualMovements([]); }}>
+            <Button variant="ghost" className="h-9 font-normal text-slate-500" onClick={() => { setIsClosingModalOpen(false); setManualMovements([]); }}>
               {t('common:cancel')}
             </Button>
           </div>

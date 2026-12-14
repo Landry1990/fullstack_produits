@@ -35,7 +35,7 @@ export default function DashboardCustomizeDialog({ open, onOpenChange }: Dashboa
         <div className="space-y-5 py-2">
           {DASHBOARD_WIDGET_GROUPS.map((group) => (
             <div key={group.group}>
-              <h3 className="text-micro font-bold text-slate-400 uppercase tracking-widest mb-2">
+              <h3 className="text-micro font-semibold text-slate-400 uppercase tracking-widest mb-2">
                 {t(group.groupLabelKey)}
               </h3>
               <div className="space-y-1">

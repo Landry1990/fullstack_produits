@@ -42,7 +42,7 @@ const HelpTroubleshooting: React.FC<HelpTroubleshootingProps> = ({ search }) => 
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-base-content">{t('troubleshooting.title')}</h2>
+        <h2 className="text-lg font-normal text-base-content">{t('troubleshooting.title')}</h2>
         <p className="text-sm text-base-content/60">{t('troubleshooting.description')}</p>
       </div>
 

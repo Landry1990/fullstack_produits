@@ -39,10 +39,10 @@ export default function JournalAjustements() {
                                 <ClipboardList className="size-4 lg:size-5" />
                             </div>
                             <div>
-                                <h1 className="text-lg lg:text-2xl font-black tracking-tight text-slate-800">
+                                <h1 className="text-lg lg:text-2xl font-normal tracking-tight text-slate-800">
                                     {t('ajustements.title')}
                                 </h1>
-                                <p className="text-caption lg:text-xs font-semibold text-slate-400 uppercase tracking-widest hidden lg:block">
+                                <p className="text-caption lg:text-xs font-normal text-slate-400 uppercase tracking-widest hidden lg:block">
                                     {t('ajustements.subtitle')}
                                 </p>
                             </div>

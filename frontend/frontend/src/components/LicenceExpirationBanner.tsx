@@ -31,7 +31,7 @@ export default function LicenceExpirationBanner() {
                     <span>
                         <strong>{t('licence_banner.alert_title')}</strong>{' '}
                         {t('licence_banner.expires_in', { name: licence?.pharmacie_nom }).replace(/<1>/g, '').replace(/<\/1>/g, '')}
-                        <span className="mx-1 px-1.5 py-0.5 bg-base-100/20 rounded font-bold underline decoration-2">
+                        <span className="mx-1 px-1.5 py-0.5 bg-base-100/20 rounded font-normal underline decoration-2">
                             {daysRemaining} {t(daysRemaining > 1 ? 'licence_banner.days' : 'licence_banner.day')}
                         </span>
                     </span>
@@ -41,7 +41,7 @@ export default function LicenceExpirationBanner() {
             {!isExpired && (
                 <button 
                     onClick={() => window.location.href = '/licence?update=1'}
-                    className="ml-4 px-3 py-1 bg-base-100/20 hover:bg-base-100/30 rounded-lg transition-colors border border-white/20 text-xs font-bold uppercase"
+                    className="ml-4 px-3 py-1 bg-base-100/20 hover:bg-base-100/30 rounded-lg transition-colors border border-white/20 text-xs font-normal uppercase"
                 >
                     {t('licence_banner.update')}
                 </button>

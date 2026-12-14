@@ -68,14 +68,14 @@ export function MessageDetail({
         <div className="flex items-center gap-3 min-w-0">
           <div
             aria-hidden
-            className={`size-10 rounded-full flex items-center justify-center font-bold text-sm uppercase shrink-0 ${
+            className={`size-10 rounded-full flex items-center justify-center font-normal text-sm uppercase shrink-0 ${
               variant === 'supervision' ? 'bg-amber-100 text-amber-600' : 'bg-blue-600 text-white'
             }`}
           >
             {m.sender_name.charAt(0)}
           </div>
           <div className="min-w-0">
-            <p className="font-semibold text-slate-800 truncate">
+            <p className="font-normal text-slate-800 truncate">
               <span className="text-slate-400 font-normal text-xs">{t('detail.from')} </span>
               {m.sender_name}
             </p>

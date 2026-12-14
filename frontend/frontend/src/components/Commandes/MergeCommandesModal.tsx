@@ -170,15 +170,15 @@ export default function MergeCommandesModal({
                                                 `}
                                             >
                                                 <div className="flex items-center gap-2">
-                                                    {isTarget && <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-bold bg-indigo-100 text-indigo-700">{t('orders:merge_modal.main_badge')}</span>}
+                                                    {isTarget && <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-normal bg-indigo-100 text-indigo-700">{t('orders:merge_modal.main_badge')}</span>}
                                                     <span className="font-medium">{t('orders:merge_modal.order_label', { id: order.id })}</span>
                                                     <span className="text-slate-500">
                                                         ({fournisseurs.find(f => f.id === order.fournisseur)?.name})
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-bold bg-slate-100 text-slate-600">{t('orders:merge_modal.products_badge', { count: order.produits?.length || 0 })}</span>
-                                                    <span className="font-bold">{formatCurrency(Number(order.total))}</span>
+                                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-normal bg-slate-100 text-slate-600">{t('orders:merge_modal.products_badge', { count: order.produits?.length || 0 })}</span>
+                                                    <span className="font-semibold">{formatCurrency(Number(order.total))}</span>
                                                 </div>
                                             </div>
                                         );
@@ -190,11 +190,11 @@ export default function MergeCommandesModal({
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
                                     <div>
                                         <div className="text-xs text-slate-500 uppercase">{t('orders:merge_modal.total_products')}</div>
-                                        <div className="font-bold text-lg">{totalProduits}</div>
+                                        <div className="font-normal text-lg">{totalProduits}</div>
                                     </div>
                                     <div>
                                         <div className="text-xs text-slate-500 uppercase">{t('orders:merge_modal.total_amount')}</div>
-                                        <div className="font-bold text-lg text-indigo-600">
+                                        <div className="font-normal text-lg text-indigo-600">
                                             {formatCurrency(mergeOrdersDetails.reduce((sum, c) => sum + parseFloat(c.total || '0'), 0))}
                                         </div>
                                     </div>

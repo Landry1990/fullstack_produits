@@ -218,12 +218,16 @@ export default function PharmacySettingsForm() {
       className="h-full flex flex-col overflow-hidden relative"
     >
       {/* Header */}
-      <m.div variants={fadeInUp} className="px-6 py-4 border-b shrink-0">
-        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-3">
-          <Settings className="h-6 w-6 text-indigo-600" />
-          {t('pharmacy_settings:title')}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">{t('subtitle')}</p>
+      <m.div variants={fadeInUp} className="px-6 py-4 border-b shrink-0 flex items-center gap-3">
+        <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
+          <Settings className="size-6" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
+            {t('pharmacy_settings:title')}
+          </h1>
+          <p className="text-sm text-slate-500">{t('subtitle')}</p>
+        </div>
       </m.div>
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)} className="flex-1 flex flex-col min-h-0">

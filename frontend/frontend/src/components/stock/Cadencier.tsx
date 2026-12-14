@@ -242,7 +242,7 @@ const Cadencier: React.FC = () => {
               <TrendingUp className="size-5" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-xl sm:text-2xl font-normal tracking-tight text-slate-900">
                 {t('stock:cadencier.title', 'Cadencier de Stock')}
               </h1>
               <p className="text-xs font-medium text-slate-500 mt-0.5">
@@ -371,7 +371,7 @@ const Cadencier: React.FC = () => {
                     <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                       {t('stock:cadencier.total_products', 'Produits à commander')}
                     </p>
-                    <p className="text-xl font-bold text-slate-900">{totalCount}</p>
+                    <p className="text-xl font-normal text-slate-900">{totalCount}</p>
                     <p className="text-xs text-slate-400">{totalQuantite} {t('stock:cadencier.units', 'unités suggérées')}</p>
                   </div>
                 </CardContent>
@@ -386,7 +386,7 @@ const Cadencier: React.FC = () => {
                     <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                       {t('stock:cadencier.total_ht', 'Montant total HT')}
                     </p>
-                    <p className="text-xl font-bold text-slate-900">{formatCurrency(Math.round(totalHt))}</p>
+                    <p className="text-xl font-semibold text-slate-900">{formatCurrency(Math.round(totalHt))}</p>
                     <p className="text-xs text-slate-400">{t('stock:cadencier.coverage', 'Couverture')}: {filters.coverage_days} {t('stock:analyse.day_short', 'j')}</p>
                   </div>
                 </CardContent>
@@ -402,7 +402,7 @@ const Cadencier: React.FC = () => {
                       <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                         {t('stock:cadencier.selection', 'Sélection')}
                       </p>
-                      <p className="text-xl font-bold text-slate-900">
+                      <p className="text-xl font-normal text-slate-900">
                         {selectedItems.length} <span className="text-sm font-normal text-slate-500">{t('stock:cadencier.products', 'produits')}</span>
                       </p>
                       <p className="text-xs text-slate-400">{formatCurrency(Math.round(selectedTotal))}</p>
@@ -442,7 +442,7 @@ const Cadencier: React.FC = () => {
           <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">
               <Package className="size-4 text-emerald-600" />
-              <h3 className="font-semibold text-sm text-slate-700">
+              <h3 className="font-normal text-sm text-slate-700">
                 {t('stock:cadencier.list', 'Lignes du cadencier')}
               </h3>
             </div>
@@ -464,7 +464,7 @@ const Cadencier: React.FC = () => {
                         <TableHead
                           key={h}
                           scope="col"
-                          className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                          className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${widths[i]} ${
                             i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                           }`}
                         >
@@ -510,7 +510,7 @@ const Cadencier: React.FC = () => {
                         <TableHead
                           key={h}
                           scope="col"
-                          className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                          className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${widths[i]} ${
                             i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                           }`}
                         >
@@ -553,7 +553,7 @@ const Cadencier: React.FC = () => {
                             />
                           </TableCell>
                           <TableCell className="px-3 py-2">
-                            <div className="font-semibold text-slate-900 truncate text-sm" title={item.produit_nom}>{item.produit_nom}</div>
+                            <div className="font-normal text-slate-900 truncate text-sm" title={item.produit_nom}>{item.produit_nom}</div>
                             <div className="text-caption text-slate-500 mt-0.5">
                               CIP: {item.cip1 || '-'}
                               {item.rayon_nom && <span className="ml-2">· {item.rayon_nom}</span>}
@@ -574,7 +574,7 @@ const Cadencier: React.FC = () => {
                           </TableCell>
                           <TableCell className="px-3 py-2 text-center">
                             <span className={cn(
-                              'text-xs font-semibold',
+                              'text-xs font-normal',
                               item.couverture_jours === 9999 ? 'text-slate-400' :
                               item.couverture_jours < 7 ? 'text-red-600' :
                               item.couverture_jours < 14 ? 'text-amber-600' : 'text-blue-600'
@@ -582,16 +582,16 @@ const Cadencier: React.FC = () => {
                               {item.couverture_jours === 9999 ? '∞' : `${item.couverture_jours} ${t('stock:analyse.day_short', 'j')}`}
                             </span>
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-center font-semibold text-slate-700 text-sm">
+                          <TableCell className="px-3 py-2 text-center font-normal text-slate-700 text-sm">
                             {item.stock_cible}
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-center font-bold text-emerald-600 text-sm">
+                          <TableCell className="px-3 py-2 text-center font-normal text-emerald-600 text-sm">
                             {item.quantite_suggeree}
                           </TableCell>
                           <TableCell className="px-3 py-2 text-right font-mono text-xs text-slate-600">
                             {formatCurrency(Math.round(item.prix_achat))}
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-right font-semibold text-emerald-600 text-sm">
+                          <TableCell className="px-3 py-2 text-right font-normal text-emerald-600 text-sm">
                             {formatCurrency(Math.round(item.montant_ht))}
                           </TableCell>
                           <TableCell className="px-3 py-2 text-center">
@@ -626,7 +626,7 @@ const Cadencier: React.FC = () => {
                   totalPages={totalPages}
                   onPageChange={(p) => fetchCadencier(p)}
                 />
-                <span className="min-w-[3rem] text-center text-sm font-semibold text-slate-900">
+                <span className="min-w-[3rem] text-center text-sm font-normal text-slate-900">
                   {page}
                 </span>
               </div>

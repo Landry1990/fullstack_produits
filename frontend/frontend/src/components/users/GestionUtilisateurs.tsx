@@ -206,7 +206,7 @@ export default function GestionUtilisateurs() {
     <PageContainer variant="dense" className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-4">
-          <h1 className="text-2xl font-bold text-slate-800">{t('title')}</h1>
+          <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">{t('title')}</h1>
           <Badge variant="ghost">
             {users.filter(u => u.is_active).length} {t('tabs.active', 'Actifs')}
           </Badge>
@@ -216,7 +216,7 @@ export default function GestionUtilisateurs() {
             <Users className="h-5 w-5" />
             {t('groupes.manage', { defaultValue: 'Groupes' })}
           </Button>
-          <Button onClick={() => handleOpenModal()}>
+          <Button className="gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20" onClick={() => handleOpenModal()}>
             <UserPlus className="h-5 w-5" />
             {t('new_user')}
           </Button>

@@ -84,10 +84,10 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                 <div className="border-b border-slate-200 p-6 flex justify-between items-center bg-slate-100">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <h2 id="product-details-modal-title" className="text-xl font-bold text-slate-800">
+                            <h2 id="product-details-modal-title" className="text-xl font-semibold text-slate-800">
                                 {t('invoice_details')}
                             </h2>
-                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-normal ${
                                 facture.status === 'PAY'
                                     ? 'bg-emerald-100 text-emerald-700'
                                     : facture.status === 'ANN'
@@ -185,7 +185,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                         </div>
                     ) : (
                         <table className="w-full text-left border-collapse">
-                            <thead className="bg-slate-100 sticky top-0 z-10 text-xs uppercase text-slate-500 font-semibold tracking-wider">
+                            <thead className="bg-slate-100 sticky top-0 z-10 text-xs uppercase text-slate-500 font-normal tracking-wider">
                                 <tr>
                                     <th className="px-6 py-4 border-b border-slate-200">{t('fields.product')}</th>
                                     <th className="px-6 py-4 text-center border-b border-slate-200">{t('fields.quantity')}</th>
@@ -209,7 +209,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                                                         {prod.produit_nom}
                                                     </div>
                                                     {prod.is_chronic && (
-                                                        <span className="flex items-center gap-1 text-caption bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded-full border border-emerald-100 font-bold animate-pulse">
+                                                        <span className="flex items-center gap-1 text-caption bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded-full border border-emerald-100 font-normal animate-pulse">
                                                             <CheckCircle2 className="size-2.5" />
                                                             {t('details.chronic_badge')}
                                                         </span>
@@ -290,22 +290,22 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                     <div className="flex justify-end">
                     <div className="flex flex-wrap items-center justify-end gap-8 text-sm">
                         <div className="flex flex-col items-end border-r border-slate-300 pr-8 last:border-0 last:pr-0">
-                            <span className="text-caption uppercase font-black tracking-widest text-slate-500 mb-1">{t('fields.subtotal_ht')}</span>
-                            <span className="font-mono font-bold text-slate-800">{formatCurrency(totals.totalHt)}</span>
+                            <span className="text-caption uppercase font-normal tracking-widest text-slate-500 mb-1">{t('fields.subtotal_ht')}</span>
+                            <span className="font-mono font-semibold text-slate-800">{formatCurrency(totals.totalHt)}</span>
                         </div>
                         <div className="flex flex-col items-end border-r border-slate-300 pr-8 last:border-0 last:pr-0">
-                            <span className="text-caption uppercase font-black tracking-widest text-slate-500 mb-1">{t('fields.vat')}</span>
-                            <span className="font-mono font-bold text-slate-800">{formatCurrency(totals.totalTva)}</span>
+                            <span className="text-caption uppercase font-normal tracking-widest text-slate-500 mb-1">{t('fields.vat')}</span>
+                            <span className="font-mono font-semibold text-slate-800">{formatCurrency(totals.totalTva)}</span>
                         </div>
                         {totals.remise > 0 && (
                             <div className="flex flex-col items-end border-r border-slate-300 pr-8 last:border-0 last:pr-0">
-                                <span className="text-caption uppercase font-black tracking-widest text-orange-500 mb-1">{t('table.discount')}</span>
-                                <span className="font-mono font-bold text-amber-600">-{formatCurrency(totals.remise)}</span>
+                                <span className="text-caption uppercase font-normal tracking-widest text-orange-500 mb-1">{t('table.discount')}</span>
+                                <span className="font-mono font-semibold text-amber-600">-{formatCurrency(totals.remise)}</span>
                             </div>
                         )}
                         <div className="flex flex-col items-end bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 shadow-sm">
-                            <span className="text-caption uppercase font-black tracking-widest text-blue-500 mb-1">{t('fields.total_ttc')}</span>
-                            <span className="font-mono text-xl text-blue-600 font-black tracking-tight">
+                            <span className="text-caption uppercase font-normal tracking-widest text-blue-500 mb-1">{t('fields.total_ttc')}</span>
+                            <span className="font-mono text-xl text-blue-600 font-normal tracking-tight">
                                 {formatCurrency(totals.totalTtc)}
                             </span>
                         </div>
@@ -315,8 +315,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                     <div className="flex justify-end mt-4">
                         {Math.abs(totals.partClient - totals.totalTtc) > 1 && (
                             <div className="flex items-center gap-4 text-white bg-blue-500 py-2.5 px-5 rounded-xl shadow-lg">
-                                <span className="uppercase text-caption font-black tracking-widest opacity-80 border-r border-white/20 pr-4">{t('details.to_pay_client')}</span>
-                                <span className="font-mono text-2xl font-black tracking-tight">
+                                <span className="uppercase text-caption font-normal tracking-widest opacity-80 border-r border-white/20 pr-4">{t('details.to_pay_client')}</span>
+                                <span className="font-mono text-2xl font-normal tracking-tight">
                                     {formatCurrency(totals.partClient)}
                                 </span>
                             </div>

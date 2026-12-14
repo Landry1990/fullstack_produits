@@ -165,7 +165,7 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
             maxWidth="max-w-2xl"
         >
             <div className="space-y-5 p-6">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-xs font-normal text-slate-400 uppercase tracking-widest">
                     {t('creances:releves_excel.subtitle')}
                 </p>
 
@@ -175,7 +175,7 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                         <button
                             key={p.key}
                             onClick={() => applyPreset(p.key)}
-                            className={`h-9 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
+                            className={`h-9 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
                                 preset === p.key
                                     ? 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-sm'
                                     : 'bg-white border-slate-200 text-slate-400 hover:text-slate-500'
@@ -189,25 +189,25 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                 {/* Dates + bouton charger */}
                 <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                        <label htmlFor="releves-excel-debut" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="releves-excel-debut" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Calendar className="size-3" /> {t('creances:filters.start_date')}
                         </label>
                         <LocalizedDateInput
                             id="releves-excel-debut"
                             value={dateDebut}
                             onChange={(e) => { setPreset('custom'); setDateDebut(e.target.value); }}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-bold text-slate-700"
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-normal text-slate-700"
                         />
                     </div>
                     <div className="space-y-1.5">
-                        <label htmlFor="releves-excel-fin" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="releves-excel-fin" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Calendar className="size-3" /> {t('creances:filters.end_date')}
                         </label>
                         <LocalizedDateInput
                             id="releves-excel-fin"
                             value={dateFin}
                             onChange={(e) => { setPreset('custom'); setDateFin(e.target.value); }}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-bold text-slate-700"
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-normal text-slate-700"
                         />
                     </div>
                 </div>
@@ -215,7 +215,7 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                 <button
                     onClick={loadClients}
                     disabled={loading}
-                    className="inline-flex items-center justify-center h-10 w-full rounded-xl bg-slate-700 text-white gap-2 shadow-md transition-all hover:bg-slate-800 font-bold uppercase tracking-widest text-caption disabled:opacity-50"
+                    className="inline-flex items-center justify-center h-10 w-full rounded-xl bg-slate-700 text-white gap-2 shadow-md transition-all hover:bg-slate-800 font-normal uppercase tracking-widest text-caption disabled:opacity-50"
                 >
                     {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
                     {t('creances:releves_excel.load')}
@@ -225,14 +225,14 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                 {loaded && (
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
                         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
-                            <span className="text-caption font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                            <span className="text-caption font-normal uppercase tracking-widest text-slate-500 flex items-center gap-2">
                                 <Users className="size-3.5" />
                                 {t('creances:releves_excel.clients_found', { count: clients.length })}
                             </span>
                             {clients.length > 0 && (
                                 <button
                                     onClick={() => setSelectedIds(allSelected ? new Set() : new Set(clients.map(c => c.id)))}
-                                    className="text-caption font-bold uppercase tracking-widest text-emerald-600 hover:text-emerald-700"
+                                    className="text-caption font-normal uppercase tracking-widest text-emerald-600 hover:text-emerald-700"
                                 >
                                     {allSelected ? t('creances:releves_excel.deselect_all') : t('creances:releves_excel.select_all')}
                                 </button>
@@ -253,11 +253,11 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                                             checked={selectedIds.has(c.id)}
                                             onCheckedChange={() => toggleClient(c.id)}
                                         />
-                                        <span className="flex-1 text-xs font-bold text-slate-700 truncate">{c.client}</span>
-                                        <span className="text-caption font-bold text-slate-400">
+                                        <span className="flex-1 text-xs font-normal text-slate-700 truncate">{c.client}</span>
+                                        <span className="text-caption font-normal text-slate-400">
                                             {t('creances:invoices_count', { count: c.nb_factures })}
                                         </span>
-                                        <span className="text-xs font-black text-emerald-600 w-28 text-right">
+                                        <span className="text-xs font-normal text-emerald-600 w-28 text-right">
                                             {formatCurrency(Math.round(Number(c.solde_du)))}
                                         </span>
                                     </label>
@@ -273,13 +273,13 @@ export const RelevesExcelModal: React.FC<RelevesExcelModalProps> = ({ isOpen, on
                     {t('creances:releves_excel.transmit_hint')}
                 </p>
                 <div className="pt-1 flex gap-3">
-                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
                         {t('creances:payment_modal.cancel')}
                     </button>
                     <button
                         onClick={generateAndTransmit}
                         disabled={generating || selectedIds.size === 0}
-                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest bg-indigo-600 text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-colors gap-2 disabled:opacity-50"
+                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest bg-indigo-600 text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-colors gap-2 disabled:opacity-50"
                     >
                         {generating ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                         {t('creances:releves_excel.generate_transmit', { count: selectedIds.size })}

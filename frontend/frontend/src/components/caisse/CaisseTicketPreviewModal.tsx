@@ -220,7 +220,7 @@ export function CaisseTicketPreviewModal({
           <button
             ref={closeButtonRef}
             type="button"
-            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
+            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-normal text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
             onClick={onClose}
           >
             {t('common:close')}
@@ -229,7 +229,7 @@ export function CaisseTicketPreviewModal({
             <button
               ref={whatsappButtonRef}
               type="button"
-              className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-semibold border-2 border-emerald-500 text-emerald-600 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
+              className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-normal border-2 border-emerald-500 text-emerald-600 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
               onClick={onSendWhatsApp}
               disabled={loading}
             >
@@ -242,7 +242,7 @@ export function CaisseTicketPreviewModal({
           {settings?.telegram_enabled && onSendTelegram && (
             <button
               type="button"
-              className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-semibold border-2 border-sky-500 text-sky-600 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-colors"
+              className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-normal border-2 border-sky-500 text-sky-600 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-colors"
               onClick={onSendTelegram}
               disabled={loading}
               title={t('common:telegram.send_invoice')}
@@ -254,7 +254,7 @@ export function CaisseTicketPreviewModal({
           <button
             ref={invoiceButtonRef}
             type="button"
-            className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-semibold border-2 border-sky-500 text-sky-600 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-colors"
+            className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-normal border-2 border-sky-500 text-sky-600 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition-colors"
             onClick={handlePrintInvoice}
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
@@ -263,7 +263,7 @@ export function CaisseTicketPreviewModal({
           <button
             ref={printButtonRef}
             type="button"
-            className="inline-flex items-center justify-center h-8 px-6 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus:ring-white focus:ring-2 focus:ring-offset-2 focus:ring-offset-emerald-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center h-8 px-6 rounded-lg text-xs font-normal bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus:ring-white focus:ring-2 focus:ring-offset-2 focus:ring-offset-emerald-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={handlePrint}
             disabled={printing || loading}
           >

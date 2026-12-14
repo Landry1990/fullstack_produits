@@ -43,7 +43,7 @@ const BulkActionsMenu: React.FC<BulkActionsMenuProps> = React.memo(({
         if (!p) return null;
         return (
             <>
-                <li className="px-4 py-2 text-caption font-black uppercase tracking-widest text-slate-400">
+                <li className="px-4 py-2 text-caption font-normal uppercase tracking-widest text-slate-400">
                     {t('common:single_selection')}
                 </li>
                 {p.status === 'ATT' && (
@@ -85,7 +85,7 @@ const BulkActionsMenu: React.FC<BulkActionsMenuProps> = React.memo(({
     }
     return (
         <>
-            <li className="px-4 py-2 text-caption font-black uppercase tracking-widest text-slate-400">
+            <li className="px-4 py-2 text-caption font-normal uppercase tracking-widest text-slate-400">
                 {t('common:bulk_actions')}
             </li>
             <li>
@@ -237,7 +237,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                             {headers.map((h) => (
                                 <TableHead
                                     key={h.key}
-                                    className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${h.width} ${
+                                    className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${h.width} ${
                                         h.align === 'left' ? 'text-left' : h.align === 'right' ? 'text-right' : 'text-center'
                                     }`}
                                 >
@@ -271,7 +271,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                     </svg>
                 </div>
-                <h3 className="text-base font-semibold text-slate-700">{t('stock:promis.messages.empty')}</h3>
+                <h3 className="text-base font-normal text-slate-700">{t('stock:promis.messages.empty')}</h3>
             </div>
         );
     }
@@ -320,7 +320,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                             {headers.map((h) => (
                                 <TableHead
                                     key={h.key}
-                                    className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${h.width} ${
+                                    className={`px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 ${h.width} ${
                                         h.align === 'left' ? 'text-left' : h.align === 'right' ? 'text-right' : 'text-center'
                                     }`}
                                 >
@@ -363,7 +363,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
                                     <div className="flex flex-col">
-                                        <span className="font-semibold text-slate-900 text-sm">{format(new Date(p.date_promis), 'dd/MM/yyyy', { locale: currentLocale })}</span>
+                                        <span className="font-normal text-slate-900 text-sm">{format(new Date(p.date_promis), 'dd/MM/yyyy', { locale: currentLocale })}</span>
                                         <span className="text-caption text-slate-500">{format(new Date(p.date_promis), 'HH:mm', { locale: currentLocale })}</span>
                                     </div>
                                 </TableCell>
@@ -375,7 +375,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
                                     <div className="truncate" title={p.produit_name}>
-                                        <span className="font-semibold text-slate-900 text-sm">{p.produit_name}</span>
+                                        <span className="font-normal text-slate-900 text-sm">{p.produit_name}</span>
                                     </div>
                                     {p.produit_cip && <div className="text-caption text-slate-500 font-mono mt-0.5">{p.produit_cip}</div>}
                                 </TableCell>
@@ -478,7 +478,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                                                             <MessageCircle className="size-4" />
                                                             {t('stock:promis.actions.sms')}
                                                         </DropdownMenuItem>
-                                                        <DropdownMenuItem onClick={() => onWhatsApp(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-semibold">
+                                                        <DropdownMenuItem onClick={() => onWhatsApp(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-normal">
                                                             <svg className="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.396.015 12.03c0 2.12.541 4.191 1.57 6.017L0 24l6.135-1.61a11.75 11.75 0 005.917 1.595h.004c6.637 0 12.032-5.396 12.035-12.032.002-3.218-1.248-6.242-3.517-8.511z"/></svg>
                                                             {t('stock:promis.actions.whatsapp')}
                                                         </DropdownMenuItem>
@@ -487,7 +487,7 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                                                 {p.status === 'ATT' && (
                                                     <>
                                                         <DropdownMenuSeparator />
-                                                        <DropdownMenuItem onClick={() => onDeliver(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-semibold">
+                                                        <DropdownMenuItem onClick={() => onDeliver(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-normal">
                                                             <Check className="size-4" />
                                                             {t('stock:promis.actions.deliver')}
                                                         </DropdownMenuItem>
@@ -501,12 +501,12 @@ export const PromisTable: React.FC<PromisTableProps> = ({
                                                     <>
                                                         <DropdownMenuSeparator />
                                                         {!p.client_informe_le && onInform && (
-                                                            <DropdownMenuItem onClick={() => onInform(p.id)} className="gap-2 cursor-pointer text-blue-600 focus:text-blue-700 font-semibold">
+                                                            <DropdownMenuItem onClick={() => onInform(p.id)} className="gap-2 cursor-pointer text-blue-600 focus:text-blue-700 font-normal">
                                                                 <Phone className="size-4" />
                                                                 {t('stock:promis.actions.inform')}
                                                             </DropdownMenuItem>
                                                         )}
-                                                        <DropdownMenuItem onClick={() => onDeliver(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-semibold">
+                                                        <DropdownMenuItem onClick={() => onDeliver(p.id)} className="gap-2 cursor-pointer text-emerald-600 focus:text-emerald-700 font-normal">
                                                             <Check className="size-4" />
                                                             {t('stock:promis.actions.deliver')}
                                                         </DropdownMenuItem>

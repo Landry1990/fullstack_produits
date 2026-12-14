@@ -105,7 +105,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 sm:p-8 border-b border-base-200 bg-base-100">
                     <div>
-                        <h2 id="objectives-settings-title" className="text-2xl font-black tracking-tight text-base-content flex items-center gap-3">
+                        <h2 id="objectives-settings-title" className="text-2xl font-normal tracking-tight text-base-content flex items-center gap-3">
                             <Target className="size-6 text-primary" />
                             {t('manager_dashboard.settings.title')}
                         </h2>
@@ -138,7 +138,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                         <>
                             {/* Mode Selection */}
                             <div className="space-y-4" role="group" aria-labelledby="objectives-mode-label">
-                                <span id="objectives-mode-label" className="text-sm font-bold text-base-content/60 uppercase tracking-wider block">
+                                <span id="objectives-mode-label" className="text-sm font-normal text-base-content/60 uppercase tracking-wider block">
                                     {t('manager_dashboard.settings.mode_label')}
                                 </span>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -153,7 +153,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         }`}
                                     >
                                         <Hand className={`size-6 mb-3 ${config.mode === 'MANUEL' ? 'text-primary' : 'text-base-content/60'}`} />
-                                        <h3 className={`font-bold ${config.mode === 'MANUEL' ? 'text-primary' : ''}`}>{t('manager_dashboard.settings.modes.manual_title')}</h3>
+                                        <h3 className={`font-normal ${config.mode === 'MANUEL' ? 'text-primary' : ''}`}>{t('manager_dashboard.settings.modes.manual_title')}</h3>
                                         <p className="text-xs mt-1 leading-relaxed opacity-80">{t('manager_dashboard.settings.modes.manual_desc')}</p>
                                     </button>
 
@@ -168,7 +168,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         }`}
                                     >
                                         <Target className={`size-6 mb-3 ${config.mode === 'FIXE' ? 'text-purple-600' : 'text-base-content/60'}`} />
-                                        <h3 className={`font-bold ${config.mode === 'FIXE' ? 'text-purple-600' : ''}`}>{t('manager_dashboard.settings.modes.fixed_title')}</h3>
+                                        <h3 className={`font-normal ${config.mode === 'FIXE' ? 'text-purple-600' : ''}`}>{t('manager_dashboard.settings.modes.fixed_title')}</h3>
                                         <p className="text-xs mt-1 leading-relaxed opacity-80">{t('manager_dashboard.settings.modes.fixed_desc')}</p>
                                     </button>
 
@@ -183,7 +183,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         }`}
                                     >
                                         <TrendingUp className={`size-6 mb-3 ${config.mode === 'DYNAMIQUE' ? 'text-warning' : 'text-base-content/60'}`} />
-                                        <h3 className={`font-bold ${config.mode === 'DYNAMIQUE' ? 'text-warning' : ''}`}>{t('manager_dashboard.settings.modes.dynamic_title')}</h3>
+                                        <h3 className={`font-normal ${config.mode === 'DYNAMIQUE' ? 'text-warning' : ''}`}>{t('manager_dashboard.settings.modes.dynamic_title')}</h3>
                                         <p className="text-xs mt-1 leading-relaxed opacity-80">{t('manager_dashboard.settings.modes.dynamic_desc')}</p>
                                     </button>
                                 </div>
@@ -196,7 +196,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         {/* Objectif de marge mensuelle */}
                                         <div className="flex flex-col gap-1">
                                             <label htmlFor="objectif-marge-mensuelle" className="flex flex-col">
-                                                <span className="text-sm font-bold">{t('manager_dashboard.settings.fixed.monthly_margin_label')}</span>
+                                                <span className="text-sm font-normal">{t('manager_dashboard.settings.fixed.monthly_margin_label')}</span>
                                             </label>
                                             <div className="flex">
                                                 <input
@@ -217,7 +217,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         <div className="grid sm:grid-cols-2 gap-6">
                                             <div className="flex flex-col gap-1">
                                                 <label htmlFor="objectif-coefficient" className="flex flex-col">
-                                                    <span className="text-sm font-bold">{t('manager_dashboard.settings.fixed.coefficient_label')}</span>
+                                                    <span className="text-sm font-normal">{t('manager_dashboard.settings.fixed.coefficient_label')}</span>
                                                 </label>
                                                 <div className="flex">
                                                     <input
@@ -239,7 +239,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
 
                                             <div className="flex flex-col gap-1">
                                                 <label htmlFor="objectif-jours-semaine" className="flex flex-col">
-                                                    <span className="text-sm font-bold">{t('manager_dashboard.settings.fixed.days_per_week')}</span>
+                                                    <span className="text-sm font-normal">{t('manager_dashboard.settings.fixed.days_per_week')}</span>
                                                 </label>
                                                 <select
                                                     id="objectif-jours-semaine"
@@ -257,7 +257,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                         {/* Aperçu CA déduit */}
                                         {config.marge_objectif_mensuel > 0 && config.coefficient_marge > 1 && (
                                             <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-sm">
-                                                <div className="flex items-center gap-2 text-emerald-700 font-bold mb-1">
+                                                <div className="flex items-center gap-2 text-emerald-700 font-normal mb-1">
                                                     <TrendingUp className="size-4" />
                                                     {t('manager_dashboard.settings.fixed.preview_title')}
                                                 </div>
@@ -273,7 +273,7 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                                 {config.mode === 'DYNAMIQUE' && (
                                     <div className="flex flex-col gap-1 max-w-xs animate-in slide-in-from-top-2 fade-in">
                                         <label htmlFor="objectif-croissance" className="flex flex-col">
-                                            <span className="text-sm font-bold">{t('manager_dashboard.settings.dynamic.growth_label')}</span>
+                                            <span className="text-sm font-normal">{t('manager_dashboard.settings.dynamic.growth_label')}</span>
                                         </label>
                                         <div className="flex">
                                             <input
@@ -307,14 +307,14 @@ export function ObjectivesSettings({ isOpen, onClose }: Props) {
                 <div className="p-6 sm:p-8 border-t border-base-200 bg-base-50 flex justify-end gap-3 mt-auto">
                     <Button 
                         onClick={onClose}
-                        variant="ghost" className="rounded-xl font-bold"
+                        variant="ghost" className="rounded-xl font-normal"
                         disabled={mutation.isPending}
                     >
                         {t('common:cancel')}
                     </Button>
                     <Button 
                         onClick={handleSave}
-                        variant="default" className="rounded-xl font-bold gap-2 min-w-[140px]"
+                        variant="default" className="rounded-xl font-normal gap-2 min-w-[140px]"
                         disabled={mutation.isPending || isLoading}
                     >
                         {mutation.isPending ? (

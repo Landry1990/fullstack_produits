@@ -71,7 +71,7 @@ export default function VirementTresorerieDialog({ open, onClose }: Props) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
             <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4">
                 <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
                         <ArrowLeftRight className="size-5 text-sky-600" />
                         {t('virement.title')}
                     </h3>

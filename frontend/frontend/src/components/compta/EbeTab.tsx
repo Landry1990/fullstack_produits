@@ -45,7 +45,7 @@ export default function EbeTab({ dateRange }: { dateRange: { start: string; end:
                         </TableHeader>
                         <TableBody>
                             {data.lignes.map(row => (
-                                <TableRow key={row.ref} className={row.ref.startsWith('X') ? 'bg-blue-50 font-semibold' : ''}>
+                                <TableRow key={row.ref} className={row.ref.startsWith('X') ? 'bg-blue-50 font-normal' : ''}>
                                     <TableCell>{row.ref}</TableCell>
                                     <TableCell>{t(`ebe.rows.${row.ref}`)}</TableCell>
                                     <TableCell>{row.comptes.join(', ') || '—'}</TableCell>

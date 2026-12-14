@@ -200,14 +200,14 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   />
                 </TableHead>
               )}
-              <TableHead scope="col" className="w-[72px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.ticket')}</TableHead>
-              <TableHead scope="col" className="w-[128px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.invoice')}</TableHead>
-              <TableHead scope="col" className="w-[200px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.client')}</TableHead>
-              <TableHead scope="col" className="hidden lg:table-cell w-[100px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.date')}</TableHead>
-              <TableHead scope="col" className="hidden xl:table-cell w-[220px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.products')}</TableHead>
-              <TableHead scope="col" className="hidden md:table-cell w-[120px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.seller')}</TableHead>
-              <TableHead scope="col" className="w-[120px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('table.amount')}</TableHead>
-              <TableHead scope="col" className="w-[170px] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('table.actions')}</TableHead>
+              <TableHead scope="col" className="w-[72px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.ticket')}</TableHead>
+              <TableHead scope="col" className="w-[128px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.invoice')}</TableHead>
+              <TableHead scope="col" className="w-[200px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.client')}</TableHead>
+              <TableHead scope="col" className="hidden lg:table-cell w-[100px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.date')}</TableHead>
+              <TableHead scope="col" className="hidden xl:table-cell w-[220px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.products')}</TableHead>
+              <TableHead scope="col" className="hidden md:table-cell w-[120px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.seller')}</TableHead>
+              <TableHead scope="col" className="w-[120px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('table.amount')}</TableHead>
+              <TableHead scope="col" className="w-[170px] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -255,12 +255,12 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                     </TableCell>
                   )}
                   <TableCell className="px-3 py-2">
-                    <span className="inline-flex items-center justify-center min-w-[1.75rem] px-2 h-6 rounded-md bg-slate-800 text-white text-xs font-bold shadow-sm">
+                    <span className="inline-flex items-center justify-center min-w-[1.75rem] px-2 h-6 rounded-md bg-slate-800 text-white text-xs font-normal shadow-sm">
                       {facture.session_ticket_number || '?'}
                     </span>
                   </TableCell>
                   <TableCell className="px-3 py-2">
-                    <div className="font-bold text-sky-600">#{facture.numero_facture}</div>
+                    <div className="font-normal text-sky-600">#{facture.numero_facture}</div>
                     {hasTiersPayant && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-700 border-amber-200 mt-1 text-caption">{t('table.tiers_payant')}</Badge>
                     )}
@@ -269,7 +269,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                     )}
                   </TableCell>
                   <TableCell className="px-3 py-2">
-                    <div className="truncate font-bold" title={facture.client_name || t('table.passerby_client')}>{facture.client_name || t('table.passerby_client')}</div>
+                    <div className="truncate font-normal" title={facture.client_name || t('table.passerby_client')}>{facture.client_name || t('table.passerby_client')}</div>
                   </TableCell>
                   <TableCell className="px-3 py-2 text-xs hidden lg:table-cell text-slate-600">
                     <div className="font-medium">{new Date(facture.date).toLocaleDateString(dateLocale, {
@@ -300,7 +300,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   <TableCell className="hidden px-3 py-2 text-xs md:table-cell">
                     <div className="truncate font-medium" title={facture.created_by_name || '-'}>{facture.created_by_name || '-'}</div>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap px-3 py-2 text-right font-mono text-lg font-bold text-slate-800">
+                  <TableCell className="whitespace-nowrap px-3 py-2 text-right font-mono text-lg font-normal text-slate-800">
                     {montantAPayer} {t('common:currency_symbol', 'F')}
                     {couponPourCetteFacture && (
                       <div className="text-xs font-normal text-slate-500 line-through flex items-center justify-end gap-1">
@@ -435,7 +435,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                 <Package className="size-5" />
               </div>
               <div className="min-w-0">
-                <DialogTitle id="preview-title" className="text-lg font-bold text-slate-800 truncate">
+                <DialogTitle id="preview-title" className="text-lg font-normal text-slate-800 truncate">
                   {t('table.products_preview_title', { numero: previewFacture?.numero_facture })}
                 </DialogTitle>
                 <DialogDescription id="preview-desc" className="text-xs text-slate-500 truncate">
@@ -451,10 +451,10 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                 <Table className="table-fixed">
                   <TableHeader>
                     <TableRow className="bg-slate-50 hover:bg-slate-50">
-                      <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('table.product')}</TableHead>
-                      <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('table.quantity')}</TableHead>
-                      <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('table.unit_price_short')}</TableHead>
-                      <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('table.total')}</TableHead>
+                      <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('table.product')}</TableHead>
+                      <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('table.quantity')}</TableHead>
+                      <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('table.unit_price_short')}</TableHead>
+                      <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('table.total')}</TableHead>
                       <TableHead scope="col" className="w-10 px-3 py-2 text-center"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -469,7 +469,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                         <TableRow key={p.id ?? p.produit_id ?? p.produit ?? `row-${name}-${p.lot}`} className="group">
                           <TableCell className="px-3 py-2">
                             <div className="flex flex-col">
-                              <span className="font-semibold text-slate-800">{name}</span>
+                              <span className="font-normal text-slate-800">{name}</span>
                               {p.lot && <span className="text-caption text-slate-400">Lot: {p.lot}</span>}
                             </div>
                           </TableCell>
@@ -498,7 +498,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                                   >
                                     <Minus className="size-3.5" />
                                   </Button>
-                                  <span className="font-bold min-w-[1.5rem] text-sm">{qty}</span>
+                                  <span className="font-normal min-w-[1.5rem] text-sm">{qty}</span>
                                   <Button
                                     variant="ghost"
                                     size="icon"
@@ -513,12 +513,12 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                                   </Button>
                                 </>
                               ) : (
-                                <span className="font-bold min-w-[1.5rem] text-sm">{qty}</span>
+                                <span className="font-normal min-w-[1.5rem] text-sm">{qty}</span>
                               )}
                             </div>
                           </TableCell>
                           <TableCell className="px-3 py-2 text-right font-mono text-sm text-slate-600">{Math.round(price)} {t('common:currency_symbol', 'F')}</TableCell>
-                          <TableCell className="px-3 py-2 text-right font-mono font-bold text-sm text-slate-800">{Math.round(qty * price)} {t('common:currency_symbol', 'F')}</TableCell>
+                          <TableCell className="px-3 py-2 text-right font-mono font-semibold text-sm text-slate-800">{Math.round(qty * price)} {t('common:currency_symbol', 'F')}</TableCell>
                           <TableCell className="px-3 py-2 text-right">
                             {canModify && (
                               <Button
@@ -548,8 +548,8 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   </TableBody>
                 </Table>
                 <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-t border-slate-200">
-                  <span className="text-sm font-semibold text-slate-600">{t('table.total_ttc')}</span>
-                  <span className="text-lg font-bold font-mono text-emerald-600">
+                  <span className="text-sm font-normal text-slate-600">{t('table.total_ttc')}</span>
+                  <span className="text-lg font-normal font-mono text-emerald-600">
                     {Math.round(Number(previewFacture.total_ttc))} {t('common:currency_symbol', 'F')}
                   </span>
                 </div>

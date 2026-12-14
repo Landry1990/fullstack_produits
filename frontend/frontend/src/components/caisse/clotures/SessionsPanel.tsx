@@ -29,7 +29,7 @@ export default function SessionsPanel({ state }: Props) {
       {/* Active Sessions Banner */}
       {(() => { const activeSessions = sessions.filter(s => s.est_actif); return activeSessions.length > 0 ? (
         <div className="mb-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
-          <h3 className="font-bold text-emerald-600 text-sm uppercase tracking-wider flex items-center gap-2 mb-3">
+          <h3 className="font-normal text-emerald-600 text-sm uppercase tracking-wider flex items-center gap-2 mb-3">
             <PlayCircle className="size-4 animate-pulse" />
             {t('sessions.active_title')}
           </h3>
@@ -37,8 +37,8 @@ export default function SessionsPanel({ state }: Props) {
             {activeSessions.map(session => (
               <div key={session.id} className="bg-white rounded-lg p-4 border border-emerald-200 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-bold text-sm">{session.poste_nom}</span>
-                  <Badge className="bg-emerald-500 text-white gap-1 font-bold">
+                  <span className="font-normal text-sm">{session.poste_nom}</span>
+                  <Badge className="bg-emerald-500 text-white gap-1 font-normal">
                     <span className="size-1.5 rounded-full bg-white animate-pulse"></span>
                     {t('sessions.status.open')}
                   </Badge>
@@ -68,14 +68,14 @@ export default function SessionsPanel({ state }: Props) {
           <table className="min-w-full table-fixed divide-y divide-slate-200">
             <thead className="bg-slate-100 sticky top-0 z-10">
               <tr>
-                <th className="w-20 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.status')}</th>
-                <th className="w-20 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.post')}</th>
-                <th className="w-28 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.cashier')}</th>
-                <th className="w-32 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.opening')}</th>
-                <th className="w-32 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.closing')}</th>
-                <th className="w-28 text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.fund')}</th>
-                <th className="w-28 text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.total_collected')}</th>
-                <th className="w-24 text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('sessions.table.actions')}</th>
+                <th className="w-20 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.status')}</th>
+                <th className="w-20 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.post')}</th>
+                <th className="w-28 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.cashier')}</th>
+                <th className="w-32 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.opening')}</th>
+                <th className="w-32 py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.closing')}</th>
+                <th className="w-28 text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.fund')}</th>
+                <th className="w-28 text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.total_collected')}</th>
+                <th className="w-24 text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('sessions.table.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 bg-white">
@@ -102,12 +102,12 @@ export default function SessionsPanel({ state }: Props) {
                     <tr key={session.id} className={cn("hover:bg-slate-50 transition-colors", session.est_actif ? 'bg-emerald-50/50' : '')}>
                       <td className="py-2 px-3">
                         {session.est_actif ? (
-                          <Badge className="bg-emerald-500 text-white gap-1 font-bold text-caption">
+                          <Badge className="bg-emerald-500 text-white gap-1 font-normal text-caption">
                             <PlayCircle className="size-3" />
                             {t('sessions.status.active')}
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="gap-1 font-bold text-slate-600 border-slate-200 text-caption">
+                          <Badge variant="outline" className="gap-1 font-normal text-slate-600 border-slate-200 text-caption">
                             <StopCircle className="size-3" />
                             {t('sessions.status.closed')}
                           </Badge>
@@ -116,18 +116,18 @@ export default function SessionsPanel({ state }: Props) {
                       <td className="py-2 px-3">
                         <div className="flex items-center gap-2">
                           <Monitor className="size-4 text-slate-400" />
-                          <span className="font-bold text-sm">{session.poste_nom}</span>
+                          <span className="font-normal text-sm">{session.poste_nom}</span>
                         </div>
                       </td>
                       <td className="py-2 px-3 font-medium text-sm">{session.ouvert_par_name}</td>
                       <td className="py-2 px-3">
-                        <div className="font-semibold text-sm">{formatDate(session.date_ouverture)}</div>
+                        <div className="font-normal text-sm">{formatDate(session.date_ouverture)}</div>
                       </td>
                       <td className="py-2 px-3">
                         {session.date_fermeture ? (
-                          <div className="font-semibold text-sm">{formatDate(session.date_fermeture)}</div>
+                          <div className="font-normal text-sm">{formatDate(session.date_fermeture)}</div>
                         ) : session.est_actif ? (
-                          <span className="text-emerald-600 font-bold text-xs animate-pulse">{t('sessions.status.in_progress')}</span>
+                          <span className="text-emerald-600 font-normal text-xs animate-pulse">{t('sessions.status.in_progress')}</span>
                         ) : (
                           <span className="text-slate-400 font-medium text-xs">{t('sessions.status.not_opened')}</span>
                         )}
@@ -135,7 +135,7 @@ export default function SessionsPanel({ state }: Props) {
                       <td className="text-right py-2 px-3 font-medium text-slate-700 text-sm">
                         {session.fond_de_caisse ? formatMoney(session.fond_de_caisse) : '-'}
                       </td>
-                      <td className="text-right py-2 px-3 font-bold text-emerald-600 text-sm">
+                      <td className="text-right py-2 px-3 font-normal text-emerald-600 text-sm">
                         {formatMoney(totalVentilation)}
                       </td>
                       <td className="text-center py-2 px-3">
@@ -164,7 +164,7 @@ export default function SessionsPanel({ state }: Props) {
               {t('sessions.pagination.showing', { start: (sessionPage - 1) * SESSION_PAGE_SIZE + 1, end: Math.min(sessionPage * SESSION_PAGE_SIZE, sessions.length), total: sessions.length })}
             </span>
             <div className="flex gap-1.5 items-center">
-              <span className="px-3 py-1.5 text-xs font-bold bg-slate-100 rounded-md flex items-center">{t('pagination.page', { current: sessionPage, total: sessionsTotalPages })}</span>
+              <span className="px-3 py-1.5 text-xs font-normal bg-slate-100 rounded-md flex items-center">{t('pagination.page', { current: sessionPage, total: sessionsTotalPages })}</span>
               <PaginationControls page={sessionPage} totalPages={sessionsTotalPages} onPageChange={setSessionPage} />
             </div>
           </div>

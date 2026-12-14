@@ -110,7 +110,7 @@ const CartTable = React.memo(({
   return (
     <Table className="w-full">
       <TableHeader className="sticky top-0 z-30 bg-slate-100">
-        <TableRow className="bg-slate-100 uppercase tracking-wider text-slate-500 font-semibold border-b border-slate-200 text-xs hover:bg-slate-100">
+        <TableRow className="bg-slate-100 uppercase tracking-wider text-slate-500 font-normal border-b border-slate-200 text-xs hover:bg-slate-100">
           <TableHead className="bg-slate-100 pl-2 md:pl-4 min-w-[120px] py-2">{t('facturation:cart.headers.product')}</TableHead>
           <TableHead className="bg-slate-100 text-right w-12 sm:w-20 py-2">{t('facturation:cart.headers.qty')}</TableHead>
           <TableHead className="bg-slate-100 text-right w-16 sm:w-24 py-2">{t('facturation:cart.headers.price')}</TableHead>

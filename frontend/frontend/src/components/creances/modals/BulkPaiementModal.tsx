@@ -44,10 +44,10 @@ export const BulkPaiementModal: React.FC<BulkPaiementModalProps> = ({
                         <Layers className="size-8 text-emerald-600" />
                     </div>
                     <div>
-                        <div className="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-1">
+                        <div className="text-sm font-normal text-emerald-600 uppercase tracking-widest mb-1">
                             {t('creances:bulk_modal.selected_invoices', { count })}
                         </div>
-                        <div className="text-3xl font-bold text-slate-800 italic tracking-tight">
+                        <div className="text-3xl font-normal text-slate-800 italic tracking-tight">
                             {formatCurrency(Math.round(totalAmount))}
                         </div>
                         <div className="text-xs text-slate-500">
@@ -73,7 +73,7 @@ export const BulkPaiementModal: React.FC<BulkPaiementModalProps> = ({
                 <div className="space-y-4">
                     {/* Montant personnalisé - Paiement partiel */}
                     <div className="space-y-1.5">
-                        <label htmlFor="bulk-montant" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="bulk-montant" className="text-caption font-semibold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Wallet className="size-3" /> {t('creances:bulk_payment.amount_label')}
                         </label>
                         <input
@@ -100,14 +100,14 @@ export const BulkPaiementModal: React.FC<BulkPaiementModalProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                        <label htmlFor="bulk-mode" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="bulk-mode" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <CreditCard className="size-3" /> {t('creances:bulk_modal.payment_mode')}
                         </label>
                         <select
                             id="bulk-mode"
                             value={form.modePaiement}
                             onChange={(e) => form.setModePaiement(e.target.value)}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                         >
                             <option value="especes">{t('creances:payment_modal.modes.cash')}</option>
                             <option value="om">{t('creances:payment_modal.modes.om')}</option>
@@ -120,7 +120,7 @@ export const BulkPaiementModal: React.FC<BulkPaiementModalProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                        <label htmlFor="bulk-reference" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="bulk-reference" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Hash className="size-3" /> {t('creances:bulk_modal.bulk_reference')}
                         </label>
                         <input
@@ -145,12 +145,12 @@ export const BulkPaiementModal: React.FC<BulkPaiementModalProps> = ({
                 </div>
 
                 <div className="pt-4 flex gap-3">
-                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
                         {t('creances:bulk_modal.cancel')}
                     </button>
                     <button
                         onClick={onConfirm}
-                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2"
+                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2"
                     >
                         <CheckCircle2 className="size-4" />
                         {t('creances:bulk_modal.confirm_payment')}

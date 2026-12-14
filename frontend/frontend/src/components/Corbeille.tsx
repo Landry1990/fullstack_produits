@@ -292,7 +292,7 @@ export default function Corbeille() {
               <Trash2 className="size-5 text-error" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-base-content tracking-tight">{t('title')}</h1>
+              <h1 className="text-lg font-normal text-base-content tracking-tight">{t('title')}</h1>
               <p className="text-xs text-base-content/40">{t('subtitle_count', { count: data?.total ?? 0 })}</p>
             </div>
           </div>
@@ -368,7 +368,7 @@ export default function Corbeille() {
             <div className="w-16 h-16 rounded-2xl bg-base-200 flex items-center justify-center mb-4">
               <Trash2 className="size-7 text-base-content/30" />
             </div>
-            <p className="font-semibold text-base-content/60 text-sm">{t('empty_state.title')}</p>
+            <p className="font-normal text-base-content/60 text-sm">{t('empty_state.title')}</p>
             <p className="text-xs mt-1">{t('empty_state.subtitle')}</p>
           </div>
         )}
@@ -376,9 +376,9 @@ export default function Corbeille() {
         {!loading && grouped.map(([section, items]) => (
           <div key={section} className="mb-6">
             <div className="flex items-center gap-2 mb-3 sticky top-0 bg-base-200 py-1 z-10">
-              <span className="text-caption font-black uppercase tracking-widest text-base-content/40">{section}</span>
+              <span className="text-caption font-normal uppercase tracking-widest text-base-content/40">{section}</span>
               <div className="flex-1 h-px bg-base-300" />
-              <span className="text-caption font-bold text-base-content/30">{items.length}</span>
+              <span className="text-caption font-normal text-base-content/30">{items.length}</span>
             </div>
             <div className="space-y-2">
               {items.map(item => {
@@ -398,7 +398,7 @@ export default function Corbeille() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-sm text-base-content truncate">{item.name}</span>
+                          <span className="font-normal text-sm text-base-content truncate">{item.name}</span>
                           <Badge variant="outline" className={`px-2 py-0 text-[10px] ${cfg.color}`}>{t(`badges.${item.type}`)}</Badge>
                         </div>
                         <div className="flex items-center gap-3 mt-1">
@@ -472,7 +472,7 @@ export default function Corbeille() {
                             if (v === null || v === undefined || v === '') return null;
                             return (
                               <Card key={k} className="p-4 bg-transparent border-2 shadow-none bg-base-200/50">
-                                <p className="text-caption font-bold uppercase tracking-wider text-base-content/40">{k.replace(/_/g, ' ')}</p>
+                                <p className="text-caption font-normal uppercase tracking-wider text-base-content/40">{k.replace(/_/g, ' ')}</p>
                                 <p className="text-xs text-base-content font-medium truncate">{String(v)}</p>
                               </Card>
                             );

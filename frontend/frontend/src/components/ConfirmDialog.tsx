@@ -68,7 +68,7 @@ export default function ConfirmDialog({
             <div className={`flex items-center justify-center size-10 rounded-xl shrink-0 ${config.iconClass}`}>
               <Icon className="size-5" />
             </div>
-            <DialogTitle className="text-base font-bold text-slate-900">
+            <DialogTitle className="text-base text-slate-900">
               {title}
             </DialogTitle>
           </div>

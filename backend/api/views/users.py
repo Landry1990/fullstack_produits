@@ -22,10 +22,15 @@ class LoginRateThrottle(AnonRateThrottle):
     THROTTLE_RATES = {'login': '5/min'}
 
 
-class SudoRateThrottle(AnonRateThrottle):
+class SudoRateThrottle(UserRateThrottle):
     """Throttle renforcé pour le mode sudo (verify_password)."""
     scope = 'sudo'
     THROTTLE_RATES = {'sudo': '5/min'}
+
+
+class SudoIPRateThrottle(SudoRateThrottle):
+    def get_cache_key(self, request, view):
+        return self.cache_format % {'scope': self.scope, 'ident': f'ip:{self.get_ident(request)}'}
 
 
 class PasswordChangeRateThrottle(UserRateThrottle):
@@ -299,7 +304,7 @@ class UserViewSet(BaseViewSetConfig, viewsets.ModelViewSet):
     def get_throttles(self):
         # Throttle renforcé pour verify_password (mode sudo)
         if self.action == 'verify_password':
-            return [SudoRateThrottle()]
+            return [SudoRateThrottle(), SudoIPRateThrottle()]
         # Throttle pour login_options : limite l'énumération de usernames
         if self.action == 'login_options':
             return [LoginOptionsRateThrottle()]

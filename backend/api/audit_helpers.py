@@ -2,7 +2,24 @@
 Helper functions for creating explicit audit log entries.
 Centralizes audit logging logic for consistent, readable audit trails.
 """
+import re
+
 from .models import AuditLog
+
+
+def _redact_audit_details(value):
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            normalized = re.sub(r'[^a-z0-9]', '', str(key).lower())
+            sensitive = normalized in {'authorization', 'cookie', 'setcookie', 'keyday', 'pwd'} or any(
+                marker in normalized for marker in ('password', 'passwd', 'token', 'secret', 'apikey', 'accesskey', 'privatekey')
+            )
+            result[key] = '[REDACTED]' if sensitive else _redact_audit_details(item)
+        return result
+    if isinstance(value, (list, tuple)):
+        return [_redact_audit_details(item) for item in value]
+    return value
 
 
 def log_audit(user, action, model_name, object_id, description, details=None, request=None):
@@ -43,7 +60,7 @@ def log_audit(user, action, model_name, object_id, description, details=None, re
             model_name=model_name,
             object_id=str(object_id) if object_id else None,
             description=safe_description,
-            details=details or {},
+            details=_redact_audit_details(details or {}),
             ip_address=ip_address
         )
     except Exception:

@@ -98,15 +98,15 @@ const ProductAutocomplete: React.FC<ProductAutocompleteProps> = ({
   if (selected) {
     return (
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
+        <label className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
           {icon} {label}
         </label>
         <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-50 to-emerald-100/60 border-2 border-emerald-200 rounded-xl px-4 py-3 transition-all">
-          <div className="size-9 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-black text-sm">
+          <div className="size-9 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-normal text-sm">
             {selected.name.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="font-bold text-slate-800 truncate">{selected.name}</div>
+            <div className="font-normal text-slate-800 truncate">{selected.name}</div>
             <div className="text-label text-slate-400 flex gap-3">
               <span>{t('common:cip')}: {selected.cip1 || t('common:not_available')}</span>
               <span>{t('common:stock')}: <b className={selected.stock <= 0 ? 'text-red-500' : 'text-emerald-600'}>{formatNumber(selected.stock)}</b></span>
@@ -131,7 +131,7 @@ const ProductAutocomplete: React.FC<ProductAutocompleteProps> = ({
 
   return (
     <div ref={containerRef}>
-      <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
+      <label className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
         {icon} {label}
       </label>
       <div className="relative">
@@ -486,13 +486,13 @@ const Transformations: React.FC = () => {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800 tracking-tight">{t('transformations.title')}</h1>
+              <h1 className="text-xl font-normal text-slate-800 tracking-tight">{t('transformations.title')}</h1>
               <p className="text-label font-medium text-slate-400 uppercase tracking-widest mt-0.5">{t('transformations.subtitle')}</p>
             </div>
           </div>
           <button 
             onClick={() => { resetRelationForm(); setIsRelationModalOpen(true); }}
-            className="inline-flex items-center gap-2 h-10 px-5 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 h-10 px-5 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm"
           >
             <Plus size={16} />
             {t('transformations.new_relation_btn')}
@@ -502,7 +502,7 @@ const Transformations: React.FC = () => {
         {/* Tab Navigation + Search */}
         <div className="px-6 py-2 bg-slate-50 flex items-center gap-1 border-t border-slate-100">
           <button 
-            className={`h-8 px-4 rounded-lg text-xs font-bold transition-all duration-200 ${
+            className={`h-8 px-4 rounded-lg text-xs font-normal transition-all duration-200 ${
               activeTab === 'relations' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-200'
             }`}
             onClick={() => setActiveTab('relations')}
@@ -510,7 +510,7 @@ const Transformations: React.FC = () => {
             {t('transformations.tabs.configured_relations')}
           </button>
           <button 
-            className={`h-8 px-4 rounded-lg text-xs font-bold transition-all duration-200 ${
+            className={`h-8 px-4 rounded-lg text-xs font-normal transition-all duration-200 ${
               activeTab === 'historique' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-200'
             }`}
             onClick={() => setActiveTab('historique')}
@@ -559,12 +559,12 @@ const Transformations: React.FC = () => {
                   <div key={relation.id} className="group relative bg-white border border-slate-200 rounded-2xl px-5 py-4 hover:border-emerald-300 transition-all hover:shadow-md flex items-center gap-4">
                     {/* Source */}
                     <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <div className="size-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 font-black shadow-inner shrink-0">
+                      <div className="size-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 font-normal shadow-inner shrink-0">
                         {relation.produit_source_nom.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-micro font-black text-slate-400 uppercase tracking-widest mb-0.5">{t('common:source')}</div>
-                        <div className="font-bold text-sm text-slate-700 truncate" title={relation.produit_source_nom}>{relation.produit_source_nom}</div>
+                        <div className="text-micro font-normal text-slate-400 uppercase tracking-widest mb-0.5">{t('common:source')}</div>
+                        <div className="font-normal text-sm text-slate-700 truncate" title={relation.produit_source_nom}>{relation.produit_source_nom}</div>
                         <div className="text-caption flex items-center gap-1.5 mt-0.5">
                           <span className="text-slate-400">{t('common:stock')}:</span>
                           <b className={(relation.produit_source_stock ?? 0) <= 0 ? 'text-red-500' : 'text-emerald-600'}>
@@ -577,21 +577,21 @@ const Transformations: React.FC = () => {
                     {/* Arrow + Ratio */}
                     <div className="flex flex-col items-center gap-1 shrink-0">
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-300 group-hover:text-emerald-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                      <span className="bg-emerald-600 text-white font-mono font-black text-caption h-5 px-2 rounded-full inline-flex items-center">1:{formatNumber(relation.ratio)}</span>
+                      <span className="bg-emerald-600 text-white font-mono font-semibold text-caption h-5 px-2 rounded-full inline-flex items-center">1:{formatNumber(relation.ratio)}</span>
                     </div>
 
                     {/* Destination */}
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <div className="min-w-0">
-                        <div className="text-micro font-black text-slate-400 uppercase tracking-widest mb-0.5">{t('stock:transformations.labels.dest')}</div>
-                        <div className="font-bold text-sm truncate text-emerald-600" title={relation.produit_destination_nom}>{relation.produit_destination_nom}</div>
+                        <div className="text-micro font-normal text-slate-400 uppercase tracking-widest mb-0.5">{t('stock:transformations.labels.dest')}</div>
+                        <div className="font-normal text-sm truncate text-emerald-600" title={relation.produit_destination_nom}>{relation.produit_destination_nom}</div>
                       </div>
                     </div>
 
                     {/* Actions */}
                     <div className="flex items-center gap-2 shrink-0">
                       <button
-                        className="h-9 px-5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-colors disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed"
+                        className="h-9 px-5 bg-emerald-600 text-white rounded-lg text-xs font-normal hover:bg-emerald-700 transition-colors disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed"
                         onClick={() => openTransformerModal(relation)}
                         disabled={(relation.produit_source_stock ?? 0) <= 0}
                         title={(relation.produit_source_stock ?? 0) <= 0 ? t('stock:transformations.labels.no_stock_tooltip') : undefined}
@@ -622,7 +622,7 @@ const Transformations: React.FC = () => {
                 <div className="overflow-x-auto whitespace-nowrap">
                   <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
                     <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
-                      <tr className="text-xs font-semibold uppercase tracking-wide text-slate-500 h-12">
+                      <tr className="text-xs font-normal uppercase tracking-wide text-slate-500 h-12">
                         <th className="w-28 px-3 py-2 whitespace-nowrap text-left">{t('transformations.table_history.date')}</th>
                         <th className="w-28 px-3 py-2 whitespace-nowrap text-left">{t('transformations.table_history.user')}</th>
                         <th className="w-[25%] px-3 py-2 whitespace-nowrap text-left">{t('transformations.table_history.transformation')}</th>
@@ -635,18 +635,18 @@ const Transformations: React.FC = () => {
                       {filteredHistorique.map(hist => (
                         <tr key={hist.id} className={`hover:bg-slate-50 transition-colors group ${hist.reversed ? 'opacity-50 line-through' : ''} ${hist.reversed_by ? 'bg-amber-50/50' : ''}`}>
                           <td className="w-28 px-3 py-2">
-                             <div className="font-bold text-xs text-slate-800">{formatDate(hist.date_transformation)}</div>
+                             <div className="font-normal text-xs text-slate-800">{formatDate(hist.date_transformation)}</div>
                              <div className="text-caption text-slate-400 font-mono uppercase tracking-tighter">{formatDateTime(hist.date_transformation).split(' ').slice(1).join(' ')}</div>
                              {hist.reversed && (
-                               <span className="inline-block mt-1 text-micro font-black uppercase tracking-wider text-red-500 bg-red-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversed')}</span>
+                               <span className="inline-block mt-1 text-micro font-normal uppercase tracking-wider text-red-500 bg-red-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversed')}</span>
                              )}
                              {hist.reversed_by && (
-                               <span className="inline-block mt-1 text-micro font-black uppercase tracking-wider text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversal')}</span>
+                               <span className="inline-block mt-1 text-micro font-normal uppercase tracking-wider text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversal')}</span>
                              )}
                           </td>
-                          <td className="w-28 px-3 py-2 font-black text-xs text-emerald-700">{hist.user_nom}</td>
+                          <td className="w-28 px-3 py-2 font-normal text-xs text-emerald-700">{hist.user_nom}</td>
                           <td className="w-[25%] px-3 py-2 max-w-xs">
-                             <div className="flex items-center gap-2 text-xs font-bold truncate">
+                             <div className="flex items-center gap-2 text-xs font-normal truncate">
                                 <span className="text-slate-400">{hist.produit_source_nom}</span>
                                 <ChevronRight size={12} className="text-slate-300" />
                                 <span className="text-emerald-600">{hist.produit_destination_nom}</span>
@@ -654,9 +654,9 @@ const Transformations: React.FC = () => {
                           </td>
                           <td className="w-[20%] px-3 py-2">
                              <div className="flex items-center gap-3">
-                                <div className="bg-red-50 text-red-500 px-2 py-0.5 rounded text-caption font-black font-mono">-{formatNumber(hist.quantite_source)}</div>
+                                <div className="bg-red-50 text-red-500 px-2 py-0.5 rounded text-caption font-semibold font-mono">-{formatNumber(hist.quantite_source)}</div>
                                 <ChevronRight size={12} className="text-slate-200" />
-                                <div className="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded text-caption font-black font-mono">+{formatNumber(hist.quantite_destination)}</div>
+                                <div className="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded text-caption font-semibold font-mono">+{formatNumber(hist.quantite_destination)}</div>
                              </div>
                           </td>
                           <td className="px-3 py-2 italic text-slate-400 text-label max-w-sm truncate group-hover:whitespace-normal group-hover:overflow-visible transition-all">
@@ -665,7 +665,7 @@ const Transformations: React.FC = () => {
                           <td className="w-24 px-3 py-2 text-center">
                              {!hist.reversed && !hist.reversed_by && (
                                <button
-                                 className="h-8 px-3 rounded-lg text-xs font-bold text-amber-600 hover:bg-amber-50 transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
+                                 className="h-8 px-3 rounded-lg text-xs font-normal text-amber-600 hover:bg-amber-50 transition-colors inline-flex items-center gap-1.5 disabled:opacity-50"
                                  onClick={() => handleReverser(hist.id, hist)}
                                  disabled={reversingId === hist.id}
                                  title={t('stock:transformations.messages.reverse_confirm_title')}
@@ -757,7 +757,7 @@ const Transformations: React.FC = () => {
 
           {/* Ratio */}
           <div>
-            <label className="block text-caption font-black uppercase tracking-widest text-base-content/40 mb-2 flex items-center gap-2">
+            <label className="block text-caption font-normal uppercase tracking-widest text-base-content/40 mb-2 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
               </svg>
@@ -766,7 +766,7 @@ const Transformations: React.FC = () => {
             <input 
               type="number" 
               step="0.01"
-              className="w-full h-12 rounded-xl border-2 border-slate-200 bg-slate-50 text-lg font-black text-center focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all" 
+              className="w-full h-12 rounded-xl border-2 border-slate-200 bg-slate-50 text-lg font-normal text-center focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all" 
               placeholder={t('stock:transformations.modal_relation.ratio_placeholder')}
               aria-label={t('transformations.modal_relation.ratio_label')}
               value={ratioValue}
@@ -783,18 +783,18 @@ const Transformations: React.FC = () => {
             <div className="bg-gradient-to-br from-emerald-50 to-blue-50 border border-emerald-200 rounded-xl p-4 shadow-inner">
               <div className="flex items-center justify-between text-sm">
                   <div className="text-center flex-1">
-                    <div className="font-bold text-slate-800 truncate text-xs">{selectedSource.name}</div>
-                    <div className="text-caption font-black text-slate-400 mt-0.5">× 1 {t('stock:transformations.labels.unit')}</div>
+                    <div className="font-normal text-slate-800 truncate text-xs">{selectedSource.name}</div>
+                    <div className="text-caption font-normal text-slate-400 mt-0.5">× 1 {t('stock:transformations.labels.unit')}</div>
                   </div>
                   <div className="px-4 text-emerald-400 flex flex-col items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
-                    <span className="text-caption font-black mt-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">× {ratioValue}</span>
+                    <span className="text-caption font-normal mt-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">× {ratioValue}</span>
                   </div>
                   <div className="text-center flex-1">
-                    <div className="font-bold text-emerald-600 truncate text-xs">{selectedDestination.name}</div>
-                    <div className="text-caption font-black text-emerald-400/60 mt-0.5">× {Math.floor(normalizeNumberInput(ratioValue))} {t('stock:transformations.labels.units')}</div>
+                    <div className="font-normal text-emerald-600 truncate text-xs">{selectedDestination.name}</div>
+                    <div className="text-caption font-normal text-emerald-400/60 mt-0.5">× {Math.floor(normalizeNumberInput(ratioValue))} {t('stock:transformations.labels.units')}</div>
                   </div>
               </div>
             </div>
@@ -802,12 +802,12 @@ const Transformations: React.FC = () => {
 
           {/* Footer Actions */}
           <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
-            <button type="button" className="h-10 px-6 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors" onClick={() => setIsRelationModalOpen(false)}>
+            <button type="button" className="h-10 px-6 rounded-xl text-sm font-normal text-slate-600 hover:bg-slate-100 transition-colors" onClick={() => setIsRelationModalOpen(false)}>
               {t('transformations.modal_relation.cancel')}
             </button>
             <button 
               type="submit" 
-              className="inline-flex items-center gap-2 h-10 px-8 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 h-10 px-8 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50"
               disabled={!selectedSource || !selectedDestination || !ratioValue}
             >
               <Plus size={16} />
@@ -840,16 +840,16 @@ const Transformations: React.FC = () => {
             <div className="flex items-stretch gap-3">
               {/* Source */}
               <div className="flex-1 bg-gradient-to-b from-red-50 to-transparent border border-red-200 rounded-2xl p-4 text-center">
-                <div className="text-micro font-black uppercase tracking-widest text-red-400 mb-3 flex items-center justify-center gap-1">
+                <div className="text-micro font-normal uppercase tracking-widest text-red-400 mb-3 flex items-center justify-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M20 12H4" />
                   </svg>
                   {t('common:source')}
                 </div>
-                <div className="font-bold text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_source_nom}>{transformationData.relation.produit_source_nom}</div>
+                <div className="font-normal text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_source_nom}>{transformationData.relation.produit_source_nom}</div>
                 <input 
                   type="number" 
-                  className="w-full h-14 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl font-black text-center focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                  className="w-full h-14 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl font-normal text-center focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                   min="1"
                   aria-label={t('transformations.modal_transform.qty_to_transform')}
                   value={transformationData.quantite}
@@ -857,7 +857,7 @@ const Transformations: React.FC = () => {
                   required
                   autoFocus
                 />
-                <div className="text-caption uppercase font-black text-slate-400 mt-3">{t('transformations.modal_transform.qty_to_transform')}</div>
+                <div className="text-caption uppercase font-normal text-slate-400 mt-3">{t('transformations.modal_transform.qty_to_transform')}</div>
               </div>
 
               {/* Arrow */}
@@ -867,31 +867,31 @@ const Transformations: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
-                <span className="text-micro font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">× {transformationData.relation.ratio}</span>
+                <span className="text-micro font-normal text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">× {transformationData.relation.ratio}</span>
               </div>
 
               {/* Destination */}
               <div className="flex-1 bg-gradient-to-b from-emerald-50 to-transparent border border-emerald-200 rounded-2xl p-4 text-center">
-                <div className="text-micro font-black uppercase tracking-widest text-emerald-400 mb-3 flex items-center justify-center gap-1">
+                <div className="text-micro font-normal uppercase tracking-widest text-emerald-400 mb-3 flex items-center justify-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                   </svg>
                   {t('common:destination')}
                 </div>
-                <div className="font-bold text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_destination_nom}>{transformationData.relation.produit_destination_nom}</div>
-                <div className="w-full h-14 rounded-xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center font-black text-2xl text-emerald-600 shadow-inner">
+                <div className="font-normal text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_destination_nom}>{transformationData.relation.produit_destination_nom}</div>
+                <div className="w-full h-14 rounded-xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center font-normal text-2xl text-emerald-600 shadow-inner">
                   {formatNumber(quantiteDestinationCalculee)}
                 </div>
-                <div className="text-caption uppercase font-black text-emerald-400 mt-3">{t('transformations.modal_transform.qty_obtained')}</div>
+                <div className="text-caption uppercase font-normal text-emerald-400 mt-3">{t('transformations.modal_transform.qty_obtained')}</div>
                 {preview && (
                   <div className="mt-3 pt-3 border-t border-emerald-100 space-y-1">
                     <div className="flex items-center justify-between text-caption">
-                      <span className="text-slate-400 font-bold uppercase tracking-wider">{t('stock:transformations.preview.current_stock')}</span>
-                      <span className="font-bold text-slate-600">{formatNumber(preview.stock_destination)}</span>
+                      <span className="text-slate-400 font-normal uppercase tracking-wider">{t('stock:transformations.preview.current_stock')}</span>
+                      <span className="font-semibold text-slate-600">{formatNumber(preview.stock_destination)}</span>
                     </div>
                     <div className="flex items-center justify-between text-caption">
-                      <span className="text-emerald-400 font-bold uppercase tracking-wider">{t('stock:transformations.preview.stock_after')}</span>
-                      <span className="font-bold text-emerald-600">{formatNumber(preview.stock_destination_after)}</span>
+                      <span className="text-emerald-400 font-normal uppercase tracking-wider">{t('stock:transformations.preview.stock_after')}</span>
+                      <span className="font-semibold text-emerald-600">{formatNumber(preview.stock_destination_after)}</span>
                     </div>
                   </div>
                 )}
@@ -903,17 +903,17 @@ const Transformations: React.FC = () => {
               <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-500">{t('stock:transformations.preview.stock_remaining')}</span>
-                  <span className="font-bold text-slate-800">
+                  <span className="font-normal text-slate-800">
                     {formatNumber(preview.stock_source - manualTotal)} / {formatNumber(preview.stock_source)}
                   </span>
                 </div>
                 {preview.use_lot_management && preview.lots.length > 0 && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <div className="text-caption font-black uppercase tracking-widest text-slate-400">
+                      <div className="text-caption font-normal uppercase tracking-widest text-slate-400">
                         {t('stock:transformations.preview.lots_consumed')}
                       </div>
-                      <div className={`text-caption font-bold ${manualTotal === transformationData.quantite ? 'text-emerald-600' : 'text-amber-600'}`}>
+                      <div className={`text-caption font-normal ${manualTotal === transformationData.quantite ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {formatNumber(manualTotal)} / {formatNumber(transformationData.quantite)} {t('stock:transformations.preview.selected')}
                       </div>
                     </div>
@@ -929,7 +929,7 @@ const Transformations: React.FC = () => {
                             />
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono font-bold text-emerald-600 truncate">{lot.lot}</span>
+                                <span className="font-mono font-normal text-emerald-600 truncate">{lot.lot}</span>
                                 {lot.date_expiration && (
                                   <span className="text-caption text-slate-400">{formatDate(lot.date_expiration)}</span>
                                 )}
@@ -949,7 +949,7 @@ const Transformations: React.FC = () => {
                                 const val = normalizeNumberInput(e.target.value);
                                 updateManualLotQty(lot.lot_id, Math.min(val, lot.quantity_remaining));
                               }}
-                              className="w-16 h-8 rounded-lg border border-slate-200 text-center text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-100 disabled:text-slate-400"
+                              className="w-16 h-8 rounded-lg border border-slate-200 text-center text-xs font-normal focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-100 disabled:text-slate-400"
                             />
                             <div className="text-right w-14 shrink-0 text-caption text-slate-400">
                               {formatNumber(lot.quantity_remaining - currentQty)} {t('stock:transformations.preview.remaining')}
@@ -973,7 +973,7 @@ const Transformations: React.FC = () => {
 
             {/* Notes */}
             <div>
-              <label className="block text-caption font-black uppercase tracking-widest text-slate-400 mb-2 flex items-center gap-2">
+              <label className="block text-caption font-normal uppercase tracking-widest text-slate-400 mb-2 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
@@ -991,7 +991,7 @@ const Transformations: React.FC = () => {
             <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
               <button 
                 type="button" 
-                className="h-10 px-6 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors disabled:opacity-50" 
+                className="h-10 px-6 rounded-xl text-sm font-normal text-slate-600 hover:bg-slate-100 transition-colors disabled:opacity-50" 
                 onClick={() => setIsTransformerModalOpen(false)} 
                 disabled={submitting}
               >
@@ -999,7 +999,7 @@ const Transformations: React.FC = () => {
               </button>
               <button 
                 type="submit" 
-                className="inline-flex items-center gap-2 h-10 px-8 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-2 h-10 px-8 bg-purple-600 text-white rounded-xl text-sm font-normal hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
                 disabled={submitting || (preview?.use_lot_management && manualTotal !== transformationData.quantite)}
               >
                 {submitting ? (

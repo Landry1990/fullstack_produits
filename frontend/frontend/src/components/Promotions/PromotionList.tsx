@@ -104,7 +104,7 @@ const PromotionList: React.FC = () => {
     );
     if (error) return (
       <div className="min-h-screen bg-slate-50 p-6 flex flex-col items-center justify-center gap-4">
-        <p className="text-red-600 font-bold text-lg">{error}</p>
+        <p className="text-red-600 font-normal text-lg">{error}</p>
         <Button
           variant="outline"
           onClick={() => {
@@ -129,13 +129,18 @@ const PromotionList: React.FC = () => {
           <m.div variants={fadeInUp}>
           <Card className="flex flex-col p-4 sm:p-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-              <div>
-                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{t('promotions:title')}</h1>
-                <p className="text-slate-500 text-sm mt-1">{t('promotions:subtitle')}</p>
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
+                  <Tag className="size-6" />
+                </div>
+                <div className="min-w-0">
+                  <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">{t('promotions:title')}</h1>
+                  <p className="text-sm text-slate-500">{t('promotions:subtitle')}</p>
+                </div>
               </div>
               <Button
                 size="sm"
-                className="gap-2"
+                className="gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20"
                 onClick={handleCreate}
               >
                 <Plus className="size-4" />
@@ -172,14 +177,14 @@ const PromotionList: React.FC = () => {
                     <TableBody>
                         {promotions.map((promo) => (
                             <TableRow key={promo.id}>
-                                <TableCell className="whitespace-nowrap font-semibold">{promo.name}</TableCell>
+                                <TableCell className="whitespace-nowrap font-normal">{promo.name}</TableCell>
                                 <TableCell className="whitespace-nowrap">
                                     <Badge variant={promo.discount_type !== DiscountType.PERCENTAGE && promo.discount_type !== DiscountType.FIXED_AMOUNT ? 'secondary' : 'default'} className={cn(promo.discount_type === DiscountType.BUY_X_GET_Y && 'bg-purple-100 text-purple-700 border-transparent shadow-none', promo.discount_type === DiscountType.BUNDLE && 'bg-violet-100 text-violet-700 border-transparent shadow-none')}>
                                       <Tag className="size-3 mr-1" />
                                       {promo.discount_type === DiscountType.BUY_X_GET_Y ? t('promotions:list.types.special_offer') : promo.discount_type === DiscountType.BUNDLE ? t('promotions:list.types.bundle') : t('promotions:list.types.discount')}
                                     </Badge>
                                 </TableCell>
-                                <TableCell className="whitespace-nowrap font-bold">
+                                <TableCell className="whitespace-nowrap font-normal">
                                     {getDiscountLabel(promo)}
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap text-slate-500">

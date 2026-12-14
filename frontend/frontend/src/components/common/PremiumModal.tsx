@@ -107,7 +107,7 @@ const PremiumModal: React.FC<PremiumModalProps> = ({
                 </div>
               )}
               <div className="min-w-0">
-                <DialogTitle className="font-bold text-lg text-slate-800 dark:text-slate-100 truncate">
+                <DialogTitle className="text-lg text-slate-800 dark:text-slate-100 truncate">
                   {title}
                 </DialogTitle>
                 {subtitle && (

@@ -44,7 +44,7 @@ export const BulkActionsBar: React.FC<BulkActionsBarProps> = ({
 
   return (
     <div className="p-3 border-t border-base-200 bg-primary/10 shrink-0 space-y-2">
-      <div className="flex items-center justify-between text-xs font-semibold text-primary">
+      <div className="flex items-center justify-between text-xs font-normal text-primary">
         <span className="inline-flex items-center gap-1"><Check className="size-3.5" /> {selectedCount} {t('products:actions.selected')}</span>
         <button
           className="p-1 text-indigo-500 hover:bg-primary/20 rounded-md transition-colors"
@@ -74,7 +74,7 @@ export const BulkActionsBar: React.FC<BulkActionsBarProps> = ({
                 <li key={r.id}>
                   <button
                     onClick={() => { onBulkChangeRayon(r.id); setOpenMenu(null); }}
-                    className={`w-full text-left text-xs py-2 px-2 hover:bg-base-200 text-base-content block truncate ${r.parent ? 'pl-5 text-base-content/70' : 'font-semibold'}`}
+                    className={`w-full text-left text-xs py-2 px-2 hover:bg-base-200 text-base-content block truncate ${r.parent ? 'pl-5 text-base-content/70' : 'font-normal'}`}
                   >
                     {r.parent ? `↳ ${r.name}` : r.name}
                   </button>

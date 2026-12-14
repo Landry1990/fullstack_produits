@@ -311,7 +311,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
           <ArrowLeft className="size-5" />
         </Button>
 
-        <h2 className="text-lg font-bold text-slate-800">{t('orders:details.title', { id: selectedCommande.numero_facture || selectedCommande.id })}</h2>
+        <h2 className="text-lg font-normal text-slate-800">{t('orders:details.title', { id: selectedCommande.numero_facture || selectedCommande.id })}</h2>
 
         <div className="ml-auto flex flex-wrap gap-2">
           <Button
@@ -394,7 +394,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-semibold">{t('orders:details.print_group_title')}</div>
+                <div className="px-2 py-1.5 text-xs uppercase text-slate-400 font-normal">{t('orders:details.print_group_title')}</div>
                 <DropdownMenuItem onClick={() => handlePrint('none')}>{t('orders:details.print_group_order')}</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handlePrint('alpha')}>{t('orders:details.print_group_alpha')}</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handlePrint('rayon')}>{t('orders:details.print_group_rayon')}</DropdownMenuItem>
@@ -442,7 +442,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
           <button
             type="button"
             onClick={() => setShowInfo(true)}
-            className="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors"
+            className="flex items-center gap-2 text-xs font-normal text-slate-400 hover:text-slate-600 transition-colors"
           >
             <Eye className="size-4" />
             {t('orders:details.info.show')}
@@ -450,33 +450,33 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
         ) : (
           <>
             <div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.id')}</div>
-              <div className="text-sm font-semibold text-slate-800">{selectedCommande.id}</div>
+              <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.id')}</div>
+              <div className="text-sm font-normal text-slate-800">{selectedCommande.id}</div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.invoice')}</div>
-              <div className="text-sm font-semibold text-slate-800">{selectedCommande.numero_facture || 'N/A'}</div>
+              <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.invoice')}</div>
+              <div className="text-sm font-normal text-slate-800">{selectedCommande.numero_facture || 'N/A'}</div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.provider')}</div>
-              <div className="text-sm font-semibold text-slate-800">{fournisseurs.find(f => f.id === selectedCommande.fournisseur)?.name ?? `ID: ${selectedCommande.fournisseur}`}</div>
+              <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.provider')}</div>
+              <div className="text-sm font-normal text-slate-800">{fournisseurs.find(f => f.id === selectedCommande.fournisseur)?.name ?? `ID: ${selectedCommande.fournisseur}`}</div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.date')}</div>
-              <div className="text-sm font-semibold text-slate-800">{formatDate(selectedCommande.date)}</div>
+              <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.date')}</div>
+              <div className="text-sm font-normal text-slate-800">{formatDate(selectedCommande.date)}</div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.status')}</div>
+              <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.status')}</div>
               <div>
-                <Badge variant="outline" className={cn("text-xs font-semibold uppercase tracking-wider", getStatusBadgeClass(selectedCommande.status))}>
+                <Badge variant="outline" className={cn("text-xs font-normal uppercase tracking-wider", getStatusBadgeClass(selectedCommande.status))}>
                   {getStatusLabel(selectedCommande.status)}
                 </Badge>
               </div>
             </div>
             {selectedCommande.status === 'CLOT' && selectedCommande.closed_by_name && (
               <div>
-                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:details.closed_by')}</div>
-                <div className="text-sm font-semibold text-slate-800">{selectedCommande.closed_by_name}</div>
+                <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:details.closed_by')}</div>
+                <div className="text-sm font-normal text-slate-800">{selectedCommande.closed_by_name}</div>
               </div>
             )}
             <button
@@ -502,7 +502,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
           <button
             type="button"
             onClick={() => setShowRecap(true)}
-            className="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors"
+            className="flex items-center gap-2 text-xs font-normal text-slate-400 hover:text-slate-600 transition-colors"
           >
             <Eye className="size-4" />
             {t('orders:details.recap.show')}
@@ -511,46 +511,46 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
         <div className="flex flex-wrap gap-3 items-center flex-1">
           {/* PRIX A HT */}
           <div className="flex flex-col items-end">
-            <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.buy_ht')}</span>
-            <span className="text-sm font-bold text-slate-700">{formatCurrency(orderTotals?.totalBuyHT || 0)}</span>
+            <span className="text-xs uppercase font-normal text-slate-400 -mb-1">{t('orders:details.recap.buy_ht')}</span>
+            <span className="text-sm font-semibold text-slate-700">{formatCurrency(orderTotals?.totalBuyHT || 0)}</span>
           </div>
           {/* TVA A */}
           <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-            <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.buy_vat')}</span>
-            <span className="text-sm font-bold text-slate-500">{formatCurrency((orderTotals?.totalBuyTTC || 0) - (orderTotals?.totalBuyHT || 0))}</span>
+            <span className="text-xs uppercase font-normal text-slate-400 -mb-1">{t('orders:details.recap.buy_vat')}</span>
+            <span className="text-sm font-semibold text-slate-500">{formatCurrency((orderTotals?.totalBuyTTC || 0) - (orderTotals?.totalBuyHT || 0))}</span>
           </div>
           {/* PRIX A TTC */}
           <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-            <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.buy_ttc')}</span>
-            <span className="text-lg font-black leading-none text-slate-800">{formatCurrency(orderTotals?.totalBuyTTC || 0)}</span>
+            <span className="text-xs uppercase font-normal text-slate-400 -mb-1">{t('orders:details.recap.buy_ttc')}</span>
+            <span className="text-lg font-semibold leading-none text-slate-800">{formatCurrency(orderTotals?.totalBuyTTC || 0)}</span>
           </div>
           {showSaleMargin && (
             <>
               {/* PRIX V TTC */}
               <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-                <span className="text-xs uppercase font-bold text-emerald-600 -mb-1">{t('orders:details.recap.sell_ttc')}</span>
-                <span className={cn("text-lg font-black leading-none", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalTTC || 0)}</span>
+                <span className="text-xs uppercase font-normal text-emerald-600 -mb-1">{t('orders:details.recap.sell_ttc')}</span>
+                <span className={cn("text-lg font-semibold leading-none", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalTTC || 0)}</span>
               </div>
               {/* MARGE */}
               <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-                <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.margin')}</span>
-                <span className={cn("text-sm font-bold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalMarginValue || 0)}</span>
+                <span className="text-xs uppercase font-normal text-slate-400 -mb-1">{t('orders:details.recap.margin')}</span>
+                <span className={cn("text-sm font-semibold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>{formatCurrency(orderTotals?.totalMarginValue || 0)}</span>
               </div>
             </>
           )}
           {/* COEFF */}
           <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-            <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.coeff')}</span>
+            <span className="text-xs uppercase font-normal text-slate-400 -mb-1">{t('orders:details.recap.coeff')}</span>
             <div className="flex items-baseline gap-1">
-              <span className={cn("text-sm font-bold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>x{orderTotals?.globalMargin || '1.00'}</span>
-              <span className={cn("text-xs font-semibold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
+              <span className={cn("text-sm font-normal", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>x{orderTotals?.globalMargin || '1.00'}</span>
+              <span className={cn("text-xs font-normal", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
             </div>
           </div>
           {/* PRÉCOMPTE */}
           {Number(selectedCommande.precompte) > 0 && (
             <div className="flex flex-col items-end border-l pl-3 border-slate-200">
-              <span className="text-xs uppercase font-bold text-rose-500 -mb-1">{t('orders:details.recap.precompte')} ({selectedCommande.taux_precompte}%)</span>
-              <span className="text-sm font-bold text-rose-600">{formatCurrency(Number(selectedCommande.precompte) || 0)}</span>
+              <span className="text-xs uppercase font-normal text-rose-500 -mb-1">{t('orders:details.recap.precompte')} ({selectedCommande.taux_precompte}%)</span>
+              <span className="text-sm font-semibold text-rose-600">{formatCurrency(Number(selectedCommande.precompte) || 0)}</span>
             </div>
           )}
         </div>
@@ -577,10 +577,10 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
             <m.div variants={fadeInUp} className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg shrink-0">
               <div className="flex items-center gap-3">
                 <div className="size-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                  <span className="text-emerald-700 font-bold text-sm">{t('orders:product_table.headers.ug')}</span>
+                  <span className="text-emerald-700 font-normal text-sm">{t('orders:product_table.headers.ug')}</span>
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-emerald-700 text-sm">{t('orders:details.ug_title')}</h4>
+                  <h4 className="font-normal text-emerald-700 text-sm">{t('orders:details.ug_title')}</h4>
                   <p className="text-xs text-slate-600">
                     {t('orders:details.ug_message', { count: totalUG })}
                   </p>
@@ -597,7 +597,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
         <div className="p-3 border-b border-slate-200 flex justify-between items-center gap-4 bg-slate-50 shrink-0">
           <div className="flex items-center gap-2">
             <Package className="size-4 text-slate-500" />
-            <h3 className="font-semibold text-sm text-slate-700">{t('orders:details.products_list', 'Produits de la commande')}</h3>
+            <h3 className="font-normal text-sm text-slate-700">{t('orders:details.products_list', 'Produits de la commande')}</h3>
             <Badge variant="secondary" className="text-xs">{selectedCommande.produits?.length || 0}</Badge>
           </div>
           {selectedCommande.produits && selectedCommande.produits.length > 0 && (
@@ -644,24 +644,24 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                       }}
                     />
                   </TableHead>
-                  <TableHead className="w-[28%] px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } } }}>
+                  <TableHead className="w-[28%] px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } } }}>
                     {t('orders:product_table.headers.product')} {detailSortKey === 'name' && (detailSortOrder === 'asc' ? '↑' : '↓')}
                   </TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.cip')}</TableHead>
-                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:table.stock')}</TableHead>
-                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.rotation')}</TableHead>
-                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } } }}>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.cip')}</TableHead>
+                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:table.stock')}</TableHead>
+                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.rotation')}</TableHead>
+                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } } }}>
                     {t('orders:product_table.headers.qty')} {detailSortKey === 'quantity' && (detailSortOrder === 'asc' ? '↑' : '↓')}
 
                   </TableHead>
 
-                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500 bg-emerald-50">{t('orders:product_table.headers.ug')}</TableHead>
-                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } } }}>
+                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500 bg-emerald-50">{t('orders:product_table.headers.ug')}</TableHead>
+                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } } }}>
                     {t('orders:details.price_unit')} {detailSortKey === 'price' && (detailSortOrder === 'asc' ? '↑' : '↓')}
                   </TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.lot')}</TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.exp_date')}</TableHead>
-                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.total_ht')}</TableHead>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.lot')}</TableHead>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.exp_date')}</TableHead>
+                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500">{t('orders:product_table.total_ht')}</TableHead>
                   {selectedCommande.status === 'CLOT' && <TableHead className="w-20"></TableHead>}
                 </TableRow>
               </TableHeader>
@@ -699,10 +699,10 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                         </TableCell>
                         <TableCell className="px-3 py-2 font-mono text-xs text-slate-500">{p.cip}</TableCell>
                         <TableCell className="px-3 py-2 text-center">
-                          <span className={cn("font-mono text-sm", stockNum === 0 ? 'text-red-500 font-semibold' : stockNum < 0 ? 'text-red-500' : 'text-emerald-600')}>{stock}</span>
+                          <span className={cn("font-mono text-sm", stockNum === 0 ? 'text-red-500 font-normal' : stockNum < 0 ? 'text-red-500' : 'text-emerald-600')}>{stock}</span>
                         </TableCell>
                         <TableCell className="px-3 py-2 text-center font-mono text-sm text-slate-400">{rotationDisplay}</TableCell>
-                        <TableCell className="px-3 py-2 text-right font-semibold text-slate-800" onClick={e => e.stopPropagation()}>
+                        <TableCell className="px-3 py-2 text-right font-normal text-slate-800" onClick={e => e.stopPropagation()}>
                           {editingQtyId === p.id ? (
                             <Input
                               type="number"
@@ -724,7 +724,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                           )}
                         </TableCell>
                         <TableCell className="px-3 py-2 text-center bg-emerald-50">
-                          <span className={cn("font-semibold text-sm", (p.unites_gratuites || 0) > 0 ? 'text-emerald-600' : 'text-slate-400')}>{p.unites_gratuites || 0}</span>
+                          <span className={cn("font-normal text-sm", (p.unites_gratuites || 0) > 0 ? 'text-emerald-600' : 'text-slate-400')}>{p.unites_gratuites || 0}</span>
                         </TableCell>
                         <TableCell className="px-3 py-2 text-right font-mono text-sm text-slate-600">{formatCurrency(normalizeNumberInput(p.price))}</TableCell>
                         <TableCell className="px-3 py-2 text-xs font-mono text-slate-500" onClick={e => e.stopPropagation()}>

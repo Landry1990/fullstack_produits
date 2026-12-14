@@ -120,7 +120,7 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               <div className="absolute top-0 left-0 right-0 h-1" style={{ background: card.accent }} />
               
               <div className="flex items-start justify-between">
-                <p className="text-xs font-bold uppercase tracking-widest text-base-content/40 leading-tight">
+                <p className="text-xs font-normal uppercase tracking-widest text-base-content/40 leading-tight">
                   {card.title}
                 </p>
                 <div className={`size-8 rounded-xl flex items-center justify-center shrink-0 ${card.alert ? 'animate-pulse' : ''}`} style={{ background: `color-mix(in srgb, ${card.accent} 10%, transparent)`, color: card.accent }}>
@@ -128,12 +128,12 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                 </div>
               </div>
 
-              <p className="text-xl font-bold text-base-content tracking-tight leading-none">
+              <p className="text-xl font-normal text-base-content tracking-tight leading-none">
                 {card.value}
               </p>
 
               <div className="flex items-center gap-1.5 mt-auto">
-                <span className={`inline-flex items-center gap-1 text-caption font-bold px-2 py-0.5 rounded-full ${
+                <span className={`inline-flex items-center gap-1 text-caption font-normal px-2 py-0.5 rounded-full ${
                   card.accent === 'var(--color-error)' || card.accent === 'var(--color-warning)' ? 'bg-error/10 text-error' : 'bg-info/10 text-info'
                 }`}>
                   {card.sub}
@@ -154,8 +154,8 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                 <TrendingUp className="size-5" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.evolution_title')}</h2>
-                <p className="text-caption font-bold text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.evolution_subtitle')}</p>
+                <h2 className="text-sm font-normal text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.evolution_title')}</h2>
+                <p className="text-caption font-normal text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.evolution_subtitle')}</p>
               </div>
             </div>
             <button onClick={() => refresh()} className="inline-flex items-center justify-center size-7 rounded-full text-base-content/60 hover:bg-base-200 opacity-40 hover:opacity-100 transition-opacity" aria-label={t('common:refresh')}>
@@ -212,8 +212,8 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               <PieChartIcon className="size-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.distribution_title')}</h2>
-              <p className="text-caption font-bold text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.distribution_subtitle')}</p>
+              <h2 className="text-sm font-normal text-base-content uppercase tracking-wide">{t('providers:dashboard.charts.distribution_title')}</h2>
+              <p className="text-caption font-normal text-base-content/30 uppercase tracking-widest">{t('providers:dashboard.charts.distribution_subtitle')}</p>
             </div>
           </div>
           
@@ -248,9 +248,9 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                 <div key={item.name} className="flex items-center justify-between group">
                   <div className="flex items-center gap-2">
                     <div className="size-2 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />
-                    <span className="text-label font-bold text-base-content/70 truncate max-w-[120px]">{item.name}</span>
+                    <span className="text-label font-normal text-base-content/70 truncate max-w-[120px]">{item.name}</span>
                   </div>
-                  <span className="text-label font-bold text-base-content">{formatCurrency(item.value)}</span>
+                  <span className="text-label font-semibold text-base-content">{formatCurrency(item.value)}</span>
                 </div>
               ))}
             </div>
@@ -267,13 +267,13 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               <Calendar className="size-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-base-content uppercase tracking-wide">{t('providers:dashboard.deadlines.title')}</h2>
-              <p className="text-xs font-semibold text-base-content/45 uppercase tracking-widest">{t('providers:dashboard.deadlines.subtitle')}</p>
+              <h2 className="text-sm font-normal text-base-content uppercase tracking-wide">{t('providers:dashboard.deadlines.title')}</h2>
+              <p className="text-xs font-normal text-base-content/45 uppercase tracking-widest">{t('providers:dashboard.deadlines.subtitle')}</p>
             </div>
           </div>
           <button 
             onClick={onViewAllDeadlines}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-base-content/70 hover:bg-base-200 text-xs font-bold uppercase tracking-widest transition-colors"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-base-content/70 hover:bg-base-200 text-xs font-normal uppercase tracking-widest transition-colors"
           >
             {t('providers:dashboard.deadlines.view_all')} <ChevronRight className="size-3 ml-1" />
           </button>
@@ -282,7 +282,7 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
         <div className="overflow-auto flex-1">
           <table className="w-full min-w-[760px] text-sm">
             <thead>
-              <tr className="text-xs font-bold uppercase tracking-wider text-base-content/55 bg-base-200/40 border-b border-base-200">
+              <tr className="text-xs font-normal uppercase tracking-wider text-base-content/55 bg-base-200/40 border-b border-base-200">
                 <th className="pl-6 py-3 text-left whitespace-nowrap">{t('providers:table.provider')}</th>
                 <th className="py-3 text-left whitespace-nowrap">{t('providers:finance.table.reference')}</th>
                 <th className="py-3 text-left whitespace-nowrap">{t('providers:schedule.table.due_date')}</th>
@@ -299,15 +299,15 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
               ) : (stats?.prochaines_echeances ?? []).map((ech, _i) => (
                 <tr key={ech.numero_facture} className="hover:bg-base-200/50 transition-colors group">
                   <td className="pl-6 py-2.5 whitespace-nowrap">
-                    <span className="font-bold text-base-content text-base">{ech.fournisseur_nom}</span>
+                    <span className="font-normal text-base-content text-base">{ech.fournisseur_nom}</span>
                   </td>
                   <td className="py-2.5 whitespace-nowrap">
-                    <span className="font-mono text-xs font-semibold text-base-content/60 uppercase">{ech.numero_facture}</span>
+                    <span className="font-mono text-xs font-normal text-base-content/60 uppercase">{ech.numero_facture}</span>
                   </td>
                   <td className="py-2.5 whitespace-nowrap">
                     <div className="flex flex-col gap-0.5">
-                      <span className="font-bold text-sm text-base-content">{new Date(ech.date_echeance).toLocaleDateString(currentLocale, { day: 'numeric', month: 'short' })}</span>
-                      <span className={`text-xs font-semibold ${ech.jours_restants < 0 ? 'text-error' : 'text-base-content/50'}`}>
+                      <span className="font-normal text-sm text-base-content">{new Date(ech.date_echeance).toLocaleDateString(currentLocale, { day: 'numeric', month: 'short' })}</span>
+                      <span className={`text-xs font-normal ${ech.jours_restants < 0 ? 'text-error' : 'text-base-content/50'}`}>
                         {ech.jours_restants < 0 
                           ? t('providers:dashboard.deadlines.days_late', { count: Math.abs(ech.jours_restants) }) 
                           : t('providers:dashboard.deadlines.in_days', { count: ech.jours_restants })}
@@ -315,10 +315,10 @@ export default function SupplierDashboard({ onViewAllDeadlines }: SupplierDashbo
                     </div>
                   </td>
                   <td className="py-2.5 text-right whitespace-nowrap">
-                    <span className="font-bold text-base-content text-base">{formatCurrency(ech.montant_du)}</span>
+                    <span className="font-semibold text-base-content text-base">{formatCurrency(ech.montant_du)}</span>
                   </td>
                   <td className="py-2.5 text-center whitespace-nowrap">
-                    <span className={`inline-flex items-center rounded-full font-bold text-xs uppercase py-1.5 px-3 border ${
+                    <span className={`inline-flex items-center rounded-full font-normal text-xs uppercase py-1.5 px-3 border ${
                       ech.status === 'EN RETARD' ? 'bg-error/10 text-error border-error/20' : 
                       ech.status === "AUJOURD'HUI" ? 'bg-warning/10 text-warning border-warning/20' : 
                       'bg-success/10 text-success border-success/20'

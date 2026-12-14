@@ -72,10 +72,10 @@ export const CreancesQuickStats: React.FC<CreancesQuickStatsProps> = ({
                             {stat.icon}
                         </div>
                         <div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <div className="text-xs font-normal text-slate-500 uppercase tracking-wider">
                                 {stat.label}
                             </div>
-                            <div className="text-xl font-bold text-slate-800 mt-0.5">
+                            <div className="text-xl font-normal text-slate-800 mt-0.5">
                                 {stat.value}
                             </div>
                         </div>
@@ -86,10 +86,10 @@ export const CreancesQuickStats: React.FC<CreancesQuickStatsProps> = ({
             {aging && agingTotal > 0 && (
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 px-4 py-3">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-caption font-bold uppercase tracking-widest text-slate-400">
+                        <span className="text-caption font-normal uppercase tracking-widest text-slate-400">
                             {t('creances:stats.aging_title')}
                         </span>
-                        <span className="text-caption font-bold text-slate-500">
+                        <span className="text-caption font-normal text-slate-500">
                             {formatCurrency(Math.round(agingTotal))} {t('common:currency')}
                         </span>
                     </div>
@@ -107,8 +107,8 @@ export const CreancesQuickStats: React.FC<CreancesQuickStatsProps> = ({
                         {agingBuckets.map(b => (
                             <div key={b.key} className="flex items-center gap-1.5">
                                 <span className={`size-2 rounded-full ${b.color}`} />
-                                <span className="text-caption font-bold text-slate-400 uppercase tracking-widest">{b.label}</span>
-                                <span className={`text-xs font-bold ${b.text}`}>{formatCurrency(Math.round(b.data.montant))}</span>
+                                <span className="text-caption font-normal text-slate-400 uppercase tracking-widest">{b.label}</span>
+                                <span className={`text-xs font-semibold ${b.text}`}>{formatCurrency(Math.round(b.data.montant))}</span>
                                 <span className="text-caption text-slate-300">({b.data.nb})</span>
                             </div>
                         ))}

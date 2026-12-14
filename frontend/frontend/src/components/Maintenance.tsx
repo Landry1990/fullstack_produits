@@ -38,11 +38,11 @@ export default function Maintenance() {
     <PageContainer variant="dense" className="p-4 md:p-6">
       {/* Header */}
       <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex items-center gap-3 mb-6">
-        <div className="p-3 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20">
-          <Wrench className="size-7 text-red-400" />
+        <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
+          <Wrench className="size-6" />
         </div>
-        <div>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <div className="min-w-0">
+          <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">{t('title')}</h1>
           <p className="text-sm text-slate-500">{t('subtitle')}</p>
         </div>
       </m.div>
@@ -51,7 +51,7 @@ export default function Maintenance() {
       <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex items-center gap-3 mb-6 shadow-lg bg-amber-50 border border-amber-200 rounded-xl p-4">
         <AlertTriangle className="size-5 text-amber-600 shrink-0" />
         <div>
-          <h3 className="font-bold text-amber-800">{t('irreversible')}</h3>
+          <h3 className="font-normal text-amber-800">{t('irreversible')}</h3>
           <p className="text-sm text-amber-700">{t('warning_msg')}</p>
         </div>
       </m.div>

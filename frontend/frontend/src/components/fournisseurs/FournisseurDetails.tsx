@@ -47,11 +47,11 @@ export default function FournisseurDetails({ hook }: Props) {
     <div className="md:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full overflow-hidden">
       <div className="px-6 py-4 border-b border-slate-200 bg-white shrink-0 flex justify-between items-start">
          <div className="flex items-center gap-4">
-            <div className="size-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+            <div className="size-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-normal shrink-0">
               {selectedFournisseur.name.charAt(0)}
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-800 leading-tight">{selectedFournisseur.name}</h2>
+              <h2 className="text-xl font-normal text-slate-800 leading-tight">{selectedFournisseur.name}</h2>
               <p className="text-xs text-slate-500 mt-0.5">{t('providers:table.provider')}</p>
             </div>
          </div>
@@ -80,22 +80,22 @@ export default function FournisseurDetails({ hook }: Props) {
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center gap-2">
               <MapPin className="size-4 text-emerald-500" />
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t('providers:details.contact_address')}</h3>
+              <h3 className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('providers:details.contact_address')}</h3>
             </div>
             <div className="p-5 space-y-4">
               <div className="space-y-1">
-                <span className="text-caption font-semibold uppercase tracking-wider text-slate-400">{t('providers:details.contact_address')}</span>
+                <span className="text-caption font-normal uppercase tracking-wider text-slate-400">{t('providers:details.contact_address')}</span>
                 <div className="text-sm text-slate-700 leading-relaxed">
                   {selectedFournisseur.address || t('providers:details.not_provided')}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <span className="text-caption font-semibold uppercase tracking-wider text-slate-400">{t('providers:details.direct_line')}</span>
+                  <span className="text-caption font-normal uppercase tracking-wider text-slate-400">{t('providers:details.direct_line')}</span>
                   <div className="text-sm font-mono font-medium text-slate-700">{selectedFournisseur.phone || '—'}</div>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-caption font-semibold uppercase tracking-wider text-slate-400">{t('providers:details.email')}</span>
+                  <span className="text-caption font-normal uppercase tracking-wider text-slate-400">{t('providers:details.email')}</span>
                   <div className="text-sm text-slate-700 break-all">{selectedFournisseur.email || '—'}</div>
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function FournisseurDetails({ hook }: Props) {
             <div className="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-lg">💰</span>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t('providers:details.financial_situation')}</h3>
+                <h3 className="text-xs font-normal uppercase tracking-wider text-slate-500">{t('providers:details.financial_situation')}</h3>
               </div>
               <Button
                 variant="ghost"
@@ -123,8 +123,8 @@ export default function FournisseurDetails({ hook }: Props) {
             </div>
             <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                <div className="p-3 bg-slate-100 border border-slate-200 rounded-lg">
-                  <div className="text-caption font-semibold uppercase tracking-wider text-slate-400 mb-1">{t('providers:details.debt_balance')}</div>
-                  <div className={cn("text-lg font-bold font-mono", solde > 0 ? 'text-red-600' : 'text-emerald-600')}>
+                  <div className="text-caption font-normal uppercase tracking-wider text-slate-400 mb-1">{t('providers:details.debt_balance')}</div>
+                  <div className={cn("text-lg font-semibold font-mono", solde > 0 ? 'text-red-600' : 'text-emerald-600')}>
                      {formatCurrency(solde)}
                   </div>
                </div>
@@ -135,7 +135,7 @@ export default function FournisseurDetails({ hook }: Props) {
           </div>
 
           <div className="bg-slate-100 rounded-lg p-3 flex items-center justify-between border border-slate-200">
-            <span className="text-caption font-semibold text-slate-500 uppercase tracking-wider">{t('providers:details.internal_ref')}</span>
+            <span className="text-caption font-normal text-slate-500 uppercase tracking-wider">{t('providers:details.internal_ref')}</span>
             <Badge variant="secondary" className="text-xs font-mono">#{selectedFournisseur.id}</Badge>
           </div>
 
@@ -162,7 +162,7 @@ export default function FournisseurDetails({ hook }: Props) {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-800">{t('providers:details.product_catalogue')}</h3>
+                  <h3 className="text-sm font-normal text-slate-800">{t('providers:details.product_catalogue')}</h3>
                   <p className="text-label text-slate-500">
                     {catalogueLoading ? t('providers:details.loading') : t('providers:details.products_ordered_plural', { count: catalogueTotal })}
                   </p>
@@ -215,13 +215,13 @@ export default function FournisseurDetails({ hook }: Props) {
                     <table className="min-w-full divide-y divide-slate-200">
                       <thead className="bg-slate-50">
                         <tr>
-                          <th className="px-3 py-2 text-left text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.cip')}</th>
-                          <th className="px-3 py-2 text-left text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.product')}</th>
-                          <th className="px-3 py-2 text-right text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.last_price')}</th>
-                          <th className="px-3 py-2 text-center text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.last_order')}</th>
-                          <th className="px-3 py-2 text-right text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.margin')}</th>
-                          <th className="px-3 py-2 text-center text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.total_qty')}</th>
-                          <th className="px-3 py-2 text-center text-caption font-semibold text-slate-500 uppercase">{t('providers:catalogue.headers.stock')}</th>
+                          <th className="px-3 py-2 text-left text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.cip')}</th>
+                          <th className="px-3 py-2 text-left text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.product')}</th>
+                          <th className="px-3 py-2 text-right text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.last_price')}</th>
+                          <th className="px-3 py-2 text-center text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.last_order')}</th>
+                          <th className="px-3 py-2 text-right text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.margin')}</th>
+                          <th className="px-3 py-2 text-center text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.total_qty')}</th>
+                          <th className="px-3 py-2 text-center text-caption font-normal text-slate-500 uppercase">{t('providers:catalogue.headers.stock')}</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white divide-y divide-slate-200">

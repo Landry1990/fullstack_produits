@@ -17,7 +17,7 @@ import { logger } from '../../../utils/logger'
 registerLocale('fr', fr);
 
 const INPUT_CLASS = 'w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 placeholder:text-slate-400 placeholder:font-normal focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-colors';
-const LABEL_CLASS = 'text-[11px] font-semibold uppercase tracking-wider text-slate-500';
+const LABEL_CLASS = 'text-[11px] font-normal uppercase tracking-wider text-slate-500';
 
 interface Preset {
     id: string;
@@ -345,8 +345,8 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         <UserIcon className="size-4" />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <div className="font-bold text-sm">{client.name}</div>
-                                                        {client.phone && <div className="text-caption text-slate-300 font-bold">{client.phone}</div>}
+                                                        <div className="font-normal text-sm">{client.name}</div>
+                                                        {client.phone && <div className="text-caption text-slate-300 font-normal">{client.phone}</div>}
                                                     </div>
                                                 </button>
                                             </li>
@@ -392,7 +392,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         <Truck className="size-4" />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <div className="font-bold text-sm">{supplier.name}</div>
+                                                        <div className="font-normal text-sm">{supplier.name}</div>
                                                     </div>
                                                 </button>
                                             </li>
@@ -437,7 +437,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                     <Users className="size-4" />
                                                 </div>
                                                 <div className="flex-1">
-                                                    <div className="font-bold text-sm text-slate-600">{t('params.all_vendors')}</div>
+                                                    <div className="font-normal text-sm text-slate-600">{t('params.all_vendors')}</div>
                                                 </div>
                                             </button>
                                         </li>
@@ -457,7 +457,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         <Users className="size-4" />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <div className="font-bold text-sm">{user.username}</div>
+                                                        <div className="font-normal text-sm">{user.username}</div>
                                                     </div>
                                                 </button>
                                             </li>
@@ -503,7 +503,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         <Tag className="size-4" />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <div className="font-bold text-sm">{famille.nom}</div>
+                                                        <div className="font-normal text-sm">{famille.nom}</div>
                                                     </div>
                                                 </button>
                                             </li>
@@ -596,7 +596,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                 return (
                                                     <div key={`cond-${cond.field}-${cond.operator}`} className="flex flex-wrap items-center gap-2 p-3 bg-slate-50/50 rounded-2xl border border-slate-200 animate-in zoom-in-95 duration-200">
                                                         <Select
-                                                            className="rounded-lg flex-1 min-w-[140px] font-bold text-label uppercase bg-white h-8 px-2 text-xs border border-slate-200"
+                                                            className="rounded-lg flex-1 min-w-[140px] font-normal text-label uppercase bg-white h-8 px-2 text-xs border border-slate-200"
                                                             aria-label={t('dynamic_constructor.field_placeholder')}
                                                             value={cond.field}
                                                             onChange={(e) => {
@@ -617,7 +617,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         </Select>
 
                                                         <Select
-                                                            className="rounded-lg w-32 font-bold text-label bg-white h-8 px-2 text-xs border border-slate-200"
+                                                            className="rounded-lg w-32 font-normal text-label bg-white h-8 px-2 text-xs border border-slate-200"
                                                             aria-label={t('dynamic_constructor.operator_label')}
                                                             value={cond.operator}
                                                             onChange={(e) => {
@@ -638,7 +638,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                         {showValueInput ? (
                                                             <Input
                                                                 type="text"
-                                                                className="rounded-lg w-24 font-bold text-label bg-white h-8 px-2 text-xs border border-slate-200"
+                                                                className="rounded-lg w-24 font-normal text-label bg-white h-8 px-2 text-xs border border-slate-200"
                                                                 placeholder={t('dynamic_constructor.value_placeholder')}
                                                                 aria-label={t('dynamic_constructor.value_placeholder')}
                                                                 value={cond.value}
@@ -734,7 +734,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                                                 setParam(param.key, newFields.join(','));
                                                             }}
                                                         />
-                                                        <span className={`text-label font-bold uppercase tracking-tight ${isChecked ? 'text-emerald-600' : 'text-slate-500'}`}>
+                                                        <span className={`text-label font-normal uppercase tracking-tight ${isChecked ? 'text-emerald-600' : 'text-slate-500'}`}>
                                                             {t(`reports:query_options.${selectedQuery.id}.${param.key}.${opt.value}`, { defaultValue: opt.label })}
                                                         </span>
                                                     </label>
@@ -743,7 +743,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                                             })()}
                                         </div>
                                         <div className="mt-4 pt-4 border-t border-slate-200 flex justify-between items-center">
-                                            <div className="text-micro font-bold uppercase text-slate-300 italic">
+                                            <div className="text-micro font-normal uppercase text-slate-300 italic">
                                                 * {t('reports:select_columns_hint')}
                                             </div>
                                             <button 

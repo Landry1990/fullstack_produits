@@ -140,6 +140,7 @@
     "doc_title": "Bon de Réception",
     "doc_title_numbered": "Bon de Réception N°{{id}}",
     "ref": "RÉF",
+    "order_number": "N° commande",
     "supplier": "Fournisseur",
     "details": "Détails de Réception",
     "emission_date": "Date d'émission",

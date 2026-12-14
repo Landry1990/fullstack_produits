@@ -175,8 +175,8 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
             {/* Header */}
             <m.div variants={fadeInUp} className="flex flex-col xl:flex-row xl:items-center justify-between mb-8 gap-6">
                 <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 block">{t('ohada')}</span>
-                    <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-800 flex items-center gap-3">
+                    <span className="text-xs font-normal uppercase tracking-wider text-blue-600 mb-2 block">{t('ohada')}</span>
+                    <h1 className="text-2xl md:text-3xl font-normal tracking-tight text-slate-800 flex items-center gap-3">
                         {t('title')}
                         {isFetching && (
                             <RefreshCcw className="size-5 text-blue-500 animate-spin opacity-40" />
@@ -282,7 +282,7 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
                     <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`group flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-200 font-bold text-sm
+                        className={`group flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-200 font-normal text-sm
                             ${activeTab === tab.id 
                                 ? 'bg-blue-600 text-white shadow-sm' 
                                 : 'text-slate-500 hover:text-slate-700 hover:bg-slate-100'
@@ -297,7 +297,7 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <button
-                            className={`group flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-200 font-bold text-sm
+                            className={`group flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-200 font-normal text-sm
                                 ${activeMoreTab
                                     ? 'bg-blue-600 text-white shadow-sm'
                                     : 'text-slate-500 hover:text-slate-700 hover:bg-slate-100'
@@ -315,7 +315,7 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
                             <DropdownMenuItem
                                 key={tab.id}
                                 onSelect={() => setActiveTab(tab.id)}
-                                className={`flex items-center gap-2 ${activeTab === tab.id ? 'bg-blue-50 text-blue-700 font-semibold' : ''}`}
+                                className={`flex items-center gap-2 ${activeTab === tab.id ? 'bg-blue-50 text-blue-700 font-normal' : ''}`}
                             >
                                 {tab.icon}
                                 {tab.label}
@@ -382,7 +382,7 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
             {clotureConfirm && currentExercice && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
                     <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-                        <h3 className="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <h3 className="text-lg font-normal text-slate-800 mb-2 flex items-center gap-2">
                             <Lock className="size-5 text-amber-600" />
                             {t('cloture.confirm_title')}
                         </h3>
@@ -400,7 +400,7 @@ export default function Comptabilite({ defaultTab = 'dashboard' }: ComptabiliteP
                             <button
                                 onClick={cloturer}
                                 disabled={cloturePending}
-                                className="px-4 py-2 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 disabled:opacity-50 flex items-center gap-2"
+                                className="px-4 py-2 rounded-xl bg-amber-600 text-white text-sm font-normal hover:bg-amber-700 disabled:opacity-50 flex items-center gap-2"
                             >
                                 {cloturePending && <span className="size-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />}
                                 {t('cloture.confirm_yes')}
@@ -428,8 +428,8 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-3 animate-fade-in">
             {/* KPI Card 1 - Revenue */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
-                <p className="text-slate-400 text-caption font-bold uppercase tracking-wide mb-1 truncate">{t('dashboard.revenue')}</p>
-                <h3 className="text-lg font-black text-emerald-600">{formatFCFA(resultat?.total_produits || 0)}</h3>
+                <p className="text-slate-400 text-caption font-normal uppercase tracking-wide mb-1 truncate">{t('dashboard.revenue')}</p>
+                <h3 className="text-lg font-semibold text-emerald-600">{formatFCFA(resultat?.total_produits || 0)}</h3>
                 <div className="mt-1 flex items-center gap-1 text-caption text-emerald-400">
                     <ArrowUpRight className="size-3" />
                     <span className="truncate">{t('kpi.revenue_label')}</span>
@@ -438,8 +438,8 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
 
             {/* KPI Card 2 - Stock */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
-                <p className="text-slate-400 text-caption font-bold uppercase tracking-wide mb-1 truncate">{t('kpi.stock_value_label')}</p>
-                <h3 className="text-lg font-black text-emerald-600">{formatFCFA(resultat?.valeur_stock || 0)}</h3>
+                <p className="text-slate-400 text-caption font-normal uppercase tracking-wide mb-1 truncate">{t('kpi.stock_value_label')}</p>
+                <h3 className="text-lg font-semibold text-emerald-600">{formatFCFA(resultat?.valeur_stock || 0)}</h3>
                 <div className="mt-1 flex items-center gap-1 text-caption text-emerald-400">
                     <BookOpen className="size-3" />
                     <span className="truncate">{t('kpi.stock_variation_label')}</span>
@@ -448,8 +448,8 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
 
             {/* KPI Card 3 - Expenses */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
-                <p className="text-slate-400 text-caption font-bold uppercase tracking-wide mb-1 truncate">{t('dashboard.expenses')}</p>
-                <h3 className="text-lg font-black text-emerald-600">{formatFCFA(resultat?.total_charges || 0)}</h3>
+                <p className="text-slate-400 text-caption font-normal uppercase tracking-wide mb-1 truncate">{t('dashboard.expenses')}</p>
+                <h3 className="text-lg font-semibold text-emerald-600">{formatFCFA(resultat?.total_charges || 0)}</h3>
                 <div className="mt-1 flex items-center gap-1 text-caption text-emerald-400">
                     <ArrowDownRight className="size-3" />
                     <span className="truncate">{t('kpi.expenses_label')}</span>
@@ -458,15 +458,15 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
 
             {/* Performance Card */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
-                <p className="text-caption text-slate-400 font-bold uppercase tracking-wide mb-2 truncate">{t('performance.title')}</p>
+                <p className="text-caption text-slate-400 font-normal uppercase tracking-wide mb-2 truncate">{t('performance.title')}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="bg-emerald-50 p-2 rounded-lg border border-emerald-100">
                         <p className="text-caption text-emerald-600 font-medium truncate">{t('performance.produits_label')}</p>
-                        <p className="text-sm font-bold text-emerald-600">{formatFCFA(resultat?.total_produits || 0)}</p>
+                        <p className="text-sm font-semibold text-emerald-600">{formatFCFA(resultat?.total_produits || 0)}</p>
                     </div>
                     <div className="bg-red-50 p-2 rounded-lg border border-red-100">
                         <p className="text-caption text-red-500 font-medium truncate">{t('performance.charges_label')}</p>
-                        <p className="text-sm font-bold text-red-500">{formatFCFA(resultat?.total_charges || 0)}</p>
+                        <p className="text-sm font-semibold text-red-500">{formatFCFA(resultat?.total_charges || 0)}</p>
                     </div>
                 </div>
             </div>
@@ -474,12 +474,12 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
             {/* Net Result Card */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm flex flex-col justify-between">
                 <div>
-                    <p className="text-slate-400 text-caption font-bold uppercase tracking-wide mb-1 truncate">{t('dashboard.net_result')}</p>
-                    <h3 className="text-lg font-black text-emerald-600">
+                    <p className="text-slate-400 text-caption font-normal uppercase tracking-wide mb-1 truncate">{t('dashboard.net_result')}</p>
+                    <h3 className="text-lg font-normal text-emerald-600">
                         {formatFCFA(resultat?.resultat_net || 0)}
                     </h3>
                 </div>
-                <span className={`mt-1 px-2 py-0.5 rounded-full text-caption font-bold w-fit ${
+                <span className={`mt-1 px-2 py-0.5 rounded-full text-caption font-normal w-fit ${
                     (resultat?.resultat_net ?? 0) >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
                 }`}>
                     {(resultat?.resultat_net ?? 0) >= 0 ? t('dashboard.profit') : t('dashboard.loss')}
@@ -490,7 +490,7 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
             <div className="bg-white p-4 rounded-2xl border border-slate-200 border-t-4 border-t-sky-500 shadow-sm flex flex-col justify-between">
                 <div>
                     <div className="flex items-center justify-between gap-2 mb-1">
-                        <p className="text-slate-400 text-caption font-bold uppercase tracking-wide truncate">{t('dashboard.treasury')}</p>
+                        <p className="text-slate-400 text-caption font-normal uppercase tracking-wide truncate">{t('dashboard.treasury')}</p>
                         <button
                             type="button"
                             onClick={() => setVirementOpen(true)}
@@ -500,7 +500,7 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
                             <ArrowLeftRight className="size-4" />
                         </button>
                     </div>
-                    <h3 className="text-lg font-black text-sky-600">{formatFCFA(resultat?.tresorerie || 0)}</h3>
+                    <h3 className="text-lg font-semibold text-sky-600">{formatFCFA(resultat?.tresorerie || 0)}</h3>
                 </div>
                 <p className="mt-1 text-caption text-slate-400 truncate">
                     {t('dashboard.treasury_cash')} {formatFCFA(resultat?.tresorerie_caisse || 0)} · {t('dashboard.treasury_bank')} {formatFCFA(resultat?.tresorerie_banque || 0)}
@@ -511,13 +511,13 @@ function DashboardTab({ resultat, actions, t }: DashboardTabProps) {
             {/* Closure Banner */}
             <div className="md:col-span-3 xl:col-span-6 bg-gradient-to-r from-blue-600 to-indigo-600 p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm text-center md:text-left">
                 <div>
-                    <h4 className="text-lg font-bold text-white">{t('dashboard.ready_title')}</h4>
+                    <h4 className="text-lg font-normal text-white">{t('dashboard.ready_title')}</h4>
                     <p className="text-white/80 text-sm">{t('dashboard.ready_subtitle')}</p>
                 </div>
 
                 <button
                     onClick={() => actions.initializeHistory.mutate()}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-blue-600 rounded-xl font-bold text-sm hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-blue-600 rounded-xl font-normal text-sm hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={actions.initializeHistory.isPending}
                 >
                     <RefreshCcw className={`size-4 ${actions.initializeHistory.isPending ? 'animate-spin' : ''}`} />
@@ -544,13 +544,13 @@ function AchatsTab({ ecritures, count, page, setPage, locale, t }: AchatsTabProp
     return (
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="p-5 border-b border-slate-100">
-                <h3 className="font-bold text-base text-slate-800">{t('achats.title')}</h3>
+                <h3 className="font-normal text-base text-slate-800">{t('achats.title')}</h3>
                 <p className="text-xs text-slate-400 mt-1">{t('achats.subtitle')}</p>
             </div>
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm border-separate border-spacing-0">
                     <thead>
-                        <tr className="bg-slate-50 text-label font-black uppercase tracking-widest text-slate-400">
+                        <tr className="bg-slate-50 text-label font-normal uppercase tracking-widest text-slate-400">
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.date')}</th>
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.ref')}</th>
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.label')}</th>
@@ -620,7 +620,7 @@ function GrandLivreTab({ ecritures, count, page, setPage, search, setSearch, loc
     return (
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-                <h3 className="font-bold text-base text-slate-800">{t('ledger.title')}</h3>
+                <h3 className="font-normal text-base text-slate-800">{t('ledger.title')}</h3>
                 <div className="relative">
                     <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
@@ -639,7 +639,7 @@ function GrandLivreTab({ ecritures, count, page, setPage, search, setSearch, loc
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm border-separate border-spacing-0">
                     <thead>
-                        <tr className="bg-slate-50 text-label font-black uppercase tracking-widest text-slate-400">
+                        <tr className="bg-slate-50 text-label font-normal uppercase tracking-widest text-slate-400">
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.date')}</th>
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.journal')}</th>
                             <th className="px-4 py-3 border-b border-slate-200">{t('ledger.cols.ref')}</th>
@@ -653,7 +653,7 @@ function GrandLivreTab({ ecritures, count, page, setPage, search, setSearch, loc
                             <React.Fragment key={e.id}>
                                 <tr className="group hover:bg-slate-50 transition-colors">
                                     <td className="px-4 py-3 text-sm text-slate-400">{format(new Date(e.date), 'dd MMM yyyy', { locale })}</td>
-                                    <td className="px-4 py-3"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">{e.journal_code}</span></td>
+                                    <td className="px-4 py-3"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-normal bg-slate-100 text-slate-600 border border-slate-200">{e.journal_code}</span></td>
                                     <td className="px-4 py-3 text-blue-600 font-medium text-sm">{e.reference}</td>
                                     <td className="px-4 py-3 text-sm text-slate-700">{e.libelle}</td>
                                     <td className="px-4 py-3 text-right text-blue-600 font-medium text-sm">{e.total_debit > 0 ? formatAmount(e.total_debit) : '-'}</td>
@@ -723,7 +723,7 @@ function BalanceTab({ balance, t }: BalanceTabProps) {
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm border-separate border-spacing-0">
                     <thead>
-                        <tr className="bg-slate-50 text-label font-black uppercase tracking-widest text-slate-400">
+                        <tr className="bg-slate-50 text-label font-normal uppercase tracking-widest text-slate-400">
                             <th className="px-4 py-3 border-b border-slate-200">{t('balance.cols.account')}</th>
                             <th className="px-4 py-3 border-b border-slate-200">{t('balance.cols.label')}</th>
                             <th className="px-4 py-3 border-b border-slate-200 text-right">{t('balance.cols.debit_mov')}</th>
@@ -735,7 +735,7 @@ function BalanceTab({ balance, t }: BalanceTabProps) {
                     <tbody className="divide-y divide-slate-100">
                         {balance?.map((b) => (
                             <tr key={b.numero} className="hover:bg-slate-50 transition-colors">
-                                <td className="px-4 py-3 font-mono text-blue-600 font-bold">{b.numero}</td>
+                                <td className="px-4 py-3 font-mono text-blue-600 font-normal">{b.numero}</td>
                                 <td className="px-4 py-3 text-sm text-slate-700">{b.libelle}</td>
                                 <td className="px-4 py-3 text-right text-slate-400 text-sm">{formatAmount(b.mouvement_debit || 0)}</td>
                                 <td className="px-4 py-3 text-right text-slate-400 text-sm">{formatAmount(b.mouvement_credit || 0)}</td>
@@ -774,7 +774,7 @@ function BilanTab({ bilan, t }: BilanTabProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                 <div className="p-5 bg-blue-50 border-b border-blue-100">
-                    <h3 className="text-base font-bold text-blue-700 flex items-center justify-between">
+                    <h3 className="text-base font-normal text-blue-700 flex items-center justify-between">
                         {t('bilan.actif')}
                         <span>{formatFCFA(bilan?.total_actif || 0)}</span>
                     </h3>
@@ -786,7 +786,7 @@ function BilanTab({ bilan, t }: BilanTabProps) {
                                 <span className="font-mono text-blue-300 text-xs block">{d.numero}</span>
                                 <span className="font-medium text-sm text-slate-700">{d.libelle}</span>
                             </div>
-                            <span className="font-bold text-blue-600">{formatFCFA(d.solde)}</span>
+                            <span className="font-semibold text-blue-600">{formatFCFA(d.solde)}</span>
                         </div>
                     ))}
                 </div>
@@ -794,7 +794,7 @@ function BilanTab({ bilan, t }: BilanTabProps) {
 
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                 <div className="p-5 bg-red-50 border-b border-red-100">
-                    <h3 className="text-base font-bold text-red-600 flex items-center justify-between">
+                    <h3 className="text-base font-normal text-red-600 flex items-center justify-between">
                         {t('bilan.passif')}
                         <span>{formatFCFA(bilan?.total_passif || 0)}</span>
                     </h3>
@@ -806,15 +806,15 @@ function BilanTab({ bilan, t }: BilanTabProps) {
                                 <span className="font-mono text-red-300 text-xs block">{d.numero}</span>
                                 <span className="font-medium text-sm text-slate-700">{d.libelle}</span>
                             </div>
-                            <span className="font-bold text-red-500">{formatFCFA(d.solde)}</span>
+                            <span className="font-semibold text-red-500">{formatFCFA(d.solde)}</span>
                         </div>
                     ))}
                 </div>
             </div>
 
             <div className="md:col-span-2 bg-white p-5 rounded-2xl border-2 border-dashed border-slate-200 text-center">
-                <p className="text-slate-400 text-xs font-bold uppercase tracking-wide mb-1">{t('bilan.equilibrium')}</p>
-                <p className={`text-xl font-bold ${
+                <p className="text-slate-400 text-xs font-normal uppercase tracking-wide mb-1">{t('bilan.equilibrium')}</p>
+                <p className={`text-xl font-normal ${
                     bilan?.equilibre === 0 ? 'text-blue-600' : 'text-amber-500'
                 }`}>
                     {t('bilan.difference')} : {formatFCFA(bilan?.equilibre || 0)}
@@ -908,7 +908,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                     <option value="CHARGE">{t('plan.filter_charge')}</option>
                     <option value="PRODUIT">{t('plan.filter_produit')}</option>
                 </select>
-                <button onClick={openAdd} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-colors shrink-0">
+                <button onClick={openAdd} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-blue-600 text-white text-sm font-normal hover:bg-blue-700 transition-colors shrink-0">
                     <PlusCircle className="size-4" /> {t('plan.new_account')}
                 </button>
             </div>
@@ -917,7 +917,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
             <div className="flex gap-3 flex-wrap text-xs text-slate-400">
                 <span className="font-medium">{t('plan.accounts_count', { count: filtered.length })}</span>
                 {Object.entries(grouped).map(([type, items]) => (
-                    <span key={type} className={`px-2 py-0.5 rounded-full border font-semibold ${TYPE_STYLES[type]}`}>
+                    <span key={type} className={`px-2 py-0.5 rounded-full border font-normal ${TYPE_STYLES[type]}`}>
                         {type} ({items.length})
                     </span>
                 ))}
@@ -926,7 +926,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
             {/* Grouped list */}
             {Object.entries(grouped).map(([type, items]) => (
                 <div key={type}>
-                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg mb-2 border text-xs font-black uppercase tracking-wider ${TYPE_STYLES[type]}`}>
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg mb-2 border text-xs font-normal uppercase tracking-wider ${TYPE_STYLES[type]}`}>
                         {type}
                         <span className="ml-auto font-normal opacity-60">{t('plan.group_count', { count: items.length })}</span>
                     </div>
@@ -934,9 +934,9 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                         {items.map((c) => (
                             <div key={c.id} className={`bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between group hover:shadow-sm transition-all ${!c.is_active ? 'opacity-50' : ''}`}>
                                 <div className="min-w-0">
-                                    <p className="font-mono text-base font-bold text-slate-800">{c.numero}</p>
+                                    <p className="font-mono text-base font-normal text-slate-800">{c.numero}</p>
                                     <p className="text-xs text-slate-400 truncate">{c.libelle}</p>
-                                    {!c.is_active && <span className="text-caption text-red-500 font-bold">{t('plan.inactive')}</span>}
+                                    {!c.is_active && <span className="text-caption text-red-500 font-normal">{t('plan.inactive')}</span>}
                                 </div>
                                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
                                     <button
@@ -965,7 +965,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
             {filtered.length === 0 && (
                 <div className="flex flex-col items-center py-16 text-slate-300">
                     <Settings className="size-10 mb-3" />
-                    <p className="font-bold text-slate-400">{t('plan.no_account_found')}</p>
+                    <p className="font-normal text-slate-400">{t('plan.no_account_found')}</p>
                 </div>
             )}
 
@@ -979,14 +979,14 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                         aria-labelledby="plan-modal-title"
                     >
                         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-                            <h3 id="plan-modal-title" className="font-bold text-slate-800">
+                            <h3 id="plan-modal-title" className="font-normal text-slate-800">
                                 {editTarget ? t('plan.modal.edit') : t('plan.modal.new')}
                             </h3>
                             <button onClick={closeModal} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 transition-colors" aria-label={t('common:close')}>✕</button>
                         </div>
                         <form onSubmit={handleSubmit} className="p-5 space-y-4">
                             <div>
-                                <label htmlFor="plan-numero" className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.number_label')}</label>
+                                <label htmlFor="plan-numero" className="block text-xs font-normal text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.number_label')}</label>
                                 <input
                                     id="plan-numero"
                                     type="text"
@@ -1000,7 +1000,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                                 {editTarget && <p className="text-caption text-slate-400 mt-1">{t('plan.modal.number_locked')}</p>}
                             </div>
                             <div>
-                                <label htmlFor="plan-libelle" className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.label_label')}</label>
+                                <label htmlFor="plan-libelle" className="block text-xs font-normal text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.label_label')}</label>
                                 <input
                                     id="plan-libelle"
                                     type="text"
@@ -1012,7 +1012,7 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="plan-type" className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.type_label')}</label>
+                                <label htmlFor="plan-type" className="block text-xs font-normal text-slate-400 uppercase tracking-wider mb-1">{t('plan.modal.type_label')}</label>
                                 <select
                                     id="plan-type"
                                     className="h-10 w-full px-3 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
@@ -1037,10 +1037,10 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                                 <label htmlFor="is_active" className="text-sm font-medium text-slate-700 cursor-pointer">{t('plan.modal.active_label')}</label>
                             </div>
                             <div className="flex gap-2 pt-2">
-                                <button type="button" onClick={closeModal} className="flex-1 h-10 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 transition-colors">{t('plan.modal.cancel')}</button>
+                                <button type="button" onClick={closeModal} className="flex-1 h-10 rounded-xl border border-slate-200 text-slate-600 text-sm font-normal hover:bg-slate-50 transition-colors">{t('plan.modal.cancel')}</button>
                                 <button
                                     type="submit"
-                                    className="flex-1 h-10 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                                    className="flex-1 h-10 rounded-xl bg-blue-600 text-white text-sm font-normal hover:bg-blue-700 disabled:opacity-50 transition-colors"
                                     disabled={actions.createCompte?.isPending || actions.updateCompte?.isPending}
                                 >
                                     {(actions.createCompte?.isPending || actions.updateCompte?.isPending)
@@ -1067,17 +1067,17 @@ function PlanTab({ comptes, actions, t }: PlanTabProps) {
                             <ArrowDownRight className="size-6 text-red-500" aria-hidden="true" />
                         </div>
                         <div>
-                            <p id="plan-delete-title" className="font-bold text-slate-800">{t('plan.delete.title')}</p>
+                            <p id="plan-delete-title" className="font-normal text-slate-800">{t('plan.delete.title')}</p>
                             <p className="text-sm text-slate-500 mt-1">
-                                <span className="font-mono font-bold">{confirmDelete.numero}</span> — {confirmDelete.libelle}
+                                <span className="font-mono font-normal">{confirmDelete.numero}</span> — {confirmDelete.libelle}
                             </p>
                             <p className="text-xs text-red-500 mt-2">{t('plan.delete.warning')}</p>
                         </div>
                         <div className="flex gap-2">
-                            <button onClick={() => setConfirmDelete(null)} className="flex-1 h-10 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 transition-colors">{t('plan.delete.cancel')}</button>
+                            <button onClick={() => setConfirmDelete(null)} className="flex-1 h-10 rounded-xl border border-slate-200 text-slate-600 text-sm font-normal hover:bg-slate-50 transition-colors">{t('plan.delete.cancel')}</button>
                             <button
                                 onClick={handleDelete}
-                                className="flex-1 h-10 rounded-xl bg-red-500 text-white text-sm font-bold hover:bg-red-600 disabled:opacity-50 transition-colors"
+                                className="flex-1 h-10 rounded-xl bg-red-500 text-white text-sm font-normal hover:bg-red-600 disabled:opacity-50 transition-colors"
                                 disabled={actions.deleteCompte?.isPending}
                             >
                                 {actions.deleteCompte?.isPending
@@ -1117,7 +1117,7 @@ function ResultatTab({ resultat, t }: ResultatTabProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden border-t-4 border-t-blue-500 shadow-sm">
                 <div className="p-5 bg-blue-50">
-                    <h3 className="text-base font-bold text-blue-700 flex items-center justify-between">
+                    <h3 className="text-base font-normal text-blue-700 flex items-center justify-between">
                         {t('resultat.products')}
                         <span>{formatFCFA(resultat?.total_produits || 0)}</span>
                     </h3>
@@ -1129,7 +1129,7 @@ function ResultatTab({ resultat, t }: ResultatTabProps) {
                                 <span className="font-mono text-blue-300 text-xs">{d.compte__numero}</span>
                                 <span className="font-medium text-sm text-slate-700">{d.compte__libelle}</span>
                             </div>
-                            <span className="font-bold text-blue-600">{formatFCFA(d.montant)}</span>
+                            <span className="font-semibold text-blue-600">{formatFCFA(d.montant)}</span>
                         </div>
                     ))}
                 </div>
@@ -1137,7 +1137,7 @@ function ResultatTab({ resultat, t }: ResultatTabProps) {
 
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden border-t-4 border-t-red-500 shadow-sm">
                 <div className="p-5 bg-red-50">
-                    <h3 className="text-base font-bold text-red-600 flex items-center justify-between">
+                    <h3 className="text-base font-normal text-red-600 flex items-center justify-between">
                         {t('resultat.charges')}
                         <span>{formatFCFA(resultat?.total_charges || 0)}</span>
                     </h3>
@@ -1149,7 +1149,7 @@ function ResultatTab({ resultat, t }: ResultatTabProps) {
                                 <span className="font-mono text-red-300 text-xs">{d.compte__numero}</span>
                                 <span className="font-medium text-sm text-slate-700">{d.compte__libelle}</span>
                             </div>
-                            <span className="font-bold text-red-500">{formatFCFA(d.montant)}</span>
+                            <span className="font-semibold text-red-500">{formatFCFA(d.montant)}</span>
                         </div>
                     ))}
                     {(!resultat?.details_charges || resultat.details_charges.length === 0) && (
@@ -1337,7 +1337,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
     return (
         <div className="max-w-5xl mx-auto">
             <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-blue-600 mb-2">{t('charges_simple.title')}</h3>
+                <h3 className="text-2xl font-normal text-blue-600 mb-2">{t('charges_simple.title')}</h3>
                 <p className="text-slate-400 text-sm">{t('charges_simple.subtitle')}</p>
                 <p className="text-slate-600 text-sm mt-2">{t('charges_simple.accounting_scope')}</p>
             </div>
@@ -1345,7 +1345,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Sélecteur visuel de catégories */}
                 <div className="lg:col-span-1">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wide mb-3">{t('charges_simple.category')}</p>
+                    <p className="text-xs font-normal text-slate-400 uppercase tracking-wide mb-3">{t('charges_simple.category')}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                     {categoriesOHADA.map(cat => {
                         const isSelected = formData.typeCharge === cat.compte;
@@ -1399,7 +1399,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
 
                         {formData.typeCharge === 'autre' && (
                             <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 animate-fade-in">
-                                <label htmlFor="charge-account-select" className="block text-xs font-bold text-amber-600 uppercase tracking-wide mb-2">{t('charges_simple.select_account')}</label>
+                                <label htmlFor="charge-account-select" className="block text-xs font-normal text-amber-600 uppercase tracking-wide mb-2">{t('charges_simple.select_account')}</label>
                                 <select
                                     id="charge-account-select"
                                     className="h-10 w-full px-3 rounded-xl border border-amber-200 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all appearance-none cursor-pointer"
@@ -1417,7 +1417,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <fieldset className="col-span-2 md:col-span-1">
-                                <legend className="block text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.payment_method')}</legend>
+                                <legend className="block text-xs font-normal text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.payment_method')}</legend>
                                 <div className="grid grid-cols-2 gap-2" role="radiogroup">
                                     {MODES_PAIEMENT.map(mode => {
                                         const isSelected = formData.modePaiement === mode.compte;
@@ -1442,7 +1442,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                                 </div>
                             </fieldset>
                             <div className="col-span-2 md:col-span-1">
-                                <label htmlFor="charge-date" className="block text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">{t('charges.date')}</label>
+                                <label htmlFor="charge-date" className="block text-xs font-normal text-slate-400 uppercase tracking-wide mb-2">{t('charges.date')}</label>
                                 <LocalizedDateInput
                                     id="charge-date"
                                     className="h-10 w-full px-3 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
@@ -1454,7 +1454,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                         </div>
 
                         <div>
-                            <label htmlFor="charge-label" className="block text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.label')}</label>
+                            <label htmlFor="charge-label" className="block text-xs font-normal text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.label')}</label>
                             <input
                                 id="charge-label"
                                 type="text"
@@ -1467,19 +1467,19 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                         </div>
 
                         <div>
-                            <label htmlFor="charge-amount" className="block text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.amount')}</label>
+                            <label htmlFor="charge-amount" className="block text-xs font-normal text-slate-400 uppercase tracking-wide mb-2">{t('charges_simple.amount')}</label>
                             <div className="relative">
                                 <input
                                     id="charge-amount"
                                     type="number"
                                     min="0"
                                     placeholder={t('charges_simple.amount_placeholder')}
-                                    className="w-full px-4 py-4 pr-16 rounded-xl border border-slate-200 bg-white text-2xl font-bold text-blue-600 text-right focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                                    className="w-full px-4 py-4 pr-16 rounded-xl border border-slate-200 bg-white text-2xl font-normal text-blue-600 text-right focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                                     value={formData.montant}
                                     onChange={(e) => setFormData({...formData, montant: e.target.value})}
                                     required
                                 />
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg">{t('charges_simple.currency')}</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-normal text-lg">{t('charges_simple.currency')}</span>
                             </div>
                         </div>
 
@@ -1487,13 +1487,13 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                         {compteDebit && (
                             <div className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-500 animate-fade-in">
                                 <span className="truncate">
-                                    <span className="font-bold text-slate-600">{t('charges_simple.recap_debit')}</span>{' '}
+                                    <span className="font-normal text-slate-600">{t('charges_simple.recap_debit')}</span>{' '}
                                     <span className="font-mono">{compteDebit}</span>{' '}
                                     <span className="truncate">{compteDebitLibelle}</span>
                                 </span>
                                 <span className="text-slate-300">•</span>
                                 <span className="truncate">
-                                    <span className="font-bold text-slate-600">{t('charges_simple.recap_credit')}</span>{' '}
+                                    <span className="font-normal text-slate-600">{t('charges_simple.recap_credit')}</span>{' '}
                                     <span className="font-mono">{modeInfo.compte}</span>{' '}
                                     {t(`charges_simple.${formData.modePaiement === '571100' ? 'cash_account' : 'bank_account'}`)}
                                 </span>
@@ -1502,7 +1502,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
 
                         <button
                             type="submit"
-                            className={`inline-flex items-center justify-center w-full h-11 px-4 text-white rounded-xl text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm cursor-pointer ${editingId !== null ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700'}`}
+                            className={`inline-flex items-center justify-center w-full h-11 px-4 text-white rounded-xl text-sm font-normal disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm cursor-pointer ${editingId !== null ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700'}`}
                             disabled={actions.createEcriture.isPending || actions.updateEcriture.isPending || !formData.typeCharge}
                         >
                             {(actions.createEcriture.isPending || actions.updateEcriture.isPending)
@@ -1521,7 +1521,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
             <div className="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100">
                     <History className="size-4 text-slate-400" />
-                    <h4 className="text-sm font-bold text-slate-700">{t('charges_simple.recent')}</h4>
+                    <h4 className="text-sm font-normal text-slate-700">{t('charges_simple.recent')}</h4>
                 </div>
                 {recentCharges.length === 0 ? (
                     <p className="px-5 py-8 text-center text-sm text-slate-400 italic">{t('charges_simple.recent_empty')}</p>
@@ -1529,7 +1529,7 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-bold">
+                                <tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-normal">
                                     <th className="text-left px-5 py-2.5">{t('charges.date')}</th>
                                     <th className="text-left px-5 py-2.5">{t('charges_simple.label')}</th>
                                     <th className="text-left px-5 py-2.5">{t('charges_simple.col_account')}</th>
@@ -1549,9 +1549,9 @@ function ChargesTab({ actions, comptes, journaux, ecritures, locale, t }: Charge
                                             <span className="font-mono text-xs text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">{ligne.compte_numero}</span>
                                         </td>
                                         <td className="px-5 py-2.5 whitespace-nowrap">
-                                            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">{ecriture.journal_code}</span>
+                                            <span className="text-xs font-normal text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">{ecriture.journal_code}</span>
                                         </td>
-                                        <td className="px-5 py-2.5 text-right font-bold text-red-500 whitespace-nowrap">{formatFCFA(ligne.debit)}</td>
+                                        <td className="px-5 py-2.5 text-right font-semibold text-red-500 whitespace-nowrap">{formatFCFA(ligne.debit)}</td>
                                         <td className="px-5 py-2.5 text-right">
                                             {ecriture.est_liee ? (
                                                 <span
@@ -1607,22 +1607,22 @@ function TvaTab({ rapport, t }: { rapport?: RapportTva; t: TFunction }) {
         <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                    <div className="text-xs font-bold uppercase text-slate-400">{t('tva.collectee')}</div>
-                    <div className="text-xl font-black text-slate-800">{fmt(rapport.total_tva_collectee)} F</div>
+                    <div className="text-xs font-normal uppercase text-slate-400">{t('tva.collectee')}</div>
+                    <div className="text-xl font-normal text-slate-800">{fmt(rapport.total_tva_collectee)} F</div>
                 </div>
                 <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                    <div className="text-xs font-bold uppercase text-slate-400">{t('tva.deductible')}</div>
-                    <div className="text-xl font-black text-slate-800">{fmt(rapport.total_tva_deductible)} F</div>
+                    <div className="text-xs font-normal uppercase text-slate-400">{t('tva.deductible')}</div>
+                    <div className="text-xl font-normal text-slate-800">{fmt(rapport.total_tva_deductible)} F</div>
                 </div>
                 <div className={`rounded-2xl border p-4 ${net >= 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
-                    <div className={`text-xs font-bold uppercase ${net >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>{t('tva.net')}</div>
-                    <div className={`text-xl font-black ${net >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>{fmt(Math.abs(net))} F</div>
+                    <div className={`text-xs font-normal uppercase ${net >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>{t('tva.net')}</div>
+                    <div className={`text-xl font-normal ${net >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>{fmt(Math.abs(net))} F</div>
                 </div>
             </div>
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-bold">
+                        <tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-normal">
                             <th className="text-left px-4 py-2.5">{t('tva.month')}</th>
                             <th className="text-right px-4 py-2.5">{t('tva.collectee')}</th>
                             <th className="text-right px-4 py-2.5">{t('tva.deductible')}</th>
@@ -1632,10 +1632,10 @@ function TvaTab({ rapport, t }: { rapport?: RapportTva; t: TFunction }) {
                     <tbody>
                         {rapport.details.map((l) => (
                             <tr key={l.mois} className="border-t border-slate-100">
-                                <td className="px-4 py-2.5 font-semibold text-slate-700">{l.mois}</td>
+                                <td className="px-4 py-2.5 font-normal text-slate-700">{l.mois}</td>
                                 <td className="px-4 py-2.5 text-right text-slate-700">{fmt(l.tva_collectee)}</td>
                                 <td className="px-4 py-2.5 text-right text-slate-700">{fmt(l.tva_deductible)}</td>
-                                <td className={`px-4 py-2.5 text-right font-bold ${l.tva_nette >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>{fmt(l.tva_nette)}</td>
+                                <td className={`px-4 py-2.5 text-right font-normal ${l.tva_nette >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>{fmt(l.tva_nette)}</td>
                             </tr>
                         ))}
                     </tbody>

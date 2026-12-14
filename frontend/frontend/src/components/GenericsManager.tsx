@@ -130,7 +130,7 @@ export default function GenericsManager() {
     <div className="space-y-6">
       {/* Sélection du produit de référence */}
       <div className="bg-base-100 rounded-3xl border border-base-200 p-6">
-        <h2 className="font-bold text-lg mb-1">{t('products:dci.generics.reference_title')}</h2>
+        <h2 className="font-normal text-lg mb-1">{t('products:dci.generics.reference_title')}</h2>
         <p className="text-sm text-base-content/50 mb-4">{t('products:dci.generics.reference_desc')}</p>
         <div className="flex items-center gap-4 flex-wrap">
           <ProductSearchCombobox
@@ -156,7 +156,7 @@ export default function GenericsManager() {
         <>
           {/* Ajout d'un générique */}
           <div className="bg-base-100 rounded-3xl border border-base-200 p-6">
-            <h2 className="font-bold text-lg mb-1">{t('products:dci.generics.add_title')}</h2>
+            <h2 className="font-normal text-lg mb-1">{t('products:dci.generics.add_title')}</h2>
             <p className="text-sm text-base-content/50 mb-4">{t('products:dci.generics.add_desc')}</p>
             <ProductSearchCombobox
               placeholder={t('products:dci.generics.search_generic')}
@@ -169,17 +169,17 @@ export default function GenericsManager() {
           {/* Liste des génériques actuels */}
           <div className="bg-base-100 rounded-3xl border border-base-200 overflow-hidden">
             <div className="p-6 border-b border-base-200 flex items-center gap-3">
-              <h2 className="font-bold text-lg">{t('products:dci.generics.current_title')}</h2>
-              <Badge variant="secondary" className="px-2 py-0 text-[10px] font-bold">{generics?.length ?? 0}</Badge>
+              <h2 className="font-normal text-lg">{t('products:dci.generics.current_title')}</h2>
+              <Badge variant="secondary" className="px-2 py-0 text-[10px] font-normal">{generics?.length ?? 0}</Badge>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="border-b border-base-200 bg-base-200/30">
-                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">{t('common:product')}</th>
-                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">CIP</th>
-                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">{t('products:dci.generics.col_shared')}</th>
-                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">{t('products:dci.col_stock')}</th>
+                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">{t('common:product')}</th>
+                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">CIP</th>
+                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">{t('products:dci.generics.col_shared')}</th>
+                    <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">{t('products:dci.col_stock')}</th>
                     <th className="px-4 py-2" />
                   </tr>
                 </thead>
@@ -203,7 +203,7 @@ export default function GenericsManager() {
                   ) : (
                     generics?.map(g => (
                       <tr key={g.id} className="border-b border-base-200 hover:bg-base-200/30 transition-colors">
-                        <td className="px-4 py-3 font-bold text-sm">{g.name}</td>
+                        <td className="px-4 py-3 font-normal text-sm">{g.name}</td>
                         <td className="px-4 py-3 font-mono text-xs text-base-content/50">{g.cip1 || '-'}</td>
                         <td className="px-4 py-3 text-xs">
                           <div className="flex flex-wrap gap-1">

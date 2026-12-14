@@ -85,8 +85,9 @@ export function generateReceptionPdfDraft(
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
   doc.text(`${docT('reception.ref')}: ${ref}`, pageWidth - margin, 26, { align: 'right' });
+  doc.text(`${docT('reception.order_number')} : ${commande.id}`, pageWidth - margin, 30, { align: 'right' });
 
-  y = Math.max(y, 32);
+  y = Math.max(y, 34);
   doc.setDrawColor(148, 163, 184);
   doc.setLineWidth(0.3);
   doc.line(margin, y, pageWidth - margin, y);

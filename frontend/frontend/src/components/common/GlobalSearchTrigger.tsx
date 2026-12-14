@@ -17,7 +17,7 @@ export default function GlobalSearchTrigger() {
       <span className="hidden min-w-0 flex-1 truncate sm:inline">
         {t('omnisearch.trigger', 'Rechercher dans l’application')}
       </span>
-      <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-caption font-bold text-slate-400 lg:inline">
+      <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-caption font-normal text-slate-400 lg:inline">
         Ctrl K
       </kbd>
     </button>

@@ -91,11 +91,11 @@ export default function ClientMergeTargetModal({
         </DialogHeader>
 
         <div className="rounded-lg border border-indigo-100 bg-indigo-50 p-3">
-          <div className="text-xs font-semibold uppercase tracking-wide text-indigo-500">
+          <div className="text-xs font-normal uppercase tracking-wide text-indigo-500">
             {t('clients:merge.manual.source_label')}
           </div>
           <div className="mt-1 flex items-center justify-between gap-3">
-            <span className="font-semibold text-slate-800 truncate">{source.name}</span>
+            <span className="font-normal text-slate-800 truncate">{source.name}</span>
             <Badge variant="outline" className="bg-white text-indigo-600 border-indigo-200">
               {source.client_type === 'PROFESSIONNEL' ? t('clients:types.pro_short') : t('clients:types.part_short')}
             </Badge>
@@ -137,7 +137,7 @@ export default function ClientMergeTargetModal({
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-semibold text-sm text-slate-800 truncate">{candidate.name}</span>
+                    <span className="font-normal text-sm text-slate-800 truncate">{candidate.name}</span>
                     <Badge variant="outline" className="bg-indigo-50 text-indigo-600 border-indigo-200">
                       {t('clients:merge.manual.choose')}
                     </Badge>

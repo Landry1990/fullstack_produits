@@ -166,7 +166,7 @@ export default function RecapClient() {
             <FileText className="size-6 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-800">{t('recap:title')}</h1>
+            <h1 className="text-xl font-normal text-slate-800">{t('recap:title')}</h1>
             <p className="text-sm text-slate-500">{t('recap:subtitle')}</p>
           </div>
         </m.div>
@@ -175,7 +175,7 @@ export default function RecapClient() {
         <m.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
           {/* Nom client (optionnel) */}
           <div>
-            <label htmlFor="recap-client-name" className="block text-xs font-semibold text-slate-600 mb-1.5">
+            <label htmlFor="recap-client-name" className="block text-xs font-normal text-slate-600 mb-1.5">
               {t('recap:form.client_name')}
             </label>
             <Input
@@ -190,7 +190,7 @@ export default function RecapClient() {
 
           {/* Saisie numéros de tickets */}
           <div>
-            <label htmlFor="recap-ticket-number" className="block text-xs font-semibold text-slate-600 mb-1.5">
+            <label htmlFor="recap-ticket-number" className="block text-xs font-normal text-slate-600 mb-1.5">
               {t('recap:form.ticket_numbers')} <span className="text-red-500">*</span>
             </label>
             <div className="flex items-center gap-2">
@@ -280,7 +280,7 @@ export default function RecapClient() {
               <m.div variants={fadeInUp} className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
                 <AlertTriangle className="size-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-amber-700">{t('recap:results.not_found_title')}</p>
+                  <p className="text-sm font-normal text-amber-700">{t('recap:results.not_found_title')}</p>
                   <p className="text-xs text-amber-600 mt-1">
                     {result.not_found.join(', ')}
                   </p>
@@ -290,23 +290,23 @@ export default function RecapClient() {
 
             {/* Résumé */}
             <m.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-              <h3 className="font-bold text-slate-800 mb-3">{t('recap:results.summary')}</h3>
+              <h3 className="font-normal text-slate-800 mb-3">{t('recap:results.summary')}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 <div className="bg-slate-50 rounded-xl px-3 py-2 text-center">
-                  <div className="text-xl font-bold text-emerald-600">{result.recap.nombre_factures}</div>
-                  <div className="text-xs text-slate-500 uppercase font-bold">{t('recap:results.tickets')}</div>
+                  <div className="text-xl font-normal text-emerald-600">{result.recap.nombre_factures}</div>
+                  <div className="text-xs text-slate-500 uppercase font-normal">{t('recap:results.tickets')}</div>
                 </div>
                 <div className="bg-slate-50 rounded-xl px-3 py-2 text-center">
-                  <div className="text-xl font-bold text-slate-800">{fmt(result.recap.total_ht)} F</div>
-                  <div className="text-xs text-slate-500 uppercase font-bold">{t('recap:results.total_ht')}</div>
+                  <div className="text-xl font-normal text-slate-800">{fmt(result.recap.total_ht)} F</div>
+                  <div className="text-xs text-slate-500 uppercase font-normal">{t('recap:results.total_ht')}</div>
                 </div>
                 <div className="bg-slate-50 rounded-xl px-3 py-2 text-center">
-                  <div className="text-xl font-bold text-slate-800">{fmt(result.recap.total_tva)} F</div>
-                  <div className="text-xs text-slate-500 uppercase font-bold">{t('recap:results.total_tva')}</div>
+                  <div className="text-xl font-normal text-slate-800">{fmt(result.recap.total_tva)} F</div>
+                  <div className="text-xs text-slate-500 uppercase font-normal">{t('recap:results.total_tva')}</div>
                 </div>
                 <div className="bg-emerald-50 rounded-xl px-3 py-2 text-center">
-                  <div className="text-xl font-bold text-emerald-700">{fmt(result.recap.total_ttc)} F</div>
-                  <div className="text-xs text-emerald-600 uppercase font-bold">{t('recap:results.total_ttc')}</div>
+                  <div className="text-xl font-normal text-emerald-700">{fmt(result.recap.total_ttc)} F</div>
+                  <div className="text-xs text-emerald-600 uppercase font-normal">{t('recap:results.total_ttc')}</div>
                 </div>
               </div>
             </m.div>
@@ -314,7 +314,7 @@ export default function RecapClient() {
             {/* Détails par facture */}
             <m.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
               <div className="p-4 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800">{t('recap:results.details')}</h3>
+                <h3 className="font-normal text-slate-800">{t('recap:results.details')}</h3>
               </div>
               <div className="divide-y divide-slate-100">
                 {result.factures.map(facture => {
@@ -323,9 +323,9 @@ export default function RecapClient() {
                   <div key={facture.id} className={`p-4 ${isCancelled ? 'opacity-50 bg-amber-50/50' : ''}`}>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-3">
-                        <span className={`font-mono text-sm font-bold ${isCancelled ? 'text-amber-600 line-through' : 'text-emerald-600'}`}>{facture.numero_facture}</span>
+                        <span className={`font-mono text-sm font-normal ${isCancelled ? 'text-amber-600 line-through' : 'text-emerald-600'}`}>{facture.numero_facture}</span>
                         {isCancelled && (
-                          <span className="text-micro font-bold uppercase px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded">{t('recap:status.cancelled')}</span>
+                          <span className="text-micro font-normal uppercase px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded">{t('recap:status.cancelled')}</span>
                         )}
                         <span className="text-xs text-slate-500">
                           {new Date(facture.date).toLocaleDateString(i18n.language.startsWith('en') ? 'en-GB' : 'fr-FR')} {new Date(facture.date).toLocaleTimeString(i18n.language.startsWith('en') ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })}
@@ -334,7 +334,7 @@ export default function RecapClient() {
                           <span className="text-xs text-slate-400">• {facture.created_by_name}</span>
                         )}
                       </div>
-                      <span className={`font-bold text-sm ${isCancelled ? 'line-through text-slate-400' : ''}`}>{fmt(facture.total_ttc)} F</span>
+                      <span className={`font-normal text-sm ${isCancelled ? 'line-through text-slate-400' : ''}`}>{fmt(facture.total_ttc)} F</span>
                     </div>
                     {facture.produits && facture.produits.length > 0 && (
                       <div className="ml-4 space-y-0.5">

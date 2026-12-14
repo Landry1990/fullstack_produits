@@ -22,7 +22,7 @@ export function PharmacyContactBlock({ settings, t }: { settings: PharmacyContac
           {[settings.post_box ? `${t('invoice.post_box')}: ${settings.post_box}` : '', settings.city].filter(Boolean).join(' — ')}
         </div>
       )}
-      <div className="flex flex-col gap-0.5 mt-2 font-bold text-base-content/90">
+      <div className="flex flex-col gap-0.5 mt-2 font-normal text-base-content/90">
         {(settings.phone || settings.phone2) && (
           <div className="flex items-center gap-1">
             <span>{t('invoice.tel')} : {settings.phone}{settings.phone2 ? ` | ${settings.phone2}` : ''}</span>

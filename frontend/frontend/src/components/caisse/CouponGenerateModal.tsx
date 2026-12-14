@@ -33,13 +33,13 @@ export function CouponGenerateModal({
       footer={
         <div className="flex justify-end gap-2 w-full">
           <button
-            className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+            className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-normal text-slate-600 hover:bg-slate-100 transition-colors"
             onClick={onClose}
           >
             {t('table.cancel')}
           </button>
           <button
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-normal bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors"
             onClick={onSubmit}
             disabled={loading || !montant}
           >
@@ -53,11 +53,11 @@ export function CouponGenerateModal({
     >
       <div className="p-6">
         <div className="w-full mb-4">
-          <label htmlFor="coupon-amount" className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('coupons.generate_modal.amount')} (F)</label>
+          <label htmlFor="coupon-amount" className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('coupons.generate_modal.amount')} (F)</label>
           <input
             id="coupon-amount"
             type="number"
-            className="w-full h-12 rounded-lg border border-slate-200 bg-white px-3 text-2xl font-bold text-center text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="w-full h-12 rounded-lg border border-slate-200 bg-white px-3 text-2xl font-normal text-center text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             placeholder={t('coupons.generate_modal.amount_placeholder')}
             value={montant}
             onChange={(e) => onMontantChange(e.target.value)}
@@ -66,7 +66,7 @@ export function CouponGenerateModal({
         </div>
 
         <div className="w-full mb-4">
-          <label htmlFor="coupon-notes" className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">{t('coupons.generate_modal.notes')}</label>
+          <label htmlFor="coupon-notes" className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">{t('coupons.generate_modal.notes')}</label>
           <textarea
             id="coupon-notes"
             className="w-full h-20 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"

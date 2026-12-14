@@ -194,7 +194,7 @@ export default function QuickCreateProductModal({
           </div>
           <div className="flex-1 min-w-0">
             <DialogHeader className="text-left space-y-0 p-0">
-              <DialogTitle className="text-base font-bold text-slate-800">{title}</DialogTitle>
+              <DialogTitle className="text-base text-slate-800">{title}</DialogTitle>
             </DialogHeader>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function QuickCreateProductModal({
           </DialogDescription>
 
           <div>
-            <label htmlFor="quick-product-name" className="block text-xs font-semibold text-slate-600 mb-1.5">
+            <label htmlFor="quick-product-name" className="block text-xs font-normal text-slate-600 mb-1.5">
               {t('products:form.name')} <span className="text-red-500">*</span>
             </label>
             <Input
@@ -224,7 +224,7 @@ export default function QuickCreateProductModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="quick-product-cost" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-cost" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.cost_price')} <span className="text-red-500">*</span>
               </label>
               <Input
@@ -240,7 +240,7 @@ export default function QuickCreateProductModal({
               />
             </div>
             <div>
-              <label htmlFor="quick-product-sell" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-sell" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.selling_price')} <span className="text-red-500">*</span>
               </label>
               <Input
@@ -259,7 +259,7 @@ export default function QuickCreateProductModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="quick-product-tva" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-tva" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.tva')}
               </label>
               <Select
@@ -278,7 +278,7 @@ export default function QuickCreateProductModal({
               </Select>
             </div>
             <div>
-              <label htmlFor="quick-product-rayon" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-rayon" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.rayon')}
               </label>
               <Select
@@ -295,7 +295,7 @@ export default function QuickCreateProductModal({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label htmlFor="quick-product-cip1" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-cip1" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.cip1')}
               </label>
               <Input
@@ -309,7 +309,7 @@ export default function QuickCreateProductModal({
               />
             </div>
             <div>
-              <label htmlFor="quick-product-cip2" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-cip2" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.cip2')}
               </label>
               <Input
@@ -323,7 +323,7 @@ export default function QuickCreateProductModal({
               />
             </div>
             <div>
-              <label htmlFor="quick-product-cip3" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-cip3" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.cip3')}
               </label>
               <Input
@@ -337,7 +337,7 @@ export default function QuickCreateProductModal({
               />
             </div>
             <div>
-              <label htmlFor="quick-product-cip4" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label htmlFor="quick-product-cip4" className="block text-xs font-normal text-slate-600 mb-1.5">
                 {t('products:form.cip4')}
               </label>
               <Input

@@ -182,12 +182,12 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
             {selectedLines.size > 0 && !isReadOnly && (
                 <div className="bg-amber-50 p-4 border-b border-amber-200 flex items-center justify-between sticky top-0 z-10 backdrop-blur-md">
                     <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700">{selectedLines.size}</span>
+                        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-normal bg-amber-100 text-amber-700">{selectedLines.size}</span>
                         <span className="text-sm font-medium text-amber-800">{t('inventaire.detail.selected')}</span>
                     </div>
                     <button
                         type="button"
-                        className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-sm font-bold bg-red-500 text-white gap-2 hover:bg-red-600 transition-colors disabled:opacity-60"
+                        className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-sm font-normal bg-red-500 text-white gap-2 hover:bg-red-600 transition-colors disabled:opacity-60"
                         onClick={handleBulkDelete}
                         disabled={saving}
                     >
@@ -213,7 +213,7 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
                     {!isReadOnly && handleDeleteZeroEcart && (
                         <button
                             type="button"
-                            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-bold text-slate-500 border border-slate-200 bg-white gap-1.5 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors disabled:opacity-50 disabled:hover:text-slate-500 disabled:hover:border-slate-200 disabled:hover:bg-white"
+                            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-normal text-slate-500 border border-slate-200 bg-white gap-1.5 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors disabled:opacity-50 disabled:hover:text-slate-500 disabled:hover:border-slate-200 disabled:hover:bg-white"
                             onClick={handleDeleteZeroEcart}
                             disabled={saving || zeroEcartCount === 0}
                             title={t('inventaire.detail.delete_zero_ecart_hint')}
@@ -257,7 +257,7 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
                 onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
             >
                <div className="min-w-[640px] md:min-w-[980px]">
-                    <div ref={headerRef} className={`grid ${!isReadOnly ? "grid-cols-[32px_1fr_70px_60px_60px_50px] md:grid-cols-[36px_minmax(160px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px_44px]" : "grid-cols-[1fr_70px_60px_60px_50px] md:grid-cols-[minmax(180px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px]"} gap-1 md:gap-2 p-2 px-2 md:px-4 border-b border-slate-100 bg-slate-50/50 text-caption md:text-xs font-bold uppercase tracking-wider text-slate-400`}>
+                    <div ref={headerRef} className={`grid ${!isReadOnly ? "grid-cols-[32px_1fr_70px_60px_60px_50px] md:grid-cols-[36px_minmax(160px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px_44px]" : "grid-cols-[1fr_70px_60px_60px_50px] md:grid-cols-[minmax(180px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px]"} gap-1 md:gap-2 p-2 px-2 md:px-4 border-b border-slate-100 bg-slate-50/50 text-caption md:text-xs font-normal uppercase tracking-wider text-slate-400`}>
                         {!isReadOnly && (
                             <div className="flex items-center justify-center">
                                 <input
@@ -317,15 +317,15 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
             <div className="bg-slate-100/80 backdrop-blur-md p-2 md:p-3 px-3 md:px-6 border-t border-slate-200 flex justify-between items-center sticky bottom-0 z-10">
                 <div className="flex gap-3 md:gap-6">
                     <div className="flex flex-col">
-                        <span className="text-caption md:text-xs uppercase font-bold text-slate-400 leading-none mb-1">{t('inventaire.detail.items_count')}</span>
-                        <span className="font-bold text-xs md:text-sm text-slate-700">{sortedLines.length}</span>
+                        <span className="text-caption md:text-xs uppercase font-normal text-slate-400 leading-none mb-1">{t('inventaire.detail.items_count')}</span>
+                        <span className="font-normal text-xs md:text-sm text-slate-700">{sortedLines.length}</span>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-2 md:gap-4">
                     <div className="text-right">
-                        <div className="text-caption md:text-xs uppercase font-bold text-slate-400 leading-none mb-1">{t('inventaire.detail.total_gap_value')}</div>
-                        <div className={`text-base md:text-lg font-black font-mono ${totalEcartValeur > 0 ? "text-emerald-600" : totalEcartValeur < 0 ? "text-red-500" : "text-slate-400"}`}>
+                        <div className="text-caption md:text-xs uppercase font-normal text-slate-400 leading-none mb-1">{t('inventaire.detail.total_gap_value')}</div>
+                        <div className={`text-base md:text-lg font-normal font-mono ${totalEcartValeur > 0 ? "text-emerald-600" : totalEcartValeur < 0 ? "text-red-500" : "text-slate-400"}`}>
                             {totalEcartValeur > 0 ? '+' : ''}{formatCurrency(totalEcartValeur)}
                         </div>
                     </div>

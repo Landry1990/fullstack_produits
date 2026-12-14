@@ -92,14 +92,14 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                 <table className="w-full min-w-[900px] text-sm">
                     <thead>
                         <tr className="bg-slate-50">
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 py-2 px-3">{t('creances:client_list.client')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.nb_invoices')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.oldest_debt')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.last_payment')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.total_amount')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.already_paid')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.remaining_due')}</th>
-                            <th className="text-caption font-bold uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.actions')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 py-2 px-3">{t('creances:client_list.client')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.nb_invoices')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.oldest_debt')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.last_payment')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.total_amount')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.already_paid')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.remaining_due')}</th>
+                            <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-center py-2 px-3">{t('creances:client_list.actions')}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -118,23 +118,23 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                             >
                                 <td className="py-2 px-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="size-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-xs uppercase shadow-sm border border-emerald-200 group-hover:scale-110 transition-transform">
+                                        <div className="size-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 font-normal text-xs uppercase shadow-sm border border-emerald-200 group-hover:scale-110 transition-transform">
                                             {groupe.client.name.substring(0, 2)}
                                         </div>
                                         <div className="flex flex-col">
-                                            <span className="font-bold text-sm text-slate-800 group-hover:text-emerald-600 transition-colors">{groupe.client.name}</span>
+                                            <span className="font-normal text-sm text-slate-800 group-hover:text-emerald-600 transition-colors">{groupe.client.name}</span>
                                             {(() => {
                                                 const oldestAge = ageInDays(groupe.plusAncienne);
                                                 const isOverdue = groupe.delaiPaiementJours > 0 && oldestAge !== null && oldestAge > groupe.delaiPaiementJours;
                                                 const overLimit = groupe.plafond !== null && groupe.plafond >= 0 && groupe.reste > groupe.plafond;
                                                 if (!isOverdue && !overLimit) {
-                                                    return <span className="text-caption font-bold text-slate-400 uppercase tracking-widest">{t('creances:client_type_label')}</span>;
+                                                    return <span className="text-caption font-normal text-slate-400 uppercase tracking-widest">{t('creances:client_type_label')}</span>;
                                                 }
                                                 return (
                                                     <div className="flex flex-wrap gap-1 mt-0.5">
                                                         {isOverdue && (
                                                             <span
-                                                                className="w-fit px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-bold uppercase tracking-widest"
+                                                                className="w-fit px-1.5 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded text-micro font-normal uppercase tracking-widest"
                                                                 title={`${t('creances:client_list.due_in')} : ${groupe.delaiPaiementJours} j`}
                                                             >
                                                                 {t('creances:client_list.overdue_badge')}
@@ -142,7 +142,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                                         )}
                                                         {overLimit && groupe.plafond !== null && (
                                                             <span
-                                                                className="w-fit px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-200 rounded text-micro font-bold uppercase tracking-widest"
+                                                                className="w-fit px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-200 rounded text-micro font-normal uppercase tracking-widest"
                                                                 title={`${t('creances:client_list.credit_limit')} : ${formatCurrency(groupe.plafond)}`}
                                                             >
                                                                 {t('creances:client_list.over_limit')}
@@ -155,33 +155,33 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                     </div>
                                 </td>
                                 <td className="text-right py-2 px-3">
-                                    <span className="px-2 py-1 bg-slate-100 rounded-lg font-mono text-xs font-bold text-slate-500">{groupe.count}</span>
+                                    <span className="px-2 py-1 bg-slate-100 rounded-lg font-mono text-xs font-normal text-slate-500">{groupe.count}</span>
                                 </td>
                                 <td className="text-center py-2 px-3">
-                                    <span className={`inline-flex px-2 py-0.5 rounded-lg border text-xs font-bold ${ageBadgeClass(ageInDays(groupe.plusAncienne))}`}>
+                                    <span className={`inline-flex px-2 py-0.5 rounded-lg border text-xs font-normal ${ageBadgeClass(ageInDays(groupe.plusAncienne))}`}>
                                         {t('creances:age_days', { count: ageInDays(groupe.plusAncienne) ?? 0 })}
                                     </span>
                                 </td>
                                 <td className="text-center py-2 px-3">
                                     <div className="flex flex-col items-center">
-                                        <span className={`text-xs font-bold ${groupe.dernierPaiement ? 'text-slate-600' : 'text-slate-300'}`}>
+                                        <span className={`text-xs font-normal ${groupe.dernierPaiement ? 'text-slate-600' : 'text-slate-300'}`}>
                                             {groupe.dernierPaiement ? formatDate(groupe.dernierPaiement) : t('creances:client_list.never')}
                                         </span>
                                         {groupe.derniereRelance && (
-                                            <span className="text-micro font-bold text-slate-400 uppercase tracking-widest">
+                                            <span className="text-micro font-normal text-slate-400 uppercase tracking-widest">
                                                 {t('creances:client_list.last_relance', { date: formatDate(groupe.derniereRelance) })}
                                             </span>
                                         )}
                                     </div>
                                 </td>
                                 <td className="text-right py-2 px-3">
-                                    <span className="font-bold text-sm text-slate-800">{formatCurrency(groupe.total)}</span>
+                                    <span className="font-semibold text-sm text-slate-800">{formatCurrency(groupe.total)}</span>
                                 </td>
-                                <td className="text-right py-2 px-3 font-bold text-emerald-600 text-sm">
+                                <td className="text-right py-2 px-3 font-normal text-emerald-600 text-sm">
                                     {formatCurrency(groupe.paye)}
                                 </td>
                                 <td className="text-right py-2 px-3">
-                                    <span className="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-bold text-sm shadow-sm border border-amber-200">
+                                    <span className="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-normal text-sm shadow-sm border border-amber-200">
                                         {formatCurrency(groupe.reste)}
                                     </span>
                                 </td>
@@ -254,7 +254,7 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                         ] as const).map((col) => (
                             <th
                                 key={col.key}
-                                className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-bold uppercase tracking-widest text-slate-400 cursor-pointer hover:text-emerald-600 transition-colors h-9 px-3 whitespace-nowrap"
+                                className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-normal uppercase tracking-widest text-slate-400 cursor-pointer hover:text-emerald-600 transition-colors h-9 px-3 whitespace-nowrap"
                                 onClick={() => onSort(col.key)}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' || e.key === ' ') {
@@ -270,8 +270,8 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                 </div>
                             </th>
                         ))}
-                        <th className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-bold uppercase tracking-widest text-slate-400 text-center h-9 px-3">{t('creances:invoice_list.status')}</th>
-                        <th className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-bold uppercase tracking-widest text-slate-400 text-center h-9 px-3">{t('creances:invoice_list.actions')}</th>
+                        <th className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-normal uppercase tracking-widest text-slate-400 text-center h-9 px-3">{t('creances:invoice_list.status')}</th>
+                        <th className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 text-caption font-normal uppercase tracking-widest text-slate-400 text-center h-9 px-3">{t('creances:invoice_list.actions')}</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -300,25 +300,25 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                 </td>
                                 <td className="py-2 px-3">
                                     <div className="flex flex-col">
-                                        <span className="font-mono text-xs font-bold text-slate-500">
+                                        <span className="font-mono text-xs font-normal text-slate-500">
                                             {formatDate(creance.date)}
                                         </span>
-                                        <span className="text-caption font-bold text-slate-400 uppercase tracking-widest">
+                                        <span className="text-caption font-normal text-slate-400 uppercase tracking-widest">
                                             {formatTime(creance.date)}
                                         </span>
                                     </div>
                                 </td>
                                 <td className="py-2 px-3">
-                                    <span className={`inline-flex px-2 py-0.5 rounded-lg border text-xs font-bold ${isOverdue ? 'bg-red-50 text-red-600 border-red-200' : ageBadgeClass(invoiceAge)}`}>
+                                    <span className={`inline-flex px-2 py-0.5 rounded-lg border text-xs font-normal ${isOverdue ? 'bg-red-50 text-red-600 border-red-200' : ageBadgeClass(invoiceAge)}`}>
                                         {t('creances:age_days', { count: invoiceAge ?? 0 })}
                                     </span>
                                 </td>
                                 <td className="py-2 px-3">
                                     <div className="flex flex-col gap-0.5">
-                                        <span className="font-bold text-sm text-emerald-600 tracking-tight">{creance.numero_facture || '-'}</span>
+                                        <span className="font-normal text-sm text-emerald-600 tracking-tight">{creance.numero_facture || '-'}</span>
                                         {creance.releve_transmis && (
                                             <span
-                                                className="w-fit px-1.5 py-0.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded text-micro font-bold uppercase tracking-widest"
+                                                className="w-fit px-1.5 py-0.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded text-micro font-normal uppercase tracking-widest"
                                                 title={t('creances:invoice_list.transmitted_hint')}
                                             >
                                                 {t('creances:invoice_list.transmitted')} {creance.releve_transmis}
@@ -326,16 +326,16 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                         )}
                                     </div>
                                 </td>
-                                <td className="py-2 px-3 font-bold text-sm text-slate-500">{creance.ayant_droit_details?.nom || '-'}</td>
-                                <td className="py-2 px-3 text-right font-bold text-sm text-slate-800 tabular-nums whitespace-nowrap">{formatCurrency(normalizeNumberInput(creance.total_ttc))}</td>
-                                <td className="py-2 px-3 text-right text-emerald-600 font-bold text-sm tabular-nums whitespace-nowrap">{formatCurrency(normalizeNumberInput(creance.montant_paye))}</td>
+                                <td className="py-2 px-3 font-normal text-sm text-slate-500">{creance.ayant_droit_details?.nom || '-'}</td>
+                                <td className="py-2 px-3 text-right font-semibold text-sm text-slate-800 tabular-nums whitespace-nowrap">{formatCurrency(normalizeNumberInput(creance.total_ttc))}</td>
+                                <td className="py-2 px-3 text-right text-emerald-600 font-semibold text-sm tabular-nums whitespace-nowrap">{formatCurrency(normalizeNumberInput(creance.montant_paye))}</td>
                                 <td className="py-2 px-3 text-right">
-                                    <span className={`${isPaid ? 'text-slate-300' : 'text-amber-600'} font-bold text-sm tabular-nums whitespace-nowrap`}>
+                                    <span className={`${isPaid ? 'text-slate-300' : 'text-amber-600'} font-semibold text-sm tabular-nums whitespace-nowrap`}>
                                         {formatCurrency(remaining)}
                                     </span>
                                 </td>
                                 <td className="py-2 px-3 text-center">
-                                    <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold transition-all ${
+                                    <div className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-normal transition-all ${
                                         isPaid ? 'bg-emerald-50 text-emerald-600'
                                         : isOverdue ? 'bg-red-50 text-red-600'
                                         : 'bg-amber-50 text-amber-600'

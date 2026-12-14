@@ -57,7 +57,7 @@ function SummaryLine({ label, value, color }: { label: string; value: string; co
   return (
     <div className="flex items-center justify-between gap-2 text-xs">
       <span className="text-slate-500 font-medium">{label}</span>
-      <span className={cn('px-2 py-0.5 rounded-full font-semibold max-w-[160px] truncate text-right', summaryLineColors[color] || summaryLineColors.slate)}>
+      <span className={cn('px-2 py-0.5 rounded-full font-normal max-w-[160px] truncate text-right', summaryLineColors[color] || summaryLineColors.slate)}>
         {value}
       </span>
     </div>
@@ -189,8 +189,8 @@ export default function EtatsInventaire() {
           <BarChart3 className="size-4 lg:size-5 text-white" />
         </div>
         <div>
-          <h1 className="text-base lg:text-xl font-bold text-slate-800 tracking-tight">{t('stock:etats.title')}</h1>
-          <p className="text-label font-semibold text-slate-400 uppercase tracking-widest hidden lg:block">{t('stock:etats.subtitle')}</p>
+          <h1 className="text-base lg:text-xl font-normal text-slate-800 tracking-tight">{t('stock:etats.title')}</h1>
+          <p className="text-label font-normal text-slate-400 uppercase tracking-widest hidden lg:block">{t('stock:etats.subtitle')}</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ export default function EtatsInventaire() {
             <CardHeader className="pb-2 pt-3 px-3 lg:px-4">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="size-4 text-slate-400" />
-                <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-400">{t('stock:etats.card_grouping')}</CardTitle>
+                <CardTitle className="text-xs font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.card_grouping')}</CardTitle>
               </div>
               <CardDescription className="text-label">{t('stock:etats.card_grouping_desc')}</CardDescription>
             </CardHeader>
@@ -231,7 +231,7 @@ export default function EtatsInventaire() {
                         {o.icon}
                       </div>
                       <div>
-                        <p className={cn('text-xs font-semibold', active ? 'text-slate-800' : 'text-slate-700')}>{o.label}</p>
+                        <p className={cn('text-xs font-normal', active ? 'text-slate-800' : 'text-slate-700')}>{o.label}</p>
                         <p className="text-caption text-slate-400 mt-0.5 leading-tight line-clamp-2">{o.desc}</p>
                       </div>
                     </button>
@@ -246,7 +246,7 @@ export default function EtatsInventaire() {
             <CardHeader className="pb-2 pt-3 px-3 lg:px-4">
               <div className="flex items-center gap-2">
                 <Layers className="size-4 text-slate-400" />
-                <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-400">{t('stock:etats.card_source')}</CardTitle>
+                <CardTitle className="text-xs font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.card_source')}</CardTitle>
               </div>
               <CardDescription className="text-label">{t('stock:etats.card_source_desc')}</CardDescription>
             </CardHeader>
@@ -272,7 +272,7 @@ export default function EtatsInventaire() {
                         {o.icon}
                       </div>
                       <div className="min-w-0 pt-0.5">
-                        <p className={cn('text-xs font-semibold', active ? 'text-slate-800' : 'text-slate-700')}>{o.label}</p>
+                        <p className={cn('text-xs font-normal', active ? 'text-slate-800' : 'text-slate-700')}>{o.label}</p>
                         <p className="text-caption text-slate-400 mt-0.5 leading-tight line-clamp-2">{o.desc}</p>
                       </div>
                     </button>
@@ -287,14 +287,14 @@ export default function EtatsInventaire() {
             <CardHeader className="pb-2 pt-3 px-3 lg:px-4">
               <div className="flex items-center gap-2">
                 <Package className="size-4 text-slate-400" />
-                <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-400">{t('stock:etats.card_filters')}</CardTitle>
+                <CardTitle className="text-xs font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.card_filters')}</CardTitle>
               </div>
               <CardDescription className="text-label">{t('stock:etats.card_filters_desc')}</CardDescription>
             </CardHeader>
             <CardContent className="px-3 lg:px-4 pb-3 lg:pb-4 space-y-4">
 
               {/* Filtre entité */}
-              <label htmlFor="etats-entity" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+              <label htmlFor="etats-entity" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                 {t('stock:etats.filter_by_entity', { entity: entityLabel })}
               </label>
               <Select
@@ -315,7 +315,7 @@ export default function EtatsInventaire() {
 
               {/* Filtre stock — chips */}
               <div className="space-y-2">
-                <p className="text-caption font-bold uppercase tracking-widest text-slate-400">{t('stock:etats.filter_stock_label')}</p>
+                <p className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.filter_stock_label')}</p>
                 <div className="flex flex-wrap gap-2">
                   {stockFilterOptions.map(o => {
                     const active = stockFilter === o.value;
@@ -341,7 +341,7 @@ export default function EtatsInventaire() {
               {/* Filtre emplacement — chips (uniquement en mode stock) */}
               {source === 'stock' && (
                 <div className="space-y-2">
-                  <p className="text-caption font-bold uppercase tracking-widest text-slate-400">{t('stock:etats.location_label')}</p>
+                  <p className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.location_label')}</p>
                   <div className="flex flex-wrap gap-2">
                     {stockLocationOptions.map(o => {
                       const active = stockLocation === o.value;
@@ -376,7 +376,7 @@ export default function EtatsInventaire() {
             <CardHeader className="pb-2 pt-3 px-3 lg:px-4">
               <div className="flex items-center gap-2">
                 <Eye className="size-4 text-slate-400" />
-                <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-400">{t('stock:etats.card_summary')}</CardTitle>
+                <CardTitle className="text-xs font-normal uppercase tracking-widest text-slate-400">{t('stock:etats.card_summary')}</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="px-3 lg:px-4 pb-3 lg:pb-4 space-y-2">

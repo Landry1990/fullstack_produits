@@ -76,7 +76,7 @@ export default function OmnisearchResults({
   const itemClassNav =
     'flex items-center px-3 py-2.5 rounded-lg cursor-pointer hover:bg-slate-100 text-slate-800 aria-selected:bg-emerald-50/60 aria-selected:text-emerald-700 transition-all opacity-80 aria-selected:opacity-100';
   const groupHeadingClass =
-    'text-caption font-semibold text-slate-400 pt-4 pb-1 px-3 uppercase tracking-wider';
+    'text-caption font-normal text-slate-400 pt-4 pb-1 px-3 uppercase tracking-wider';
   const navChip = 'size-7 rounded-lg flex items-center justify-center mr-3 shrink-0 transition-colors';
 
   const navChipSelected = 'bg-slate-100 text-slate-500 group-aria-selected:bg-emerald-100 group-aria-selected:text-emerald-600';
@@ -195,7 +195,7 @@ export default function OmnisearchResults({
                 ) : undefined}
               />
               {prod.selling_price !== undefined && (
-                <Badge variant="outline" className="ml-2 shrink-0 text-xs font-black tracking-tight group-aria-selected:bg-emerald-600 group-aria-selected:text-white group-aria-selected:border-emerald-600 transition-colors">
+                <Badge variant="outline" className="ml-2 shrink-0 text-xs font-normal tracking-tight group-aria-selected:bg-emerald-600 group-aria-selected:text-white group-aria-selected:border-emerald-600 transition-colors">
                   {Number(prod.selling_price).toLocaleString()} F
                 </Badge>
               )}
@@ -221,8 +221,8 @@ export default function OmnisearchResults({
                 <Users className="size-4 text-indigo-500" />
               </div>
               <div className="flex-1 flex flex-col items-start">
-                <span className="font-bold group-aria-selected:text-indigo-500">{client.name}</span>
-                <span className="text-caption text-slate-500 font-bold">{client.phone || client.email || t('omnisearch.no_contact', 'Aucun contact')}</span>
+                <span className="font-normal group-aria-selected:text-indigo-500">{client.name}</span>
+                <span className="text-caption text-slate-500 font-normal">{client.phone || client.email || t('omnisearch.no_contact', 'Aucun contact')}</span>
               </div>
             </CommandItem>
           ))}
@@ -246,12 +246,12 @@ export default function OmnisearchResults({
                 <FileText className="size-4 text-blue-600" />
               </div>
               <div className="flex-1 flex flex-col items-start overflow-hidden">
-                <span className="font-bold truncate w-full group-aria-selected:text-emerald-700">{f.numero_facture}</span>
+                <span className="font-normal truncate w-full group-aria-selected:text-emerald-700">{f.numero_facture}</span>
                 <span className="text-caption text-slate-500 font-medium uppercase font-mono">
                   {f.client_name || t('passerby_client')} • {formatDate(f.date)}
                 </span>
               </div>
-              <Badge variant="outline" className="ml-2 shrink-0 text-xs font-black tracking-tight group-aria-selected:bg-emerald-600 group-aria-selected:text-white group-aria-selected:border-emerald-600 transition-colors">
+              <Badge variant="outline" className="ml-2 shrink-0 text-xs font-normal tracking-tight group-aria-selected:bg-emerald-600 group-aria-selected:text-white group-aria-selected:border-emerald-600 transition-colors">
                 {Number(f.total_ttc).toLocaleString()} F
               </Badge>
             </CommandItem>
@@ -276,7 +276,7 @@ export default function OmnisearchResults({
                 <ShoppingCart className="size-4 text-amber-500" />
               </div>
               <div className="flex-1 flex flex-col items-start overflow-hidden">
-                <span className="font-bold truncate w-full group-aria-selected:text-emerald-700">{o.fournisseur_nom || t('omnisearch.wholesaler', 'Grossiste')}</span>
+                <span className="font-normal truncate w-full group-aria-selected:text-emerald-700">{o.fournisseur_nom || t('omnisearch.wholesaler', 'Grossiste')}</span>
                 <span className="text-caption text-slate-500 font-medium uppercase">
                   {formatDate(o.date)} • {o.status_display}
                 </span>
@@ -303,7 +303,7 @@ export default function OmnisearchResults({
                 <Store className="size-4 text-indigo-500" />
               </div>
               <div className="flex-1 flex flex-col items-start overflow-hidden">
-                <span className="font-bold truncate w-full group-aria-selected:text-emerald-700">{s.name}</span>
+                <span className="font-normal truncate w-full group-aria-selected:text-emerald-700">{s.name}</span>
                 <span className="text-caption text-slate-500 font-medium uppercase">{s.phone || s.email || t('omnisearch.no_contact', 'Aucun contact')}</span>
               </div>
             </CommandItem>

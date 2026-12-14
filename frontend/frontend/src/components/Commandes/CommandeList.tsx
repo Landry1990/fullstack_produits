@@ -189,7 +189,7 @@ export default function CommandeList({
       {/* Header Section */}
       <m.div variants={fadeInUp} className="flex flex-col md:flex-row justify-between items-center gap-4 shrink-0">
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-semibold text-slate-800">{t('orders:list.title')}</h1>
+          <h1 className="text-lg font-normal text-slate-800">{t('orders:list.title')}</h1>
           <Badge variant="secondary" className="text-xs">{totalCount}</Badge>
         </div>
 
@@ -223,7 +223,7 @@ export default function CommandeList({
       {/* Unified Filter/Sort Bar */}
       <m.div variants={fadeInUp} className="flex flex-wrap items-center gap-3 p-3 bg-white rounded-lg border border-slate-200 shadow-sm shrink-0">
         <div className="flex items-center gap-2 mr-2">
-          <span className="text-caption font-semibold uppercase tracking-wider text-slate-400">{t('orders:list.sort_by')}:</span>
+          <span className="text-caption font-normal uppercase tracking-wider text-slate-400">{t('orders:list.sort_by')}:</span>
           <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200">
             <Button
               variant="ghost"
@@ -379,7 +379,7 @@ export default function CommandeList({
 
                         <>
 
-                          <li className="px-3 py-1.5 text-caption font-semibold uppercase tracking-wider text-slate-400">
+                          <li className="px-3 py-1.5 text-caption font-normal uppercase tracking-wider text-slate-400">
 
                             {t('common:single_selection')}
 
@@ -433,7 +433,7 @@ export default function CommandeList({
 
                         <>
 
-                          <li className="px-3 py-1.5 text-caption font-semibold uppercase tracking-wider text-slate-400">
+                          <li className="px-3 py-1.5 text-caption font-normal uppercase tracking-wider text-slate-400">
 
                             {t('common:bulk_actions')}
 
@@ -481,38 +481,38 @@ export default function CommandeList({
 
                 ) : (
                   <>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-left cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('numero')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('numero'); } }}>
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-left cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('numero')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('numero'); } }}>
                       <div className="flex items-center gap-2">
                         {t('orders:list.table.id')} {sortKey === 'numero' && (sortOrder === 'asc' ? '↑' : '↓')}
                       </div>
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-left sticky top-0 z-30 bg-slate-50">
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-left sticky top-0 z-30 bg-slate-50">
                       {t('orders:list.table.invoice_number')}
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('date')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('date'); } }}>
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('date')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('date'); } }}>
                       <div className="flex items-center gap-2">
                         {t('common:date')} {sortKey === 'date' && (sortOrder === 'asc' ? '↑' : '↓')}
                       </div>
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('fournisseur')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('fournisseur'); } }}>
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('fournisseur')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('fournisseur'); } }}>
                       <div className="flex items-center gap-2">
                         {t('common:supplier')} {sortKey === 'fournisseur' && (sortOrder === 'asc' ? '↑' : '↓')}
                       </div>
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-center sticky top-0 z-30 bg-slate-50">
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-center sticky top-0 z-30 bg-slate-50">
                       {t('orders:list.table.items')}
                     </TableHead>
 
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
                       {t('orders:list.table.ht')}
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
                       {t('orders:list.table.tva')}
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 text-right sticky top-0 z-30 bg-slate-50">
                       {t('orders:list.table.ttc')}
                     </TableHead>
-                    <TableHead className="text-caption uppercase font-semibold tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('status')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('status'); } }}>
+                    <TableHead className="text-caption uppercase font-normal tracking-wider text-slate-500 py-2 px-3 cursor-pointer hover:text-emerald-600 transition-colors sticky top-0 z-30 bg-slate-50" onClick={() => onSortChange('status')} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSortChange('status'); } }}>
                       <div className="flex items-center gap-2 justify-center">
                         {t('orders:list.table.status')} {sortKey === 'status' && (sortOrder === 'asc' ? '↑' : '↓')}
                       </div>
@@ -553,7 +553,7 @@ export default function CommandeList({
                   />
                 </TableCell>
                 <TableCell className="text-left py-2 px-3">
-                  <span className="font-mono font-semibold text-sm text-slate-500">#{commande.id}</span>
+                  <span className="font-mono font-normal text-sm text-slate-500">#{commande.id}</span>
                 </TableCell>
                 <TableCell className="text-left py-2 px-3">
                   <span className="font-mono text-sm text-slate-400">{commande.numero_facture || '-'}</span>
@@ -570,7 +570,7 @@ export default function CommandeList({
                     const nom = fournisseur?.name ?? (commande.fournisseur_nom || `${t('common:id')}: ${commande.fournisseur}`);
                     return (
                       <div className="flex min-w-0 flex-col">
-                        <span title={nom} className={cn("truncate font-semibold text-sm", isDeleted ? 'italic text-slate-400' : 'text-slate-700')}>
+                        <span title={nom} className={cn("truncate font-normal text-sm", isDeleted ? 'italic text-slate-400' : 'text-slate-700')}>
                           {nom}
                         </span>
                       </div>
@@ -588,7 +588,7 @@ export default function CommandeList({
                 <TableCell className="text-right text-slate-500 text-xs py-2 px-3">
                   {formatCurrency(Number(commande.total_tva || 0))}
                 </TableCell>
-                <TableCell className="font-semibold text-right text-emerald-600 py-2 px-3">
+                <TableCell className="font-normal text-right text-emerald-600 py-2 px-3">
                   {formatCurrency(Number(commande.total_ttc || commande.total))}
                 </TableCell>
 
@@ -596,7 +596,7 @@ export default function CommandeList({
                   <Badge
                     variant="outline"
                     className={cn(
-                      "text-label font-semibold uppercase tracking-wider",
+                      "text-label font-normal uppercase tracking-wider",
                       getStatusStyle(commande.status)
                     )}
                   >
@@ -642,7 +642,7 @@ export default function CommandeList({
               onPageChange={onPageChange}
               size="xs"
             />
-            <span className="inline-flex items-center px-3 h-7 text-xs font-semibold rounded-md bg-slate-100 text-slate-600">
+            <span className="inline-flex items-center px-3 h-7 text-xs font-normal rounded-md bg-slate-100 text-slate-600">
               {page} / {totalPages}
             </span>
           </div>
@@ -656,10 +656,10 @@ export default function CommandeList({
           const totalTtc = selected.reduce((sum, c) => sum + Number(c.total_ttc || c.total), 0);
           return (
             <div className="flex flex-wrap items-center justify-end gap-4 text-sm border-t border-slate-100 pt-1.5">
-              <span className="font-semibold text-slate-500">{t('orders:list.selected_count', { count: selectedOrderIds.size })}</span>
+              <span className="font-normal text-slate-500">{t('orders:list.selected_count', { count: selectedOrderIds.size })}</span>
               <span className="text-slate-400">{t('orders:list.table.ht')} <span className="font-semibold text-slate-700">{formatCurrency(Number(totalHt.toFixed(2)))}</span></span>
               <span className="text-slate-400">{t('orders:list.table.tva')} <span className="font-semibold text-slate-700">{formatCurrency(Number(totalTva.toFixed(2)))}</span></span>
-              <span className="text-emerald-600 font-bold">{t('orders:list.table.ttc')} <span className="font-bold">{formatCurrency(Number(totalTtc.toFixed(2)))}</span></span>
+              <span className="text-emerald-600 font-semibold">{t('orders:list.table.ttc')} <span className="font-semibold">{formatCurrency(Number(totalTtc.toFixed(2)))}</span></span>
             </div>
           );
         })()}

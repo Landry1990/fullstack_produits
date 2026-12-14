@@ -55,8 +55,8 @@ const StatCard: React.FC<StatCardProps> = ({ label, value, hint, icon, accent })
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 flex items-start gap-3">
         <div className={cn('p-2.5 rounded-lg', accent)}>{icon}</div>
         <div className="min-w-0 flex-1">
-            <p className="text-caption font-bold uppercase tracking-wider text-slate-500">{label}</p>
-            <p className="text-lg font-bold text-slate-800 truncate">{value}</p>
+            <p className="text-caption font-normal uppercase tracking-wider text-slate-500">{label}</p>
+            <p className="text-lg font-normal text-slate-800 truncate">{value}</p>
             <p className="text-xs text-slate-400 mt-0.5 truncate">{hint}</p>
         </div>
     </div>
@@ -184,7 +184,7 @@ const LoyaltyPage: React.FC = () => {
                             <Award className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-xl font-bold text-slate-800">{t('loyalty:title')}</h1>
+                            <h1 className="text-xl font-normal text-slate-800">{t('loyalty:title')}</h1>
                             <p className="text-sm text-slate-500">{t('loyalty:subtitle')}</p>
                         </div>
                     </div>
@@ -247,7 +247,7 @@ const LoyaltyPage: React.FC = () => {
             <m.div variants={fadeInUp} className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 w-full">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                     <div className="flex flex-col gap-1 flex-1 min-w-0" ref={clientDropdownRef}>
-                        <label htmlFor="loyalty-client-search" className="text-caption font-bold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="loyalty-client-search" className="text-caption font-normal uppercase tracking-wider text-slate-500">
                             {t('loyalty:filters.client')}
                         </label>
                         <div className="relative group">
@@ -267,7 +267,7 @@ const LoyaltyPage: React.FC = () => {
                                 }}
                                 onFocus={() => setShowClientDropdown(true)}
                                 placeholder={t('loyalty:filters.client_placeholder')}
-                                className="w-full sm:w-64 pl-10 pr-8 rounded-lg border border-slate-200 bg-slate-50/50 font-bold h-10 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+                                className="w-full sm:w-64 pl-10 pr-8 rounded-lg border border-slate-200 bg-slate-50/50 font-normal h-10 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                             />
                             {(clientFilter || clientSelectedName || clientSearchQuery) && (
                                 <button
@@ -294,8 +294,8 @@ const LoyaltyPage: React.FC = () => {
                                                     <UserIcon className="size-4" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="font-bold text-sm truncate">{c.name}</div>
-                                                    {c.phone && <div className="text-caption text-slate-400 font-bold">{c.phone}</div>}
+                                                    <div className="font-normal text-sm truncate">{c.name}</div>
+                                                    {c.phone && <div className="text-caption text-slate-400 font-normal">{c.phone}</div>}
                                                 </div>
                                             </button>
                                         </li>
@@ -305,7 +305,7 @@ const LoyaltyPage: React.FC = () => {
                         </div>
                     </div>
                     <div className="flex flex-col gap-1 flex-1 min-w-0">
-                        <label htmlFor="loyalty-type-filter" className="text-caption font-bold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="loyalty-type-filter" className="text-caption font-normal uppercase tracking-wider text-slate-500">
                             {t('loyalty:filters.type')}
                         </label>
                         <Select
@@ -329,15 +329,15 @@ const LoyaltyPage: React.FC = () => {
                     <Table className="w-full min-w-[1100px]">
                         <TableHeader>
                             <TableRow className="bg-slate-50 hover:bg-slate-50">
-                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.date')}</TableHead>
-                                <TableHead className="w-[15%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.client')}</TableHead>
-                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.type')}</TableHead>
-                                <TableHead className="w-[8%] px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.points')}</TableHead>
-                                <TableHead className="w-[8%] px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.balance_after')}</TableHead>
-                                <TableHead className="w-[12%] px-4 py-3 text-right text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.amount')}</TableHead>
-                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.invoice')}</TableHead>
-                                <TableHead className="w-[15%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.notes')}</TableHead>
-                                <TableHead className="w-[12%] px-4 py-3 text-left text-caption font-bold uppercase tracking-wider text-slate-500">{t('loyalty:table.operator')}</TableHead>
+                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.date')}</TableHead>
+                                <TableHead className="w-[15%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.client')}</TableHead>
+                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.type')}</TableHead>
+                                <TableHead className="w-[8%] px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.points')}</TableHead>
+                                <TableHead className="w-[8%] px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.balance_after')}</TableHead>
+                                <TableHead className="w-[12%] px-4 py-3 text-right text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.amount')}</TableHead>
+                                <TableHead className="w-[10%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.invoice')}</TableHead>
+                                <TableHead className="w-[15%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.notes')}</TableHead>
+                                <TableHead className="w-[12%] px-4 py-3 text-left text-caption font-normal uppercase tracking-wider text-slate-500">{t('loyalty:table.operator')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -373,7 +373,7 @@ const LoyaltyPage: React.FC = () => {
                                         <TableCell className="px-4 py-3">
                                             {getTypeBadge(entry.type_transaction)}
                                         </TableCell>
-                                        <TableCell className={cn('px-4 py-3 text-right text-sm font-semibold', entry.points >= 0 ? 'text-emerald-600' : 'text-red-600')}>
+                                        <TableCell className={cn('px-4 py-3 text-right text-sm font-normal', entry.points >= 0 ? 'text-emerald-600' : 'text-red-600')}>
                                             {entry.points > 0 ? '+' : ''}{entry.points}
                                         </TableCell>
                                         <TableCell className="px-4 py-3 text-right text-sm font-medium text-slate-700">

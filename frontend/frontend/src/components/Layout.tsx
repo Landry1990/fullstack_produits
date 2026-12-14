@@ -61,7 +61,7 @@ function LayoutContent() {
       <div className={`flex flex-col h-dvh bg-base-100 transition-colors duration-300 relative overflow-hidden`}>
         <div className="shrink-0 z-50 flex items-center justify-between bg-emerald-600 text-white px-4 py-2 shadow-md">
           <div className="flex items-center gap-3">
-            <span className="font-bold text-sm uppercase tracking-wide">{t('common:pos_mode.title')}</span>
+            <span className="font-normal text-sm uppercase tracking-wide">{t('common:pos_mode.title')}</span>
             {activePoste && (
               <span className="text-xs bg-emerald-700 px-2 py-0.5 rounded">
                 {activePoste.nom}

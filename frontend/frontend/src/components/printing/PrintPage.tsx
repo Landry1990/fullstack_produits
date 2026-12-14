@@ -175,7 +175,7 @@ const PrintPage: React.FC = () => {
     */
 
     if (loading) return <div className="flex items-center justify-center h-screen">{t('printing:print_page.loading')}</div>;
-    if (error) return <div className="flex items-center justify-center h-screen text-error font-bold">{error}</div>;
+    if (error) return <div className="flex items-center justify-center h-screen text-error font-normal">{error}</div>;
     if (!settings || (!invoiceData && !inventoryData && !stockValuationData && !avoirData && !recapData)) return <div>{t('printing:print_page.incomplete_data')}</div>;
 
     return (
@@ -189,7 +189,7 @@ const PrintPage: React.FC = () => {
                         .print-page { display: block !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: white !important; }
 
                         /* Alléger les documents : moins de gras, de couleur et de bordures */
-                        .font-black, .font-bold, .font-semibold, .font-extrabold { font-weight: 500 !important; }
+                        .font-normal, .font-normal, .font-normal, .font-normal { font-weight: 500 !important; }
                         .uppercase, .tracking-widest, .tracking-wider, .tracking-tighter, .tracking-tight { text-transform: none !important; letter-spacing: 0 !important; }
                         .print-page, .print-page * { background-color: transparent !important; background-image: none !important; color: #000 !important; }
                         [class*="border-2"] { border-width: 0.5px !important; }
@@ -209,21 +209,21 @@ const PrintPage: React.FC = () => {
                     <button
                         type="button"
                         onClick={() => setPaperSize('A4')}
-                        className={`px-3 py-2 rounded-md text-sm font-bold ${paperSize === 'A4' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
+                        className={`px-3 py-2 rounded-md text-sm font-normal ${paperSize === 'A4' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
                     >
                         A4
                     </button>
                     <button
                         type="button"
                         onClick={() => setPaperSize('A5L')}
-                        className={`px-3 py-2 rounded-md text-sm font-bold ${paperSize === 'A5L' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
+                        className={`px-3 py-2 rounded-md text-sm font-normal ${paperSize === 'A5L' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
                     >
                         A5 paysage
                     </button>
                     <button
                         type="button"
                         onClick={() => setPaperSize('A5')}
-                        className={`px-3 py-2 rounded-md text-sm font-bold ${paperSize === 'A5' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
+                        className={`px-3 py-2 rounded-md text-sm font-normal ${paperSize === 'A5' ? 'bg-info text-white' : 'text-base-content hover:bg-base-200'}`}
                     >
                         A5 portrait
                     </button>
@@ -231,7 +231,7 @@ const PrintPage: React.FC = () => {
                 <button 
                     onClick={handlePrint}
                     disabled={isPrinting}
-                    className={`px-6 py-2 rounded-lg shadow-lg font-bold transition-colors ${
+                    className={`px-6 py-2 rounded-lg shadow-lg font-normal transition-colors ${
                         isPrinting 
                         ? 'bg-blue-600 cursor-wait text-white'
                         : 'bg-info hover:bg-info-focus text-white'

@@ -181,7 +181,7 @@ const StockPilotagePanel: React.FC = () => {
             {/* En-tête */}
             <div className="px-4 pt-3 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <p className="text-xs font-semibold text-slate-800">{t('stock:pilotage.title')}</p>
+                    <p className="text-xs font-normal text-slate-800">{t('stock:pilotage.title')}</p>
                     <p className="text-caption text-slate-400">
                         {t('stock:pilotage.subtitle', { days: data.periode })}
                         {data.jours_donnees !== undefined && data.jours_donnees < 90 && (
@@ -218,7 +218,7 @@ const StockPilotagePanel: React.FC = () => {
                     <button
                         key={key}
                         onClick={() => switchSection(key)}
-                        className={`inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-w-0 ${
+                        className={`inline-flex items-center justify-center gap-1.5 h-8 px-2 rounded-xl text-xs font-normal transition-colors cursor-pointer min-w-0 ${
                             section === key
                                 ? 'bg-emerald-600 text-white'
                                 : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -263,19 +263,19 @@ const StockPilotagePanel: React.FC = () => {
                                             aria-label={t('stock:pilotage.select_all')}
                                         />
                                     </th>
-                                    <th scope="col" className="text-left px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.product')}</th>
-                                    <th scope="col" className="text-left px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 hidden md:table-cell">{t('stock:pilotage.columns.cip')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.stock')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.rotation_mois')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.stock_min')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.stock_max')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.coverage')}</th>
-                                    <th scope="col" className="text-center px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.urgency')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">
+                                    <th scope="col" className="text-left px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.product')}</th>
+                                    <th scope="col" className="text-left px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500 hidden md:table-cell">{t('stock:pilotage.columns.cip')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.stock')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.rotation_mois')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.stock_min')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.stock_max')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.coverage')}</th>
+                                    <th scope="col" className="text-center px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.urgency')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">
                                         {section === 'commander' ? t('stock:pilotage.columns.stockout_date') : t('stock:pilotage.columns.order_by')}
                                     </th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.qty')}</th>
-                                    <th scope="col" className="text-right px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.amount')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.qty')}</th>
+                                    <th scope="col" className="text-right px-4 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.amount')}</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -302,7 +302,7 @@ const StockPilotagePanel: React.FC = () => {
                                                 {t('stock:pilotage.coverage_days', { count: item.couverture_jours })}
                                             </td>
                                             <td className="px-3 py-2.5 text-center">
-                                                <span className={`inline-flex items-center gap-1 text-caption font-semibold px-2 py-0.5 rounded-full ${URGENCE_STYLE[item.urgence]}`}>
+                                                <span className={`inline-flex items-center gap-1 text-caption font-normal px-2 py-0.5 rounded-full ${URGENCE_STYLE[item.urgence]}`}>
                                                     <UrgenceIcon className="size-3" />
                                                     {t(`stock:pilotage.urgence.${item.urgence}`)}
                                                 </span>
@@ -313,7 +313,7 @@ const StockPilotagePanel: React.FC = () => {
                                                     : formatDate(item.date_limite)}
                                             </td>
                                             <td className="px-3 py-2.5 text-right">
-                                                <span className="text-sm font-bold text-emerald-700 tabular-nums">{item.quantite_suggeree}</span>
+                                                <span className="text-sm font-semibold text-emerald-700 tabular-nums">{item.quantite_suggeree}</span>
                                             </td>
                                             <td className="px-4 py-2.5 text-right text-sm text-slate-700 tabular-nums whitespace-nowrap">
                                                 {formatCurrency(Math.round(item.montant_ht))}
@@ -333,12 +333,12 @@ const StockPilotagePanel: React.FC = () => {
                         <table className="w-full">
                             <thead>
                                 <tr className="border-y border-slate-100 bg-slate-50/50">
-                                    <th scope="col" className="text-left px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.product')}</th>
-                                    <th scope="col" className="text-left px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.supplier')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.stock')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.value')}</th>
-                                    <th scope="col" className="text-right px-3 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.no_sale_since')}</th>
-                                    <th scope="col" className="text-left px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.reason')}</th>
+                                    <th scope="col" className="text-left px-4 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.product')}</th>
+                                    <th scope="col" className="text-left px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500 hidden lg:table-cell">{t('stock:pilotage.columns.supplier')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.stock')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.value')}</th>
+                                    <th scope="col" className="text-right px-3 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.no_sale_since')}</th>
+                                    <th scope="col" className="text-left px-4 py-2 text-caption font-normal uppercase tracking-wider text-slate-500">{t('stock:pilotage.columns.reason')}</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -357,7 +357,7 @@ const StockPilotagePanel: React.FC = () => {
                                             {t('stock:pilotage.no_sale_days', { count: item.jours_sans_vente })}
                                         </td>
                                         <td className="px-4 py-2.5">
-                                            <span className={`inline-flex items-center gap-1 text-caption font-semibold px-2 py-0.5 rounded-full ${
+                                            <span className={`inline-flex items-center gap-1 text-caption font-normal px-2 py-0.5 rounded-full ${
                                                 item.en_rupture
                                                     ? 'text-amber-700 bg-amber-50 border border-amber-200'
                                                     : 'text-slate-600 bg-slate-100 border border-slate-200'
@@ -380,7 +380,7 @@ const StockPilotagePanel: React.FC = () => {
                 <div className="px-4 py-2 border-t border-slate-100 text-center">
                     <button
                         onClick={() => setExpanded(v => !v)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-normal text-emerald-700 hover:text-emerald-800 cursor-pointer"
                     >
                         {expanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
                         {expanded

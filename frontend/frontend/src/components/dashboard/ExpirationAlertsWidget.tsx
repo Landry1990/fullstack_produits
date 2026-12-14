@@ -60,7 +60,7 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
       <div className={`bg-base-100 rounded-2xl shadow-sm border border-base-200 p-4 ${className}`}>
         <div className="flex items-center gap-2 mb-3">
           <Package className="size-5 text-base-content/50" />
-          <span className="text-sm font-semibold text-base-content/70">{t('expiration.widget_title')}</span>
+          <span className="text-sm font-normal text-base-content/70">{t('expiration.widget_title')}</span>
         </div>
         <div className="space-y-2">
           <Skeleton className="h-12 rounded-lg" />
@@ -94,7 +94,7 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Package className="size-5 text-emerald-500" />
-            <span className="text-sm font-semibold text-success">
+            <span className="text-sm font-normal text-success">
               {t('expiration.no_alerts')}
             </span>
           </div>
@@ -133,7 +133,7 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
               <AlertTriangle className={`size-5 ${stats.critical_count > 0 ? 'text-red-500' : stats.warning_count > 0 ? 'text-orange-500' : 'text-amber-500'}`} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-base-content">
+              <h3 className="text-sm font-normal text-base-content">
                 {t('expiration.widget_title')}
               </h3>
               <p className="text-xs text-base-content/60">
@@ -176,13 +176,13 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
         {/* Badges de statistiques */}
         <div className="flex gap-2 mt-3">
           {stats.critical_count > 0 && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-error/20 text-error rounded-full">
+            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-normal bg-error/20 text-error rounded-full">
               <AlertTriangle className="size-3.5" />
               {t('expiration.critical_count', { count: stats.critical_count })}
             </span>
           )}
           {stats.warning_count > 0 && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-warning/20 text-warning rounded-full">
+            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-normal bg-warning/20 text-warning rounded-full">
               <AlertTriangle className="size-3.5" />
               {t('expiration.urgent_count', { count: stats.warning_count })}
             </span>
@@ -207,10 +207,10 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${colors.badge}`}>
+                    <span className={`text-xs font-normal px-2 py-0.5 rounded-full ${colors.badge}`}>
                       {t('expiration.days_until', { days: alert.days_until })}
                     </span>
-                    <h4 className="text-sm font-semibold text-base-content truncate">
+                    <h4 className="text-sm font-normal text-base-content truncate">
                       {alert.produit_id ? (
                         <Link
                           to="/app/produits"
@@ -253,7 +253,7 @@ export default function ExpirationAlertsWidget({ className = '' }: ExpirationAle
                 </div>
 
                 <div className="text-right">
-                  <p className="text-sm font-bold text-base-content">
+                  <p className="text-sm font-normal text-base-content">
                     {formatCurrencyLocal(alert.valeur_stock)}
                   </p>
                   <p className="text-xs text-base-content/50">

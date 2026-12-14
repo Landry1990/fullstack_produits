@@ -86,7 +86,7 @@ export const InventaireList: React.FC<InventaireListProps> = ({
                     <div className="p-2 lg:px-3 lg:py-2 border-b border-slate-100">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
                             <div>
-                                <h1 className="text-sm lg:text-base font-semibold text-slate-800 tracking-tight flex items-center gap-2">
+                                <h1 className="text-sm lg:text-base font-normal text-slate-800 tracking-tight flex items-center gap-2">
                                     <ClipboardList className="h-4 w-4 text-emerald-600" />
                                     {t('inventaire.title')}
                                 </h1>
@@ -118,7 +118,7 @@ export const InventaireList: React.FC<InventaireListProps> = ({
                                         <Database className="h-4 w-4" />
                                         {t('inventaire.merge_btn')}
                                         {listLogic.selectedInventaireIds.size > 0 && (
-                                            <span className="ml-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full text-caption font-bold bg-slate-200 text-slate-700">
+                                            <span className="ml-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full text-caption font-normal bg-slate-200 text-slate-700">
                                                 {listLogic.selectedInventaireIds.size}
                                             </span>
                                         )}

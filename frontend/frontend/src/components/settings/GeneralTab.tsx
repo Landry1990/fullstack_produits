@@ -12,7 +12,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <Info className="h-5 w-5 text-indigo-600" />
               </div>
@@ -28,7 +28,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
             {/* Logo upload */}
             <div className="flex flex-col gap-3">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.logo')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.logo')}</span>
               </label>
               <div className="flex items-center gap-6">
                 <div className="shrink-0 w-24 h-24 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden">
@@ -79,13 +79,13 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.niu')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.niu')}</span>
                 </label>
                 <Input
                   type="text"
                   value={formData.niu || ''}
                   onChange={(e) => handleChange('niu', e.target.value.toUpperCase().slice(0, 15))}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-mono font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-mono font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.niu')}
                   maxLength={15}
                 />
@@ -97,13 +97,13 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.rccm')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.rccm')}</span>
                 </label>
                 <Input
                   type="text"
                   value={formData.registre_commerce || ''}
                   onChange={(e) => handleChange('registre_commerce', e.target.value.toUpperCase().slice(0, 25))}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-mono font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-mono font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.rccm')}
                   maxLength={25}
                 />
@@ -122,7 +122,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <MapPin className="h-5 w-5 text-indigo-600" />
               </div>
@@ -132,20 +132,20 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
           <div className="p-8 space-y-6">
             <div className="flex flex-col gap-1">
               <label>
-                <span className="text-sm font-bold text-slate-500">{t('labels.address')}</span>
+                <span className="text-sm font-normal text-slate-500">{t('labels.address')}</span>
               </label>
               <Input
                 type="text"
                 value={formData.address || ''}
                 onChange={(e) => handleChange('address', e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                 placeholder={t('placeholders.address')}
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex flex-col gap-1">
-                <label htmlFor="pharmacy-post-box" className="text-sm font-bold text-slate-500">
+                <label htmlFor="pharmacy-post-box" className="text-sm font-normal text-slate-500">
                   {t('labels.post_box')}
                 </label>
                 <Input
@@ -154,31 +154,31 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
                   value={formData.post_box || ''}
                   onChange={(e) => handleChange('post_box', e.target.value)}
                   maxLength={100}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.post_box')}
                 />
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.city')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.city')}</span>
                 </label>
                 <Input
                   type="text"
                   value={formData.city || ''}
                   onChange={(e) => handleChange('city', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.city')}
                 />
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.country')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.country')}</span>
                 </label>
                 <Input
                   type="text"
                   value={formData.country || ''}
                   onChange={(e) => handleChange('country', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.country')}
                 />
               </div>
@@ -187,37 +187,37 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.phone')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.phone')}</span>
                 </label>
                 <Input
                   type="tel"
                   value={formData.phone || ''}
                   onChange={(e) => handleChange('phone', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.phone')}
                 />
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.phone2')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.phone2')}</span>
                 </label>
                 <Input
                   type="tel"
                   value={formData.phone2 || ''}
                   onChange={(e) => handleChange('phone2', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.phone2')}
                 />
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.email')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.email')}</span>
                 </label>
                 <Input
                   type="email"
                   value={formData.email || ''}
                   onChange={(e) => handleChange('email', e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-bold focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
+                  className="w-full rounded-xl border border-slate-300 bg-white h-12 px-4 text-sm font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                   placeholder={t('placeholders.email')}
                 />
               </div>
@@ -230,7 +230,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <CreditCard className="h-5 w-5 text-indigo-600" />
               </div>
@@ -243,7 +243,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
                 type="text"
                 value={formData.currency_symbol || 'FCFA'}
                 onChange={(e) => handleChange('currency_symbol', e.target.value)}
-                className="w-full font-bold text-indigo-600 h-12 rounded-xl text-center text-xl"
+                className="w-full font-normal text-indigo-600 h-12 rounded-xl text-center text-xl"
                 placeholder={t('placeholders.currency')}
               />
             </div>
@@ -255,7 +255,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <Banknote className="h-5 w-5 text-indigo-600" />
               </div>
@@ -269,7 +269,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
                 onCheckedChange={(checked) => handleChange('billetage_obligatoire', checked)}
               />
               <div className="flex-1">
-                <span className="text-sm font-bold text-slate-800 block">
+                <span className="text-sm font-normal text-slate-800 block">
                   {t('labels.billetage_obligatoire')}
                 </span>
                 <span className="text-xs text-slate-400 block mt-0.5">
@@ -285,7 +285,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <CreditCard className="h-5 w-5 text-indigo-600" />
               </div>
@@ -341,7 +341,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
                             handleChange('disabled_payment_modes', currentDisabled.filter((v: string) => v !== mode.value))
                           }
                         }}
-                        className="text-red-400 hover:text-red-600 text-xs font-bold transition-colors h-auto p-0"
+                        className="text-red-400 hover:text-red-600 text-xs font-normal transition-colors h-auto p-0"
                         title={t('buttons.delete_mode_title')}
                       >✕</Button>
                     )}
@@ -352,7 +352,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
 
             {/* Ajouter un mode personnalisé */}
             <div className="border-t border-slate-200 pt-4">
-              <h3 className="text-sm font-bold text-slate-600 mb-3">
+              <h3 className="text-sm font-normal text-slate-600 mb-3">
                 {t('labels.add_custom_mode')}
               </h3>
               <div className="flex items-center gap-3">

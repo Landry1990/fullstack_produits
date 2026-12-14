@@ -599,6 +599,7 @@ export function buildReceptionPrintHtml(commande: Commande, companyInfo: { name?
       <div style="text-align: right;">
         <div class="doc-type">${docT('reception.doc_title')}</div>
         <div class="doc-ref">${docT('reception.ref')}: ${ref}</div>
+        <div class="doc-ref">${docT('reception.order_number')} : ${commande.id}</div>
       </div>
     </div>
 

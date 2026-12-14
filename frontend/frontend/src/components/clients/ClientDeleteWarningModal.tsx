@@ -45,7 +45,7 @@ export default function ClientDeleteWarningModal({
       {/* Client info */}
       <div className="bg-base-200/50 rounded-xl p-4">
         <p className="text-sm text-base-content/60 mb-1">{t('clients:delete_warning.client_label')}</p>
-        <p className="font-black text-lg">{clientName}</p>
+        <p className="font-normal text-lg">{clientName}</p>
       </div>
 
       {/* Stats */}
@@ -65,7 +65,7 @@ export default function ClientDeleteWarningModal({
       {/* Invoice list */}
       {invoices.length > 0 && (
         <div className="space-y-2">
-          <p className="text-sm font-bold text-base-content/60 uppercase tracking-wider">
+          <p className="text-sm font-normal text-base-content/60 uppercase tracking-wider">
             {t('clients:delete_warning.invoice_details')}
           </p>
           <div className="max-h-48 overflow-y-auto space-y-2">
@@ -75,7 +75,7 @@ export default function ClientDeleteWarningModal({
                 className="flex items-center justify-between p-3 bg-base-200/50 rounded-lg"
               >
                 <div>
-                  <p className="font-bold text-sm">
+                  <p className="font-normal text-sm">
                     {t('clients:delete_warning.invoice_no', { num: invoice.numero || invoice.id })}
                   </p>
                   <p className="text-xs text-base-content/50">
@@ -83,7 +83,7 @@ export default function ClientDeleteWarningModal({
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-black text-error text-sm">
+                  <p className="font-normal text-error text-sm">
                     {formatCurrency(invoice.remainder)}
                   </p>
                   <p className="text-xs text-base-content/50">

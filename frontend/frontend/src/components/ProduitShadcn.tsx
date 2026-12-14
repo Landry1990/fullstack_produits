@@ -73,7 +73,7 @@ export default function ProduitShadcn() {
             <Package className="size-5 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-900">{t('products:title')}</h1>
+            <h1 className="text-lg font-normal text-slate-900">{t('products:title')}</h1>
             <p className="text-xs text-slate-400 font-medium">{t('products:subtitle')}</p>
           </div>
         </div>

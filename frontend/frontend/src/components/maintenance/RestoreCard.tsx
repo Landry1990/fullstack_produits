@@ -13,7 +13,7 @@ export function RestoreCard({ backup }: RestoreCardProps) {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-red-500/20 w-full break-words">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-bold flex items-center gap-2">
+        <h2 className="text-lg font-normal flex items-center gap-2">
           <Upload className="size-5 text-red-600" />
           {t('restore_title')}
         </h2>
@@ -43,7 +43,7 @@ export function RestoreCard({ backup }: RestoreCardProps) {
 
           {backup.restoring && (
             <div className="mt-4 space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-              <div className="flex justify-between items-center text-caption font-bold uppercase tracking-widest text-red-600">
+              <div className="flex justify-between items-center text-caption font-normal uppercase tracking-widest text-red-600">
                 <span>{backup.restoreStep}</span>
                 <span>{Math.round(backup.restoreProgress)}%</span>
               </div>

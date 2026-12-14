@@ -34,7 +34,7 @@ export function TableSelectionCard({
     <div className="bg-white shadow-xl rounded-2xl border border-slate-200">
       <div className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold flex items-center gap-2">
+          <h2 className="text-lg font-normal flex items-center gap-2">
             <CheckSquare className="size-5 text-indigo-600" />
             {t('tables_title')}
           </h2>
@@ -74,7 +74,7 @@ export function TableSelectionCard({
                         <Square className="size-4 text-slate-400" />
                       )}
                     </Button>
-                    <span className="font-semibold text-sm">{cat.label}</span>
+                    <span className="font-normal text-sm">{cat.label}</span>
                     <Badge variant="secondary" className="text-xs">{availableKeys.length}</Badge>
                   </div>
                   <button

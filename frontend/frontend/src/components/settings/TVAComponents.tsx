@@ -20,11 +20,11 @@ type TFunc = SettingsTabProps['t']
 function TVARow({ tva, onDelete, t }: { tva: TVA; onDelete: (id: number) => void; t: TFunc }) {
   return (
     <TableRow className="hover:bg-indigo-50/50 transition-colors group">
-      <TableCell className="font-black text-2xl text-indigo-600">{tva.taux}%</TableCell>
+      <TableCell className="font-normal text-2xl text-indigo-600">{tva.taux}%</TableCell>
       <TableCell className="font-medium text-slate-500">{tva.libelle || '-'}</TableCell>
       <TableCell>
         {tva.is_active ? (
-          <Badge className="bg-emerald-500 text-white font-bold px-4 py-1.5 rounded-lg shadow-sm shadow-emerald-500/20">{t('tva.active')}</Badge>
+          <Badge className="bg-emerald-500 text-white font-normal px-4 py-1.5 rounded-lg shadow-sm shadow-emerald-500/20">{t('tva.active')}</Badge>
         ) : (
           <Badge variant="outline" className="font-medium px-4 py-1.5 rounded-lg opacity-60">{t('tva.inactive')}</Badge>
         )}
@@ -51,10 +51,10 @@ export function TVATable({ tvaList, loadingTVA, deleteTVA, t }: { tvaList: TVA[]
       <Table className="w-full">
         <TableHeader>
           <TableRow className="bg-slate-100 hover:bg-slate-100">
-            <TableHead className="font-bold text-slate-500">{t('tva.rate')}</TableHead>
-            <TableHead className="font-bold text-slate-500">{t('tva.label')}</TableHead>
-            <TableHead className="font-bold text-slate-500">{t('tva.status')}</TableHead>
-            <TableHead className="text-right font-bold text-slate-500">{t('tva.actions')}</TableHead>
+            <TableHead className="font-normal text-slate-500">{t('tva.rate')}</TableHead>
+            <TableHead className="font-normal text-slate-500">{t('tva.label')}</TableHead>
+            <TableHead className="font-normal text-slate-500">{t('tva.status')}</TableHead>
+            <TableHead className="text-right font-normal text-slate-500">{t('tva.actions')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -74,27 +74,27 @@ export function TVATable({ tvaList, loadingTVA, deleteTVA, t }: { tvaList: TVA[]
 export function TVAForm({ t, newTvaRate, setNewTvaRate, newTvaLabel, setNewTvaLabel, addingTva, handleAddTva }: { t: TFunc; newTvaRate: string; setNewTvaRate: (v: string) => void; newTvaLabel: string; setNewTvaLabel: (v: string) => void; addingTva: boolean; handleAddTva: () => void }) {
   return (
     <div className="bg-slate-100 p-8 rounded-[2rem] border border-slate-200">
-      <h3 className="font-bold text-lg mb-6 flex items-center gap-3">
+      <h3 className="font-normal text-lg mb-6 flex items-center gap-3">
         <Settings className="size-5 text-indigo-600" />
         {t('tva.add_title')}
       </h3>
       <div className="flex flex-col md:flex-row gap-6 items-end">
         <div className="flex flex-col gap-1 w-full md:w-48">
-          <label><span className="text-sm font-bold text-slate-500">{t('tva.rate')} *</span></label>
+          <label><span className="text-sm font-normal text-slate-500">{t('tva.rate')} *</span></label>
           <div className="relative">
             <Input
               type="number"
               step="0.01"
               placeholder="0.00"
-              className="w-full h-12 rounded-xl font-bold pr-10"
+              className="w-full h-12 rounded-xl font-normal pr-10"
               value={newTvaRate}
               onChange={e => setNewTvaRate(e.target.value)}
             />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-300">%</div>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 font-normal text-slate-300">%</div>
           </div>
         </div>
         <div className="flex flex-col gap-1 w-full md:flex-1">
-          <label><span className="text-sm font-bold text-slate-500">{t('tva.label')}</span></label>
+          <label><span className="text-sm font-normal text-slate-500">{t('tva.label')}</span></label>
           <Input
             type="text"
             placeholder={t('placeholders.tva_label')}

@@ -34,7 +34,7 @@ const SortIcon = ({ column, sortConfig }: { column: string; sortConfig: { key: s
     return sortConfig.direction === 'asc' ? <ChevronUp className="h-3 w-3 inline ml-1" /> : <ChevronDown className="h-3 w-3 inline ml-1" />;
 };
 
-const STAT_LABEL_CLASS = 'text-xs font-semibold uppercase tracking-wider text-slate-400';
+const STAT_LABEL_CLASS = 'text-xs font-normal uppercase tracking-wider text-slate-400';
 
 export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
     const { t } = useTranslation(['stock', 'common']);
@@ -105,7 +105,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                     <AlertTriangle className="h-10 w-10 text-red-500" />
                 </div>
                 <div>
-                    <h2 className="text-lg font-bold text-slate-800">{t('inventaire.audit.error_title')}</h2>
+                    <h2 className="text-lg font-normal text-slate-800">{t('inventaire.audit.error_title')}</h2>
                     <p className="text-sm text-slate-500 max-w-sm mt-1">
                         {t('inventaire.audit.error_msg')}
                     </p>
@@ -133,7 +133,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                         <ArrowLeft className="h-5 w-5" />
                     </Button>
                     <div>
-                        <h1 className="text-base font-bold text-slate-800 tracking-tight">{t('inventaire.audit.title')}</h1>
+                        <h1 className="text-base font-normal text-slate-800 tracking-tight">{t('inventaire.audit.title')}</h1>
                         <p className="text-xs text-slate-400">{t('inventaire.audit.subtitle')}</p>
                     </div>
                 </div>
@@ -187,7 +187,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                         <span className={STAT_LABEL_CLASS}>{t('inventaire.audit.stats.total_loss')}</span>
                         <TrendingDown className="h-4 w-4 text-red-500" />
                     </div>
-                    <div className="text-lg font-bold text-red-500 font-mono">
+                    <div className="text-lg font-normal text-red-500 font-mono">
                         {formatCurrency(Math.abs(stats?.total_perte || 0))}
                     </div>
                 </Card>
@@ -197,7 +197,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                         <span className={STAT_LABEL_CLASS}>{t('inventaire.audit.stats.total_gain')}</span>
                         <TrendingUp className="h-4 w-4 text-emerald-600" />
                     </div>
-                    <div className="text-lg font-bold text-emerald-600 font-mono">
+                    <div className="text-lg font-normal text-emerald-600 font-mono">
                         {formatCurrency(Math.abs(stats?.total_gain || 0))}
                     </div>
                 </Card>
@@ -207,7 +207,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                         <span className={STAT_LABEL_CLASS}>{t('inventaire.audit.stats.net_result')}</span>
                         <LayoutDashboard className="h-4 w-4 text-emerald-600" />
                     </div>
-                    <div className={`text-lg font-bold font-mono ${(stats?.net || 0) < 0 ? 'text-red-500' : 'text-emerald-600'}`}>
+                    <div className={`text-lg font-normal font-mono ${(stats?.net || 0) < 0 ? 'text-red-500' : 'text-emerald-600'}`}>
                         {formatCurrency(stats?.net || 0)}
                     </div>
                 </Card>
@@ -217,7 +217,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                         <span className={STAT_LABEL_CLASS}>{t('inventaire.audit.stats.analyzed_count')}</span>
                         <Package className="h-4 w-4 text-blue-500" />
                     </div>
-                    <div className="text-lg font-bold text-blue-600 font-mono">
+                    <div className="text-lg font-normal text-blue-600 font-mono">
                         {stats?.nombre_inventaires || 0}
                     </div>
                     <div className="text-xs text-slate-400 italic">{t('inventaire.audit.stats.lines_info', { count: stats?.nombre_lignes || 0 })}</div>
@@ -317,7 +317,7 @@ export const InventaireAudit: React.FC<InventaireAuditProps> = ({ onBack }) => {
                                             </div>
                                         </TableCell>
                                         <TableCell className="px-2 py-1.5 text-right text-red-500 font-mono">{p.total_quantite > 0 ? `+${p.total_quantite}` : p.total_quantite}</TableCell>
-                                        <TableCell className="px-2 py-1.5 text-right font-bold text-red-500 font-mono">{formatCurrency(Math.abs(p.total_valeur))}</TableCell>
+                                        <TableCell className="px-2 py-1.5 text-right font-semibold text-red-500 font-mono">{formatCurrency(Math.abs(p.total_valeur))}</TableCell>
                                         <TableCell className="px-2 py-1.5 text-center">
                                             <Badge variant={p.occurrence > 5 ? 'destructive' : 'outline'} className="justify-center">
                                                 {p.occurrence}

@@ -10,7 +10,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <Package className="h-5 w-5 text-indigo-600" />
               </div>
@@ -21,7 +21,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.low_stock_days')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.low_stock_days')}</span>
                 </label>
                 <Input
                   type="number"
@@ -37,7 +37,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.dormant_stock_days')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.dormant_stock_days')}</span>
                 </label>
                 <Input
                   type="number"
@@ -56,7 +56,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.expiry_cutoff')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.expiry_cutoff')}</span>
                 </label>
                 <Select
                   value={formData.expiry_cutoff || 'LAST_DAY'}
@@ -74,7 +74,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.debt_threshold')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.debt_threshold')}</span>
                 </label>
                 <Input
                   type="number"
@@ -90,7 +90,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
               </div>
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.auto_logout')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.auto_logout')}</span>
                 </label>
                 <Input
                   type="number"
@@ -114,7 +114,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-amber-50 rounded-lg">
                 <Lock className="h-5 w-5 text-amber-600" />
               </div>
@@ -145,7 +145,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
       <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-            <h2 className="font-bold text-xl flex items-center gap-3">
+            <h2 className="font-normal text-xl flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <Settings className="h-5 w-5 text-indigo-600" />
               </div>
@@ -156,7 +156,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.coeff_direct')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.coeff_direct')}</span>
                 </label>
                 <Input
                   type="number"
@@ -164,7 +164,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
                   min="1"
                   value={formData.coefficient_direct_commande || ''}
                   onChange={(e) => handleChange('coefficient_direct_commande', e.target.value)}
-                  className="w-full font-bold text-indigo-600 h-12 rounded-xl"
+                  className="w-full font-normal text-indigo-600 h-12 rounded-xl"
                   placeholder={t('placeholders.coeff_direct')}
                 />
                 <label>
@@ -177,7 +177,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
 
               <div className="flex flex-col gap-1">
                 <label>
-                  <span className="text-sm font-bold text-slate-500">{t('labels.taux_change')}</span>
+                  <span className="text-sm font-normal text-slate-500">{t('labels.taux_change')}</span>
                 </label>
                 <Input
                   type="number"
@@ -185,7 +185,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
                   min="1"
                   value={formData.taux_change_actif || ''}
                   onChange={(e) => handleChange('taux_change_actif', e.target.value)}
-                  className="w-full font-bold text-indigo-600 h-12 rounded-xl"
+                  className="w-full font-normal text-indigo-600 h-12 rounded-xl"
                   placeholder={t('placeholders.taux_change')}
                 />
                 <label>

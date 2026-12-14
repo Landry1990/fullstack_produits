@@ -25,7 +25,7 @@ export function CleanupTab({ purge, products, retention, recalc }: CleanupTabPro
       {/* Date Range */}
       <div className="bg-white shadow-xl rounded-2xl border border-slate-200">
         <div className="p-6">
-          <h2 className="text-lg font-bold flex items-center gap-2 mb-2">
+          <h2 className="text-lg font-normal flex items-center gap-2 mb-2">
             <Calendar className="size-5 text-slate-600" />
             {t('period_title')}
           </h2>
@@ -56,7 +56,7 @@ export function CleanupTab({ purge, products, retention, recalc }: CleanupTabPro
       {/* Action Buttons */}
       <div className="bg-white shadow-xl rounded-2xl border border-slate-200">
         <div className="p-6 space-y-3">
-          <h2 className="text-lg font-bold">{t('actions')}</h2>
+          <h2 className="text-lg font-normal">{t('actions')}</h2>
 
           <Button
             variant="default"
@@ -108,7 +108,7 @@ export function CleanupTab({ purge, products, retention, recalc }: CleanupTabPro
       <div className="bg-slate-100/50 rounded-2xl">
         <div className="p-3">
           <p className="text-sm">
-            <span className="font-bold text-indigo-600">{purge.selectedTables.size}</span> {t('selection_summary', { count: purge.selectedTables.size })}
+            <span className="font-normal text-indigo-600">{purge.selectedTables.size}</span> {t('selection_summary', { count: purge.selectedTables.size })}
           </p>
           {purge.dateFrom && <p className="text-xs text-slate-500">{t('from')}: {purge.dateFrom}</p>}
           {purge.dateTo && <p className="text-xs text-slate-500">{t('to')}: {purge.dateTo}</p>}

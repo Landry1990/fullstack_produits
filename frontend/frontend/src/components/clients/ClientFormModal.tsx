@@ -94,7 +94,7 @@ export default function ClientFormModal({
               <User className="size-5" />
             </div>
             <div>
-              <h2 id="client-form-modal-title" className="text-lg font-bold text-base-content leading-tight">
+              <h2 id="client-form-modal-title" className="text-lg font-semibold text-base-content leading-tight">
                 {isEdit ? t('clients:actions.edit') : t('clients:actions.create')}
               </h2>
               {isEdit && data.id && (
@@ -382,9 +382,9 @@ export default function ClientFormModal({
                   <table className="min-w-full divide-y divide-base-300">
                     <thead className="bg-base-200">
                       <tr>
-                        <th className="px-4 py-2 text-left text-caption font-semibold text-base-content/60 uppercase tracking-wider">{t('common:name')}</th>
-                        <th className="px-4 py-2 text-left text-caption font-semibold text-base-content/60 uppercase tracking-wider">{t('clients:beneficiaries.col_id')}</th>
-                        <th className="px-4 py-2 text-left text-caption font-semibold text-base-content/60 uppercase tracking-wider">{t('clients:beneficiaries.company')}</th>
+                        <th className="px-4 py-2 text-left text-caption font-normal text-base-content/60 uppercase tracking-wider">{t('common:name')}</th>
+                        <th className="px-4 py-2 text-left text-caption font-normal text-base-content/60 uppercase tracking-wider">{t('clients:beneficiaries.col_id')}</th>
+                        <th className="px-4 py-2 text-left text-caption font-normal text-base-content/60 uppercase tracking-wider">{t('clients:beneficiaries.company')}</th>
                         <th className="px-4 py-2 w-10"></th>
                       </tr>
                     </thead>

@@ -140,6 +140,7 @@
     "doc_title": "Goods Receipt Note",
     "doc_title_numbered": "Goods Receipt Note No. {{id}}",
     "ref": "REF",
+    "order_number": "Order No.",
     "supplier": "Supplier",
     "details": "Receipt Details",
     "emission_date": "Issue date",

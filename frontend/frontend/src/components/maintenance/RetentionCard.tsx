@@ -28,7 +28,7 @@ export function RetentionCard({ retention }: RetentionCardProps) {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-amber-500/20">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-bold flex items-center gap-2">
+        <h2 className="text-lg font-normal flex items-center gap-2">
           <Clock className="size-5 text-amber-600" />
           {t('retention.title')}
         </h2>
@@ -47,7 +47,7 @@ export function RetentionCard({ retention }: RetentionCardProps) {
 
         {/* Durées de conservation */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <h3 className="text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">
             {t('retention.days_title')}
           </h3>
           <div className="grid grid-cols-2 gap-2">
@@ -90,7 +90,7 @@ export function RetentionCard({ retention }: RetentionCardProps) {
         {/* Aperçu des données expirées */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <h3 className="text-xs font-normal uppercase tracking-wider text-slate-500 flex items-center gap-2">
               <Eye className="size-4" />
               {t('retention.preview_title')}
             </h3>

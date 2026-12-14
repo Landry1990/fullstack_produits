@@ -89,12 +89,12 @@ export default function DisplayAlertModal({ alerts, onAcknowledge }: DisplayAler
         >
             <div className="p-8 space-y-6 flex flex-col items-center justify-center text-center">
                 <div className={`${isBlocking ? 'bg-red-500 text-white border-4 border-white/20' : 'bg-red-50 border-2 border-red-200'} p-6 rounded-2xl w-full shadow-2xl`}>
-                    <p className={`text-xl md:text-3xl font-black leading-relaxed ${!isBlocking ? 'text-red-600' : ''}`}>
+                    <p className={`text-xl md:text-3xl font-normal leading-relaxed ${!isBlocking ? 'text-red-600' : ''}`}>
                         {currentAlert.message}
                     </p>
                 </div>
 
-                <p className={`text-sm font-medium ${isBlocking ? 'text-red-600 font-bold uppercase tracking-widest animate-pulse' : 'text-slate-500'}`}>
+                <p className={`text-sm font-medium ${isBlocking ? 'text-red-600 font-normal uppercase tracking-widest animate-pulse' : 'text-slate-500'}`}>
                     {isBlocking
                         ? t('facturation:display_alert.blocking_warning')
                         : (currentAlert.type === 'product'
@@ -116,7 +116,7 @@ export default function DisplayAlertModal({ alerts, onAcknowledge }: DisplayAler
                         </label>
                     )}
                     <button
-                        className={`inline-flex items-center justify-center w-full h-12 rounded-xl text-white shadow-lg font-bold transition-all ${isBlocking ? 'bg-red-600 border-4 border-white/30 text-xl hover:bg-red-700' : 'bg-red-600 shadow-red-200 hover:bg-red-700'}`}
+                        className={`inline-flex items-center justify-center w-full h-12 rounded-xl text-white shadow-lg font-normal transition-all ${isBlocking ? 'bg-red-600 border-4 border-white/30 text-xl hover:bg-red-700' : 'bg-red-600 shadow-red-200 hover:bg-red-700'}`}
                         onClick={handleAcknowledge}
                         autoFocus
                     >
