@@ -51,6 +51,8 @@ class FactureSearchFilter(filters.SearchFilter):
             criteria = (
                 Q(numero_facture__icontains=term)
                 | Q(client__name__icontains=term)
+                | Q(client_name_override__icontains=term)
+                | Q(ayant_droit__nom__icontains=term)
                 | Q(produits__produit__name__icontains=term)
             )
             normalized_amount = term.replace(' ', '').replace('\u00a0', '').replace('F', '').replace('f', '').replace(',', '.')
