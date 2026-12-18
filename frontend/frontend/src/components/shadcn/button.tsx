@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-normal transition-all active:scale-95 disabled:pointer-events-none disabled:opacity-50 relative isolate overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-[101%] before:transition-transform before:duration-300 before:ease-out hover:before:translate-x-0 motion-reduce:before:transition-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all active:scale-95 disabled:pointer-events-none disabled:opacity-50 relative isolate overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:-translate-x-[101%] before:transition-transform before:duration-300 before:ease-out hover:before:translate-x-0 motion-reduce:before:transition-none",
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const buttonVariants = cva(
         outline: "border-2 border-base-300 bg-white dark:bg-slate-950 text-base-content hover:border-emerald-500 hover:text-emerald-600 before:bg-emerald-50 dark:before:bg-emerald-950",
         secondary: "bg-slate-800 text-white shadow-lg shadow-slate-800/20 hover:shadow-slate-800/30 before:bg-slate-900",
         ghost: "hover:text-slate-900 dark:hover:text-slate-50 before:bg-slate-100 dark:before:bg-slate-800",
-        link: "text-emerald-600 underline-offset-4 hover:underline font-normal",
+        link: "text-emerald-600 underline-offset-4 hover:underline font-semibold",
       },
       size: {
         default: "h-10 px-5 py-2",

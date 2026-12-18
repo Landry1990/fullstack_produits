@@ -171,7 +171,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
         key={key}
         className="flex flex-col items-center gap-1 p-2 rounded-lg border border-slate-200 bg-white"
       >
-        <span className="text-xs font-semibold text-slate-700 tabular-nums leading-none">
+        <span className="text-xs font-black text-slate-700 tabular-nums leading-none">
           {fmt(valeur)}
         </span>
         <input
@@ -180,7 +180,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           placeholder="0"
           data-billetage="1"
           aria-label={`${t('journal.closing.breakdown.bills')} ${fmt(valeur)}`}
-          className="h-9 w-full px-1 rounded-md border border-slate-200 bg-slate-50 text-center text-sm font-mono font-normal text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+          className="h-9 w-full px-1 rounded-md border border-slate-200 bg-slate-50 text-center text-sm font-mono font-bold text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
           value={qte}
           onChange={(e) => handleCountChange(key, e.target.value)}
           onKeyDown={handleEnterNext}
@@ -201,7 +201,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
         key={key}
         className="flex flex-col items-center gap-1 p-2 rounded-lg border border-slate-200 bg-white"
       >
-        <span className="text-xs font-semibold text-slate-700 tabular-nums leading-none">
+        <span className="text-xs font-black text-slate-700 tabular-nums leading-none">
           {fmt(valeur)}
         </span>
         <input
@@ -210,7 +210,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           placeholder="0"
           data-billetage="1"
           aria-label={`${t('journal.closing.breakdown.coins')} ${fmt(valeur)}`}
-          className="h-9 w-full px-1 rounded-md border border-slate-200 bg-slate-50 text-center text-sm font-mono font-normal text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+          className="h-9 w-full px-1 rounded-md border border-slate-200 bg-slate-50 text-center text-sm font-mono font-bold text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
           value={qte}
           onChange={(e) => handleCountChange(key, e.target.value)}
           onKeyDown={handleEnterNext}
@@ -246,7 +246,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           <section>
             <div className="flex items-center gap-2 mb-2">
               <Banknote className="size-4 text-emerald-600" />
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
                 {t('journal.closing.breakdown.bills')}
               </h4>
             </div>
@@ -259,7 +259,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           <section>
             <div className="flex items-center gap-2 mb-2">
               <Coins className="size-4 text-amber-600" />
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
                 {t('journal.closing.breakdown.coins')}
               </h4>
             </div>
@@ -272,13 +272,13 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           <section>
             <div className="flex items-center gap-2 mb-2">
               <Smartphone className="size-4 text-orange-600" />
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
                 {t('journal.closing.breakdown.mobile_money')}
               </h4>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="flex flex-col items-center gap-1 p-2 rounded-lg border border-orange-200 bg-orange-50/40">
-                <span className="text-xs font-normal text-orange-600 leading-none">
+                <span className="text-xs font-black text-orange-600 leading-none">
                   {t('journal.closing.breakdown.orange_money')}
                 </span>
                 <input
@@ -287,7 +287,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
                   placeholder="0"
                   data-billetage="1"
                   aria-label={t('journal.closing.breakdown.orange_money')}
-                  className="h-9 w-full px-2 rounded-md border border-slate-200 bg-white text-right text-sm font-mono font-normal text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+                  className="h-9 w-full px-2 rounded-md border border-slate-200 bg-white text-right text-sm font-mono font-bold text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                   value={omAmount}
                   onChange={(e) =>
                     setOmAmount(e.target.value.replace(/[^0-9.]/g, ''))
@@ -296,7 +296,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
                 />
               </div>
               <div className="flex flex-col items-center gap-1 p-2 rounded-lg border border-yellow-200 bg-yellow-50/40">
-                <span className="text-xs font-normal text-yellow-600 leading-none">
+                <span className="text-xs font-black text-yellow-600 leading-none">
                   {t('journal.closing.breakdown.mtn_momo')}
                 </span>
                 <input
@@ -305,7 +305,7 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
                   placeholder="0"
                   data-billetage="1"
                   aria-label={t('journal.closing.breakdown.mtn_momo')}
-                  className="h-9 w-full px-2 rounded-md border border-slate-200 bg-white text-right text-sm font-mono font-normal text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
+                  className="h-9 w-full px-2 rounded-md border border-slate-200 bg-white text-right text-sm font-mono font-bold text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                   value={momoAmount}
                   onChange={(e) =>
                     setMomoAmount(e.target.value.replace(/[^0-9.]/g, ''))
@@ -319,18 +319,18 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
           {/* === SOUS-TOTAUX === */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
-              <div className="text-caption font-normal uppercase text-slate-400">
+              <div className="text-caption font-bold uppercase text-slate-400">
                 {t('journal.closing.breakdown.cash_subtotal')}
               </div>
-              <div className="font-semibold text-slate-700 tabular-nums">
+              <div className="font-black text-slate-700 tabular-nums">
                 {fmt(cashTotal)}
               </div>
             </div>
             <div className="rounded-lg bg-orange-50 border border-orange-200 p-2.5">
-              <div className="text-caption font-normal uppercase text-orange-400">
+              <div className="text-caption font-bold uppercase text-orange-400">
                 {t('journal.closing.breakdown.mobile_subtotal')}
               </div>
-              <div className="font-semibold text-orange-700 tabular-nums">
+              <div className="font-black text-orange-700 tabular-nums">
                 {fmt(omTotal + momoTotal)}
               </div>
             </div>
@@ -340,10 +340,10 @@ export const CashBreakdownModal: React.FC<CashBreakdownModalProps> = ({
         {/* === TOTAL + ACTIONS === */}
         <DialogFooter className="p-5 pt-3 border-t border-slate-100 flex-col sm:flex-col gap-3">
           <div className="w-full rounded-xl bg-emerald-600 text-white p-3 flex items-center justify-between">
-            <span className="text-caption font-normal uppercase tracking-widest text-emerald-100">
+            <span className="text-caption font-black uppercase tracking-widest text-emerald-100">
               {t('journal.closing.breakdown.grand_total')}
             </span>
-            <span className="text-2xl font-semibold tabular-nums">
+            <span className="text-2xl font-black tabular-nums">
               {fmt(grandTotal)}
             </span>
           </div>

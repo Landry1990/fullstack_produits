@@ -73,10 +73,29 @@ export const COLUMN_LABELS: Record<string, string> = {
     date_creation: 'Date/Heure',
     remise: 'Remise (F)',
     prix_vente: 'Prix Vente (F)',
-    montant: 'Montant (F)'
+    montant: 'Montant (F)',
+    code: 'ID',
+    rotation: 'Rotation',
+    qte_total: 'Total',
+    dernier_achat: 'Dernier achat'
 };
 
+const MONTH_KEYS = [
+    'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december'
+];
+
+// Colonnes dynamiques de ventilation mensuelle : « YYYY-MM »
+const MONTH_COL_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+
 export const formatColumnHeader = (col: string, t?: TFunction): string => {
+    // Colonnes de mois « YYYY-MM » → « déc-25 » (localisé, compact)
+    if (MONTH_COL_RE.test(col)) {
+        const monthName = MONTH_KEYS[Number(col.slice(5)) - 1];
+        const short = t ? t(`common:months.${monthName}`) : monthName;
+        return `${short.slice(0, 3).toLowerCase()}-${col.slice(2, 4)}`;
+    }
+
     // Try i18n translation first (namespace:key syntax), fallback to COLUMN_LABELS
     if (t) {
         const translated = t(`reports:column_labels.${col}`, { defaultValue: COLUMN_LABELS[col] || col.replace(/_/g, ' ') });
@@ -102,12 +121,15 @@ export const formatColumnHeader = (col: string, t?: TFunction): string => {
 
 export const isNumericColumn = (col: string): boolean => {
     const c = col.toLowerCase();
-    return c.includes('montant') || 
-           c.includes('total') || 
-           c.includes('ca') || 
-           c.includes('price') || 
-           c.includes('cout') || 
-           c.includes('marge') || 
+    return MONTH_COL_RE.test(col) ||
+           c === 'stock' ||
+           c === 'rotation' ||
+           c.includes('montant') ||
+           c.includes('total') ||
+           c.includes('ca') ||
+           c.includes('price') ||
+           c.includes('cout') ||
+           c.includes('marge') ||
            c.includes('chiffre_affaires') ||
            c.includes('solde') ||
            c.includes('quantite') ||
@@ -120,9 +142,10 @@ export const isNumericColumn = (col: string): boolean => {
 
 export const isSummableColumn = (col: string): boolean => {
     const c = col.toLowerCase();
-    return c.includes('montant') || 
-           c.includes('total') || 
-           c.includes('ca') || 
+    return MONTH_COL_RE.test(col) ||
+           c.includes('montant') ||
+           c.includes('total') ||
+           c.includes('ca') ||
            c.includes('chiffre_affaires') ||
            c.includes('solde') ||
            c.includes('quantite') ||
@@ -147,7 +170,7 @@ export const isPercentageColumn = (col: string): boolean => {
 
 export const formatValue = (key: string, value: unknown, t?: TFunction): string => {
     if (value === null || value === undefined) return '-';
-    
+
     if (key === 'Mois' && t) {
         return t(`common:months.${value}`, { defaultValue: String(value) });
     }
@@ -165,6 +188,10 @@ export const formatValue = (key: string, value: unknown, t?: TFunction): string 
     }
 
     if (typeof value === 'number') {
+        // Colonnes de quantités (ventilation mensuelle) : jamais en devise
+        if (MONTH_COL_RE.test(key) || key === 'qte_total') {
+            return formatNumber(value);
+        }
         if (key.includes('taux') || key.includes('percent')) {
             return formatNumber(value, 1) + ' %';
         }
@@ -180,8 +207,8 @@ export const formatValue = (key: string, value: unknown, t?: TFunction): string 
         if (obj.numero_facture) return String(obj.numero_facture);
         return JSON.stringify(value);
     }
-    
-    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(T|$)/.test(value)) {
         const date = new Date(value);
         if (!isNaN(date.getTime())) {
             if (key === 'date_creation' || key === 'created_at') {
@@ -190,6 +217,6 @@ export const formatValue = (key: string, value: unknown, t?: TFunction): string 
             return formatDate(date);
         }
     }
-    
+
     return String(value);
 };

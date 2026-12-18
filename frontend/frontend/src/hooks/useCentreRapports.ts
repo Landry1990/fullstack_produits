@@ -273,7 +273,9 @@ export function useCentreRapports() {
 
         try {
             const relPath = (p: string) => p.replace(/^\/api\//, '');
-            const endpoint = urlOverride ? urlOverride : relPath(selectedQuery.endpoint);
+            // urlOverride (lien next/previous paginé) arrive en /api/... — même
+            // normalisation que l'endpoint (baseURL axios contient déjà /api).
+            const endpoint = relPath(urlOverride || selectedQuery.endpoint);
 
             const mergedParams = extraParams ? { ...params, ...extraParams } : params;
             
@@ -323,7 +325,7 @@ export function useCentreRapports() {
             }
 
             const response = urlOverride
-                ? await api.get(urlOverride)
+                ? await api.get(endpoint)
                 : await api.get(endpoint, { params: mergedParams });
 
             const data = response.data;
@@ -382,9 +384,34 @@ export function useCentreRapports() {
 
         let data: Record<string, string | number | boolean>[] = [];
 
-        if (isSupplierLotsGrouped(selectedQuery.id, results)) {
+        // Résultats paginés : l'écran n'a que la page courante — on récupère
+        // toutes les pages (via next) pour que l'export soit complet.
+        let exportResults: unknown = results;
+        if (pagination?.next && Array.isArray(results) && results.length > 0) {
+            try {
+                const collected = [...results];
+                let next: string | null = pagination.next;
+                let guard = 0;
+                while (next && guard < 250) {
+                    // pagination.next est un chemin /api/... — le préfixe doit
+                    // être retiré (baseURL axios contient déjà /api).
+                    const pageRes = await api.get(next.replace(/^\/api\//, ''));
+                    const pageRows = pageRes.data?.results;
+                    if (Array.isArray(pageRows)) collected.push(...pageRows);
+                    next = extractPath(pageRes.data?.next ?? null);
+                    guard++;
+                }
+                exportResults = collected;
+            } catch (err) {
+                logger.error('Export pagination fetch error:', err);
+                gooeyToast.error(t('results.export_error'));
+                return;
+            }
+        }
+
+        if (isSupplierLotsGrouped(selectedQuery.id, exportResults)) {
             // Même structure que l'écran : lots du fournisseur, puis Total et Moyenne par lot.
-            const columns = Object.keys(results[0]).filter(k => !k.startsWith('_'));
+            const columns = Object.keys(exportResults[0]).filter(k => !k.startsWith('_'));
             const toRow = (src: Record<string, unknown>) => Object.fromEntries(
                 columns.map(col => [formatColumnHeader(col, docT), (src[col] ?? '') as string | number])
             );
@@ -392,7 +419,7 @@ export function useCentreRapports() {
                 fournisseur: label,
                 ...Object.fromEntries(Object.entries(values).map(([k, v]) => [k, Math.round(v * 100) / 100])),
             });
-            const { groups, grand } = groupBySupplier(results);
+            const { groups, grand } = groupBySupplier(exportResults);
             for (const g of groups) {
                 g.rows.forEach(r => data.push(toRow(r)));
                 data.push(aggRow(docT('reports:supplier_lots.total', { name: g.fournisseur, count: g.count }), g.totals));
@@ -400,9 +427,9 @@ export function useCentreRapports() {
             }
             data.push(aggRow(docT('reports:supplier_lots.grand_total', { count: grand.count }), grand.totals));
             data.push(aggRow(docT('reports:supplier_lots.average'), grand.averages));
-        } else if (Array.isArray(results) && results.length > 0) {
-            const columns = Object.keys(results[0]).filter(k => !k.startsWith('_') && k !== 'id').slice(0, 20);
-            data = (results as Record<string, unknown>[]).map(row => {
+        } else if (Array.isArray(exportResults) && exportResults.length > 0) {
+            const columns = Object.keys(exportResults[0]).filter(k => !k.startsWith('_') && k !== 'id').slice(0, 20);
+            data = (exportResults as Record<string, unknown>[]).map(row => {
                 const obj: Record<string, string | number | boolean> = {};
                 columns.forEach(col => {
                     const header = formatColumnHeader(col, docT);
@@ -431,24 +458,24 @@ export function useCentreRapports() {
                 if (idx === 0) {
                     footerRow[header] = docT('reports:footer_total_avg');
                 } else if (isAverageColumn(col)) {
-                    const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
-                    const avg = results.length > 0 ? total / results.length : 0;
+                    const total = exportResults.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
+                    const avg = exportResults.length > 0 ? total / exportResults.length : 0;
                     footerRow[header] = `${Math.round(avg)} ${docT('reports:footer_avg_suffix')}`;
                 } else if (isSummableColumn(col)) {
-                    const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
+                    const total = exportResults.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
                     footerRow[header] = Math.round(total);
                 } else if (isPercentageColumn(col)) {
                     let finalVal: string | number = '';
                     if (col === 'taux_marge') {
-                        const totalMtVente = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['mt_vente']) || 0), 0);
-                        const totalMarge   = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['marge']) || 0), 0);
+                        const totalMtVente = exportResults.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['mt_vente']) || 0), 0);
+                        const totalMarge   = exportResults.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)['marge']) || 0), 0);
                         if (totalMtVente > 0) {
                             finalVal = ((totalMarge / totalMtVente) * 100).toFixed(1) + docT('reports:footer_pct_global');
                         }
                     }
                     if (!finalVal) {
-                        const total = results.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
-                        const avg = results.length > 0 ? (total / results.length) : 0;
+                        const total = exportResults.reduce((sum: number, r: unknown) => sum + (Number((r as Record<string, unknown>)[col]) || 0), 0);
+                        const avg = exportResults.length > 0 ? (total / exportResults.length) : 0;
                         finalVal = avg.toFixed(1) + docT('reports:footer_pct_avg');
                     }
                     footerRow[header] = finalVal;
@@ -485,7 +512,7 @@ export function useCentreRapports() {
             title: docT(`reports:queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name }),
         });
         gooeyToast.success(t('results.export_success', { filename }));
-    }, [results, selectedQuery, t, docT, params, pharmacySettings, getTodayDate]);
+    }, [results, pagination, selectedQuery, t, docT, params, pharmacySettings, getTodayDate, extractPath]);
 
     useEffect(() => {
         const reportId = searchParams.get('report');

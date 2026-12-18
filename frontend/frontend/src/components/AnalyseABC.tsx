@@ -79,7 +79,7 @@ function AbcFilterBar({
   return (
     <div className="flex flex-wrap gap-2">
       <select
-        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
         value={periode}
         onChange={(e) => onPeriodeChange(Number(e.target.value))}
         aria-label={t('common:period')}
@@ -90,7 +90,7 @@ function AbcFilterBar({
       </select>
 
       <select
-        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
         value={rayonId}
         onChange={(e) => onRayonChange(e.target.value)}
         aria-label={t('common:rayon')}
@@ -101,7 +101,7 @@ function AbcFilterBar({
       <SubRayonsBadge rayons={rayons} rayonId={rayonId} className="self-center px-2 py-0.5 text-[10px] gap-1" />
 
       <select
-        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
         value={fournisseurId}
         onChange={(e) => onFournisseurChange(e.target.value)}
         aria-label={t('common:supplier')}
@@ -114,7 +114,7 @@ function AbcFilterBar({
 
       <button
         type="button"
-        className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-slate-200 text-xs font-normal text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-40"
+        className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-40"
         onClick={onCopy}
         disabled={copyDisabled}
       >
@@ -136,7 +136,7 @@ function AbcProductTable({ produits }: AbcProductTableProps) {
       <div className="overflow-auto h-full">
         <table className="w-full border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="bg-slate-50 text-label font-normal text-slate-400 uppercase tracking-[0.12em]">
+            <tr className="bg-slate-50 text-label font-black text-slate-400 uppercase tracking-[0.12em]">
               <th className="sticky top-0 bg-slate-50 py-3 text-left border-b border-slate-200">{t('stock:abc.table.product')}</th>
               <th className="sticky top-0 bg-slate-50 py-3 text-left border-b border-slate-200">{t('stock:abc.table.cip')}</th>
               <th className="sticky top-0 bg-slate-50 py-3 text-left border-b border-slate-200">{t('stock:abc.table.rayon')}</th>
@@ -161,17 +161,17 @@ function AbcProductTable({ produits }: AbcProductTableProps) {
                 <tr key={p.id} className={`hover:bg-blue-50/30 transition-colors ${p.en_rupture ? 'bg-red-50/50' : ''}`}>
                   <td className="py-2.5 pl-6 font-medium text-slate-700">
                     {p.nom}
-                    {p.en_rupture && <span className="inline-flex items-center ml-2 px-1.5 py-0.5 rounded-full bg-red-100 text-red-600 text-caption font-normal">{t('stock:abc.table.shortage_badge')}</span>}
+                    {p.en_rupture && <span className="inline-flex items-center ml-2 px-1.5 py-0.5 rounded-full bg-red-100 text-red-600 text-caption font-bold">{t('stock:abc.table.shortage_badge')}</span>}
                   </td>
                   <td className="py-2.5 font-mono text-xs text-slate-400">{p.cip}</td>
                   <td className="py-2.5 text-sm text-slate-600">{p.rayon}</td>
-                  <td className={`py-2.5 text-right font-normal pr-4 ${
+                  <td className={`py-2.5 text-right font-bold pr-4 ${
                     p.stock <= 0 ? 'text-red-500' : p.stock <= 5 ? 'text-amber-500' : 'text-slate-700'
                   }`}>{p.stock}</td>
                   <td className="py-2.5 text-right font-semibold text-blue-600">{formatNumber(p.quantite_vendue)}</td>
                   <td className="py-2.5 text-right text-slate-600">{p.rotation.toFixed(1)}</td>
                   <td className="py-2.5 text-right text-slate-600">{formatNumber(p.prix_vente)} {t('common:currency_symbol', { defaultValue: 'F' })}</td>
-                  <td className="py-2.5 text-right font-semibold text-slate-800">{formatNumber(p.chiffre_affaires)} {t('common:currency_symbol', { defaultValue: 'F' })}</td>
+                  <td className="py-2.5 text-right font-bold text-slate-800">{formatNumber(p.chiffre_affaires)} {t('common:currency_symbol', { defaultValue: 'F' })}</td>
                   <td className="py-2.5 text-right text-slate-600">{p.pourcentage_ca.toFixed(0)}%</td>
                   <td className="py-2.5 text-right text-emerald-600 font-medium pr-6">{formatNumber(p.marge)} {t('common:currency_symbol', { defaultValue: 'F' })}</td>
                 </tr>
@@ -376,7 +376,7 @@ export default function AnalyseABC() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           <div>
-            <span className="font-normal">{t('stock:abc.alerts.shortage', { count: data.alertes_rupture_a })}</span>
+            <span className="font-bold">{t('stock:abc.alerts.shortage', { count: data.alertes_rupture_a })}</span>
             <span className="ml-2 text-sm">{data.produits_a_en_rupture.join(', ')}</span>
           </div>
         </m.div>
@@ -386,26 +386,26 @@ export default function AnalyseABC() {
       {data && (
         <m.div variants={staggerGrid} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 shrink-0">
           <m.div variants={fadeInUp} className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-            <div className="text-xs font-normal text-slate-400 uppercase tracking-widest mb-1">{t('stock:abc.stats.total_ca')}</div>
-            <div className="text-2xl font-semibold text-blue-600">{formatNumber(data.ca_total)} F</div>
+            <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{t('stock:abc.stats.total_ca')}</div>
+            <div className="text-2xl font-black text-blue-600">{formatNumber(data.ca_total)} F</div>
             <div className="text-xs text-slate-400 mt-1">{t('stock:abc.stats.period_info', { count: data.periode_mois })}</div>
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-red-50 rounded-xl border border-red-200 shadow-sm p-4">
-            <div className="text-xs font-normal text-red-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-500 inline-block" /> {t('stock:abc.stats.category_a')}</div>
-            <div className="text-2xl font-normal text-red-600">{data.nb_produits_a}</div>
+            <div className="text-xs font-bold text-red-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-red-500 inline-block" /> {t('stock:abc.stats.category_a')}</div>
+            <div className="text-2xl font-black text-red-600">{data.nb_produits_a}</div>
             <div className="text-xs text-red-400 mt-1">{formatNumber(data.ca_categorie_a)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_a / data.ca_total * 100) : 0}%)</div>
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-yellow-50 rounded-xl border border-yellow-200 shadow-sm p-4">
-            <div className="text-xs font-normal text-yellow-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-yellow-500 inline-block" /> {t('stock:abc.stats.category_b')}</div>
-            <div className="text-2xl font-normal text-yellow-600">{data.nb_produits_b}</div>
+            <div className="text-xs font-bold text-yellow-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-yellow-500 inline-block" /> {t('stock:abc.stats.category_b')}</div>
+            <div className="text-2xl font-black text-yellow-600">{data.nb_produits_b}</div>
             <div className="text-xs text-yellow-500 mt-1">{formatNumber(data.ca_categorie_b)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_b / data.ca_total * 100) : 0}%)</div>
           </m.div>
 
           <m.div variants={fadeInUp} className="bg-emerald-50 rounded-xl border border-emerald-200 shadow-sm p-4">
-            <div className="text-xs font-normal text-emerald-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-emerald-500 inline-block" /> {t('stock:abc.stats.category_c')}</div>
-            <div className="text-2xl font-normal text-emerald-600">{data.nb_produits_c}</div>
+            <div className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1 flex items-center gap-1.5"><span className="size-2 rounded-full bg-emerald-500 inline-block" /> {t('stock:abc.stats.category_c')}</div>
+            <div className="text-2xl font-black text-emerald-600">{data.nb_produits_c}</div>
             <div className="text-xs text-emerald-500 mt-1">{formatNumber(data.ca_categorie_c)} F ({data.ca_total > 0 ? Math.round(data.ca_categorie_c / data.ca_total * 100) : 0}%)</div>
           </m.div>
         </m.div>
@@ -415,7 +415,7 @@ export default function AnalyseABC() {
       <m.div variants={fadeInUp} className="flex bg-slate-100 p-1 rounded-xl mb-4 shrink-0 w-fit gap-1">
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-normal transition-all inline-flex items-center gap-1.5 ${
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
             activeTab === 'A' ? 'bg-red-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('A')}
@@ -424,7 +424,7 @@ export default function AnalyseABC() {
         </button>
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-normal transition-all inline-flex items-center gap-1.5 ${
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
             activeTab === 'B' ? 'bg-yellow-400 text-slate-900 shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('B')}
@@ -433,7 +433,7 @@ export default function AnalyseABC() {
         </button>
         <button
           type="button"
-          className={`h-8 px-4 rounded-lg text-xs font-normal transition-all inline-flex items-center gap-1.5 ${
+          className={`h-8 px-4 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
             activeTab === 'C' ? 'bg-emerald-500 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
           }`}
           onClick={() => setActiveTab('C')}

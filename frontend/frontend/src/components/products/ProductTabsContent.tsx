@@ -88,7 +88,7 @@ const PriceEvolutionChart = ({ achats, t }: { achats: AchatProduit[]; t: TFuncti
             <CardContent className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-1.5 text-base font-normal uppercase tracking-wider text-slate-400">
+                        <span className="flex items-center gap-1.5 text-base font-black uppercase tracking-wider text-slate-400">
                             <TrendingUp className="size-4" />
                             {t('products:detail.purchases.price_evolution')}
                         </span>
@@ -113,14 +113,14 @@ const PriceEvolutionChart = ({ achats, t }: { achats: AchatProduit[]; t: TFuncti
                 </div>
 
                 <div className="flex gap-4 mb-3 text-xs">
-                    <span className="font-normal text-slate-400">
-                        {t('products:detail.purchases.min')} <span className="text-emerald-600 font-semibold">{formatCurrency(minPrix)}</span>
+                    <span className="font-bold text-slate-400">
+                        {t('products:detail.purchases.min')} <span className="text-emerald-600 font-black">{formatCurrency(minPrix)}</span>
+                    </span>
+                    <span className="font-bold text-slate-400">
+                        {t('products:detail.purchases.max')} <span className="text-red-600 font-black">{formatCurrency(maxPrix)}</span>
                     </span>
                     <span className="font-normal text-slate-400">
-                        {t('products:detail.purchases.max')} <span className="text-red-600 font-semibold">{formatCurrency(maxPrix)}</span>
-                    </span>
-                    <span className="font-normal text-slate-400">
-                        {t('products:detail.purchases.latest')} <span className="text-blue-600 font-semibold">{formatCurrency(lastPrix)}</span>
+                        {t('products:detail.purchases.latest')} <span className="text-blue-600 font-black">{formatCurrency(lastPrix)}</span>
                     </span>
                 </div>
 
@@ -171,27 +171,27 @@ const PurchasesTabContent = ({ achats, t }: { achats: AchatProduit[]; t: TFuncti
             <Table>
                 <TableHeader className="sticky top-0 z-10">
                     <TableRow>
-                        <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.purchases.date')}</TableHead>
-                        <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.purchases.provider')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.purchases.qty')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-28">{t('products:detail.purchases.price')}</TableHead>
-                        <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.purchases.lot')}</TableHead>
-                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.purchases.exp')}</TableHead>
+                        <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.purchases.date')}</TableHead>
+                        <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.purchases.provider')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.purchases.qty')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-28">{t('products:detail.purchases.price')}</TableHead>
+                        <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.purchases.lot')}</TableHead>
+                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.purchases.exp')}</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     {achats.map((achat) => (
                         <TableRow key={achat.id}>
-                            <TableCell className="text-sm font-mono font-normal text-slate-500 py-2 px-3">{formatDate(achat.commande_date)}</TableCell>
-                            <TableCell className="text-sm font-normal truncate py-2 px-3" title={achat.fournisseur_name}>{achat.fournisseur_name}</TableCell>
-                            <TableCell className="text-right text-sm font-normal py-2 px-3">{achat.quantity}</TableCell>
-                            <TableCell className="text-right text-sm font-normal text-blue-600 py-2 px-3">
+                            <TableCell className="text-sm font-mono font-bold text-slate-500 py-2 px-3">{formatDate(achat.commande_date)}</TableCell>
+                            <TableCell className="text-sm font-bold truncate py-2 px-3" title={achat.fournisseur_name}>{achat.fournisseur_name}</TableCell>
+                            <TableCell className="text-right text-sm font-black py-2 px-3">{achat.quantity}</TableCell>
+                            <TableCell className="text-right text-sm font-black text-blue-600 py-2 px-3">
                                 {formatCurrency(Math.round(Number(achat.price_cost)))}
                             </TableCell>
                             <TableCell className="py-2 px-3">
                                 <Badge variant="outline" className="font-mono bg-slate-50 text-slate-600 border-slate-200">{achat.lot || '-'}</Badge>
                             </TableCell>
-                            <TableCell className="text-sm font-normal text-slate-400 py-2 px-3">
+                            <TableCell className="text-sm font-bold text-slate-400 py-2 px-3">
                                 {formatDate(achat.date_expiration)}
                             </TableCell>
                         </TableRow>
@@ -271,15 +271,15 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
             <Table>
                 <TableHeader className="sticky top-0 z-10">
                     <TableRow>
-                        <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.lots.date_reception')}</TableHead>
-                    <TableHead scope="col" className="w-36 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.lots.lot_number')}</TableHead>
-                    <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.lots.expiration')}</TableHead>
-                    <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.lots.provider')}</TableHead>
-                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-28">{t('products:detail.purchases.price')}</TableHead>
-                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-28">{t('products:detail.lots.selling_price')}</TableHead>
-                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.lots.initial_qty')}</TableHead>
-                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.lots.remaining_qty')}</TableHead>
-                    <TableHead scope="col" className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-normal uppercase tracking-wide text-slate-500"></TableHead>
+                        <TableHead scope="col" className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.lots.date_reception')}</TableHead>
+                    <TableHead scope="col" className="w-36 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.lots.lot_number')}</TableHead>
+                    <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.lots.expiration')}</TableHead>
+                    <TableHead scope="col" className="w-40 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.lots.provider')}</TableHead>
+                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-28">{t('products:detail.purchases.price')}</TableHead>
+                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-28">{t('products:detail.lots.selling_price')}</TableHead>
+                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.lots.initial_qty')}</TableHead>
+                    <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.lots.remaining_qty')}</TableHead>
+                    <TableHead scope="col" className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500"></TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
@@ -288,7 +288,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                     const isEditing = editingId === lot.id;
                     return (
                         <TableRow key={lot.id}>
-                            <TableCell className="text-sm font-mono font-normal text-slate-500 py-2 px-3">{formatDate(lot.date_reception)}</TableCell>
+                            <TableCell className="text-sm font-mono font-bold text-slate-500 py-2 px-3">{formatDate(lot.date_reception)}</TableCell>
                             <TableCell className="py-2 px-3">
                                 {isEditing ? (
                                     <Input
@@ -310,13 +310,13 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                         onChange={e => setEditValues(v => ({ ...v, date_expiration: e.target.value }))}
                                     />
                                 ) : (
-                                    <span className={`text-sm font-normal ${isExpired ? 'text-red-600' : 'text-slate-800'}`}>
+                                    <span className={`text-sm font-black ${isExpired ? 'text-red-600' : 'text-slate-800'}`}>
                                         {formatDate(lot.date_expiration)}
                                     </span>
                                 )}
                             </TableCell>
-                            <TableCell className="text-sm font-normal truncate py-2 px-3" title={lot.fournisseur_nom}>{lot.fournisseur_nom}</TableCell>
-                            <TableCell className="text-right text-sm font-normal text-blue-600 py-2 px-3">
+                            <TableCell className="text-sm font-bold truncate py-2 px-3" title={lot.fournisseur_nom}>{lot.fournisseur_nom}</TableCell>
+                            <TableCell className="text-right text-sm font-black text-blue-600 py-2 px-3">
                                 {isEditing ? (
                                     <Input
                                         type="number" min="0"
@@ -328,7 +328,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                     formatCurrency(Math.round(Number(lot.price_cost || 0)))
                                 )}
                             </TableCell>
-                            <TableCell className="text-right text-sm font-normal text-emerald-600 py-2 px-3">
+                            <TableCell className="text-right text-sm font-black text-emerald-600 py-2 px-3">
                                 {isEditing ? (
                                     <Input
                                         type="number" min="0"
@@ -340,8 +340,8 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                     lot.selling_price ? formatCurrency(Math.round(Number(lot.selling_price))) : '-'
                                 )}
                             </TableCell>
-                            <TableCell className="text-right text-sm font-normal py-2 px-3">{lot.quantity_initial}</TableCell>
-                            <TableCell className="text-right font-normal text-sm py-2 px-3">
+                            <TableCell className="text-right text-sm font-bold py-2 px-3">{lot.quantity_initial}</TableCell>
+                            <TableCell className="text-right font-black text-sm py-2 px-3">
                                 <span className={lot.quantity_remaining > 0 ? 'text-emerald-600' : 'text-slate-300'}>
                                     {lot.quantity_remaining}
                                 </span>
@@ -402,11 +402,11 @@ const StatsTabContent = ({ monthlyStats, t }: { monthlyStats: MonthlyStat[]; t: 
             <Table>
                 <TableHeader className="sticky top-0 z-10">
                     <TableRow>
-                        <TableHead scope="col" className="w-16 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500"></TableHead>
-                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.stats.month')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-24 text-indigo-600">{t('products:detail.stats.qty_sold')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-24 text-amber-600">{t('products:detail.stats.qty_ordered')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-24 text-blue-600">{t('products:detail.stats.nb_clients')}</TableHead>
+                        <TableHead scope="col" className="w-16 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500"></TableHead>
+                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.stats.month')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-24 text-indigo-600">{t('products:detail.stats.qty_sold')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-24 text-amber-600">{t('products:detail.stats.qty_ordered')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-24 text-blue-600">{t('products:detail.stats.nb_clients')}</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -415,13 +415,13 @@ const StatsTabContent = ({ monthlyStats, t }: { monthlyStats: MonthlyStat[]; t: 
                             key={`${stat.year}-${stat.month_name}`}
                             className={stat.showYear ? 'border-t-2 border-slate-200' : ''}
                         >
-                            <TableCell className="font-normal text-sm text-slate-400 py-2 px-3">
+                            <TableCell className="font-black text-sm text-slate-400 py-2 px-3">
                                 {stat.showYear ? stat.year : ''}
                             </TableCell>
-                            <TableCell className="text-sm font-normal py-2 px-3">{stat.month_name}</TableCell>
-                            <TableCell className="text-right font-mono font-normal text-sm text-indigo-600 py-2 px-3">{stat.qte_v}</TableCell>
-                            <TableCell className="text-right font-mono font-normal text-sm text-amber-600 py-2 px-3">{stat.qte_c}</TableCell>
-                            <TableCell className="text-right font-mono font-normal text-sm text-blue-600 py-2 px-3">{stat.nb_c}</TableCell>
+                            <TableCell className="text-sm font-bold py-2 px-3">{stat.month_name}</TableCell>
+                            <TableCell className="text-right font-mono font-black text-sm text-indigo-600 py-2 px-3">{stat.qte_v}</TableCell>
+                            <TableCell className="text-right font-mono font-bold text-sm text-amber-600 py-2 px-3">{stat.qte_c}</TableCell>
+                            <TableCell className="text-right font-mono font-bold text-sm text-blue-600 py-2 px-3">{stat.nb_c}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
@@ -490,13 +490,13 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
             <Table>
                 <TableHeader className="sticky top-0 z-10">
                     <TableRow>
-                        <TableHead scope="col" className="w-36 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.movements.date')}</TableHead>
-                        <TableHead scope="col" className="w-44 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.movements.type')}</TableHead>
-                        <TableHead scope="col" className="min-w-[180px] px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.movements.label')}</TableHead>
-                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:detail.movements.operator')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.before')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.qty')}</TableHead>
-                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-normal uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.after')}</TableHead>
+                        <TableHead scope="col" className="w-36 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.date')}</TableHead>
+                        <TableHead scope="col" className="w-44 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.type')}</TableHead>
+                        <TableHead scope="col" className="min-w-[180px] px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.label')}</TableHead>
+                        <TableHead scope="col" className="w-32 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:detail.movements.operator')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.before')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.qty')}</TableHead>
+                        <TableHead scope="col" className="px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 w-20">{t('products:detail.movements.after')}</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -521,7 +521,7 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
                             <TableRow
                                 key={item.id || `${item.date}-${item.type}`}
                             >
-                                <TableCell className="whitespace-nowrap text-sm font-mono font-normal text-slate-500 py-2 px-3">
+                                <TableCell className="whitespace-nowrap text-sm font-mono font-bold text-slate-500 py-2 px-3">
                                     {formatDateTime(item.date)}
                                 </TableCell>
                                 <TableCell className="py-2 px-3">
@@ -529,7 +529,7 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
                                         {t(`products:detail.movements.types.${item.type}`, { defaultValue: item.type })}
                                     </Badge>
                                 </TableCell>
-                                <TableCell className="text-sm font-normal py-2 px-3" title={item.libelle}>
+                                <TableCell className="text-sm font-bold py-2 px-3" title={item.libelle}>
                                     <div className="flex items-center gap-1">
                                         {(item.facture || item.commande || item.avoir) && (
                                             <span
@@ -573,12 +573,12 @@ const MovementsTabContent = ({ stockHistory, loadingHistory, onMovementClick, pr
                                         )}
                                     </div>
                                 </TableCell>
-                                <TableCell className="text-sm font-normal text-slate-400 py-2 px-3 truncate">{item.user || item.user_nom || '-'}</TableCell>
-                                <TableCell className="text-right font-mono text-sm font-normal text-slate-400 py-2 px-3">{item.stock_avant}</TableCell>
-                                <TableCell className={`text-right font-normal text-sm py-2 px-3 ${isPositive ? 'text-emerald-600' : 'text-red-600'}`}>
+                                <TableCell className="text-sm font-bold text-slate-400 py-2 px-3 truncate">{item.user || item.user_nom || '-'}</TableCell>
+                                <TableCell className="text-right font-mono text-sm font-bold text-slate-400 py-2 px-3">{item.stock_avant}</TableCell>
+                                <TableCell className={`text-right font-black text-sm py-2 px-3 ${isPositive ? 'text-emerald-600' : 'text-red-600'}`}>
                                     {isPositive ? '+' : ''}{item.quantity}
                                 </TableCell>
-                                <TableCell className="text-right font-mono font-normal text-sm py-2 px-3">{item.stock_apres}</TableCell>
+                                <TableCell className="text-right font-mono font-black text-sm py-2 px-3">{item.stock_apres}</TableCell>
                             </TableRow>
                         );
                     })}
@@ -623,7 +623,7 @@ export const ProductTabsContent: React.FC<ProductTabsContentProps> = ({
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="px-3 py-1.5 text-xs font-normal uppercase tracking-tight rounded-lg transition-colors whitespace-nowrap text-slate-400 hover:bg-slate-100 hover:text-slate-800 data-[state=active]:bg-indigo-50 data-[state=active]:text-indigo-600 data-[state=active]:shadow-none"
+                className="px-3 py-1.5 text-xs font-semibold uppercase tracking-tight rounded-lg transition-colors whitespace-nowrap text-slate-400 hover:bg-slate-100 hover:text-slate-800 data-[state=active]:bg-indigo-50 data-[state=active]:text-indigo-600 data-[state=active]:shadow-none"
               >
                 {tab.label}
               </TabsTrigger>
@@ -640,25 +640,25 @@ export const ProductTabsContent: React.FC<ProductTabsContentProps> = ({
           <Table>
             <TableBody>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.description')}</TableCell>
-                <TableCell className="uppercase font-normal text-sm">{selectedProduit.description || '-'}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.description')}</TableCell>
+                <TableCell className="uppercase font-black text-sm">{selectedProduit.description || '-'}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.rayon')}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.rayon')}</TableCell>
                 <TableCell><Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">{selectedProduit.rayon_path || selectedProduit.rayon_name || '-'}</Badge></TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.provider')}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.provider')}</TableCell>
                 <TableCell><Badge variant="outline" className="bg-slate-100 text-slate-600 border-slate-200">{selectedProduit.fournisseur_name || '-'}</Badge></TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.min_max')}</TableCell>
-                <TableCell className="font-normal">
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.min_max')}</TableCell>
+                <TableCell className="font-black">
                   {selectedProduit.stock_minimum ?? 0} / {selectedProduit.stock_maximum ?? 0}
                   {Number(selectedProduit.rotation_moyenne) > 0 && (() => {
                     const vmd = Number(selectedProduit.rotation_moyenne) / 30;
                     return (
-                      <span className="ml-2 text-xs font-normal text-slate-400">
+                      <span className="ml-2 text-xs font-semibold text-slate-400">
                         {t('products:detail.general.coverage_min_max', {
                           min: Math.round((selectedProduit.stock_minimum ?? 0) / vmd),
                           max: Math.round((selectedProduit.stock_maximum ?? 0) / vmd),
@@ -669,31 +669,31 @@ export const ProductTabsContent: React.FC<ProductTabsContentProps> = ({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.expiration')}</TableCell>
-                <TableCell className="font-mono font-normal text-sm">{selectedProduit.expire_date ? (() => {
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.expiration')}</TableCell>
+                <TableCell className="font-mono font-black text-sm">{selectedProduit.expire_date ? (() => {
                   const d = new Date(selectedProduit.expire_date);
                   return `${(d.getMonth() + 1).toString().padStart(2, '0')}/${d.getFullYear().toString().slice(-2)}`;
                 })() : '-'}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.last_purchase')}</TableCell>
-                <TableCell className="font-mono font-normal text-sm">{formatDate(selectedProduit.dernier_achat)}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.last_purchase')}</TableCell>
+                <TableCell className="font-mono font-bold text-sm">{formatDate(selectedProduit.dernier_achat)}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.last_sale')}</TableCell>
-                <TableCell className="font-mono font-normal text-sm">{formatDate(selectedProduit.dernier_vente)}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.last_sale')}</TableCell>
+                <TableCell className="font-mono font-bold text-sm">{formatDate(selectedProduit.dernier_vente)}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.lot_management')}</TableCell>
-                <TableCell className="inline-flex items-center gap-1.5 font-normal text-sm">{selectedProduit.use_lot_management ? <><Check className="size-4 text-emerald-600" /> {t('products:detail.general.enabled')}</> : <><X className="size-4 text-slate-400" /> {t('products:detail.general.disabled')}</>}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.lot_management')}</TableCell>
+                <TableCell className="inline-flex items-center gap-1.5 font-bold text-sm">{selectedProduit.use_lot_management ? <><Check className="size-4 text-emerald-600" /> {t('products:detail.general.enabled')}</> : <><X className="size-4 text-slate-400" /> {t('products:detail.general.disabled')}</>}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.prescription')}</TableCell>
-                <TableCell className="inline-flex items-center gap-1.5 font-normal text-sm">{selectedProduit.requires_prescription ? <><Check className="size-4 text-emerald-600" /> {t('products:detail.general.yes')}</> : <><X className="size-4 text-slate-400" /> {t('products:detail.general.no')}</>}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.prescription')}</TableCell>
+                <TableCell className="inline-flex items-center gap-1.5 font-bold text-sm">{selectedProduit.requires_prescription ? <><Check className="size-4 text-emerald-600" /> {t('products:detail.general.yes')}</> : <><X className="size-4 text-slate-400" /> {t('products:detail.general.no')}</>}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.surveillance')}</TableCell>
-                <TableCell className="font-normal text-sm">{selectedProduit.surveillance_category === 'NONE' ? '-' : selectedProduit.surveillance_category}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.general.surveillance')}</TableCell>
+                <TableCell className="font-bold text-sm">{selectedProduit.surveillance_category === 'NONE' ? '-' : selectedProduit.surveillance_category}</TableCell>
               </TableRow>
             </TableBody>
           </Table>
@@ -703,28 +703,28 @@ export const ProductTabsContent: React.FC<ProductTabsContentProps> = ({
           <Table>
             <TableBody>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.cost')}</TableCell>
-                <TableCell className="font-semibold text-xl text-blue-600">{formatCurrency(Math.round(Number(selectedProduit.cost_price || 0)))}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.cost')}</TableCell>
+                <TableCell className="font-black text-xl text-blue-600">{formatCurrency(Math.round(Number(selectedProduit.cost_price || 0)))}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.selling')}</TableCell>
-                <TableCell className="font-semibold text-2xl text-indigo-600">{formatCurrency(Math.round(Number(selectedProduit.selling_price || 0)))}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.selling')}</TableCell>
+                <TableCell className="font-black text-2xl text-indigo-600">{formatCurrency(Math.round(Number(selectedProduit.selling_price || 0)))}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.vat')}</TableCell>
-                <TableCell className="font-normal text-xl text-slate-800">{selectedProduit.tva || '0'}%</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.vat')}</TableCell>
+                <TableCell className="font-black text-xl text-slate-800">{selectedProduit.tva || '0'}%</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.margin_percent')}</TableCell>
-                <TableCell className="font-normal text-xl text-emerald-600">{Number(selectedProduit.pourcentage_marge || 0).toFixed(1)}%</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.margin_percent')}</TableCell>
+                <TableCell className="font-black text-xl text-emerald-600">{Number(selectedProduit.pourcentage_marge || 0).toFixed(1)}%</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.margin_coeff')}</TableCell>
-                <TableCell className="font-normal text-xl text-emerald-600">{Number(selectedProduit.taux_marge || 0).toFixed(2)}</TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.margin_coeff')}</TableCell>
+                <TableCell className="font-black text-xl text-emerald-600">{Number(selectedProduit.taux_marge || 0).toFixed(2)}</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="w-1/3 font-normal text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.rotation')}</TableCell>
-                <TableCell className="font-normal text-xl text-blue-600">{Number(selectedProduit.rotation_moyenne || 0).toFixed(1)}<span className="text-xs font-normal uppercase ml-1 text-slate-400">{t('products:detail.price.per_month')}</span></TableCell>
+                <TableCell className="w-1/3 font-bold text-sm text-slate-400 uppercase tracking-wider">{t('products:detail.price.rotation')}</TableCell>
+                <TableCell className="font-black text-xl text-blue-600">{Number(selectedProduit.rotation_moyenne || 0).toFixed(1)}<span className="text-xs font-bold uppercase ml-1 text-slate-400">{t('products:detail.price.per_month')}</span></TableCell>
               </TableRow>
             </TableBody>
           </Table>

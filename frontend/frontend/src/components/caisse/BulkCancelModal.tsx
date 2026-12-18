@@ -38,7 +38,7 @@ export function BulkCancelModal({
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3">
           <AlertTriangle className="size-5 text-red-600 shrink-0 mt-0.5" />
           <div className="text-sm text-red-700">
-            <p className="font-normal mb-1">
+            <p className="font-bold mb-1">
               {selectedFactureIds.size > 0
                 ? t('bulk_cancel_selected_count', { count: selectedFactureIds.size })
                 : t('bulk_cancel_pending_count', { count: facturesEnAttente.length })}
@@ -63,7 +63,7 @@ export function BulkCancelModal({
                 {facturesEnAttente
                   .flatMap(f => selectedFactureIds.has(f.id) ? [(
                     <tr key={f.id}>
-                      <td className="font-normal">#{f.numero_facture}</td>
+                      <td className="font-bold">#{f.numero_facture}</td>
                       <td>{f.client_name || t('table.passerby_client')}</td>
                       <td className="text-right font-mono">{Math.round(Number(f.total_ttc))} F</td>
                     </tr>
@@ -99,7 +99,7 @@ export function BulkCancelModal({
           </button>
           <button
             type="button"
-            className="inline-flex items-center justify-center gap-2 h-9 px-6 rounded-xl text-sm font-normal text-white bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20 transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-9 px-6 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20 transition-colors"
             onClick={onConfirm}
             disabled={loading}
           >

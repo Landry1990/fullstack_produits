@@ -206,7 +206,7 @@ export default function PaieTab() {
                                 onChange={e => setPaieForm(old => ({ ...old, charges_patronales: e.target.value }))} />
                         </div>
                         <div className="sm:col-span-2 lg:col-span-3 flex items-center justify-between rounded-lg bg-slate-50 px-4 py-3">
-                            <span className="text-sm font-normal text-slate-700">
+                            <span className="text-sm font-semibold text-slate-700">
                                 {t('paie.net_preview')} : <span className="tabular-nums">{money(Math.max(0, net))}</span>
                             </span>
                             <Button type="submit" disabled={createPaie.isPending}>{t('paie.create_draft')}</Button>

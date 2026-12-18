@@ -188,10 +188,10 @@ export default function RapportMensuel() {
       <m.div variants={fadeInUp} className="bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200 space-y-2">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
           <div>
-            <h1 className="text-xl font-normal text-slate-800">📊 {t('title')}</h1>
+            <h1 className="text-xl font-bold text-slate-800">📊 {t('title')}</h1>
             <p className="hidden xl:block text-xs text-slate-500 mt-0.5">{t('subtitle')}</p>
             {periodeLabel && rapport && (
-              <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-normal border border-blue-100">
+              <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold border border-blue-100">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
@@ -203,7 +203,7 @@ export default function RapportMensuel() {
           {/* Actions: Générer + PDF */}
           <div className="flex items-center gap-2 shrink-0">
             <button 
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-blue-600 text-white text-xs font-normal hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 disabled:opacity-50 transition-colors"
               onClick={fetchRapport}
               disabled={loading}
             >
@@ -223,7 +223,7 @@ export default function RapportMensuel() {
             </button>
             
             <button 
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-slate-800 text-white text-xs font-normal hover:bg-slate-700 disabled:opacity-40 transition-colors"
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 disabled:opacity-40 transition-colors"
               onClick={async () => {
                 if (!rapport) return;
                 setPdfLoading(true);
@@ -252,7 +252,7 @@ export default function RapportMensuel() {
             </button>
 
             <button 
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-[#229ED9]/30 text-[#229ED9] text-xs font-normal hover:bg-[#229ED9]/10 hover:border-[#229ED9] disabled:opacity-40 transition-all"
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl border border-[#229ED9]/30 text-[#229ED9] text-xs font-bold hover:bg-[#229ED9]/10 hover:border-[#229ED9] disabled:opacity-40 transition-all"
               onClick={async () => {
                 if (!rapport) return;
                 try {
@@ -282,7 +282,7 @@ export default function RapportMensuel() {
           <div className="flex items-center gap-2 mb-3">
             <div className="flex bg-slate-100 p-1 rounded-xl gap-1">
               <button
-                className={`inline-flex items-center h-8 px-4 rounded-lg text-xs font-normal transition-all ${
+                className={`inline-flex items-center h-8 px-4 rounded-lg text-xs font-bold transition-all ${
                   filterMode === 'month' ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
                 }`}
                 onClick={() => { setFilterMode('month'); setActivePreset(null); }}
@@ -293,7 +293,7 @@ export default function RapportMensuel() {
                 {t('filters.tab_month')}
               </button>
               <button
-                className={`inline-flex items-center h-8 px-4 rounded-lg text-xs font-normal transition-all ${
+                className={`inline-flex items-center h-8 px-4 rounded-lg text-xs font-bold transition-all ${
                   filterMode === 'range' ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
                 }`}
                 onClick={() => { setFilterMode('range'); if (!activePreset) applyPreset('today'); }}
@@ -313,7 +313,7 @@ export default function RapportMensuel() {
                 <label className="block text-xs font-medium text-slate-500 mb-1">{t('filters.month')}</label>
                 <input 
                   type="month" 
-                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-48" 
+                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-48" 
                   value={mois}
                   onChange={(e) => setMois(e.target.value)}
                 />
@@ -323,11 +323,11 @@ export default function RapportMensuel() {
             <div className="space-y-3">
               {/* Préréglages rapides */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-normal text-slate-400 uppercase tracking-wider mr-1">{t('filters.presets')}:</span>
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">{t('filters.presets')}:</span>
                 {(['today', 'yesterday', 'this_week', 'last_week', 'custom'] as RangePreset[]).map((preset) => (
                   <button
                     key={preset}
-                    className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-lg text-xs font-normal transition-all ${
+                    className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-lg text-xs font-bold transition-all ${
                       activePreset === preset 
                         ? 'bg-blue-600 text-white shadow-sm' 
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -350,17 +350,17 @@ export default function RapportMensuel() {
                   <label className="block text-xs font-medium text-slate-500 mb-1">{t('filters.date_start')}</label>
                   <LocalizedDateInput 
                     
-                    className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-44" 
+                    className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-44" 
                     value={dateDebut}
                     onChange={(e) => { setDateDebut(e.target.value); setActivePreset('custom'); }}
                   />
                 </div>
-                <div className="flex items-center pb-2 text-slate-300 font-normal">→</div>
+                <div className="flex items-center pb-2 text-slate-300 font-bold">→</div>
                 <div>
                   <label className="block text-xs font-medium text-slate-500 mb-1">{t('filters.date_end')}</label>
                   <LocalizedDateInput 
                     
-                    className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-44" 
+                    className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all w-44" 
                     value={dateFin}
                     min={dateDebut}
                     onChange={(e) => { setDateFin(e.target.value); setActivePreset('custom'); }}
@@ -377,37 +377,37 @@ export default function RapportMensuel() {
           {/* 1. KPIs Principaux */}
           <m.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2">
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl shadow-sm px-3 py-2">
-              <div className="text-emerald-700 font-normal text-xs uppercase tracking-widest mb-1">{t('kpis.ca_ttc')}</div>
-              <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(rapport.ca.ca_ttc))}</div>
+              <div className="text-emerald-700 font-semibold text-xs uppercase tracking-widest mb-1">{t('kpis.ca_ttc')}</div>
+              <div className="text-xl font-black text-slate-800">{formatCurrency(Math.round(rapport.ca.ca_ttc))}</div>
               <div className="text-slate-500 text-xs mt-1">{t('kpis.sales_count', { count: rapport.ca.nb_ventes })}</div>
             </div>
 
             <div className="bg-blue-50 border border-blue-200 rounded-xl shadow-sm px-3 py-2">
-              <div className="text-blue-700 font-normal text-xs uppercase tracking-widest mb-1">{t('kpis.ca_ht')}</div>
-              <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(rapport.ca.ca_ht))}</div>
+              <div className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">{t('kpis.ca_ht')}</div>
+              <div className="text-xl font-black text-slate-800">{formatCurrency(Math.round(rapport.ca.ca_ht))}</div>
             </div>
 
             <div className="bg-rose-50 border border-rose-200 rounded-xl shadow-sm px-3 py-2">
-              <div className="text-rose-700 font-normal text-xs uppercase tracking-widest mb-1">{t('kpis.total_discounts', 'Total Remises')}</div>
-              <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(rapport.ca.total_remises))}</div>
+              <div className="text-rose-700 font-semibold text-xs uppercase tracking-widest mb-1">{t('kpis.total_discounts', 'Total Remises')}</div>
+              <div className="text-xl font-black text-slate-800">{formatCurrency(Math.round(rapport.ca.total_remises))}</div>
             </div>
 
             <div className="bg-amber-50 border border-amber-200 rounded-xl shadow-sm px-3 py-2">
-              <div className="text-amber-700 font-normal text-xs uppercase tracking-widest mb-1">{t('kpis.gross_margin')}</div>
-              <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(rapport.marge.marge_brute))}</div>
+              <div className="text-amber-700 font-semibold text-xs uppercase tracking-widest mb-1">{t('kpis.gross_margin')}</div>
+              <div className="text-xl font-black text-slate-800">{formatCurrency(Math.round(rapport.marge.marge_brute))}</div>
               <div className="text-slate-500 text-xs mt-1">{t('kpis.margin_info', { pct: rapport.marge.marge_pct.toFixed(1) })}</div>
             </div>
 
             <div className="bg-purple-50 border border-purple-200 rounded-xl shadow-sm px-3 py-2">
-              <div className="text-purple-700 font-normal text-xs uppercase tracking-widest mb-1">{t('kpis.purchase_cost')}</div>
-              <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(rapport.marge.cout_achat))}</div>
+              <div className="text-purple-700 font-semibold text-xs uppercase tracking-widest mb-1">{t('kpis.purchase_cost')}</div>
+              <div className="text-xl font-black text-slate-800">{formatCurrency(Math.round(rapport.marge.cout_achat))}</div>
             </div>
           </m.div>
 
           <m.div variants={fadeInUp} className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* 2. Achats par Fournisseur */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -426,15 +426,15 @@ export default function RapportMensuel() {
                         <tr key={f.fournisseur_id} className="hover:bg-slate-50 transition-colors">
                           <td className="py-2.5 pl-4 font-medium text-slate-700">{f.fournisseur_nom}</td>
                           <td className="py-2.5 text-right">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-normal">{f.nb_commandes}</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">{f.nb_commandes}</span>
                           </td>
-                          <td className="py-2.5 text-right font-normal text-blue-600 pr-4">
+                          <td className="py-2.5 text-right font-bold text-blue-600 pr-4">
                             {formatCurrency(Math.round(Number(f.montant_total)))}
                           </td>
                         </tr>
                       ))}
                     </tbody>
-                    <tfoot className="bg-slate-50 font-normal">
+                    <tfoot className="bg-slate-50 font-bold">
                       <tr className="border-t-2 border-slate-200">
                         <td className="py-2.5 pl-4 uppercase text-xs text-slate-500">{t('suppliers.total')}</td>
                         <td className="py-2.5 text-right text-slate-600">
@@ -456,7 +456,7 @@ export default function RapportMensuel() {
 
             {/* 3. Clients Professionnels */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -466,26 +466,26 @@ export default function RapportMensuel() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
                 <div className="text-center p-3 bg-slate-50 rounded-xl border border-slate-100">
                   <div className="text-xs text-slate-500 font-medium">{t('pro_clients.ca_total')}</div>
-                  <div className="text-base font-semibold text-cyan-600">{formatCurrency(Math.round(rapport.clients_professionnels.ca_total))}</div>
+                  <div className="text-base font-bold text-cyan-600">{formatCurrency(Math.round(rapport.clients_professionnels.ca_total))}</div>
                 </div>
                 <div className="text-center p-3 bg-emerald-50 rounded-xl border border-emerald-100">
                   <div className="text-xs text-emerald-600 font-medium">{t('pro_clients.paid')}</div>
-                  <div className="text-base font-semibold text-emerald-600">{formatCurrency(Math.round(rapport.clients_professionnels.montant_paye))}</div>
+                  <div className="text-base font-bold text-emerald-600">{formatCurrency(Math.round(rapport.clients_professionnels.montant_paye))}</div>
                 </div>
                 <div className="text-center p-3 bg-amber-50 rounded-xl border border-amber-100">
                   <div className="text-xs text-amber-600 font-medium">{t('pro_clients.balance')}</div>
-                  <div className="text-base font-semibold text-amber-600">{formatCurrency(Math.round(rapport.clients_professionnels.reste_a_payer))}</div>
+                  <div className="text-base font-bold text-amber-600">{formatCurrency(Math.round(rapport.clients_professionnels.reste_a_payer))}</div>
                 </div>
                 <div className="text-center p-3 bg-indigo-50 rounded-xl border border-indigo-100">
                   <div className="text-xs text-indigo-500 font-medium">{t('pro_clients.recoveries', 'Recouvrements')}</div>
-                  <div className="text-base font-semibold text-indigo-600">{formatCurrency(Math.round(rapport.recouvrements_total))}</div>
+                  <div className="text-base font-bold text-indigo-600">{formatCurrency(Math.round(rapport.recouvrements_total))}</div>
                 </div>
               </div>
 
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-1">
                   <span className="font-medium text-slate-600">{t('pro_clients.recovery_rate')}</span>
-                  <span className="font-normal text-slate-700">{rapport.clients_professionnels.taux_recouvrement_pct.toFixed(1)}%</span>
+                  <span className="font-bold text-slate-700">{rapport.clients_professionnels.taux_recouvrement_pct.toFixed(1)}%</span>
                 </div>
                 <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div
@@ -497,10 +497,10 @@ export default function RapportMensuel() {
 
               {rapport.clients_professionnels.top_clients.length > 0 && (
                 <div className="overflow-x-auto">
-                  <div className="text-xs font-normal text-slate-500 mb-2">{t('pro_clients.top_clients')}</div>
+                  <div className="text-xs font-semibold text-slate-500 mb-2">{t('pro_clients.top_clients')}</div>
                   <table className="w-full border-separate border-spacing-0 text-xs">
                     <thead>
-                      <tr className="bg-slate-50 text-caption font-normal text-slate-400 uppercase tracking-widest">
+                      <tr className="bg-slate-50 text-caption font-black text-slate-400 uppercase tracking-widest">
                         <th className="py-2 pl-3 text-left border-b border-slate-200">{t('free_units.product')}</th>
                         <th className="py-2 text-right border-b border-slate-200">{t('tva.ht')}</th>
                         <th className="py-2 text-right border-b border-slate-200 pr-3">{t('pro_clients.balance')}</th>
@@ -511,7 +511,7 @@ export default function RapportMensuel() {
                         <tr key={c.client_id} className="hover:bg-slate-50 transition-colors">
                           <td className="py-1.5 pl-3 font-medium text-slate-700">{c.client_nom}</td>
                           <td className="py-1.5 text-right text-slate-600">{formatCurrency(Math.round(Number(c.ca_total)))}</td>
-                          <td className="py-1.5 text-right text-amber-600 font-semibold pr-3">{formatCurrency(Math.round(Number(c.reste_a_payer)))}</td>
+                          <td className="py-1.5 text-right text-amber-600 font-bold pr-3">{formatCurrency(Math.round(Number(c.reste_a_payer)))}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -522,7 +522,7 @@ export default function RapportMensuel() {
 
             {/* 4. Unités Gratuites */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -532,24 +532,24 @@ export default function RapportMensuel() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-3">
                 <div className="text-center p-2 bg-emerald-50 rounded-xl border border-emerald-100">
                   <div className="text-xs text-emerald-600">{t('free_units.value')}</div>
-                  <div className="text-sm font-semibold text-emerald-600">{formatCurrency(Math.round(rapport.unites_gratuites.valeur_totale))}</div>
+                  <div className="text-sm font-bold text-emerald-600">{formatCurrency(Math.round(rapport.unites_gratuites.valeur_totale))}</div>
                 </div>
                 <div className="text-center p-2 bg-slate-50 rounded-xl border border-slate-100">
                   <div className="text-xs text-slate-500">{t('free_units.quantity')}</div>
-                  <div className="text-sm font-normal text-slate-700">{rapport.unites_gratuites.quantite_totale}</div>
+                  <div className="text-sm font-bold text-slate-700">{rapport.unites_gratuites.quantite_totale}</div>
                 </div>
                 <div className="text-center p-2 bg-slate-50 rounded-xl border border-slate-100">
                   <div className="text-xs text-slate-500">{t('free_units.ca_pct')}</div>
-                  <div className="text-sm font-normal text-slate-700">{rapport.unites_gratuites.pct_du_ca.toFixed(1)}%</div>
+                  <div className="text-sm font-bold text-slate-700">{rapport.unites_gratuites.pct_du_ca.toFixed(1)}%</div>
                 </div>
               </div>
 
               {rapport.unites_gratuites.top_produits.length > 0 && (
                 <div className="overflow-x-auto">
-                  <div className="text-xs font-normal text-slate-500 mb-2">{t('free_units.top_products')}</div>
+                  <div className="text-xs font-semibold text-slate-500 mb-2">{t('free_units.top_products')}</div>
                   <table className="w-full border-separate border-spacing-0 text-xs">
                     <thead>
-                      <tr className="bg-slate-50 text-caption font-normal text-slate-400 uppercase tracking-widest">
+                      <tr className="bg-slate-50 text-caption font-black text-slate-400 uppercase tracking-widest">
                         <th className="py-2 pl-3 text-left border-b border-slate-200">{t('free_units.product')}</th>
                         <th className="py-2 text-right border-b border-slate-200">{t('free_units.qty')}</th>
                         <th className="py-2 text-right border-b border-slate-200 pr-3">{t('free_units.value')}</th>
@@ -560,7 +560,7 @@ export default function RapportMensuel() {
                         <tr key={p.produit_id} className="hover:bg-slate-50 transition-colors">
                           <td className="py-1.5 pl-3 font-medium truncate max-w-xs text-slate-700" title={p.produit_nom}>{p.produit_nom}</td>
                           <td className="py-1.5 text-right text-slate-600">{p.quantite_gratuite}</td>
-                          <td className="py-1.5 text-right font-semibold text-slate-800 pr-3">{formatCurrency(Math.round(Number(p.valeur_totale)))}</td>
+                          <td className="py-1.5 text-right font-bold text-slate-800 pr-3">{formatCurrency(Math.round(Number(p.valeur_totale)))}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -571,7 +571,7 @@ export default function RapportMensuel() {
 
             {/* 5. Encaissements */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -588,11 +588,11 @@ export default function RapportMensuel() {
                       {rapport.encaissements.map((enc) => (
                         <tr key={enc.mode ?? enc.mode_label} className="hover:bg-slate-50 transition-colors">
                           <td className="py-2.5 pl-4 font-medium text-slate-700">{enc.mode_label}</td>
-                          <td className="py-2.5 text-right font-semibold text-slate-800 pr-4">{formatCurrency(Math.round(Number(enc.montant)))}</td>
+                          <td className="py-2.5 text-right font-bold text-slate-800 pr-4">{formatCurrency(Math.round(Number(enc.montant)))}</td>
                         </tr>
                       ))}
                     </tbody>
-                    <tfoot className="bg-slate-50 font-normal">
+                    <tfoot className="bg-slate-50 font-bold">
                       {Number(rapport.depots_total) > 0 && (
                         <tr className="text-cyan-700">
                           <td className="py-2 pl-4">{t('caisse:journal.modes.depot')}</td>
@@ -643,8 +643,8 @@ export default function RapportMensuel() {
                             </tr>
                           )}
                           <tr className="border-t-2 border-double border-slate-300 bg-slate-100">
-                            <td className="py-2.5 pl-4 uppercase font-normal text-xs text-slate-500">{t('common:total_general', 'Chiffre d\'Affaires (Facturation)')}</td>
-                            <td className="py-2.5 text-right text-lg font-normal text-slate-800 pr-4">
+                            <td className="py-2.5 pl-4 uppercase font-black text-xs text-slate-500">{t('common:total_general', 'Chiffre d\'Affaires (Facturation)')}</td>
+                            <td className="py-2.5 text-right text-lg font-bold text-slate-800 pr-4">
                               {formatCurrency(Math.round(Number(rapport.ca.ca_ttc)))}
                             </td>
                           </tr>
@@ -664,7 +664,7 @@ export default function RapportMensuel() {
 
           {/* 6. Mouvements de Caisse Extra-Comptables */}
           <m.div variants={fadeInUp} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-            <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+            <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -673,16 +673,16 @@ export default function RapportMensuel() {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-3">
               <div className="bg-white rounded-xl border border-slate-200 px-3 py-2">
-                <div className="text-xs text-slate-400 font-normal uppercase tracking-widest mb-1">{t('caisse_mvts.in')}</div>
-                <div className="text-lg font-semibold text-emerald-600">{formatCurrency(Math.round(rapport.mouvements_caisse?.total_entrees || 0))}</div>
+                <div className="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">{t('caisse_mvts.in')}</div>
+                <div className="text-lg font-black text-emerald-600">{formatCurrency(Math.round(rapport.mouvements_caisse?.total_entrees || 0))}</div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 px-3 py-2">
-                <div className="text-xs text-slate-400 font-normal uppercase tracking-widest mb-1">{t('caisse_mvts.out')}</div>
-                <div className="text-lg font-semibold text-red-500">{formatCurrency(Math.round(rapport.mouvements_caisse?.total_sorties || 0))}</div>
+                <div className="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">{t('caisse_mvts.out')}</div>
+                <div className="text-lg font-black text-red-500">{formatCurrency(Math.round(rapport.mouvements_caisse?.total_sorties || 0))}</div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 px-3 py-2">
-                <div className="text-xs text-slate-400 font-normal uppercase tracking-widest mb-1">{t('caisse_mvts.balance')}</div>
-                <div className={`text-lg font-normal ${
+                <div className="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">{t('caisse_mvts.balance')}</div>
+                <div className={`text-lg font-black ${
                   (rapport.mouvements_caisse?.solde || 0) >= 0 ? 'text-emerald-600' : 'text-red-500'
                 }`}>
                   {(rapport.mouvements_caisse?.solde || 0) > 0 ? '+' : ''}{formatCurrency(Math.round(rapport.mouvements_caisse?.solde || 0))}
@@ -705,7 +705,7 @@ export default function RapportMensuel() {
                       <tr key={mvt.id} className="hover:bg-slate-50 transition-colors">
                         <td className="py-2.5 pl-4 text-slate-600">{formatDate(mvt.date)}</td>
                         <td className="py-2.5">
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-normal border ${
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border ${
                             mvt.type === 'ENTREE'
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                               : 'bg-red-50 text-red-700 border-red-200'
@@ -715,7 +715,7 @@ export default function RapportMensuel() {
                         </td>
                         <td className="py-2.5 font-medium text-slate-700">{mvt.motif}</td>
                         <td className="py-2.5 text-xs text-slate-400">{mvt.user}</td>
-                        <td className={`py-2.5 text-right font-normal pr-4 ${
+                        <td className={`py-2.5 text-right font-bold pr-4 ${
                           mvt.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-500'
                         }`}>
                           {mvt.type === 'SORTIE' ? '-' : '+'}{formatCurrency(Math.round(Number(mvt.montant)))}
@@ -735,7 +735,7 @@ export default function RapportMensuel() {
           {/* 7. CA par TVA + Créances */}
           <m.div variants={fadeInUp} className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 mb-4">{t('tva.title')}</h2>
+              <h2 className="text-base font-bold text-slate-800 mb-4">{t('tva.title')}</h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-separate border-spacing-0 text-sm">
                   <ReportTableHead columns={[
@@ -750,7 +750,7 @@ export default function RapportMensuel() {
                         <td className="py-2.5 pl-4 font-medium text-slate-700">{tva.taux}%</td>
                         <td className="py-2.5 text-right text-slate-600">{formatCurrency(Math.round(Number(tva.ca_ht)))}</td>
                         <td className="py-2.5 text-right text-slate-600">{formatCurrency(Math.round(Number(tva.montant_tva)))}</td>
-                        <td className="py-2.5 text-right font-semibold text-slate-800 pr-4">{formatCurrency(Math.round(Number(tva.ca_ttc)))}</td>
+                        <td className="py-2.5 text-right font-bold text-slate-800 pr-4">{formatCurrency(Math.round(Number(tva.ca_ttc)))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -759,7 +759,7 @@ export default function RapportMensuel() {
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
-              <h2 className="text-base font-normal text-slate-800 flex items-center gap-2 mb-3">
+              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -768,7 +768,7 @@ export default function RapportMensuel() {
               <div className="flex items-center justify-center p-8 bg-amber-50 rounded-xl border border-amber-100">
                 <div className="text-center">
                   <div className="text-sm text-amber-600 font-medium mb-2">{t('receivables.total_to_recover')}</div>
-                  <div className="text-4xl font-normal text-amber-600">
+                  <div className="text-4xl font-bold text-amber-600">
                     {formatCurrency(Math.round(Number(rapport.creances_a_percevoir || 0)))}
                   </div>
                   <div className="text-xs text-slate-400 mt-2">{t('receivables.desc')}</div>

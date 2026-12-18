@@ -33,29 +33,29 @@ export default function SessionDetailDialog({ state }: Props) {
             {/* Infos session */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <div className="text-xs uppercase font-normal text-slate-500 mb-1">{t('sessions.modal.opening')}</div>
-                <div className="font-mono text-sm font-normal">{formatDate(selectedSession.date_ouverture)}</div>
+                <div className="text-xs uppercase font-bold text-slate-500 mb-1">{t('sessions.modal.opening')}</div>
+                <div className="font-mono text-sm font-bold">{formatDate(selectedSession.date_ouverture)}</div>
               </div>
               <div className={cn("p-4 rounded-xl border", selectedSession.est_actif ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-slate-200')}>
-                <div className="text-xs uppercase font-normal text-slate-500 mb-1">{t('sessions.modal.closing')}</div>
+                <div className="text-xs uppercase font-bold text-slate-500 mb-1">{t('sessions.modal.closing')}</div>
                 {selectedSession.date_fermeture ? (
-                  <div className="font-mono text-sm font-normal">{formatDate(selectedSession.date_fermeture)}</div>
+                  <div className="font-mono text-sm font-bold">{formatDate(selectedSession.date_fermeture)}</div>
                 ) : (
-                  <div className="text-emerald-600 font-normal text-sm animate-pulse">{t('sessions.modal.in_progress')}</div>
+                  <div className="text-emerald-600 font-bold text-sm animate-pulse">{t('sessions.modal.in_progress')}</div>
                 )}
               </div>
             </div>
 
             {selectedSession.fond_de_caisse && (
               <div className="bg-white p-4 rounded-xl border border-slate-200 flex justify-between items-center">
-                <span className="text-xs uppercase font-normal text-slate-500">{t('sessions.modal.fund')}</span>
-                <span className="font-semibold text-lg">{formatMoney(selectedSession.fond_de_caisse)}</span>
+                <span className="text-xs uppercase font-bold text-slate-500">{t('sessions.modal.fund')}</span>
+                <span className="font-bold text-lg">{formatMoney(selectedSession.fond_de_caisse)}</span>
               </div>
             )}
 
             {/* Ventilation paiements */}
             <div className="space-y-3">
-              <h4 className="font-semibold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">
+              <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">
                 {t('sessions.modal.payment_breakdown')}
               </h4>
               {Object.keys(selectedSession.ventilation_paiements || {}).length > 0 ? (
@@ -71,12 +71,12 @@ export default function SessionDetailDialog({ state }: Props) {
                         {(mode === 'om' || mode === 'momo') && <Smartphone className="size-4 text-slate-500" />}
                         {getModeLabel(mode)}
                       </span>
-                      <span className="font-semibold text-emerald-600">{formatMoney(montant)}</span>
+                      <span className="font-bold text-emerald-600">{formatMoney(montant)}</span>
                     </div>
                   ))}
                   <div className="flex justify-between items-center p-3 bg-emerald-50 rounded-lg border border-emerald-200 mt-2">
-                    <span className="font-normal text-sm uppercase tracking-wider">{t('sessions.modal.total_collected')}</span>
-                    <span className="font-normal text-xl text-emerald-600">
+                    <span className="font-bold text-sm uppercase tracking-wider">{t('sessions.modal.total_collected')}</span>
+                    <span className="font-bold text-xl text-emerald-600">
                       {formatMoney(Object.values(selectedSession.ventilation_paiements).reduce((s, v) => s + v, 0))}
                     </span>
                   </div>

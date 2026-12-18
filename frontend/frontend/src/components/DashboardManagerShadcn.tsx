@@ -137,7 +137,7 @@ function KPIsShadcn({ kpis }: { kpis: { jour: KPIData; semaine: KPIData; mois: K
                     {item.label}
                   </p>
                   <div className="mt-1 flex flex-wrap items-baseline gap-1.5 lg:gap-2">
-                    <span className={`text-2xl lg:text-3xl font-normal tracking-tight ${isSuccess ? 'text-emerald-600' : 'text-slate-900'}`}>
+                    <span className={`text-2xl lg:text-3xl font-bold tracking-tight ${isSuccess ? 'text-emerald-600' : 'text-slate-900'}`}>
                       <AnimatedNumber value={data.actual} formatValue={fmt} />
                     </span>
                     <Badge variant={isSuccess ? 'default' : item.badgeVariant} className="text-caption lg:text-xs">
@@ -155,7 +155,7 @@ function KPIsShadcn({ kpis }: { kpis: { jour: KPIData; semaine: KPIData; mois: K
               </div>
 
               <div className="mt-5 space-y-2">
-                <div className="flex justify-between text-xs font-normal text-slate-400">
+                <div className="flex justify-between text-xs font-semibold text-slate-400">
                   <span>{t('manager_dashboard.progression')}</span>
                   <span className="text-slate-600">{t('manager_dashboard.target')} : {fmt(data.target)}</span>
                 </div>
@@ -164,7 +164,7 @@ function KPIsShadcn({ kpis }: { kpis: { jour: KPIData; semaine: KPIData; mois: K
 
               {isSuccess && (
                 <div className="mt-4 pt-3 border-t border-dashed border-slate-200 space-y-2">
-                  <div className="flex justify-between text-xs font-normal text-amber-600">
+                  <div className="flex justify-between text-xs font-semibold text-amber-600">
                     <span className="flex items-center gap-1"><Zap className="size-3.5" /> {t('manager_dashboard.next_tier')}</span>
                     <span>{fmt(data.target * 1.2)}</span>
                   </div>
@@ -237,10 +237,10 @@ export function AlertsShadcn({ alerts }: { alerts?: DashboardAlert[] }) {
               <Zap className="size-5 text-amber-500" />
             </div>
             <div>
-              <CardTitle className="text-base font-normal flex items-center gap-2">
+              <CardTitle className="text-base font-bold flex items-center gap-2">
                 {t('manager_dashboard.alerts_title')}
                 {criticalCount > 0 && (
-                  <span className="inline-flex items-center justify-center size-5 rounded-full bg-red-500 text-white text-caption font-normal animate-scale-in">
+                  <span className="inline-flex items-center justify-center size-5 rounded-full bg-red-500 text-white text-caption font-bold animate-scale-in">
                     {criticalCount}
                   </span>
                 )}
@@ -271,13 +271,13 @@ export function AlertsShadcn({ alerts }: { alerts?: DashboardAlert[] }) {
                   <span className={style.iconColor}>{icon}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className={`text-sm font-normal ${style.titleColor}`}>{t(alert.title_key)}</h4>
+                  <h4 className={`text-sm font-bold ${style.titleColor}`}>{t(alert.title_key)}</h4>
                   <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{t(alert.message_key, alert.params) as string}</p>
                   {alert.action_key && alert.action_route && (
                     <button
                       type="button"
                       onClick={() => { if (alert.action_route) navigate(alert.action_route) }}
-                      className={`mt-2 inline-flex items-center gap-1 text-xs font-normal px-2 py-0.5 rounded-full ${style.badgeClass} hover:opacity-80 transition-opacity`}
+                      className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${style.badgeClass} hover:opacity-80 transition-opacity`}
                     >
                       {t(alert.action_key, 'Voir')}
                       <ChevronRight className="size-3" />
@@ -321,7 +321,7 @@ function ObjectivesShadcn({ currentObj, onEdit, onRefresh }: { currentObj: { jou
               <Target className="size-5 text-emerald-600" />
             </div>
             <div>
-              <CardTitle className="text-base font-normal">{t('manager_dashboard.active_objectives', 'Objectifs')}</CardTitle>
+              <CardTitle className="text-base font-bold">{t('manager_dashboard.active_objectives', 'Objectifs')}</CardTitle>
               <CardDescription>{t('manager_dashboard.objectives_subtitle')}</CardDescription>
             </div>
           </div>
@@ -344,8 +344,8 @@ function ObjectivesShadcn({ currentObj, onEdit, onRefresh }: { currentObj: { jou
               <div className="flex items-center gap-3">
                 <div className={`w-2.5 h-2.5 rounded-full ${p.dot} shrink-0`} />
                 <div>
-                  <span className={`text-xs font-normal uppercase tracking-wider ${p.color}`}>{p.label}</span>
-                  <div className="text-lg font-normal text-slate-900">
+                  <span className={`text-xs font-bold uppercase tracking-wider ${p.color}`}>{p.label}</span>
+                  <div className="text-lg font-bold text-slate-900">
                     {obj ? fmt(Number(obj.marge_objectif)) : t('manager_dashboard.not_defined')}
                   </div>
                   {obj && Number(obj.ca_objectif) > 0 && (
@@ -394,7 +394,7 @@ function ReportsShadcn({ onExport, exporting }: { onExport: (type: 'csv' | 'pdf'
             <Download className="size-5 text-slate-600" />
           </div>
           <div>
-            <CardTitle className="text-base font-normal">{t('manager_dashboard.exports_title', 'Exports & Rapports')}</CardTitle>
+            <CardTitle className="text-base font-bold">{t('manager_dashboard.exports_title', 'Exports & Rapports')}</CardTitle>
             <CardDescription>{t('manager_dashboard.exports_subtitle')}</CardDescription>
           </div>
         </div>
@@ -412,7 +412,7 @@ function ReportsShadcn({ onExport, exporting }: { onExport: (type: 'csv' | 'pdf'
             : <FileSpreadsheet className="size-6 flex-shrink-0" />
           }
           <div className="text-left flex-1">
-            <p className="font-normal text-base leading-tight">{t('manager_dashboard.rapport_general_title')}</p>
+            <p className="font-bold text-base leading-tight">{t('manager_dashboard.rapport_general_title')}</p>
             <p className="text-xs text-emerald-100 font-normal mt-0.5">
               {t('manager_dashboard.rapport_general_desc')}
             </p>
@@ -430,7 +430,7 @@ function ReportsShadcn({ onExport, exporting }: { onExport: (type: 'csv' | 'pdf'
               disabled={exporting}
               className="h-auto py-4 px-4 flex-col items-start gap-1 rounded-xl border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all"
             >
-              <span className="font-normal text-slate-900">{r.label}</span>
+              <span className="font-semibold text-slate-900">{r.label}</span>
               <span className="text-xs text-slate-500 font-normal">{r.desc}</span>
             </Button>
           ))}
@@ -454,7 +454,7 @@ function HeaderShadcn({
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
         <div className="flex items-center gap-3 mb-1">
-          <h1 className="text-xl lg:text-2xl font-normal text-slate-900 tracking-tight">
+          <h1 className="text-xl lg:text-2xl font-bold text-slate-900 tracking-tight">
             {t('manager_dashboard.title')}
           </h1>
         </div>
@@ -578,7 +578,7 @@ export default function DashboardManagerShadcn() {
 
           <div className="space-y-5 py-4">
             <div className="space-y-2">
-              <span className="block text-sm font-normal text-slate-700">{t('manager_dashboard.period_label')}</span>
+              <span className="block text-sm font-semibold text-slate-700">{t('manager_dashboard.period_label')}</span>
               <Tabs value={editingObjectif.periode} onValueChange={(v) => setEditingObjectif({ ...editingObjectif, periode: v })}>
                 <TabsList className="grid w-full grid-cols-3 rounded-xl bg-slate-100 p-1">
                   <TabsTrigger value="JOUR" className="rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm">
@@ -595,7 +595,7 @@ export default function DashboardManagerShadcn() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="objective-amount" className="text-sm font-normal text-slate-700">{t('manager_dashboard.amount_label')}</label>
+              <label htmlFor="objective-amount" className="text-sm font-semibold text-slate-700">{t('manager_dashboard.amount_label')}</label>
               <input
                 id="objective-amount"
                 type="number"

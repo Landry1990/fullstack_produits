@@ -194,7 +194,7 @@ export default function PaymentModal({
 
                         if (soldeVal > 0 && amountToPay > soldeVal) {
                              return (
-                                <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded text-amber-600 text-caption font-normal uppercase text-center flex items-center justify-center gap-1">
+                                <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded text-amber-600 text-caption font-bold uppercase text-center flex items-center justify-center gap-1">
                                     <AlertTriangle className="size-4" />
                                     {t('facturation:client.insufficient_deposit_warning', { solde: soldeVal })}
                                 </div>
@@ -225,7 +225,7 @@ export default function PaymentModal({
                     return (
                     <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 mt-2 mb-4 text-left">
                         <div className="mb-3">
-                            <span className="uppercase font-normal text-emerald-600 flex items-center gap-1 text-xs">
+                            <span className="uppercase font-bold text-emerald-600 flex items-center gap-1 text-xs">
                                 <Wallet className="size-3" />
                                 {t('facturation:payment.send_to_cash_register')}
                             </span>
@@ -251,14 +251,14 @@ export default function PaymentModal({
                                             <Check className="size-3" strokeWidth={3} />
                                         </span>
                                         <span className="flex-1 min-w-0">
-                                            <span className={`block font-normal text-xs uppercase ${isSelected ? 'text-emerald-700' : 'text-slate-700'}`}>{poste.nom}</span>
+                                            <span className={`block font-bold text-xs uppercase ${isSelected ? 'text-emerald-700' : 'text-slate-700'}`}>{poste.nom}</span>
                                             <span className="text-caption text-slate-400 flex items-center gap-1">
                                                 <User className="size-2.5" />
                                                 {caissierName}
                                             </span>
                                         </span>
                                         {isSelected && (
-                                            <span className="inline-flex items-center px-2 h-5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-normal uppercase shrink-0">
+                                            <span className="inline-flex items-center px-2 h-5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-bold uppercase shrink-0">
                                                 {t('facturation:payment.selected_badge')}
                                             </span>
                                         )}
@@ -288,13 +288,13 @@ export default function PaymentModal({
                   </div>
                   
                   <div className="bg-slate-50 rounded-lg p-4 space-y-3">
-                    <h4 className="text-xs uppercase font-semibold text-slate-500 mb-3">{t('facturation:payment.detail_title')}</h4>
+                    <h4 className="text-xs uppercase font-bold text-slate-500 mb-3">{t('facturation:payment.detail_title')}</h4>
 
                     {/* Part Patient */}
                     <div className="bg-white rounded-lg p-3 border border-emerald-100">
                       <div className="grid grid-cols-[1fr,auto] items-center mb-2">
                         <span className="text-sm font-medium text-emerald-600">{t('facturation:totals.part_patient')} ({100 - totals.tauxCouverture}%)</span>
-                        <span className="text-lg font-semibold text-emerald-600">{formatCurrency(Math.round(totals.partPatient))}</span>
+                        <span className="text-lg font-bold text-emerald-600">{formatCurrency(Math.round(totals.partPatient))}</span>
                       </div>
                       <div className="w-full space-y-2">
                             {/* Liste des paiements déjà ajoutés pour la part patient */}
@@ -304,7 +304,7 @@ export default function PaymentModal({
                                         <div key={`${p.mode}-${p.montant}`} className="flex justify-between items-center text-xs p-1 px-2 bg-white rounded border border-slate-200">
                                             <span>{getPaymentModeLabel(p.mode, t)}</span>
                                             <div className="flex items-center gap-2">
-                                                <span className="font-mono font-semibold">{formatCurrency(p.montant)}</span>
+                                                <span className="font-mono font-bold">{formatCurrency(p.montant)}</span>
                                                 <button
                                                     type="button"
                                                     onClick={() => setPaiements(paiements.filter((_, i) => i !== idx))}
@@ -317,13 +317,13 @@ export default function PaymentModal({
                                         </div>
                                     ))}
                                     <div className="text-right text-xs text-slate-500 pt-1 border-t border-slate-200">
-                                        {t('facturation:payment.remaining_to_allocate')} <span className="font-semibold text-red-600">{formatCurrency(totals.partPatient - paiements.reduce((acc, p) => acc + p.montant, 0) - (Number(montantPaye) || 0))}</span>
+                                        {t('facturation:payment.remaining_to_allocate')} <span className="font-bold text-red-600">{formatCurrency(totals.partPatient - paiements.reduce((acc, p) => acc + p.montant, 0) - (Number(montantPaye) || 0))}</span>
                                     </div>
                                 </div>
                             )}
 
                         <div className="w-full">
-                            <label htmlFor="facturation-payment-amount-patient" className="block py-1 text-xs uppercase font-normal text-slate-500">{t('facturation:payment.amount_label')}</label>
+                            <label htmlFor="facturation-payment-amount-patient" className="block py-1 text-xs uppercase font-bold text-slate-500">{t('facturation:payment.amount_label')}</label>
                             <input
                                 id="facturation-payment-amount-patient"
                                 type="number"
@@ -339,7 +339,7 @@ export default function PaymentModal({
                     <div className="bg-white rounded-lg p-3 border border-blue-100">
                       <div className="flex justify-between items-center">
                         <span className="text-sm font-medium text-blue-600">{t('facturation:totals.part_assurance')} ({totals.tauxCouverture}%)</span>
-                        <span className="text-lg font-semibold text-blue-600">{formatCurrency(Math.round(totals.partAssurance))}</span>
+                        <span className="text-lg font-bold text-blue-600">{formatCurrency(Math.round(totals.partAssurance))}</span>
                       </div>
                       <div className="text-xs text-slate-500 mt-1">
                         <span className="inline-flex items-center px-2 h-5 text-caption rounded bg-slate-100 text-slate-600 font-medium">{t('facturation:payment.en_compte_auto')}</span>
@@ -372,7 +372,7 @@ export default function PaymentModal({
                                   {t('facturation:messages.no_cash_register_open')}
                                 </div>
                               )}
-                              <label className="block py-1 text-xs uppercase font-normal text-slate-500">{label}</label>
+                              <label className="block py-1 text-xs uppercase font-bold text-slate-500">{label}</label>
                               <div className="p-3 bg-white border border-slate-200 rounded-lg text-sm font-medium flex items-center gap-2">
                                 <span className="inline-flex items-center px-2 h-5 text-caption rounded bg-emerald-100 text-emerald-700 font-medium"></span>
                                 <span>{posteName}</span>
@@ -414,7 +414,7 @@ export default function PaymentModal({
                   )}
 
                   <div className="w-full">
-                    <label htmlFor="facturation-payment-amount" className="block py-1 text-xs uppercase font-normal text-slate-500">{t('facturation:payment.amount_label')}</label>
+                    <label htmlFor="facturation-payment-amount" className="block py-1 text-xs uppercase font-bold text-slate-500">{t('facturation:payment.amount_label')}</label>
                     <input
                       id="facturation-payment-amount"
                       ref={paymentInputRef}
@@ -441,14 +441,14 @@ export default function PaymentModal({
                       <ShieldCheck className="size-4" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <label htmlFor="facturation-payment-sudo" className={`block text-xs font-normal uppercase tracking-wide ${sudoError ? 'text-red-700' : 'text-emerald-700'}`}>
+                      <label htmlFor="facturation-payment-sudo" className={`block text-xs font-bold uppercase tracking-wide ${sudoError ? 'text-red-700' : 'text-emerald-700'}`}>
                         {t('common:sudo.validate_password')}
                       </label>
                       {validatorHint && (
                         <p className="text-caption text-slate-500 leading-snug mt-0.5">{validatorHint}</p>
                       )}
                     </div>
-                    <span className={`inline-flex items-center h-5 px-2 rounded-full text-caption font-normal uppercase shrink-0 ${sudoError ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <span className={`inline-flex items-center h-5 px-2 rounded-full text-caption font-bold uppercase shrink-0 ${sudoError ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-700'}`}>
                       {t('common:sudo.validate_required')}
                     </span>
                   </div>
@@ -479,7 +479,7 @@ export default function PaymentModal({
                     ref={submitBtnRef}
                     type="submit"
                     disabled={loading || verifying || (isNewSale && (!montantPaye || Number(montantPaye) < 0)) || (inlineSudo && !sudoPassword) || (isMultiCaisse && !centralizedCashRegister && isNewSale && !selectedPosteVenteId) || (centralizedCashRegister && isNewSale && !postesVenteActifs?.some((p) => !!p.caisse))}
-                    className="inline-flex items-center justify-center w-full h-10 rounded-lg text-sm font-normal bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center w-full h-10 rounded-lg text-sm font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {loading || verifying ? (
                       <div className="flex items-center gap-2">

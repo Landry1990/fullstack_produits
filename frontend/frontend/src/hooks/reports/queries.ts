@@ -1,5 +1,10 @@
 import type { QueryDefinition } from './types';
 
+const ventilationDefaultStartMonth = (() => {
+    const d = new Date(new Date().getFullYear(), new Date().getMonth() - 11, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+})();
+
 export const QUERIES: QueryDefinition[] = [
     {
         id: 'rapport_mensuel',
@@ -469,5 +474,22 @@ export const QUERIES: QueryDefinition[] = [
             { key: 'date_fin', label: 'Date fin', type: 'date', required: true }
         ],
         resultType: 'cards'
+    },
+    {
+        id: 'ventilation_produits',
+        name: 'Ventilation des Produits',
+        description: 'Quantités vendues par produit ventilées par mois (période en mois entiers, 1 à 12)',
+        endpoint: '/api/rapports/ventilation_produits/',
+        params: [
+            { key: 'mois_debut', label: 'Mois de début', type: 'month', required: true, default: ventilationDefaultStartMonth },
+            {
+                key: 'nb_mois',
+                label: 'Nombre de mois',
+                type: 'select',
+                default: '12',
+                options: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: `${i + 1} mois` }))
+            }
+        ],
+        resultType: 'table'
     }
 ];

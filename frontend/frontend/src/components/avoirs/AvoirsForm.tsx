@@ -122,7 +122,7 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                         <ArrowLeft className="size-5" />
                     </Button>
                     <div>
-                        <h1 className="text-xl font-normal text-slate-900">
+                        <h1 className="text-xl font-bold text-slate-900">
                             {viewMode === 'EDIT' ? t('stock:avoirs.form.title_edit', { id: editingAvoirId }) : t('stock:avoirs.form.title_new')}
                         </h1>
                         <p className="text-sm text-slate-500">
@@ -284,7 +284,7 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                             return (
                                                 <TableRow key={prod?.id ?? ligne.id ?? `ligne-${prod?.name ?? ligne.lot}`}>
                                                     <TableCell>
-                                                        <div className="font-normal text-slate-800">{prod?.name || t('common:unknown_product')}</div>
+                                                        <div className="font-semibold text-slate-800">{prod?.name || t('common:unknown_product')}</div>
                                                         <div className="text-xs text-slate-400 font-mono mt-0.5">{prod?.cip1}</div>
                                                     </TableCell>
                                                     <TableCell>
@@ -328,11 +328,11 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                                         />
                                                     </TableCell>
                                                     <TableCell>
-                                                        <div className="text-right font-mono text-sm font-normal text-slate-700 py-2">
+                                                        <div className="text-right font-mono text-sm font-semibold text-slate-700 py-2">
                                                             {formatCurrency(Number(ligne.price || 0))}
                                                         </div>
                                                     </TableCell>
-                                                    <TableCell className="text-right font-normal text-emerald-600 font-mono">
+                                                    <TableCell className="text-right font-semibold text-emerald-600 font-mono">
                                                         {formatCurrency(Number(ligne.total || 0))}
                                                     </TableCell>
                                                     <TableCell className="text-right">
@@ -363,8 +363,8 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                         {t('stock:avoirs.form.items_count', { count: lignes.length, units: lignes.reduce((sum, l) => sum + Number(l.quantity), 0) })}
                                     </div>
                                     <div className="flex items-center gap-4 bg-white px-6 py-3 rounded-xl shadow-sm border border-slate-200">
-                                        <span className="text-slate-500 font-normal uppercase tracking-wider text-sm">{t('stock:avoirs.form.total_amount')}</span>
-                                        <span className="text-2xl font-normal text-emerald-600 font-mono tracking-tight">
+                                        <span className="text-slate-500 font-bold uppercase tracking-wider text-sm">{t('stock:avoirs.form.total_amount')}</span>
+                                        <span className="text-2xl font-black text-emerald-600 font-mono tracking-tight">
                                             {formatCurrency(lignes.reduce((sum, ligne) => sum + Number(ligne.total || 0), 0))}
                                         </span>
                                     </div>

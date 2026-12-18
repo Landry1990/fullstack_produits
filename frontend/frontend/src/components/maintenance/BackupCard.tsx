@@ -17,7 +17,7 @@ export function BackupCard({ backup }: BackupCardProps) {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-indigo-500/20 w-full break-words">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-normal flex items-center gap-2">
+        <h2 className="text-lg font-bold flex items-center gap-2">
           <Database className="size-5 text-indigo-600" />
           {t('backup_title')}
         </h2>
@@ -39,7 +39,7 @@ export function BackupCard({ backup }: BackupCardProps) {
 
             {backup.backupLoading && (
               <div className="mt-4 space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="flex justify-between items-center text-caption font-normal uppercase tracking-widest text-indigo-600">
+                <div className="flex justify-between items-center text-caption font-bold uppercase tracking-widest text-indigo-600">
                   <span>{backup.backupStep}</span>
                   <span>{Math.round(backup.backupProgress)}%</span>
                 </div>
@@ -54,7 +54,7 @@ export function BackupCard({ backup }: BackupCardProps) {
 
           {/* Scheduled Backup */}
           <div className="space-y-3">
-            <h3 className="text-xs font-normal uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
               <Clock className="size-4" />
               {t('automatic')}
             </h3>

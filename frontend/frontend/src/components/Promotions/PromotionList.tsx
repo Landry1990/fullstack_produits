@@ -104,7 +104,7 @@ const PromotionList: React.FC = () => {
     );
     if (error) return (
       <div className="min-h-screen bg-slate-50 p-6 flex flex-col items-center justify-center gap-4">
-        <p className="text-red-600 font-normal text-lg">{error}</p>
+        <p className="text-red-600 font-bold text-lg">{error}</p>
         <Button
           variant="outline"
           onClick={() => {
@@ -177,14 +177,14 @@ const PromotionList: React.FC = () => {
                     <TableBody>
                         {promotions.map((promo) => (
                             <TableRow key={promo.id}>
-                                <TableCell className="whitespace-nowrap font-normal">{promo.name}</TableCell>
+                                <TableCell className="whitespace-nowrap font-semibold">{promo.name}</TableCell>
                                 <TableCell className="whitespace-nowrap">
                                     <Badge variant={promo.discount_type !== DiscountType.PERCENTAGE && promo.discount_type !== DiscountType.FIXED_AMOUNT ? 'secondary' : 'default'} className={cn(promo.discount_type === DiscountType.BUY_X_GET_Y && 'bg-purple-100 text-purple-700 border-transparent shadow-none', promo.discount_type === DiscountType.BUNDLE && 'bg-violet-100 text-violet-700 border-transparent shadow-none')}>
                                       <Tag className="size-3 mr-1" />
                                       {promo.discount_type === DiscountType.BUY_X_GET_Y ? t('promotions:list.types.special_offer') : promo.discount_type === DiscountType.BUNDLE ? t('promotions:list.types.bundle') : t('promotions:list.types.discount')}
                                     </Badge>
                                 </TableCell>
-                                <TableCell className="whitespace-nowrap font-normal">
+                                <TableCell className="whitespace-nowrap font-bold">
                                     {getDiscountLabel(promo)}
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap text-slate-500">

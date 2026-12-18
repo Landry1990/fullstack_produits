@@ -3,7 +3,7 @@ from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
 from django.db import transaction
-from django.db.models import Count, Sum
+from django.db.models import Count, Q, Sum
 from django.db.models.functions import Abs
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
@@ -84,9 +84,14 @@ class CaisseViewSet(CaisseReportingMixin, CaisseClotureMixin, BaseViewSetConfig,
 
 
     def _check_poste_vente(self, request):
-        """Bloquer l'encaissement si l'utilisateur n'a pas de point de vente actif."""
+        """Bloquer l'encaissement si l'utilisateur n'a pas de point de vente actif.
+        Un POS partagé (caisse=None) ouvert par un autre vendeur compte aussi :
+        c'est un comptoir collectif, le paiement est tracé par user."""
         from ...models import PosteVente
-        if not PosteVente.objects.filter(vendeur=request.user, est_actif=True).exists():
+        if not PosteVente.objects.filter(
+            Q(vendeur=request.user) | Q(caisse__isnull=True),
+            est_actif=True,
+        ).exists():
             return Response(
                 {'detail': "Vous n'avez aucun point de vente actif. Veuillez ouvrir un point de vente avant d'encaisser."},
                 status=status.HTTP_403_FORBIDDEN

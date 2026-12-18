@@ -59,7 +59,7 @@ export function PurgeConfirmDialog({
         </DialogHeader>
 
         <div className="bg-slate-100 rounded-lg p-3 mb-4 max-h-32 overflow-y-auto">
-          <p className="text-xs font-normal mb-1">{t('common:concerned_tables')} :</p>
+          <p className="text-xs font-semibold mb-1">{t('common:concerned_tables')} :</p>
           <ul className="text-xs space-y-0.5">
              {Array.from(selectedTables).map(key => {
                const tbl = tableMap.get(key);
@@ -75,7 +75,7 @@ export function PurgeConfirmDialog({
 
         <div className="mb-4">
           <label htmlFor="purge-password" className="block">
-            <span className="text-sm font-normal text-slate-700">{t('password_label')}</span>
+            <span className="text-sm font-semibold text-slate-700">{t('password_label')}</span>
           </label>
           <Input
             id="purge-password"

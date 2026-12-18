@@ -132,7 +132,7 @@ export default function ReapproHistory() {
               <History className="size-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-normal text-slate-900 tracking-tight">
+              <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
                 {t('stock:reappro_history.title')}
               </h1>
               <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mt-0.5">
@@ -166,12 +166,12 @@ export default function ReapproHistory() {
           <Table className="table-fixed">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_session')}</TableHead>
-                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_date')}</TableHead>
-                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_user')}</TableHead>
-                <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('common:products')}</TableHead>
-                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:reappro_history.col_units')}</TableHead>
-                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('common:actions_title')}</TableHead>
+                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_session')}</TableHead>
+                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_date')}</TableHead>
+                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_user')}</TableHead>
+                <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('common:products')}</TableHead>
+                <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:reappro_history.col_units')}</TableHead>
+                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('common:actions_title')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -293,7 +293,7 @@ export default function ReapproHistory() {
                 <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">
                   {t('stock:reappro_history.summary')}
                 </p>
-                <p className="text-sm font-normal text-slate-800">
+                <p className="text-sm font-semibold text-slate-800">
                   {t('stock:reappro_history.products_transferred', { count: selectedSession?.total_products ?? 0 })}
                   <br />
                   {t('stock:reappro_history.units_total', { count: selectedSession?.total_units ?? 0 })}
@@ -303,7 +303,7 @@ export default function ReapproHistory() {
                 <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">
                   {t('stock:reappro_history.performed_on')}
                 </p>
-                <p className="text-sm font-normal text-slate-800">
+                <p className="text-sm font-semibold text-slate-800">
                   {selectedSession && new Date(selectedSession.created_at).toLocaleString()}
                 </p>
               </Card>
@@ -314,9 +314,9 @@ export default function ReapproHistory() {
                 <Table className="table-fixed">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('common:product')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_lot_exp')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:reappro_history.col_qty')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('common:product')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('stock:reappro_history.col_lot_exp')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:reappro_history.col_qty')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

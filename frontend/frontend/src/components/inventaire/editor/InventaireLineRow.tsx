@@ -73,25 +73,25 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             {/* Product Info — nom seul en desktop (CIP/Lot/Péremption en colonnes dédiées), tout inline sur mobile */}
             <div className="min-w-0">
                 <div className="md:hidden flex items-baseline gap-2 min-w-0">
-                    <span className="font-normal text-xs text-slate-800 truncate shrink-0 max-w-[55%]" title={l.produit_nom || getProduitName(l.produit)}>
+                    <span className="font-bold text-xs text-slate-800 truncate shrink-0 max-w-[55%]" title={l.produit_nom || getProduitName(l.produit)}>
                         {l.produit_nom || getProduitName(l.produit)}
                     </span>
                     {isDirty && (
                         <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" title={t('common:unsaved')} />
                     )}
                     {(l.pending_promis ?? 0) > 0 && (
-                        <span className="text-caption rounded px-1.5 font-normal bg-amber-100 text-amber-700 shrink-0" title={t('inventaire.detail.badge_promis_title')}>
+                        <span className="text-caption rounded px-1.5 font-bold bg-amber-100 text-amber-700 shrink-0" title={t('inventaire.detail.badge_promis_title')}>
                             {t('inventaire.detail.badge_promis', { count: l.pending_promis })}
                         </span>
                     )}
                     {(l.pending_force ?? 0) > 0 && (
-                        <span className="text-caption rounded px-1.5 font-normal bg-rose-100 text-rose-700 shrink-0" title={t('inventaire.detail.badge_forced_title')}>
+                        <span className="text-caption rounded px-1.5 font-bold bg-rose-100 text-rose-700 shrink-0" title={t('inventaire.detail.badge_forced_title')}>
                             {t('inventaire.detail.badge_forced', { count: l.pending_force })}
                         </span>
                     )}
                     <span className="text-caption font-mono text-slate-400 truncate">{cip}</span>
                     {lotNumero && (
-                        <span className="text-caption font-mono text-emerald-600 font-normal truncate shrink-0">
+                        <span className="text-caption font-mono text-emerald-600 font-bold truncate shrink-0">
                             {t('inventaire.detail.lot_label')} {lotNumero}
                         </span>
                     )}
@@ -101,18 +101,18 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
                         </span>
                     )}
                 </div>
-                <div className="hidden md:flex items-center gap-1 font-normal text-sm text-slate-800 truncate" title={l.produit_nom || getProduitName(l.produit)}>
+                <div className="hidden md:flex items-center gap-1 font-bold text-sm text-slate-800 truncate" title={l.produit_nom || getProduitName(l.produit)}>
                     <span className="truncate">{l.produit_nom || getProduitName(l.produit)}</span>
                     {isDirty && (
                         <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" title={t('common:unsaved')} />
                     )}
                     {(l.pending_promis ?? 0) > 0 && (
-                        <span className="text-caption rounded px-1.5 font-normal bg-amber-100 text-amber-700 shrink-0" title={t('inventaire.detail.badge_promis_title')}>
+                        <span className="text-caption rounded px-1.5 font-bold bg-amber-100 text-amber-700 shrink-0" title={t('inventaire.detail.badge_promis_title')}>
                             {t('inventaire.detail.badge_promis', { count: l.pending_promis })}
                         </span>
                     )}
                     {(l.pending_force ?? 0) > 0 && (
-                        <span className="text-caption rounded px-1.5 font-normal bg-rose-100 text-rose-700 shrink-0" title={t('inventaire.detail.badge_forced_title')}>
+                        <span className="text-caption rounded px-1.5 font-bold bg-rose-100 text-rose-700 shrink-0" title={t('inventaire.detail.badge_forced_title')}>
                             {t('inventaire.detail.badge_forced', { count: l.pending_force })}
                         </span>
                     )}
@@ -125,7 +125,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             </div>
 
             {/* Lot Column - hidden on mobile */}
-            <div className="hidden md:block truncate text-xs font-mono font-normal text-emerald-600">
+            <div className="hidden md:block truncate text-xs font-mono font-bold text-emerald-600">
                 {lotNumero || '-'}
             </div>
 
@@ -146,7 +146,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             {/* Stock Théorique */}
             <div className="flex justify-center">
                 <div className="bg-slate-50 px-1 md:px-2 py-0.5 rounded border border-slate-200 min-w-[35px] md:min-w-[45px] text-center">
-                    <span className="font-mono font-normal text-caption md:text-xs text-slate-400">{l.stock_theorique}</span>
+                    <span className="font-mono font-bold text-caption md:text-xs text-slate-400">{l.stock_theorique}</span>
                 </div>
             </div>
 
@@ -154,13 +154,13 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             <div className="flex justify-center">
                 {isReadOnly ? (
                     <div className="bg-slate-50 px-1 md:px-2 py-1 rounded border border-slate-200 min-w-[35px] md:min-w-[45px] text-center">
-                        <span className="font-mono font-normal text-caption md:text-xs text-slate-700">{l.quantite_physique}</span>
+                        <span className="font-mono font-bold text-caption md:text-xs text-slate-700">{l.quantite_physique}</span>
                     </div>
                 ) : (
                     <input
                         id={`qty-input-${l.id}`}
                         type="number"
-                        className="h-7 md:h-8 px-1 md:px-2 w-12 md:w-16 text-center font-mono font-normal text-xs md:text-sm rounded-lg border border-slate-200 bg-slate-50/30 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all"
+                        className="h-7 md:h-8 px-1 md:px-2 w-12 md:w-16 text-center font-mono font-bold text-xs md:text-sm rounded-lg border border-slate-200 bg-slate-50/30 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all"
                         value={l.quantite_physique}
                         onChange={e => {
                             const val = e.target.value;
@@ -207,7 +207,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
 
             {/* Ecart */}
             <div className="flex justify-center">
-                <div className={`px-1 md:px-2 py-0.5 rounded border font-mono font-normal text-caption md:text-xs min-w-[32px] md:min-w-[40px] text-center ${ecartClass}`}>
+                <div className={`px-1 md:px-2 py-0.5 rounded border font-mono font-bold text-caption md:text-xs min-w-[32px] md:min-w-[40px] text-center ${ecartClass}`}>
                     {currentEcart > 0 ? '+' : ''}{currentEcart}
                 </div>
             </div>

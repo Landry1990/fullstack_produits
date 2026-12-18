@@ -89,7 +89,7 @@ export default function FournisseurFormModals({ hook }: Props) {
                 <Building2 className="size-5" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-base-content leading-tight">{title}</h2>
+                <h2 className="text-lg font-bold text-base-content leading-tight">{title}</h2>
                 {isEdit && editingFournisseur && (
                   <span className="text-caption text-base-content/50 font-medium">{editingFournisseur.name}</span>
                 )}
@@ -193,7 +193,7 @@ export default function FournisseurFormModals({ hook }: Props) {
               </div>
               {data.type_reglement === 'RELEVE' && (
                 <div className="p-4 bg-warning/10 border border-orange-100 rounded-lg">
-                  <label className="block text-xs font-normal uppercase tracking-wider text-warning mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-warning mb-2">
                     {t('suppliers:form.releve_duration_label')}
                   </label>
                   <input

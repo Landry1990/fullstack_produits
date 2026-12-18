@@ -56,7 +56,7 @@ const HelpGuides: React.FC<HelpGuidesProps> = ({ search, completed, onToggle }) 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-normal text-base-content">{t('guides.title')}</h2>
+          <h2 className="text-lg font-bold text-base-content">{t('guides.title')}</h2>
           <p className="text-sm text-base-content/60">{t('guides.description')}</p>
         </div>
         <Badge variant="secondary" className="text-xs">
@@ -103,7 +103,7 @@ const HelpGuides: React.FC<HelpGuidesProps> = ({ search, completed, onToggle }) 
                           key={`${guide.id}-${idx}`}
                           className="flex items-start gap-2 text-sm text-base-content/80"
                         >
-                          <span className="flex-none flex items-center justify-center size-5 rounded-full bg-primary/10 text-primary text-xs font-normal">
+                          <span className="flex-none flex items-center justify-center size-5 rounded-full bg-primary/10 text-primary text-xs font-bold">
                             {idx + 1}
                           </span>
                           <span className="leading-snug">{step}</span>

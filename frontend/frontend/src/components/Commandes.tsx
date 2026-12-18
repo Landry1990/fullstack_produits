@@ -118,7 +118,7 @@ export default function Commandes({ forcedType, embedded }: CommandesProps) {
                 <div className="p-2.5 bg-emerald-100 rounded-lg">
                   <ShoppingCart className="size-5 text-emerald-600" />
                 </div>
-                <h1 className="text-lg font-normal text-slate-800">
+                <h1 className="text-lg font-bold text-slate-800">
                     {state.activeTab === 'DIV' ? state.t('orders:title_divers') : state.activeTab === 'DIR' ? state.t('orders:title_direct') : state.t('orders:title_local')}
                 </h1>
                 <Badge variant="secondary" className="ml-2">

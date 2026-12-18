@@ -126,14 +126,14 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                             <div className="grid grid-cols-2 gap-4 p-1 bg-base-200 rounded-xl">
                                 <button
                                     type="button"
-                                    className={`flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-normal transition-all ${type === 'DEPOT' ? 'bg-base-100 shadow-sm text-primary' : 'text-base-content/40 hover:text-base-content/60'}`}
+                                    className={`flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${type === 'DEPOT' ? 'bg-base-100 shadow-sm text-primary' : 'text-base-content/40 hover:text-base-content/60'}`}
                                     onClick={() => setType('DEPOT')}
                                 >
                                     <Plus className="size-4" /> {t('common:add_deposit')}
                                 </button>
                                 <button
                                     type="button"
-                                    className={`flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-normal transition-all ${type === 'RETRAIT' ? 'bg-base-100 shadow-sm text-error' : 'text-base-content/40 hover:text-base-content/60'}`}
+                                    className={`flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${type === 'RETRAIT' ? 'bg-base-100 shadow-sm text-error' : 'text-base-content/40 hover:text-base-content/60'}`}
                                     onClick={() => setType('RETRAIT')}
                                 >
                                     <Minus className="size-4" /> {t('common:make_withdrawal')}
@@ -142,7 +142,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label htmlFor="deposit-amount" className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2">{t('common:total')}</label>
+                                    <label htmlFor="deposit-amount" className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2">{t('common:total')}</label>
                                     <div className="relative">
                                         <input
                                             id="deposit-amount"
@@ -158,7 +158,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                                 </div>
 
                                 <div>
-                                    <label htmlFor="deposit-mode" className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2">{t('common:payment_modes.title') || 'Mode de paiement'}</label>
+                                    <label htmlFor="deposit-mode" className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2">{t('common:payment_modes.title') || 'Mode de paiement'}</label>
                                     <select
                                         id="deposit-mode"
                                         className="w-full h-12 rounded-xl border border-base-300 bg-base-100 px-3 text-sm font-medium text-base-content focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all appearance-none"
@@ -173,7 +173,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                             </div>
 
                             <div>
-                                <label htmlFor="deposit-notes" className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2">Notes</label>
+                                <label htmlFor="deposit-notes" className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2">Notes</label>
                                 <textarea
                                     id="deposit-notes"
                                     className="w-full rounded-xl border border-base-300 bg-base-100 p-3 text-sm font-medium text-base-content focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
@@ -187,7 +187,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                             <div className="flex justify-end pt-4">
                                 <button
                                     type="submit"
-                                    className={`inline-flex items-center justify-center gap-2 px-12 py-3 rounded-xl text-sm font-normal transition-colors shadow-lg ${type === 'DEPOT' ? 'bg-primary text-white hover:bg-primary-focus shadow-indigo-500/20' : 'bg-error text-white hover:bg-error-focus shadow-red-500/20'}`}
+                                    className={`inline-flex items-center justify-center gap-2 px-12 py-3 rounded-xl text-sm font-bold transition-colors shadow-lg ${type === 'DEPOT' ? 'bg-primary text-white hover:bg-primary-focus shadow-indigo-500/20' : 'bg-error text-white hover:bg-error-focus shadow-red-500/20'}`}
                                     disabled={loading}
                                 >
                                     {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
@@ -219,7 +219,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                                                         {formatDateFr(item.date)}
                                                     </td>
                                                     <td>
-                                                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-normal whitespace-nowrap ${
+                                                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap ${
                                                             item.type === 'DEPOT' ? 'bg-success/20 text-success' : 
                                                             item.type === 'RETRAIT' ? 'bg-error/20 text-error' : 
                                                             item.type === 'ACHAT' ? 'bg-info/20 text-info' : 'bg-warning/20 text-warning'
@@ -227,7 +227,7 @@ export default function ClientDepositModal({ isOpen, onClose, client, onSuccess 
                                                             {item.type_display}
                                                         </span>
                                                     </td>
-                                                    <td className={`text-right font-mono font-normal whitespace-nowrap ${
+                                                    <td className={`text-right font-mono font-bold whitespace-nowrap ${
                                                         item.type === 'DEPOT' || item.type === 'ANNULATION_ACHAT' ? 'text-success' : 'text-error'
                                                     }`}>
                                                         {item.type === 'DEPOT' || item.type === 'ANNULATION_ACHAT' ? '+' : '-'} {formatCurrency(parseFloat(item.montant))}

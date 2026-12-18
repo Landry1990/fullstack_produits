@@ -269,7 +269,7 @@ export default function FinanceFournisseurModal({
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-base-content/40" />
               <div>
-                <span className="text-xs font-normal text-base-content/70 block">
+                <span className="text-xs font-semibold text-base-content/70 block">
                   {t('providers:details.debt_balance')} ({t('suppliers:finance.remaining_suffix')})
                 </span>
                 {totalPaye > 0 && totalDu > 0 && (
@@ -280,7 +280,7 @@ export default function FinanceFournisseurModal({
               </div>
             </div>
             <span
-              className={`text-lg font-normal font-mono ${
+              className={`text-lg font-black font-mono ${
                 soldeRestant > 0 ? 'text-red-500' : 'text-emerald-500'
               }`}
             >
@@ -293,7 +293,7 @@ export default function FinanceFournisseurModal({
         <div className="flex flex-col md:flex-row max-h-[65vh] min-h-0">
           {/* Left Panel: Payment Form */}
           <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-base-200 bg-base-100 p-5 overflow-y-auto shrink-0 h-full">
-            <h4 className="font-semibold text-sm mb-4 flex items-center gap-2">
+            <h4 className="font-bold text-sm mb-4 flex items-center gap-2">
               <Receipt className="h-4 w-4 text-primary" />
               {t('providers:finance.new_payment')}
             </h4>
@@ -301,7 +301,7 @@ export default function FinanceFournisseurModal({
               <div className="space-y-2">
                 <Label htmlFor="montant" className="text-xs">{t('providers:finance.total_to_pay')}</Label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40 font-normal text-sm">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40 font-bold text-sm">
                     {t('common:currency')}
                   </span>
                   <Input
@@ -313,7 +313,7 @@ export default function FinanceFournisseurModal({
                     onFocus={(e) => e.target.select()}
                     onChange={(e) => { dispatchPaymentForm({ type: 'SET_FIELD', field: 'montant', value: e.target.value }); setJustPaid(false); }}
                     placeholder="0"
-                    className={`h-9 pl-12 font-mono font-normal text-base ${
+                    className={`h-9 pl-12 font-mono font-bold text-base ${
                       prefilledMontant
                         ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800'
                         : ''
@@ -325,9 +325,9 @@ export default function FinanceFournisseurModal({
                   <div className="rounded-lg border border-rose-200 bg-rose-50/60 dark:bg-rose-950/20 dark:border-rose-900/50 px-3 py-2 space-y-1 text-xs">
                     <div className="flex justify-between items-center">
                       <span className="text-base-content/60">{t('providers:finance.precompte')} ({tauxPrecompte}%)</span>
-                      <span className="font-mono font-semibold text-rose-600">+{formatCurrency(precompte)}</span>
+                      <span className="font-mono font-bold text-rose-600">+{formatCurrency(precompte)}</span>
                     </div>
-                    <div className="flex justify-between items-center font-normal border-t border-rose-200/60 dark:border-rose-900/40 pt-1">
+                    <div className="flex justify-between items-center font-bold border-t border-rose-200/60 dark:border-rose-900/40 pt-1">
                       <span>{t('providers:finance.amount')}</span>
                       <span className="font-mono">{formatCurrency(montantNet)}</span>
                     </div>
@@ -451,7 +451,7 @@ export default function FinanceFournisseurModal({
                             {formatCurrency(ech.montant_reste)}
                           </TableCell>
                           {montantNet > 0 && (
-                            <TableCell className="text-right py-1.5 font-mono text-xs font-normal text-emerald-600">
+                            <TableCell className="text-right py-1.5 font-mono text-xs font-bold text-emerald-600">
                               {ech.montant_alloue && ech.montant_alloue > 0 ? formatCurrency(ech.montant_alloue) : '-'}
                             </TableCell>
                           )}
@@ -550,11 +550,11 @@ export default function FinanceFournisseurModal({
                                 </div>
                               )}
                           </TableCell>
-                          <TableCell className="text-right font-normal font-mono text-xs py-2">
+                          <TableCell className="text-right font-bold font-mono text-xs py-2">
                             {formatCurrency(normalizeNumberInput(paiement.montant))}
                             {Number(paiement.precompte) > 0 && (
                               <div
-                                className="text-[10px] font-normal text-rose-500"
+                                className="text-[10px] font-semibold text-rose-500"
                                 title={t('providers:finance.precompte')}
                               >
                                 +{formatCurrency(Number(paiement.precompte))} ({Number(paiement.taux_precompte)}%)

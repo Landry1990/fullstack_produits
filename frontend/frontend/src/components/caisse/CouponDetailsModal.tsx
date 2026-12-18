@@ -220,21 +220,21 @@ export function CouponDetailsModal({
       footer={
         <div className="flex justify-between gap-2 w-full">
           <button
-            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-normal border-2 border-slate-200 text-slate-600 hover:border-emerald-500 hover:text-emerald-600 transition-colors"
+            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold border-2 border-slate-200 text-slate-600 hover:border-emerald-500 hover:text-emerald-600 transition-colors"
             onClick={handlePrintCoupon}
           >
             {t('coupons.details_modal.print')}
           </button>
           <div className="flex gap-2">
             <button
-              className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-normal text-slate-600 hover:bg-slate-100 transition-colors"
+              className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
               onClick={onClose}
             >
               {t('coupons.details_modal.close') || 'Fermer'}
             </button>
             {coupon && coupon.status === 'ACTIF' && factureForCoupon && (
               <button
-                className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-normal bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors"
                 onClick={() => onAppliquer(coupon, factureForCoupon)}
               >
                 {t('table.apply_coupon')} #{factureForCoupon.session_ticket_number}
@@ -250,14 +250,14 @@ export function CouponDetailsModal({
       <div className="p-6">
         {coupon && (
           <div className="text-center p-4 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50">
-            <div className="text-xs font-normal text-slate-400 uppercase tracking-widest mb-1">{t('coupons.coupon_label')}</div>
-            <div className="text-4xl font-normal text-emerald-600 font-mono mb-2">#{coupon.numero}</div>
-            <div className="text-3xl font-semibold text-slate-800 mb-4">{Math.round(Number(coupon.montant))} F</div>
+            <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{t('coupons.coupon_label')}</div>
+            <div className="text-4xl font-black text-emerald-600 font-mono mb-2">#{coupon.numero}</div>
+            <div className="text-3xl font-bold text-slate-800 mb-4">{Math.round(Number(coupon.montant))} F</div>
             <div className="border-t border-slate-200 my-2"></div>
             <div className="text-left space-y-2 text-xs text-slate-700">
               <div className="flex justify-between">
                 <span>{t('coupons.headers.status')}:</span>
-                <span className={`inline-flex items-center px-2 h-5 text-caption rounded font-normal ${
+                <span className={`inline-flex items-center px-2 h-5 text-caption rounded font-semibold ${
                   coupon.status === 'ACTIF' ? 'bg-emerald-100 text-emerald-700' :
                   coupon.status === 'UTILISE' ? 'bg-slate-100 text-slate-700' : 'bg-slate-50 text-slate-500'
                 }`}>
@@ -268,7 +268,7 @@ export function CouponDetailsModal({
               <div className="border-t border-slate-200 my-1"></div>
 
               <div className="bg-white p-2 rounded border border-slate-200 space-y-1">
-                <div className="font-normal text-caption uppercase text-slate-500 mb-1">{t('coupons.creation')}</div>
+                <div className="font-bold text-caption uppercase text-slate-500 mb-1">{t('coupons.creation')}</div>
                 <div className="flex justify-between">
                   <span>{t('coupons.generated_by')}</span>
                   <span className="font-medium">{coupon.cree_par_nom || t('coupons.system')}</span>
@@ -281,7 +281,7 @@ export function CouponDetailsModal({
 
               {coupon.status === 'UTILISE' && (
                 <div className="bg-emerald-50 p-2 rounded border border-emerald-100 space-y-1">
-                  <div className="font-normal text-caption uppercase text-emerald-600 text-slate-500 mb-1">{t('coupons.headers.usage')}</div>
+                  <div className="font-bold text-caption uppercase text-emerald-600 text-slate-500 mb-1">{t('coupons.headers.usage')}</div>
                   <div className="flex justify-between">
                     <span>{t('coupons.used_by')}</span>
                     <span className="font-medium">{coupon.utilise_par_nom || t('coupons.na')}</span>
@@ -297,7 +297,7 @@ export function CouponDetailsModal({
 
               {coupon.notes && (
                 <div className="mt-2 p-2 bg-white rounded italic border border-slate-200 text-slate-600">
-                  <span className="font-normal not-italic text-slate-500 block text-caption mb-1">{t('coupons.notes_label')}:</span>
+                  <span className="font-bold not-italic text-slate-500 block text-caption mb-1">{t('coupons.notes_label')}:</span>
                   "{coupon.notes}"
                 </div>
               )}

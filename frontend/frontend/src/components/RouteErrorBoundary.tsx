@@ -39,7 +39,7 @@ export default function RouteErrorBoundary() {
       <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
         <div className="w-96 bg-white shadow-xl rounded-2xl border border-slate-200 p-6 items-center text-center">
             <Loader2 className="size-8 animate-spin text-emerald-600" />
-            <h2 className="text-lg font-normal mt-4 text-slate-900">{t('error_boundary.update_detected')}</h2>
+            <h2 className="text-lg font-bold mt-4 text-slate-900">{t('error_boundary.update_detected')}</h2>
             <p className="py-2 text-sm text-slate-500">{t('error_boundary.reloading_app')}</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function RouteErrorBoundary() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
-          <h2 className="text-lg font-normal text-red-500 mb-2">{t('error_boundary.oops')}</h2>
+          <h2 className="text-lg font-bold text-red-500 mb-2">{t('error_boundary.oops')}</h2>
           <p className="text-sm text-slate-600 mb-4">
             {t('error_boundary.unexpected_page')}
           </p>

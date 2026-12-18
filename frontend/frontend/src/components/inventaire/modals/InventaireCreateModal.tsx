@@ -71,7 +71,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                         <ClipboardIcon className="h-6 w-6 text-emerald-600" />
                     </div>
                     <div>
-                        <h3 id="create-inventory-title" className="font-semibold text-xl text-slate-800">{t('inventaire.create.title')}</h3>
+                        <h3 id="create-inventory-title" className="font-bold text-xl text-slate-800">{t('inventaire.create.title')}</h3>
                         <p className="text-sm text-slate-500 mt-0.5">{t('inventaire.subtitle')}</p>
                     </div>
                 </div>
@@ -83,7 +83,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                             <div className={`flex-1 h-2 rounded-full transition-colors ${step >= 1 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
                             <div className={`flex-1 h-2 rounded-full transition-colors ${step >= 2 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
                         </div>
-                        <div className="flex items-center justify-between text-xs font-normal uppercase tracking-widest text-slate-400">
+                        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-400">
                             <span className={step === 1 ? 'text-emerald-600' : ''}>{t('inventaire.create.step1_title')}</span>
                             <span className={step === 2 ? 'text-emerald-600' : ''}>{t('inventaire.create.step2_title')}</span>
                         </div>
@@ -91,7 +91,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
 
                     {step === 1 && (
                         <div className="space-y-3">
-                            <span className="text-caption font-normal text-slate-400 uppercase tracking-widest pl-1">
+                            <span className="text-caption font-bold text-slate-400 uppercase tracking-widest pl-1">
                                 {t('inventaire.create.action_title')}
                             </span>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -106,7 +106,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                         />
                                     </div>
                                     <div>
-                                        <div className={`font-normal text-sm ${action === 'VERIFY' ? 'text-emerald-600' : 'text-slate-700'}`}>{t('inventaire.create.action_partial')}</div>
+                                        <div className={`font-bold text-sm ${action === 'VERIFY' ? 'text-emerald-600' : 'text-slate-700'}`}>{t('inventaire.create.action_partial')}</div>
                                         <div className="text-label text-slate-400 leading-tight mt-1">{t('inventaire.create.action_partial_desc')}</div>
                                     </div>
                                     <Settings2 className={`h-5 w-5 ml-auto opacity-20 transition-opacity ${action === 'VERIFY' ? 'text-emerald-600 opacity-40' : ''}`} />
@@ -123,7 +123,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                         />
                                     </div>
                                     <div>
-                                        <div className={`font-normal text-sm ${action === 'ENTRY' ? 'text-emerald-600' : 'text-slate-700'}`}>{t('inventaire.create.action_full')}</div>
+                                        <div className={`font-bold text-sm ${action === 'ENTRY' ? 'text-emerald-600' : 'text-slate-700'}`}>{t('inventaire.create.action_full')}</div>
                                         <div className="text-label text-slate-400 leading-tight mt-1">{t('inventaire.create.action_full_desc')}</div>
                                     </div>
                                     <Warehouse className={`h-5 w-5 ml-auto opacity-20 transition-opacity ${action === 'ENTRY' ? 'text-emerald-600 opacity-40' : ''}`} />
@@ -136,26 +136,26 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                         <div className="space-y-6">
                             {/* Stock Type Selection */}
                             <div className="space-y-3">
-                                <span className="text-caption font-normal text-slate-400 uppercase tracking-widest pl-1">
+                                <span className="text-caption font-bold text-slate-400 uppercase tracking-widest pl-1">
                                     {t('inventaire.create.stock_type_title')}
                                 </span>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <label className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all duration-200 ${stockType === 'GLOBAL' ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50 text-slate-400'}`}>
                                         <Archive className={`h-5 w-5 mb-2 ${stockType === 'GLOBAL' ? 'text-emerald-600' : 'text-slate-300'}`} />
                                         <input type="radio" name="stockType" className="sr-only" checked={stockType === 'GLOBAL'} onChange={() => setStockType('GLOBAL')} aria-label={t('inventaire.create.stock_global')} />
-                                        <span className={`text-xs font-normal text-center ${stockType === 'GLOBAL' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_global')}</span>
+                                        <span className={`text-xs font-bold text-center ${stockType === 'GLOBAL' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_global')}</span>
                                     </label>
 
                                     <label className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all duration-200 ${stockType === 'RAYON' ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50 text-slate-400'}`}>
                                         <Store className={`h-5 w-5 mb-2 ${stockType === 'RAYON' ? 'text-emerald-600' : 'text-slate-300'}`} />
                                         <input type="radio" name="stockType" className="sr-only" checked={stockType === 'RAYON'} onChange={() => setStockType('RAYON')} aria-label={t('inventaire.create.stock_rayon')} />
-                                        <span className={`text-xs font-normal text-center ${stockType === 'RAYON' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_rayon')}</span>
+                                        <span className={`text-xs font-bold text-center ${stockType === 'RAYON' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_rayon')}</span>
                                     </label>
 
                                     <label className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all duration-200 ${stockType === 'RESERVE' ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50 text-slate-400'}`}>
                                         <Warehouse className={`h-5 w-5 mb-2 ${stockType === 'RESERVE' ? 'text-emerald-600' : 'text-slate-300'}`} />
                                         <input type="radio" name="stockType" className="sr-only" checked={stockType === 'RESERVE'} onChange={() => setStockType('RESERVE')} aria-label={t('inventaire.create.stock_reserve')} />
-                                        <span className={`text-xs font-normal text-center ${stockType === 'RESERVE' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_reserve')}</span>
+                                        <span className={`text-xs font-bold text-center ${stockType === 'RESERVE' ? 'text-emerald-700' : 'text-slate-500'}`}>{t('inventaire.create.stock_reserve')}</span>
                                     </label>
                                 </div>
                             </div>
@@ -163,12 +163,12 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                             {/* Category Selection (Only for VERIFY) */}
                             {action === 'VERIFY' && (
                                 <div className="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 animate-in slide-in-from-top-2 duration-300">
-                                    <span className="text-caption font-normal text-slate-400 uppercase tracking-widest block">
+                                    <span className="text-caption font-bold text-slate-400 uppercase tracking-widest block">
                                         {t('inventaire.create.perimeter_title')}
                                     </span>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
                                         <div className="space-y-1">
-                                            <label className="flex items-center gap-2 text-caption uppercase font-normal text-slate-400">
+                                            <label className="flex items-center gap-2 text-caption uppercase font-bold text-slate-400">
                                                 {t('sidebar.stock.organisation.tabs.rayons', 'Rayon')}
                                                 {loadingRayons && <Loader2 className="size-3 animate-spin" />}
                                             </label>
@@ -184,7 +184,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                             </select>
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="flex items-center gap-2 text-caption uppercase font-normal text-slate-400">
+                                            <label className="flex items-center gap-2 text-caption uppercase font-bold text-slate-400">
                                                 {t('sidebar.stock.organisation.tabs.groupes', 'Groupe')}
                                                 {loadingGroupes && <Loader2 className="size-3 animate-spin" />}
                                             </label>
@@ -200,7 +200,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                             </select>
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="flex items-center gap-2 text-caption uppercase font-normal text-slate-400">
+                                            <label className="flex items-center gap-2 text-caption uppercase font-bold text-slate-400">
                                                 {t('sidebar.stock.organisation.tabs.formes', 'Forme')}
                                                 {loadingFormes && <Loader2 className="size-3 animate-spin" />}
                                             </label>
@@ -221,7 +221,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
 
                             {/* Recap */}
                             <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
-                                <span className="text-caption font-normal text-emerald-600 uppercase tracking-widest block mb-1">
+                                <span className="text-caption font-bold text-emerald-600 uppercase tracking-widest block mb-1">
                                     {t('inventaire.create.recap_title')}
                                 </span>
                                 <p className="text-sm text-slate-700 leading-relaxed">
@@ -248,7 +248,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                             <>
                                 <button
                                     type="button"
-                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors px-5 gap-2"
+                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors px-5 gap-2"
                                     onClick={handleBack}
                                     disabled={isSaving}
                                 >
@@ -258,7 +258,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                 <div className="flex-1" />
                                 <button
                                     type="button"
-                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors px-5"
+                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors px-5"
                                     onClick={onClose}
                                     disabled={isSaving}
                                 >
@@ -266,7 +266,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                 </button>
                                 <button
                                     type="submit"
-                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60 px-5"
+                                    className="inline-flex items-center justify-center h-10 rounded-xl text-sm font-black bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60 px-5"
                                     disabled={isSaving}
                                 >
                                     {isSaving ? <Loader2 className="size-5 animate-spin" /> : <CheckCircle2 className="h-5 w-5" />}
@@ -277,7 +277,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                             <>
                                 <button
                                     type="button"
-                                    className="inline-flex items-center justify-center h-10 flex-1 rounded-xl text-sm font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+                                    className="inline-flex items-center justify-center h-10 flex-1 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
                                     onClick={onClose}
                                     disabled={isSaving}
                                 >
@@ -285,7 +285,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                 </button>
                                 <button
                                     type="button"
-                                    className="inline-flex items-center justify-center h-10 flex-[2] rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60"
+                                    className="inline-flex items-center justify-center h-10 flex-[2] rounded-xl text-sm font-black bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-60"
                                     onClick={handleNext}
                                     disabled={isSaving}
                                 >

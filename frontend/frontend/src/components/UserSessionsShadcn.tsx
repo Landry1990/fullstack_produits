@@ -319,11 +319,11 @@ const UserSessionsShadcn: React.FC = () => {
                     <TableRow key={session.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="bg-primary/10 text-primary rounded-xl size-10 flex items-center justify-center font-normal text-sm border border-primary/20 shrink-0">
+                          <div className="bg-primary/10 text-primary rounded-xl size-10 flex items-center justify-center font-bold text-sm border border-primary/20 shrink-0">
                             {session.username.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <div className="font-normal text-sm text-base-content">{session.full_name}</div>
+                            <div className="font-semibold text-sm text-base-content">{session.full_name}</div>
                             <div className="text-xs text-base-content/50">@{session.username}</div>
                           </div>
                         </div>
@@ -344,16 +344,16 @@ const UserSessionsShadcn: React.FC = () => {
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="font-mono font-normal text-emerald-600 text-sm">
+                      <TableCell className="font-mono font-semibold text-emerald-600 text-sm">
                         <div className="flex items-center gap-1.5">
                           <Clock className="size-3.5 text-emerald-400" />
                           {formatTime(session.first_login)}
                         </div>
                       </TableCell>
-                      <TableCell className="font-mono font-normal text-amber-600 text-sm">
+                      <TableCell className="font-mono font-semibold text-amber-600 text-sm">
                         {formatTime(session.last_logout)}
                       </TableCell>
-                      <TableCell className="font-normal text-primary text-sm">
+                      <TableCell className="font-semibold text-primary text-sm">
                         {session.duration_display || t('sessions.not_closed')}
                       </TableCell>
                       <TableCell className="text-right">
@@ -428,11 +428,11 @@ const UserSessionsShadcn: React.FC = () => {
                     <TableRow key={stat.user_id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="bg-base-200 text-base-content/70 rounded-xl size-11 flex items-center justify-center font-normal text-sm border border-base-300 shrink-0">
+                          <div className="bg-base-200 text-base-content/70 rounded-xl size-11 flex items-center justify-center font-bold text-sm border border-base-300 shrink-0">
                             {stat.username.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <div className="font-normal text-base text-base-content">{stat.full_name}</div>
+                            <div className="font-bold text-base text-base-content">{stat.full_name}</div>
                             <div className="text-sm text-base-content/50">@{stat.username}</div>
                           </div>
                         </div>
@@ -443,7 +443,7 @@ const UserSessionsShadcn: React.FC = () => {
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="text-xl font-normal text-base-content tracking-tight">
+                        <div className="text-xl font-black text-base-content tracking-tight">
                           {stat.total_duration_display}
                         </div>
                       </TableCell>

@@ -77,7 +77,7 @@ export default function PasswordConfirmModal({
     >
       <form onSubmit={handleSubmit} className="p-6 space-y-5">
         <div>
-          <label className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
             {t('password_confirm.label')}
           </label>
           <input
@@ -99,7 +99,7 @@ export default function PasswordConfirmModal({
           <button type="button" className="inline-flex items-center justify-center h-9 px-6 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors" onClick={onClose} disabled={loading}>
             {t('common:cancel')}
           </button>
-          <button type="submit" className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-normal bg-red-600 text-white shadow-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled={loading || !password}>
+          <button type="submit" className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-semibold bg-red-600 text-white shadow-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled={loading || !password}>
             {loading ? <div className="animate-spin rounded-full size-4 border-b-2 border-white"></div> : t('common:confirm')}
           </button>
         </div>

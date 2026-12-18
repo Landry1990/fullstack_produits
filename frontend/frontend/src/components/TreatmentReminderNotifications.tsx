@@ -84,7 +84,7 @@ export function TreatmentReminderNotifications() {
       {total > 1 && (
         <button
           onClick={() => setCollapsed(c => !c)}
-          className="pointer-events-auto self-end flex items-center gap-1.5 px-3 h-7 rounded-full bg-slate-800 text-white text-xs font-normal shadow-lg hover:bg-slate-700 transition-colors"
+          className="pointer-events-auto self-end flex items-center gap-1.5 px-3 h-7 rounded-full bg-slate-800 text-white text-xs font-bold shadow-lg hover:bg-slate-700 transition-colors"
         >
           <Pill className="size-3.5" />
           {t('rappels:popup.count', { count: total })}
@@ -98,24 +98,24 @@ export function TreatmentReminderNotifications() {
               <PackageCheck className="size-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-normal text-sm leading-tight text-blue-700">
+              <div className="font-bold text-sm leading-tight text-blue-700">
                 {t('rappels:popup.title_promis', { produit: p.produit_nom, count: p.quantite })}
               </div>
               <div className="text-xs mt-1 text-slate-600">
                 {t('rappels:popup.body_inform', { client: p.client })}
               </div>
               {p.client_phone && (
-                <a href={`tel:${p.client_phone}`} className="inline-flex items-center gap-1 text-xs mt-0.5 font-normal text-blue-700 hover:underline">
+                <a href={`tel:${p.client_phone}`} className="inline-flex items-center gap-1 text-xs mt-0.5 font-bold text-blue-700 hover:underline">
                   <Phone className="size-3" /> {p.client_phone}
                 </a>
               )}
               <div className="flex gap-2 mt-2.5">
                 <button onClick={() => handlePromisInforme(p)}
-                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-blue-600 text-white text-xs font-normal hover:bg-blue-700 transition-colors">
+                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors">
                   <Phone className="size-3.5" /> {t('rappels:popup.informed')}
                 </button>
                 <button onClick={() => navigate('/app/promis')}
-                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-normal hover:bg-slate-200 transition-colors">
+                  className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-colors">
                   <ExternalLink className="size-3.5" /> {t('rappels:popup.open')}
                 </button>
               </div>
@@ -143,7 +143,7 @@ export function TreatmentReminderNotifications() {
                 {aInformer ? <Phone className="size-4" /> : <Pill className="size-4" />}
               </div>
               <div className="flex-1 min-w-0">
-                <div className={`font-normal text-sm leading-tight ${
+                <div className={`font-bold text-sm leading-tight ${
                   aInformer ? 'text-emerald-700' : overdue ? 'text-red-700' : 'text-amber-700'
                 }`}>
                   {aInformer
@@ -158,29 +158,29 @@ export function TreatmentReminderNotifications() {
                     : t('rappels:popup.body', { produit: rappel.produit_nom, client: rappel.client_name })}
                 </div>
                 {aInformer && rappel.client_phone && (
-                  <a href={`tel:${rappel.client_phone}`} className="inline-flex items-center gap-1 text-xs mt-0.5 font-normal text-emerald-700 hover:underline">
+                  <a href={`tel:${rappel.client_phone}`} className="inline-flex items-center gap-1 text-xs mt-0.5 font-bold text-emerald-700 hover:underline">
                     <Phone className="size-3" /> {rappel.client_phone}
                   </a>
                 )}
                 {!aInformer && rappel.produit_stock !== null && (
-                  <div className={`text-xs mt-0.5 font-normal ${rappel.produit_stock <= 0 ? 'text-red-600' : 'text-slate-500'}`}>
+                  <div className={`text-xs mt-0.5 font-bold ${rappel.produit_stock <= 0 ? 'text-red-600' : 'text-slate-500'}`}>
                     {t('rappels:popup.stock', { count: rappel.produit_stock })}
                   </div>
                 )}
                 <div className="flex gap-2 mt-2.5">
                   {aInformer ? (
                     <button onClick={() => handleAction(rappel, 'informer')}
-                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 text-white text-xs font-normal hover:bg-emerald-700 transition-colors">
+                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors">
                       <Phone className="size-3.5" /> {t('rappels:popup.informed')}
                     </button>
                   ) : (
                     <button onClick={() => handleAction(rappel, 'traiter')}
-                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 text-white text-xs font-normal hover:bg-emerald-700 transition-colors">
+                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors">
                       <Check className="size-3.5" /> {t('rappels:popup.done')}
                     </button>
                   )}
                   <button onClick={() => handleAction(rappel, 'ignorer')}
-                    className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-normal hover:bg-slate-200 transition-colors">
+                    className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-colors">
                     <X className="size-3.5" /> {t('rappels:popup.ignore')}
                   </button>
                   <button onClick={() => navigate('/app/rappels-traitement')}

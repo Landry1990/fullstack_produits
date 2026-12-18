@@ -94,7 +94,7 @@ export default function AyantDroitSection({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between mb-1">
-        <label htmlFor="ayant-droit-select" className="text-xs font-normal text-slate-400 uppercase tracking-wider py-0">
+        <label htmlFor="ayant-droit-select" className="text-xs font-semibold text-slate-400 uppercase tracking-wider py-0">
           {t('facturation:client.ayant_droit.label')}
         </label>
         {ayantsDroitList.length > 0 && !showNewAyantDroit && (

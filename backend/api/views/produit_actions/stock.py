@@ -686,7 +686,7 @@ class ProduitStockMixin:
         Réservé aux superadministrateurs : le mot de passe sudo est vérifié
         par validate_sudo_mode, puis is_superuser est exigé sur le validateur.
         """
-        validation_user, error_res = validate_sudo_mode(request)
+        validation_user, error_res = validate_sudo_mode(request, action_label='Remise à zéro du stock')
         if error_res:
             return error_res
         if not validation_user.is_superuser:

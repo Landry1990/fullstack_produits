@@ -135,7 +135,7 @@ export default function CatalogDCIAddModal({
 
         {/* Compteur de sélection */}
         <div className="flex items-center justify-between">
-          <span className="text-sm font-normal text-base-content/70">
+          <span className="text-sm font-semibold text-base-content/70">
             {selected.size > 0 ? t('products:dci.selected_count', { count: selected.size }) : t('products:dci.no_selection')}
           </span>
           {results.length > 0 && (
@@ -184,7 +184,7 @@ export default function CatalogDCIAddModal({
                     product={prod as unknown as SearchResult}
                     extraMeta={prod.forme_name ? <span className="truncate">{prod.forme_name}</span> : undefined}
                     badges={alreadyLinked && (
-                      <Badge variant="success" className="px-2 py-0 text-[10px] font-normal shrink-0">{t('products:dci.already_linked')}</Badge>
+                      <Badge variant="success" className="px-2 py-0 text-[10px] font-bold shrink-0">{t('products:dci.already_linked')}</Badge>
                     )}
                   />
                 </label>

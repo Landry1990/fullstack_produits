@@ -58,7 +58,7 @@ export default function BulkDeleteWarningModal({
       {/* Client list */}
       {clientsWithUnpaid.length > 0 && (
         <div className="space-y-2">
-          <p className="text-sm font-normal text-base-content/60 uppercase tracking-wider">
+          <p className="text-sm font-bold text-base-content/60 uppercase tracking-wider">
             {t('clients:delete_warning.affected_clients')}
           </p>
           <div className="max-h-48 overflow-y-auto space-y-2">
@@ -68,13 +68,13 @@ export default function BulkDeleteWarningModal({
                 className="flex items-center justify-between p-3 bg-base-200/50 rounded-lg"
               >
                 <div>
-                  <p className="font-normal text-sm">{client.name}</p>
+                  <p className="font-bold text-sm">{client.name}</p>
                   <p className="text-xs text-base-content/50">
                     {t('clients:delete_warning.unpaid_invoices', { count: client.invoice_count })}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-normal text-error text-sm">
+                  <p className="font-black text-error text-sm">
                     {formatCurrency(client.total_due)}
                   </p>
                 </div>

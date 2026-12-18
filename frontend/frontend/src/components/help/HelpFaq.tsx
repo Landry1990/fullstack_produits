@@ -36,7 +36,7 @@ const HelpFaq: React.FC<HelpFaqProps> = ({ search }) => {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-normal text-base-content">{t('faq.title')}</h2>
+        <h2 className="text-lg font-bold text-base-content">{t('faq.title')}</h2>
         <p className="text-sm text-base-content/60">{t('faq.description')}</p>
       </div>
 

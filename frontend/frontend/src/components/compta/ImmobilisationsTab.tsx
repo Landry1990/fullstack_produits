@@ -233,7 +233,7 @@ export default function ImmobilisationsTab({ comptes }: { comptes: Compte[] }) {
                         </div>}
                     </>
                 )}
-                {!!skipped.length && <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><p className="font-normal">{t('immos.skipped')}</p><ul>{skipped.map((message, index) => <li key={`${index}-${message}`}>{message}</li>)}</ul></div>}
+                {!!skipped.length && <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><p className="font-semibold">{t('immos.skipped')}</p><ul>{skipped.map((message, index) => <li key={`${index}-${message}`}>{message}</li>)}</ul></div>}
             </CardContent>
             <Dialog open={!!editor} onOpenChange={open => { if (!open && !busy) setEditor(null); }}>
                 <DialogContent size="lg" hideCloseButton={busy}>

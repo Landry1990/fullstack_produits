@@ -41,7 +41,7 @@ export function CommandeProductToolbar({
     return (
         <div className="py-1.5 px-3 border-b border-slate-200 flex justify-between items-center shrink-0 flex-wrap gap-x-4 gap-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-normal text-xs text-slate-800 whitespace-nowrap flex items-center gap-1">
+                <h2 className="font-bold text-xs text-slate-800 whitespace-nowrap flex items-center gap-1">
                     <Package className="size-3 text-slate-600" />
                     {commandeProduitsCount}
                 </h2>
@@ -85,13 +85,13 @@ export function CommandeProductToolbar({
                         {t('orders:product_table.quick_reception')}
                     </Button>
                 )}
-                {saving && <span className="text-caption text-amber-600 animate-pulse font-normal">{t('orders:form.saving')}</span>}
+                {saving && <span className="text-caption text-amber-600 animate-pulse font-bold">{t('orders:form.saving')}</span>}
             </div>
 
             <div className="flex items-center gap-3">
                 {selectedRowsSize > 0 && (
                     <div className="flex items-center gap-1.5 border-l border-slate-200 pl-3 ml-1">
-                        <span className="text-caption text-slate-500 font-normal">{selectedRowsSize} {t('orders:product_table.selected_short')}</span>
+                        <span className="text-caption text-slate-500 font-bold">{selectedRowsSize} {t('orders:product_table.selected_short')}</span>
                         <Button type="button" variant="destructive" size="sm" className="h-6 px-2 text-caption" onClick={onDeleteSelected}>
                             {t('orders:product_table.delete_btn')}
                         </Button>

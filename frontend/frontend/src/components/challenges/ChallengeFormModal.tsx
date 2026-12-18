@@ -425,7 +425,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                         <TabsContent value="general" className="space-y-4 min-h-[420px]">
                             {/* Nom */}
                             <div className="space-y-2">
-                                <label htmlFor="ch-nom" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                <label htmlFor="ch-nom" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                     {t('challenges:form.nom')} <span className="text-red-500">*</span>
                                 </label>
                                 <Input
@@ -441,7 +441,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
 
                             {/* Description */}
                             <div className="space-y-2">
-                                <label htmlFor="ch-desc" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                <label htmlFor="ch-desc" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                     {t('challenges:form.description')}
                                 </label>
                                 <Textarea
@@ -457,7 +457,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                             {/* Dates + Statut */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="space-y-2">
-                                    <label htmlFor="ch-dd" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label htmlFor="ch-dd" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:form.date_debut')}
                                     </label>
                                     <LocalizedDateInput
@@ -468,7 +468,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label htmlFor="ch-df" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label htmlFor="ch-df" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:form.date_fin')}
                                     </label>
                                     <LocalizedDateInput
@@ -479,7 +479,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label htmlFor="ch-statut" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label htmlFor="ch-statut" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:form.statut')}
                                     </label>
                                     <Select
@@ -515,7 +515,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                         <TabsContent value="objectif" className="space-y-4 min-h-[420px]">
                             {/* Sélecteur de type de challenge en cartes */}
                             <div className="space-y-2">
-                                <span className="block text-xs font-normal uppercase tracking-wider text-slate-500">
+                                <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
                                     {t('challenges:type_challenge')} <span className="text-red-500">*</span>
                                 </span>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -538,7 +538,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                             )}>
                                                 <Trophy className="size-4" />
                                             </div>
-                                            <span className="font-normal text-sm text-slate-700">
+                                            <span className="font-bold text-sm text-slate-700">
                                                 {t('challenges:type_objectif_ca')}
                                             </span>
                                         </div>
@@ -547,7 +547,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                         </p>
                                         <div className="mt-2 flex items-center gap-1.5">
                                             <Users className="size-3 text-slate-400" />
-                                            <span className="text-caption font-normal text-slate-400 uppercase">
+                                            <span className="text-caption font-bold text-slate-400 uppercase">
                                                 {t('challenges:mode_equipes')}
                                             </span>
                                         </div>
@@ -572,7 +572,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                             )}>
                                                 <PackageSearch className="size-4" />
                                             </div>
-                                            <span className="font-normal text-sm text-slate-700">
+                                            <span className="font-bold text-sm text-slate-700">
                                                 {t('challenges:type_objectif_boites')}
                                             </span>
                                         </div>
@@ -581,7 +581,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                         </p>
                                         <div className="mt-2 flex items-center gap-1.5">
                                             <Users className="size-3 text-slate-400" />
-                                            <span className="text-caption font-normal text-slate-400 uppercase">
+                                            <span className="text-caption font-bold text-slate-400 uppercase">
                                                 {t('challenges:type_boites_mode')}
                                             </span>
                                         </div>
@@ -606,7 +606,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                             )}>
                                                 <AlertTriangle className="size-4" />
                                             </div>
-                                            <span className="font-normal text-sm text-slate-700">
+                                            <span className="font-bold text-sm text-slate-700">
                                                 {t('challenges:type_objectif_points')}
                                             </span>
                                         </div>
@@ -615,7 +615,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                         </p>
                                         <div className="mt-2 flex items-center gap-1.5">
                                             <Users className="size-3 text-slate-400" />
-                                            <span className="text-caption font-normal text-slate-400 uppercase">
+                                            <span className="text-caption font-bold text-slate-400 uppercase">
                                                 {t('challenges:mode_equipes')}
                                             </span>
                                         </div>
@@ -625,7 +625,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
 
                             {/* Objectif valeur (commun à tous) */}
                             <div className="space-y-2">
-                                <label htmlFor="ch-obj" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                <label htmlFor="ch-obj" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                     {t('challenges:objectif_valeur')}
                                 </label>
                                 <Input
@@ -647,7 +647,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                             {/* Mode (only for BOITES — CA and POINTS are fixed to EQUIPES) */}
                             {form.type_objectif === 'BOITES' && (
                                 <div className="space-y-2">
-                                    <label htmlFor="ch-mode" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label htmlFor="ch-mode" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:mode')}
                                     </label>
                                     <Select
@@ -668,7 +668,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                             {/* Seuil péremption (only for POINTS — source is fixed to AUTO_PEREMPTION) */}
                             {form.type_objectif === 'POINTS' && (
                                 <div className="space-y-2">
-                                    <label htmlFor="ch-perempt" className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label htmlFor="ch-perempt" className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:peremption_mois')}
                                     </label>
                                     <Input
@@ -693,7 +693,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                     <div className="flex items-start gap-2">
                                         <AlertTriangle className="size-4 text-amber-600 shrink-0 mt-0.5" />
                                         <div className="flex-1">
-                                            <label className="text-xs font-normal uppercase tracking-wider text-slate-500 block">
+                                            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
                                                 {t('challenges:point_tiers')}
                                             </label>
                                             <p className="text-caption text-slate-400 mt-0.5">
@@ -722,7 +722,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                                 <div key={tier._key} className="flex items-center gap-2">
                                                     <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
                                                         <div className="relative">
-                                                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-normal">
+                                                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">
                                                                 ≤
                                                             </span>
                                                             <Input
@@ -794,7 +794,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                             {/* Participants individuels (only if INDIVIDUEL + not all_users) */}
                             {form.mode === 'INDIVIDUEL' && !form.all_users && (
                                 <div className="space-y-2">
-                                    <label className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:form.participants')}
                                     </label>
                                     <div className="border border-slate-200 rounded-lg p-3 max-h-48 overflow-y-auto bg-white">
@@ -839,7 +839,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                             {form.mode === 'EQUIPES' && (
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between">
-                                        <label className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                        <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                             {t('challenges:equipes')}
                                         </label>
                                         <Button
@@ -937,14 +937,14 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                         {t('challenges:peremption_mois_hint')}
                                     </p>
                                     {form.peremption_mois && (
-                                        <p className="text-xs text-amber-700 font-normal">
+                                        <p className="text-xs text-amber-700 font-bold">
                                             {t('challenges:peremption_mois')}: {form.peremption_mois}
                                         </p>
                                     )}
                                 </div>
                             ) : (
                                 <div className="space-y-2" ref={productDropdownRef}>
-                                    <label className="text-xs font-normal uppercase tracking-wider text-slate-500">
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                         {t('challenges:form.produits')}
                                     </label>
                                     <div className="relative">
@@ -988,9 +988,9 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
                                                                 className="w-full text-left px-4 py-2.5 hover:bg-slate-100 transition-colors flex items-center justify-between gap-2"
                                                             >
                                                                 <div className="min-w-0">
-                                                                    <div className="font-normal text-sm truncate">{p.name}</div>
+                                                                    <div className="font-bold text-sm truncate">{p.name}</div>
                                                                     {p.cip1 && (
-                                                                        <div className="text-caption text-slate-400 font-normal">{p.cip1}</div>
+                                                                        <div className="text-caption text-slate-400 font-bold">{p.cip1}</div>
                                                                     )}
                                                                 </div>
                                                                 {already && <Check className="size-4 text-emerald-600 shrink-0" />}

@@ -51,7 +51,7 @@ export default function Maintenance() {
       <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex items-center gap-3 mb-6 shadow-lg bg-amber-50 border border-amber-200 rounded-xl p-4">
         <AlertTriangle className="size-5 text-amber-600 shrink-0" />
         <div>
-          <h3 className="font-normal text-amber-800">{t('irreversible')}</h3>
+          <h3 className="font-bold text-amber-800">{t('irreversible')}</h3>
           <p className="text-sm text-amber-700">{t('warning_msg')}</p>
         </div>
       </m.div>

@@ -137,7 +137,7 @@ export default function ConfigOptionManager({
                   {icon}
                </div>
                <div>
-                  <h2 className="text-2xl font-normal tracking-tight text-slate-800">{title}</h2>
+                  <h2 className="text-2xl font-black tracking-tight text-slate-800">{title}</h2>
                   {subtitle && <p className="text-sm text-slate-400 font-medium">{subtitle}</p>}
                </div>
             </div>
@@ -155,7 +155,7 @@ export default function ConfigOptionManager({
                   />
                </div>
                <button
-                 className="inline-flex items-center gap-2 px-6 h-11 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm"
+                 className="inline-flex items-center gap-2 px-6 h-11 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
                  aria-label={t('common:actions.add')}
                  onClick={() => {
                    setEditingOption(null);
@@ -182,7 +182,7 @@ export default function ConfigOptionManager({
             <EmptyState
                className="h-64 bg-white rounded-2xl border-2 border-dashed border-slate-200"
                icon={<Settings className="size-8" />}
-               title={<span className="text-xl font-normal">{searchTerm ? t('common:no_results_found') : t('common:messages.no_data')}</span>}
+               title={<span className="text-xl font-black">{searchTerm ? t('common:no_results_found') : t('common:messages.no_data')}</span>}
             />
          ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -225,7 +225,7 @@ export default function ConfigOptionManager({
                         </div>
                      </div>
 
-                     <h3 className="text-lg font-normal mb-1 text-slate-800 group-hover:text-emerald-700 transition-colors">{option.label}</h3>
+                     <h3 className="text-lg font-bold mb-1 text-slate-800 group-hover:text-emerald-700 transition-colors">{option.label}</h3>
 
                      <div className="flex items-center gap-4 text-xs font-medium text-slate-400">
                         <div className="flex items-center gap-1">
@@ -256,7 +256,7 @@ export default function ConfigOptionManager({
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="col-span-2 sm:col-span-1">
-                 <label htmlFor="config-option-code" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.code_label')}</label>
+                 <label htmlFor="config-option-code" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.code_label')}</label>
                  <input
                    id="config-option-code"
                    type="text"
@@ -269,7 +269,7 @@ export default function ConfigOptionManager({
                  />
               </div>
               <div className="col-span-2 sm:col-span-1">
-                 <label htmlFor="config-option-order" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.order_label')}</label>
+                 <label htmlFor="config-option-order" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.category_manager.order_label')}</label>
                  <input
                    id="config-option-order"
                    type="number"
@@ -285,7 +285,7 @@ export default function ConfigOptionManager({
            </div>
 
            <div>
-              <label htmlFor="config-option-label" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.label_label')}</label>
+              <label htmlFor="config-option-label" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.label_label')}</label>
               <input
                 id="config-option-label"
                 type="text"
@@ -298,7 +298,7 @@ export default function ConfigOptionManager({
            </div>
 
            <div>
-              <label htmlFor="config-option-value" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.value_label')}</label>
+              <label htmlFor="config-option-value" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('stock:organisation.config_option_manager.value_label')}</label>
               <input
                 id="config-option-value"
                 type="text"
@@ -317,13 +317,13 @@ export default function ConfigOptionManager({
                    checked={formData.is_active}
                    onChange={e => setFormData({...formData, is_active: e.target.checked})}
                  />
-                 <span className="text-sm font-normal text-slate-500">{t('stock:organisation.config_option_manager.is_active_label')}</span>
+                 <span className="text-sm font-bold text-slate-500">{t('stock:organisation.config_option_manager.is_active_label')}</span>
               </label>
            </div>
 
            <div className="flex justify-end gap-3 pt-6 border-t border-slate-100">
               <button type="button" className="inline-flex items-center h-9 px-5 text-slate-600 hover:bg-slate-100 rounded-xl text-sm font-medium transition-colors" onClick={() => setIsModalOpen(false)}>{t('common:actions.cancel')}</button>
-              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-emerald-600 text-white rounded-xl text-sm font-normal hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 h-9 px-8 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                  {saving && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                  {editingOption ? t('stock:organisation.config_option_manager.update_btn') : t('stock:organisation.config_option_manager.save_btn')}
               </button>

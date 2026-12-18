@@ -84,7 +84,7 @@ export const InventaireListTable: React.FC<InventaireListTableProps> = ({
                         </th>
                         <th className="h-9 px-3 py-1.5">
                             {selectedIds.size > 0 ? (
-                                <span className="text-emerald-600 font-normal normal-case text-sm">
+                                <span className="text-emerald-600 font-semibold normal-case text-sm">
                                     {t('common:selection_count', { count: selectedIds.size })}
                                 </span>
                             ) : t('inventaire.list.date')}
@@ -114,8 +114,8 @@ export const InventaireListTable: React.FC<InventaireListTableProps> = ({
                             </td>
                             <td className="px-3 py-2 whitespace-nowrap">
                                 <div className="flex flex-col">
-                                    <span className={`font-normal text-slate-800 flex items-center gap-2`}>
-                                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-caption font-normal uppercase tracking-wider border
+                                    <span className={`font-semibold text-slate-800 flex items-center gap-2`}>
+                                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-caption font-bold uppercase tracking-wider border
                                             ${inv.inventory_type === 'GLOBAL' ? 'bg-slate-100 text-slate-600 border-slate-200' :
                                               inv.inventory_type === 'RESERVE' ? 'bg-amber-50 text-amber-600 border-amber-200' :
                                               'bg-blue-50 text-blue-600 border-blue-200'}`}>
@@ -145,7 +145,7 @@ export const InventaireListTable: React.FC<InventaireListTableProps> = ({
                                 {formatCurrency(inv.total_valeur_physique || 0)}
                             </td>
                             <td className="px-3 py-2 text-right">
-                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md font-mono font-normal text-sm border
+                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md font-mono font-semibold text-sm border
                                     ${(inv.total_ecart_valeur || 0) < 0 ? 'bg-red-50 text-red-500 border-red-200' :
                                       (inv.total_ecart_valeur || 0) > 0 ? 'bg-emerald-50 text-emerald-600 border-emerald-200' :
                                       'bg-slate-100 text-slate-400 border-slate-200'}`}

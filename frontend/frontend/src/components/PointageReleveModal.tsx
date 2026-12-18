@@ -176,9 +176,9 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
         <div className="p-4 bg-base-200/50 border-b border-base-200 shrink-0">
           <div className="flex flex-col md:flex-row gap-4 items-end">
             <div>
-              <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.provider_label')}</label>
+              <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.provider_label')}</label>
               <select 
-                className="w-full md:w-48 h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm font-normal text-base-content/90 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" 
+                className="w-full md:w-48 h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm font-bold text-base-content/90 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" 
                 value={selectedFournisseurId} 
                 onChange={e => setSelectedFournisseurId(e.target.value === '' ? '' : Number(e.target.value))}
               >
@@ -191,7 +191,7 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
             {selectedFournisseurId && (
               <>
                 <div>
-                  <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.month_label')}</label>
+                  <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.month_label')}</label>
                   <select className="w-full md:w-32 h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" value={month} onChange={e => setMonth(Number(e.target.value))} disabled={periodeType === 'CUSTOM'}>
                     {Array.from({length: 12}, (_, i) => i + 1).map(m => (
                       <option key={m} value={m}>{new Date(0, m - 1).toLocaleString(getLocale(), { month: 'short' })}</option>
@@ -199,7 +199,7 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
                   </select>
                 </div>
             <div>
-              <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.year_label')}</label>
+              <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.year_label')}</label>
               <select className="w-full md:w-24 h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" value={year} onChange={e => setYear(Number(e.target.value))} disabled={periodeType === 'CUSTOM'}>
                 {[currentYear - 1, currentYear, currentYear + 1].map(y => (
                   <option key={y} value={y}>{y}</option>
@@ -207,7 +207,7 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
               </select>
             </div>
             <div>
-              <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.target_period')}</label>
+              <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.target_period')}</label>
               <select className="w-full md:w-48 h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" value={periodeType} onChange={e => setPeriodeType(e.target.value)}>
                 <option value="MENSUELLER">{t('providers:pointage_modal.period_full')}</option>
                 <optgroup label={t('providers:pointage_modal.biweekly')}>
@@ -226,11 +226,11 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
             {periodeType === 'CUSTOM' && (
               <>
                 <div>
-                  <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.start_label')}</label>
+                  <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.start_label')}</label>
                   <LocalizedDateInput  className="h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" value={customStart} onChange={e => setCustomStart(e.target.value)} />
                 </div>
                 <div>
-                  <label className="block text-caption font-normal uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.end_label')}</label>
+                  <label className="block text-caption font-bold uppercase text-base-content/40 mb-1">{t('providers:pointage_modal.end_label')}</label>
                   <LocalizedDateInput  className="h-10 rounded-xl border border-base-300 bg-base-100 px-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" value={customEnd} onChange={e => setCustomEnd(e.target.value)} />
                 </div>
               </>
@@ -243,8 +243,8 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
 
             {data && (
                <div className="bg-base-100 px-4 py-2 rounded-lg border border-base-200 shadow-sm text-right">
-                 <div className="text-caption font-normal uppercase text-base-content/40">{t('providers:pointage_modal.total_period')}</div>
-                 <div className="text-lg font-normal text-purple-600 font-mono">
+                 <div className="text-caption font-bold uppercase text-base-content/40">{t('providers:pointage_modal.total_period')}</div>
+                 <div className="text-lg font-black text-purple-600 font-mono">
                    {formatCurrency(data.montant_total_periode)}
                  </div>
                </div>
@@ -269,14 +269,14 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
               <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              <h3 className="text-lg font-semibold text-base-content/80">{t('providers:pointage_modal.select_instruction')}</h3>
+              <h3 className="text-lg font-bold text-base-content/80">{t('providers:pointage_modal.select_instruction')}</h3>
             </div>
           ) : !data || data.factures.length === 0 ? (
             <div className="text-center flex-1 flex flex-col justify-center items-center bg-base-200/50 rounded-xl border border-slate-100">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <h3 className="text-lg font-semibold text-base-content/80">{t('providers:pointage_modal.empty')}</h3>
+              <h3 className="text-lg font-bold text-base-content/80">{t('providers:pointage_modal.empty')}</h3>
               <p className="text-sm text-base-content/60">{t('providers:pointage_modal.empty_subtitle', { start: dateRange.start, end: dateRange.end })}</p>
             </div>
           ) : (
@@ -284,12 +284,12 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
               {/* Pointage En Tête */}
               <div className="flex items-center justify-between p-3 border-b bg-base-200/50">
                 <div className="flex items-center gap-3">
-                   <Badge variant="default" className="px-2 py-0 text-[10px] font-normal">{t('providers:pointage_modal.pointed_count', { count: pointedIds.size, total: data.factures.length })}</Badge>
+                   <Badge variant="default" className="px-2 py-0 text-[10px] font-bold">{t('providers:pointage_modal.pointed_count', { count: pointedIds.size, total: data.factures.length })}</Badge>
                    <Button variant="outline" size="sm" className="h-6 px-3 text-xs rounded-full" onClick={toggleAll}>
                      {pointedIds.size === data.factures.length ? t('providers:pointage_modal.uncheck_all') : t('providers:pointage_modal.check_all')}
                    </Button>
                 </div>
-                <div className="text-sm font-normal text-base-content/90">
+                <div className="text-sm font-bold text-base-content/90">
                   {t('providers:pointage_modal.pointed_sum')} <span className="font-mono text-success bg-success/10 px-2 py-1 rounded ml-1">{formatCurrency(pointageSum)}</span>
                 </div>
               </div>
@@ -329,12 +329,12 @@ export default function PointageReleveModal({ isOpen, onClose, fournisseurs, onR
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
-                            <div className="font-mono text-xs font-normal bg-base-200 text-base-content/90 px-2 py-0.5 rounded inline-block">
+                            <div className="font-mono text-xs font-bold bg-base-200 text-base-content/90 px-2 py-0.5 rounded inline-block">
                               {f.numero_facture}
                             </div>
                           </td>
                           <td className="text-right px-3 py-2.5">
-                            <div className={`font-normal font-mono ${isPointed ? 'text-success' : 'text-base-content/90'}`}>
+                            <div className={`font-black font-mono ${isPointed ? 'text-success' : 'text-base-content/90'}`}>
                               {formatCurrency(f.montant)}
                             </div>
                           </td>

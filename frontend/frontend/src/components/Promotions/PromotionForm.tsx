@@ -266,11 +266,11 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                         {/* Info Section */}
                         <div className="md:col-span-2 space-y-6">
                             <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-                                <h3 className="text-xs font-normal uppercase text-slate-400 tracking-wider flex items-center gap-2">
+                                <h3 className="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-2">
                                     <ShoppingBag size={14} /> {t('promotions:form.general_info')}
                                 </h3>
                                 <div>
-                                    <label htmlFor="promo-pack-name" className="block text-sm font-normal text-slate-700 mb-1">{t('promotions:form.pack_name')}</label>
+                                    <label htmlFor="promo-pack-name" className="block text-sm font-semibold text-slate-700 mb-1">{t('promotions:form.pack_name')}</label>
                                     <Input
                                         id="promo-pack-name"
                                         type="text"
@@ -283,7 +283,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="promo-description" className="block text-sm font-normal text-slate-700 mb-1">{t('promotions:form.description')}</label>
+                                    <label htmlFor="promo-description" className="block text-sm font-semibold text-slate-700 mb-1">{t('promotions:form.description')}</label>
                                     <textarea
                                         id="promo-description"
                                         rows={2}
@@ -295,13 +295,13 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label htmlFor="promo-start-date" className="block text-sm font-normal text-slate-700 mb-1 flex items-center gap-2 text-emerald-600">
+                                        <label htmlFor="promo-start-date" className="block text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2 text-emerald-600">
                                             <Calendar size={14} /> {t('promotions:form.start_date')}
                                         </label>
                                         <LocalizedDateInput id="promo-start-date" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all" value={startDate} onChange={e => setStartDate(e.target.value)} required />
                                     </div>
                                     <div>
-                                        <label htmlFor="promo-end-date" className="block text-sm font-normal text-slate-700 mb-1 flex items-center gap-2 text-red-500">
+                                        <label htmlFor="promo-end-date" className="block text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2 text-red-500">
                                             <Calendar size={14} /> {t('promotions:form.end_date')}
                                         </label>
                                         <LocalizedDateInput id="promo-end-date" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 transition-all" value={endDate} onChange={e => setEndDate(e.target.value)} />
@@ -313,12 +313,12 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                         {/* Configuration Section */}
                         <div className="space-y-6">
                             <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
-                                <h3 className="text-xs font-normal uppercase text-slate-400 tracking-wider">{t('promotions:form.type_value')}</h3>
+                                <h3 className="text-xs font-bold uppercase text-slate-400 tracking-wider">{t('promotions:form.type_value')}</h3>
                                 <div>
-                                    <label htmlFor="promo-type" className="block text-sm font-normal text-slate-700 mb-1">{t('promotions:form.promo_type')}</label>
+                                    <label htmlFor="promo-type" className="block text-sm font-semibold text-slate-700 mb-1">{t('promotions:form.promo_type')}</label>
                                     <Select
                                         id="promo-type"
-                                        className="font-normal focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
+                                        className="font-semibold focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
                                         value={discountType}
                                         onChange={e => setDiscountType(e.target.value as DiscountType)}
                                     >
@@ -330,10 +330,10 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                 </div>
 
                                 <div>
-                                    <label htmlFor="promo-mode" className="block text-sm font-normal text-slate-700 mb-1">{t('promotions:form.application_mode')}</label>
+                                    <label htmlFor="promo-mode" className="block text-sm font-semibold text-slate-700 mb-1">{t('promotions:form.application_mode')}</label>
                                     <Select
                                         id="promo-mode"
-                                        className="font-normal focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
+                                        className="font-semibold focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
                                         value={applicationMode}
                                         onChange={e => setApplicationMode(e.target.value as ApplicationMode)}
                                     >
@@ -343,7 +343,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                     </Select>
                                 </div>
 
-                                <label htmlFor="promo-active" className="flex items-center gap-2 text-sm font-normal text-slate-700 cursor-pointer">
+                                <label htmlFor="promo-active" className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
                                     <Checkbox
                                         id="promo-active"
                                         checked={active}
@@ -354,21 +354,21 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
 
                                 {(discountType === DiscountType.PERCENTAGE || discountType === DiscountType.FIXED_AMOUNT || discountType === DiscountType.BUNDLE) && (
                                     <div className="bg-white p-3 rounded-lg border border-slate-200">
-                                        <label htmlFor="promo-value" className="block text-xs font-normal uppercase text-slate-500 mb-1">
+                                        <label htmlFor="promo-value" className="block text-xs font-bold uppercase text-slate-500 mb-1">
                                             {discountType === DiscountType.BUNDLE ? t('promotions:form.labels.pack_price') : t('promotions:form.labels.discount_value')}
                                         </label>
                                         <div className="relative">
                                             <Input
                                                 id="promo-value"
                                                 type="number"
-                                                className="text-2xl font-normal text-emerald-600 h-14 rounded-lg focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
+                                                className="text-2xl font-black text-emerald-600 h-14 rounded-lg focus-visible:ring-emerald-300 focus-visible:ring-offset-0"
                                                 value={value}
                                                 onChange={e => {
                                                     const parsed = e.target.value ? Number(e.target.value) : undefined;
                                                     setValue(prev => (parsed !== undefined && !Number.isNaN(parsed) ? parsed : prev));
                                                 }}
                                             />
-                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 font-normal text-slate-400">
+                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">
                                                 {discountType === DiscountType.PERCENTAGE ? '%' : t('common:currency')}
                                             </span>
                                         </div>
@@ -378,15 +378,15 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                 {discountType === DiscountType.BUY_X_GET_Y && (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div className="bg-white p-2 rounded-lg border border-slate-200">
-                                            <label htmlFor="promo-buy-qty" className="block text-caption font-normal uppercase text-slate-500">{t('promotions:form.labels.buy')}</label>
-                                            <Input id="promo-buy-qty" type="number" className="h-9 font-normal focus-visible:ring-emerald-300 focus-visible:ring-offset-0" value={buyQuantity} onChange={e => {
+                                            <label htmlFor="promo-buy-qty" className="block text-caption font-bold uppercase text-slate-500">{t('promotions:form.labels.buy')}</label>
+                                            <Input id="promo-buy-qty" type="number" className="h-9 font-bold focus-visible:ring-emerald-300 focus-visible:ring-offset-0" value={buyQuantity} onChange={e => {
                                                 const parsed = e.target.value ? Number(e.target.value) : undefined;
                                                 setBuyQuantity(prev => (parsed !== undefined && !Number.isNaN(parsed) && parsed > 0 ? parsed : prev));
                                             }} min="1" />
                                         </div>
                                         <div className="bg-white p-2 rounded-lg border border-slate-200">
-                                            <label htmlFor="promo-get-qty" className="block text-caption font-normal uppercase text-slate-500">{t('promotions:form.labels.get')}</label>
-                                            <Input id="promo-get-qty" type="number" className="h-9 font-normal text-emerald-600 focus-visible:ring-emerald-300 focus-visible:ring-offset-0" value={getQuantity} onChange={e => {
+                                            <label htmlFor="promo-get-qty" className="block text-caption font-bold uppercase text-slate-500">{t('promotions:form.labels.get')}</label>
+                                            <Input id="promo-get-qty" type="number" className="h-9 font-bold text-emerald-600 focus-visible:ring-emerald-300 focus-visible:ring-offset-0" value={getQuantity} onChange={e => {
                                                 const parsed = e.target.value ? Number(e.target.value) : undefined;
                                                 setGetQuantity(prev => (parsed !== undefined && !Number.isNaN(parsed) && parsed >= 0 ? parsed : prev));
                                             }} />
@@ -401,7 +401,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                     <div className="mt-8">
                         <div className="flex flex-col gap-4">
                             <div className="flex items-center justify-between">
-                                <h3 className="font-normal text-lg flex items-center gap-2 text-slate-800">
+                                <h3 className="font-bold text-lg flex items-center gap-2 text-slate-800">
                                     <Package size={20} className="text-violet-600" />
                                     {t('promotions:form.products.title')}
                                 </h3>
@@ -456,11 +456,11 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                                 )}
                                             >
                                                 <TableCell>
-                                                    <div className="font-normal text-slate-800">{p.name}</div>
+                                                    <div className="font-semibold text-slate-800">{p.name}</div>
                                                     <div className="text-caption font-mono text-slate-400">{p.cip1 ? String(p.cip1) : '#'+p.id}</div>
                                                 </TableCell>
                                                 <TableCell className="text-center">
-                                                    <span className={cn("font-normal", p.stock !== undefined && p.stock <= 0 ? 'text-red-500' : 'text-emerald-600')}>
+                                                    <span className={cn("font-bold", p.stock !== undefined && p.stock <= 0 ? 'text-red-500' : 'text-emerald-600')}>
                                                         {p.stock ?? t('common:not_available')}
                                                     </span>
                                                 </TableCell>
@@ -478,7 +478,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                                             <input
                                                                 type="number"
                                                                 aria-label={`${t('promotions:form.products.table.qty')} — ${p.name}`}
-                                                                className="w-12 text-center bg-transparent border-none font-normal text-sm text-slate-700 focus:outline-none"
+                                                                className="w-12 text-center bg-transparent border-none font-bold text-sm text-slate-700 focus:outline-none"
                                                                 value={p.quantity || 1}
                                                                 onChange={(e) => {
                                                                     const parsed = e.target.value ? Number(e.target.value) : undefined;
@@ -504,7 +504,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
                                                 </TableCell>
                                                 {discountType !== DiscountType.BUNDLE && (
                                                     <TableCell className="text-right">
-                                                         <Badge variant="secondary" className="text-xs font-normal">
+                                                         <Badge variant="secondary" className="text-xs font-bold">
                                                             {discountType === DiscountType.BUY_X_GET_Y ? (
                                                                 t('promotions:form.products.table.offered', { count: getQuantity })
                                                             ) : (
@@ -535,7 +535,7 @@ const PromotionForm: React.FC<PromotionFormProps> = ({ onClose, onSave, initialD
 
                 {/* Footer */}
                 <DialogFooter className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
-                    <div className="flex gap-4 text-xs font-normal text-slate-400 uppercase">
+                    <div className="flex gap-4 text-xs font-bold text-slate-400 uppercase">
                         <span>{t('promotions:form.status.label')}: {loading ? t('promotions:form.status.loading') : t('promotions:form.status.ready')}</span>
                         {discountType === DiscountType.BUNDLE && (
                             <span className="text-violet-600">{t('promotions:form.status.total_fixed', { value, currency: t('common:currency') })}</span>

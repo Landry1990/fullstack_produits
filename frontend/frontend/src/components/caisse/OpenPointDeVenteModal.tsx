@@ -266,7 +266,7 @@ export const OpenPointDeVenteModal: React.FC<OpenPointDeVenteModalProps> = ({
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="font-normal text-slate-900 truncate">{poste.nom}</p>
+                          <p className="font-bold text-slate-900 truncate">{poste.nom}</p>
                           {isSelected && (
                             <div className="size-5 rounded-full bg-indigo-500 text-white flex items-center justify-center shrink-0">
                               <Check className="size-3" />

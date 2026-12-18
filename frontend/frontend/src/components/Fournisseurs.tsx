@@ -44,7 +44,7 @@ export default function Fournisseurs() {
               <Building2 className="size-5 text-emerald-600" />
            </div>
            <div>
-              <h1 className="text-lg font-normal text-slate-800">{t('providers:title')}</h1>
+              <h1 className="text-lg font-bold text-slate-800">{t('providers:title')}</h1>
               <p className="text-xs text-slate-500 font-medium">{t('providers:subtitle')}</p>
            </div>
         </div>

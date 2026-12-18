@@ -54,7 +54,7 @@ const HelpShortcuts: React.FC<HelpShortcutsProps> = ({ search }) => {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-normal text-base-content">{t('shortcuts.title')}</h2>
+        <h2 className="text-lg font-bold text-base-content">{t('shortcuts.title')}</h2>
         <p className="text-sm text-base-content/60">{t('shortcuts.description')}</p>
       </div>
 

@@ -78,7 +78,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
             disabled={formData.is_superuser || formData.role === 'VENDEUR'}
           />
           <div className="flex flex-col">
-            <span className="font-normal text-xs group-hover:text-success transition-colors">{t(p.labelKey)}</span>
+            <span className="font-bold text-xs group-hover:text-success transition-colors">{t(p.labelKey)}</span>
             {p.descKey && <span className="text-caption opacity-60 leading-none mt-0.5">{t(p.descKey)}</span>}
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
         />
         <label className="text-sm font-medium select-none text-slate-600 dark:text-slate-300">{t(p.labelKey)}</label>
         {isDerogation(p.key) && (
-          <span className="ml-auto text-[10px] font-normal uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
+          <span className="ml-auto text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
             {t('groupes.derogation', { defaultValue: 'dérogation' })}
           </span>
         )}
@@ -105,7 +105,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
     <div className="space-y-4">
       <Card className="p-4">
         <div className="flex items-center gap-3">
-          <Label htmlFor="groupe-select" className="whitespace-nowrap font-normal text-xs uppercase tracking-wider">
+          <Label htmlFor="groupe-select" className="whitespace-nowrap font-bold text-xs uppercase tracking-wider">
             {t('groupes.groupe', { defaultValue: 'Groupe de permissions' })}
           </Label>
           <Select
@@ -147,7 +147,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-2 mb-4 border-l-2 border-success pl-3 bg-success/10 py-1 rounded-r-lg">
-            <h4 className="font-normal text-xs uppercase tracking-widest text-success">{t('modal.special_permissions')}</h4>
+            <h4 className="font-bold text-xs uppercase tracking-widest text-success">{t('modal.special_permissions')}</h4>
           </div>
           <div className="grid grid-cols-1 gap-3">
             {PERMISSIONS_META.filter(p => p.group === 'operations').map(renderPermission)}
@@ -156,7 +156,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
               <div className="flex items-center gap-2">
                 <Label htmlFor="max-discount-rate">{t('form.max_discount')}</Label>
                 {isRateDerogation && (
-                  <span className="text-[10px] font-normal uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
                     {t('groupes.derogation', { defaultValue: 'dérogation' })}
                   </span>
                 )}
@@ -175,7 +175,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
 
         <Card className="p-6">
           <div className="flex items-center gap-2 mb-4 border-l-2 border-error pl-3 bg-error/10 py-1 rounded-r-lg">
-            <h4 className="font-normal text-xs uppercase tracking-widest text-error">{t('modal.security_sudo')}</h4>
+            <h4 className="font-bold text-xs uppercase tracking-widest text-error">{t('modal.security_sudo')}</h4>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {PERMISSIONS_META.filter(p => p.group === 'sudo').map(renderPermission)}
@@ -187,7 +187,7 @@ export default function UserPermissionsTab({ form, onApplyToRole }: Props) {
         <Card className="p-6 bg-warning/5 border-warning/20">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h4 className="font-normal text-xs uppercase tracking-wider text-warning flex items-center gap-2">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-warning flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 {t('form.apply_to_role')}
               </h4>

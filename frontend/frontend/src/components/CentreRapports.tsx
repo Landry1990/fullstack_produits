@@ -94,10 +94,10 @@ export default function CentreRapports() {
                 {/* Mobile top bar (menu) */}
                 <div className="md:hidden border-b border-slate-200 bg-white/90 backdrop-blur-sm px-3 py-2 flex items-center justify-between print:hidden z-10">
                     <div className="min-w-0">
-                        <div className="text-[11px] font-normal uppercase tracking-wider text-slate-400">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             {t('title')}
                         </div>
-                        <div className="text-xs font-normal text-slate-600 truncate">
+                        <div className="text-xs font-semibold text-slate-600 truncate">
                             {selectedQuery
                                 ? t(`queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name })
                                 : t('select_query_prompt', { defaultValue: 'Sélectionnez un rapport' })
@@ -128,7 +128,7 @@ export default function CentreRapports() {
                                                 <LayoutPanelTop className="size-5" />
                                             </div>
                                             <div className="min-w-0">
-                                                <h1 className="text-lg font-normal text-slate-800 truncate">
+                                                <h1 className="text-lg font-semibold text-slate-800 truncate">
                                                     {t(`queries.${selectedQuery.id}.name`, { defaultValue: selectedQuery.name })}
                                                 </h1>
                                                 <p className="hidden xl:block text-xs text-slate-500 truncate mt-0.5">
@@ -143,7 +143,7 @@ export default function CentreRapports() {
                                                 <div className="flex bg-slate-100 p-1 rounded-lg w-full sm:w-auto">
                                                     <button
                                                         onClick={() => actions.setParams({ ...params, grouper_par: '' })}
-                                                        className={`h-8 px-3 rounded-md flex-1 font-normal text-xs transition-all cursor-pointer ${
+                                                        className={`h-8 px-3 rounded-md flex-1 font-semibold text-xs transition-all cursor-pointer ${
                                                           !params.grouper_par ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                                                         }`}
                                                     >
@@ -151,7 +151,7 @@ export default function CentreRapports() {
                                                     </button>
                                                     <button
                                                         onClick={() => actions.setParams({ ...params, grouper_par: 'produit' })}
-                                                        className={`h-8 px-3 rounded-md flex-1 font-normal text-xs transition-all cursor-pointer ${
+                                                        className={`h-8 px-3 rounded-md flex-1 font-semibold text-xs transition-all cursor-pointer ${
                                                           params.grouper_par === 'produit' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                                                         }`}
                                                     >
@@ -266,7 +266,7 @@ export default function CentreRapports() {
                                 <div className="size-20 rounded-2xl bg-white flex items-center justify-center mb-5 border border-slate-200 shadow-sm">
                                     <LayoutPanelTop className="size-10 text-slate-300" />
                                 </div>
-                                <h2 className="text-lg font-normal text-slate-600">
+                                <h2 className="text-lg font-semibold text-slate-600">
                                     {t('title')}
                                 </h2>
                                 <p className="text-sm text-slate-400 mt-1 max-w-sm text-center">

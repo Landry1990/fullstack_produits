@@ -68,7 +68,7 @@ export function UpdateTab({
             <DownloadCloud className="w-5 h-5 text-indigo-600" />
           </div>
           <div>
-            <h2 className="text-lg font-normal text-gray-900">{t('update_title')}</h2>
+            <h2 className="text-lg font-bold text-gray-900">{t('update_title')}</h2>
             <p className="text-xs text-gray-500">{t('update_subtitle')}</p>
           </div>
         </div>
@@ -160,7 +160,7 @@ export function UpdateTab({
           <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <span className="text-sm font-normal text-emerald-900">{t('update_success_title')}</span>
+              <span className="text-sm font-bold text-emerald-900">{t('update_success_title')}</span>
             </div>
             <p className="text-sm text-emerald-700">{t('update_success_desc')}</p>
             <button
@@ -179,7 +179,7 @@ export function UpdateTab({
             <div className="flex items-start gap-3 mb-3">
               <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-normal text-red-900">{t('update_warning_title')}</p>
+                <p className="text-sm font-bold text-red-900">{t('update_warning_title')}</p>
                 <ul className="text-xs text-red-700 mt-2 space-y-1 list-disc list-inside">
                   <li>{t('update_warning_1')}</li>
                   <li>{t('update_warning_2')}</li>
@@ -231,7 +231,7 @@ export function UpdateTab({
 
         {/* Configuration de l'heure de mise à jour */}
         <div className="mt-6 pt-4 border-t border-gray-100">
-          <h3 className="text-xs font-normal uppercase tracking-wider text-gray-400 mb-3">{t('update_schedule_title')}</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">{t('update_schedule_title')}</h3>
 
           {loadingSchedule ? (
             <div className="space-y-3" aria-busy="true" aria-label={t('update_schedule_loading')}>
@@ -299,21 +299,21 @@ export function UpdateTab({
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>
                     {t('update_info_1_prefix')}
-                    <span className="font-normal text-gray-800">{t('update_info_1_strong')}</span>
+                    <span className="font-semibold text-gray-800">{t('update_info_1_strong')}</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>
                     {t('update_info_2_prefix')}
-                    <span className="font-normal text-gray-800">{t('update_info_2_strong')}</span>
+                    <span className="font-semibold text-gray-800">{t('update_info_2_strong')}</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>
                     {t('update_info_3_prefix')}
-                    <span className="font-normal text-gray-800">{t('update_info_3_strong')}</span>
+                    <span className="font-semibold text-gray-800">{t('update_info_3_strong')}</span>
                   </span>
                 </div>
               </div>

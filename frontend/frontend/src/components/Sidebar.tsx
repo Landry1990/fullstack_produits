@@ -102,13 +102,13 @@ function CollapsedFlyoutMenu({
           onBlur={scheduleClose}
         >
           <li className="px-3 py-2 border-b border-slate-800 mb-1">
-            <span className="text-label font-normal text-emerald-400 uppercase tracking-wider">{item.label}</span>
+            <span className="text-label font-bold text-emerald-400 uppercase tracking-wider">{item.label}</span>
           </li>
           {subGroups.map((grp, gi) => (
             <Fragment key={grp.group ?? gi}>
               {grp.group && (
                 <li aria-hidden="true" className="px-3 pt-2 pb-0.5">
-                  <span className="text-caption font-normal uppercase tracking-wider text-slate-400">
+                  <span className="text-caption font-bold uppercase tracking-wider text-slate-400">
                     {t(`menu_groups.${grp.group}`)}
                   </span>
                 </li>
@@ -121,7 +121,7 @@ function CollapsedFlyoutMenu({
                     className={({ isActive }) => cn(
                       "block rounded-lg text-sm py-2 px-3 transition-all",
                       isActive
-                        ? 'bg-emerald-500/20 text-emerald-300 font-normal border-l-2 border-l-emerald-500'
+                        ? 'bg-emerald-500/20 text-emerald-300 font-semibold border-l-2 border-l-emerald-500'
                         : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-2 border-l-transparent'
                     )}
                   >
@@ -291,7 +291,7 @@ export default function Sidebar() {
                     <Fragment key={grp.group ?? gi}>
                       {grp.group && (
                         <li aria-hidden="true" className="px-2 pt-2 pb-0.5">
-                          <span className="text-caption font-normal uppercase tracking-wider text-slate-400">
+                          <span className="text-caption font-bold uppercase tracking-wider text-slate-400">
                             {t(`menu_groups.${grp.group}`)}
                           </span>
                         </li>
@@ -305,13 +305,13 @@ export default function Sidebar() {
                             className={({ isActive }) => cn(
                               "flex items-center justify-between px-3 py-1.5 rounded-lg text-sm transition-all",
                               isActive
-                              ? 'bg-emerald-500/20 text-emerald-300 font-normal border-l-2 border-l-emerald-500'
+                              ? 'bg-emerald-500/20 text-emerald-300 font-semibold border-l-2 border-l-emerald-500'
                               : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-2 border-l-transparent'
                             )}
                           >
                             <span className="truncate">{sub.label}</span>
                             {sub.key === 'inventaire_reappro' && reapproStats && reapproStats.product_count > 0 && (
-                              <span className="ml-2 shrink-0 bg-red-500 text-white text-caption font-normal px-2 py-0.5 rounded-full">
+                              <span className="ml-2 shrink-0 bg-red-500 text-white text-caption font-bold px-2 py-0.5 rounded-full">
                                 {reapproStats.product_count}
                               </span>
                             )}
@@ -345,7 +345,7 @@ export default function Sidebar() {
               ? 'justify-center w-full h-10'
               : 'gap-3 px-3 py-2.5',
             isActive
-              ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 font-normal border-l-4 border-l-emerald-300'
+              ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 font-semibold border-l-4 border-l-emerald-300'
               : 'text-slate-400 hover:text-white hover:bg-slate-800 border-l-4 border-l-transparent'
           )}
         >
@@ -396,10 +396,10 @@ export default function Sidebar() {
           </div>
           {!effectiveCollapsed && (
             <div className="min-w-0 flex-1">
-              <h1 className="text-sm font-normal text-white tracking-widest uppercase leading-none truncate">
+              <h1 className="text-sm font-bold text-white tracking-widest uppercase leading-none truncate">
                 {licence?.pharmacie_nom || 'Zenith'}
               </h1>
-              <p className="text-caption font-normal text-primary uppercase tracking-[0.15em] mt-0.5 truncate">
+              <p className="text-caption font-semibold text-primary uppercase tracking-[0.15em] mt-0.5 truncate">
                 {licence?.pharmacien_nom || t('app_subtitle')}
               </p>
             </div>
@@ -432,7 +432,7 @@ export default function Sidebar() {
             <m.div className="px-3" variants={staggerContainer} initial="hidden" animate="show">
               {menuGroups.map((group) => (
                 <m.div variants={fadeInUp} key={group.category}>
-                  <h3 className="text-caption font-normal uppercase tracking-wider text-slate-400 px-1 mt-4 mb-1.5">
+                  <h3 className="text-caption font-semibold uppercase tracking-wider text-slate-400 px-1 mt-4 mb-1.5">
                     {t(`sidebar:categories.${group.category}`)}
                   </h3>
                   <m.ul variants={staggerGrid} className="flex flex-col gap-0.5">
@@ -448,7 +448,7 @@ export default function Sidebar() {
         <div className="shrink-0 px-4 py-4 border-t border-white/10">
           <div className="flex items-center gap-2">
             <div className="size-2 rounded-full bg-primary shadow-[0_0_6px] shadow-primary/50"></div>
-            <span className="text-caption font-normal text-white/60 uppercase tracking-wider truncate">Zenith OS</span>
+            <span className="text-caption font-semibold text-white/60 uppercase tracking-wider truncate">Zenith OS</span>
             <span className="text-caption text-white/50 font-mono ml-auto" title={formatVersion()}>{formatVersion().split('.').slice(0,2).join('.')}</span>
           </div>
         </div>

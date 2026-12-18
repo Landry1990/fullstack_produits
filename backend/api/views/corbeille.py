@@ -360,7 +360,7 @@ class CorbeilleViewSet(ViewSet):
 
         # Suppression définitive irréversible : sudo + superadministrateur exigé
         # (même garde-fou que reset_all_stock).
-        validation_user, error_res = validate_sudo_mode(request)
+        validation_user, error_res = validate_sudo_mode(request, action_label='Suppression définitive (corbeille)')
         if error_res:
             return error_res
         if not validation_user.is_superuser:
@@ -421,7 +421,7 @@ class CorbeilleViewSet(ViewSet):
     def empty(self, request):
         """Empty the entire trash bin (permanent delete all inactive items)."""
         # Vidage complet irréversible : sudo + superadministrateur exigé.
-        validation_user, error_res = validate_sudo_mode(request)
+        validation_user, error_res = validate_sudo_mode(request, action_label='Vidage de la corbeille')
         if error_res:
             return error_res
         if not validation_user.is_superuser:

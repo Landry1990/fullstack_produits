@@ -63,7 +63,7 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
             {/* Header */}
             <div className="border-b border-slate-200 pb-4 flex items-start justify-between gap-4">
                 <div>
-                    <h2 className="text-xl font-normal text-slate-800">
+                    <h2 className="text-xl font-bold text-slate-800">
                         {t('queries.recap_valeur_stock.name')}
                     </h2>
                     <p className="text-sm text-slate-500 mt-1">
@@ -86,23 +86,23 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="border border-slate-200 rounded-xl p-5">
                     <p className="text-xs text-slate-500 mb-1">{t('stock_valuation.pdf_total_ht')}</p>
-                    <p className="text-xl font-normal text-slate-800">{fmt(d.total_ht)}</p>
+                    <p className="text-xl font-bold text-slate-800">{fmt(d.total_ht)}</p>
                 </div>
                 <div className="border border-slate-200 rounded-xl p-5">
                     <p className="text-xs text-slate-500 mb-1">{t('stock_valuation.tva_total')}</p>
-                    <p className="text-xl font-normal text-slate-800">{fmt(d.total_tva)}</p>
+                    <p className="text-xl font-bold text-slate-800">{fmt(d.total_tva)}</p>
                 </div>
                 <div className="border border-slate-200 rounded-xl p-5">
                     <p className="text-xs text-slate-500 mb-1">
                         {t('stock_valuation.pdf_total_value', { type: d.is_pmp ? 'PMP' : 'TTC' })}
                     </p>
-                    <p className="text-xl font-normal text-slate-800">{fmt(d.total_ttc)}</p>
+                    <p className="text-xl font-bold text-slate-800">{fmt(d.total_ttc)}</p>
                 </div>
             </div>
 
             {/* TVA Breakdown Table */}
             <div>
-                <h3 className="text-sm font-normal text-slate-700 mb-3">
+                <h3 className="text-sm font-bold text-slate-700 mb-3">
                     {t('stock_valuation.tva_section_title')}
                 </h3>
                 <div className="overflow-x-auto">
@@ -121,7 +121,7 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
                                     <td className="py-2 px-3 text-slate-700">{item.rate}%</td>
                                     <td className="py-2 px-3 text-right text-slate-700">{fmt(item.ht)}</td>
                                     <td className="py-2 px-3 text-right text-slate-700">{fmt(item.tva)}</td>
-                                    <td className="py-2 px-3 text-right font-normal text-slate-800">{fmt(item.ttc)}</td>
+                                    <td className="py-2 px-3 text-right font-bold text-slate-800">{fmt(item.ttc)}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -132,7 +132,7 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
             {/* Group Breakdown Table (if present) */}
             {d.group_breakdown && d.group_breakdown.length > 0 && (
                 <div>
-                    <h3 className="text-sm font-normal text-slate-700 mb-3">
+                    <h3 className="text-sm font-bold text-slate-700 mb-3">
                         {t('stock_valuation.group_section_title', { group: d.group_by })}
                     </h3>
                     <div className="overflow-x-auto">
@@ -151,14 +151,14 @@ const StockValuationReport: React.FC<Props> = ({ data }) => {
                                         <td className="py-2 px-3 text-slate-700">{item.name}</td>
                                         <td className="py-2 px-3 text-right text-slate-700">{fmt(item.ht)}</td>
                                         <td className="py-2 px-3 text-right text-slate-700">{fmt(item.tva)}</td>
-                                        <td className="py-2 px-3 text-right font-normal text-slate-800">{fmt(item.ttc)}</td>
+                                        <td className="py-2 px-3 text-right font-bold text-slate-800">{fmt(item.ttc)}</td>
                                     </tr>
                                 ))}
                                 <tr className="border-t-2 border-slate-200">
-                                    <td className="py-2 px-3 font-normal text-slate-800">{t('common:total')}</td>
-                                    <td className="py-2 px-3 text-right font-normal text-slate-800">{fmt(d.total_ht)}</td>
-                                    <td className="py-2 px-3 text-right font-normal text-slate-800">{fmt(d.total_tva)}</td>
-                                    <td className="py-2 px-3 text-right font-normal text-slate-800">{fmt(d.total_ttc)}</td>
+                                    <td className="py-2 px-3 font-bold text-slate-800">{t('common:total')}</td>
+                                    <td className="py-2 px-3 text-right font-bold text-slate-800">{fmt(d.total_ht)}</td>
+                                    <td className="py-2 px-3 text-right font-bold text-slate-800">{fmt(d.total_tva)}</td>
+                                    <td className="py-2 px-3 text-right font-bold text-slate-800">{fmt(d.total_ttc)}</td>
                                 </tr>
                             </tbody>
                         </table>

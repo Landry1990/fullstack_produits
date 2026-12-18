@@ -121,17 +121,17 @@ export const AvoirsTable: React.FC<AvoirsTableProps> = ({
                 <Table className="w-full table-fixed text-sm">
                     <TableHeader className="sticky top-0 z-10">
                         <TableRow className="bg-slate-50 border-b border-slate-100 hover:bg-slate-50">
-                            <TableHead className="w-12 px-3 py-2 text-center text-xs font-normal uppercase tracking-wide text-slate-500">
+                            <TableHead className="w-12 px-3 py-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 <span className="sr-only">{t('common:single_selection')}</span>
                             </TableHead>
-                            <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.date')}</TableHead>
-                            <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.numero')}</TableHead>
-                            <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.fournisseur')}</TableHead>
-                            <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.type')}</TableHead>
-                            <TableHead className="w-14 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.lines')}</TableHead>
+                            <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.date')}</TableHead>
+                            <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.numero')}</TableHead>
+                            <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.fournisseur')}</TableHead>
+                            <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.type')}</TableHead>
+                            <TableHead className="w-14 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.lines')}</TableHead>
                             <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.table.montant')}</TableHead>
-                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
-                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right"></TableHead>
+                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
+                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right"></TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -216,14 +216,14 @@ export const AvoirsTable: React.FC<AvoirsTableProps> = ({
                             </TableHead>
                         ) : (
                             <>
-                                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.date')}</TableHead>
-                                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.numero')}</TableHead>
-                                <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.fournisseur')}</TableHead>
-                                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.type')}</TableHead>
-                                <TableHead className="w-14 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.lines')}</TableHead>
+                                <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.date')}</TableHead>
+                                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.numero')}</TableHead>
+                                <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.fournisseur')}</TableHead>
+                                <TableHead className="w-36 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.table.type')}</TableHead>
+                                <TableHead className="w-14 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.lines')}</TableHead>
                                 <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.table.montant')}</TableHead>
-                                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
-                                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right"></TableHead>
+                                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
+                                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right"></TableHead>
                             </>
                         )}
                     </TableRow>
@@ -258,7 +258,7 @@ export const AvoirsTable: React.FC<AvoirsTableProps> = ({
                                     )}
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
-                                    <div className="font-normal text-slate-900 text-sm">
+                                    <div className="font-semibold text-slate-900 text-sm">
                                         {format(new Date(avoir.created_at || avoir.date), 'dd/MM/yyyy', { locale: i18n.language === 'fr' ? fr : enUS })}
                                     </div>
                                     <div className="text-caption text-slate-500 mt-0.5 font-medium">
@@ -266,23 +266,23 @@ export const AvoirsTable: React.FC<AvoirsTableProps> = ({
                                     </div>
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
-                                    <span className="font-mono text-xs font-normal text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap inline-block max-w-full overflow-hidden text-ellipsis">
+                                    <span className="font-mono text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded whitespace-nowrap inline-block max-w-full overflow-hidden text-ellipsis">
                                         {avoir.numero}
                                     </span>
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
-                                    <div className="font-normal text-slate-700 text-sm leading-tight truncate" title={avoir.fournisseur_name || ''}>
+                                    <div className="font-semibold text-slate-700 text-sm leading-tight truncate" title={avoir.fournisseur_name || ''}>
                                         {avoir.fournisseur_name || <span className="text-slate-300 italic text-xs">—</span>}
                                     </div>
                                 </TableCell>
                                 <TableCell className="px-3 py-2">
-                                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-caption font-normal border uppercase tracking-wide whitespace-nowrap ${getTypeAvoirStyle(avoir.type_avoir)}`}>
+                                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-caption font-bold border uppercase tracking-wide whitespace-nowrap ${getTypeAvoirStyle(avoir.type_avoir)}`}>
                                         {getTypeAvoirLabel(avoir.type_avoir, t)}
                                     </span>
                                 </TableCell>
                                 <TableCell className="px-3 py-2 text-center">
                                     {nbLignes !== null ? (
-                                        <span className="inline-flex items-center justify-center size-6 rounded-full bg-slate-100 text-label font-normal text-slate-600">
+                                        <span className="inline-flex items-center justify-center size-6 rounded-full bg-slate-100 text-label font-bold text-slate-600">
                                             {nbLignes}
                                         </span>
                                     ) : (
@@ -290,12 +290,12 @@ export const AvoirsTable: React.FC<AvoirsTableProps> = ({
                                     )}
                                 </TableCell>
                                 <TableCell className="px-3 py-2 text-right">
-                                    <span className={`font-mono font-semibold text-sm ${montant > 0 ? 'text-slate-700' : 'text-slate-300'}`}>
+                                    <span className={`font-mono font-bold text-sm ${montant > 0 ? 'text-slate-700' : 'text-slate-300'}`}>
                                         {formatCurrency(montant)}
                                     </span>
                                 </TableCell>
                                 <TableCell className="px-3 py-2 text-center">
-                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-normal border uppercase tracking-wide ${getStatusStyle(avoir.status_display || avoir.status)}`}>
+                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-bold border uppercase tracking-wide ${getStatusStyle(avoir.status_display || avoir.status)}`}>
                                         {getStatusLabel(avoir.status_display || avoir.status, t)}
                                     </span>
                                 </TableCell>

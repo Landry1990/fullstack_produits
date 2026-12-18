@@ -130,7 +130,7 @@ export default function ImportProductsModal({ onClose, onSuccess, requireConfirm
             <div className="p-2 bg-primary/10 rounded-lg">
               <Upload className="size-5 text-primary" />
             </div>
-            <h3 className="text-base font-semibold text-base-content">{t('products:import.title')}</h3>
+            <h3 className="text-base font-bold text-base-content">{t('products:import.title')}</h3>
           </div>
           <button
             onClick={onClose}
@@ -209,7 +209,7 @@ export default function ImportProductsModal({ onClose, onSuccess, requireConfirm
                      <Loader2 className="size-3.5 animate-spin" />
                      {statusMessage || t('products:import.uploading')}
                    </span>
-                   <span className="font-normal text-base-content">{progress}%</span>
+                   <span className="font-semibold text-base-content">{progress}%</span>
                  </div>
                  <div className="w-full bg-base-200 rounded-full h-2 overflow-hidden">
                    <div className="bg-indigo-500 h-2 rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />

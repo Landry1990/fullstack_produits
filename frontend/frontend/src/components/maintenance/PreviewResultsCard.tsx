@@ -23,7 +23,7 @@ export function PreviewResultsCard({ preview, totalCount }: PreviewResultsCardPr
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-slate-200 mt-6">
       <div className="p-6">
-        <h2 className="text-lg font-normal flex items-center gap-2 mb-4">
+        <h2 className="text-lg font-bold flex items-center gap-2 mb-4">
           <Eye className="size-5 text-blue-600" />
           {t('preview_title', { count: totalCount })}
         </h2>

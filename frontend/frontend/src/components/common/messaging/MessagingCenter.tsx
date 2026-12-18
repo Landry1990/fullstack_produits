@@ -251,7 +251,7 @@ export function MessagingCenter({ currentUser, isOpen, onMessageRead }: Messagin
                 mobileShowDetail ? 'hidden md:block' : ''
               }`}
             >
-              <h4 className="text-sm font-normal text-slate-500 uppercase tracking-wider mb-3 px-1">
+              <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">
                 {activeTab === 'received' && t('received.title')}
                 {activeTab === 'sent' && t('sent.title')}
                 {activeTab === 'archived' && t('archived_messages')}

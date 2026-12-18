@@ -115,7 +115,7 @@ export default function SudoValidationModal({
                 )}
 
                 <div>
-                    <label className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2">
                         {t('common:sudo.validate_password')}
                         <span className="text-error ml-2 normal-case">{t('common:sudo.validate_required')}</span>
                     </label>

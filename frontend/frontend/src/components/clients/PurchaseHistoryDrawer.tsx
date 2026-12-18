@@ -156,14 +156,14 @@ export default function PurchaseHistoryDrawer({
                 <HistoryIcon className="size-5" />
               </div>
               <div>
-                <h3 id="purchase-history-drawer-title" className="text-lg font-semibold text-slate-800 tracking-tight">{t('clients:sections.purchase_history')}</h3>
-                <p className="text-xs font-normal text-slate-400 uppercase tracking-widest">{data?.client_name}</p>
+                <h3 id="purchase-history-drawer-title" className="text-lg font-black text-slate-800 tracking-tight">{t('clients:sections.purchase_history')}</h3>
+                <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{data?.client_name}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleOpenAlerte}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-normal border border-orange-200 text-orange-600 bg-orange-50 hover:bg-orange-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-orange-200 text-orange-600 bg-orange-50 hover:bg-orange-100 transition-colors"
               >
                 <AlertTriangle className="size-3.5" />
                 {t('clients:history.edit_alerte', 'Alerte')}
@@ -182,7 +182,7 @@ export default function PurchaseHistoryDrawer({
                 role="tab"
                 aria-selected={activeTab === tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-4 py-2 text-xs font-normal rounded-t-lg border-b-2 transition-colors ${activeTab === tab.key ? 'text-indigo-600 border-indigo-500 bg-indigo-50/50' : 'text-slate-400 border-transparent hover:text-slate-600'}`}
+                className={`px-4 py-2 text-xs font-bold rounded-t-lg border-b-2 transition-colors ${activeTab === tab.key ? 'text-indigo-600 border-indigo-500 bg-indigo-50/50' : 'text-slate-400 border-transparent hover:text-slate-600'}`}
               >
                 {tab.label}
               </button>
@@ -195,7 +195,7 @@ export default function PurchaseHistoryDrawer({
           {loading ? (
             <div className="flex flex-col items-center justify-center h-full gap-4 opacity-40">
               <span className="inline-block size-8 border-2 border-slate-200 border-t-indigo-500 rounded-full animate-spin" />
-              <p className="text-xs font-normal uppercase tracking-widest">{t('common:loading')}</p>
+              <p className="text-xs font-black uppercase tracking-widest">{t('common:loading')}</p>
             </div>
 
           ) : !data || data.factures.length === 0 ? (
@@ -204,8 +204,8 @@ export default function PurchaseHistoryDrawer({
                 <ShoppingBag className="size-10 text-slate-300" />
               </div>
               <div>
-                <h4 className="font-semibold text-lg text-slate-400">{t('clients:history.empty_title')}</h4>
-                <p className="text-xs font-normal text-slate-300">{t('clients:history.empty_desc')}</p>
+                <h4 className="font-black text-lg text-slate-400">{t('clients:history.empty_title')}</h4>
+                <p className="text-xs font-bold text-slate-300">{t('clients:history.empty_desc')}</p>
               </div>
             </div>
 
@@ -215,28 +215,28 @@ export default function PurchaseHistoryDrawer({
               {/* KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-4">
-                  <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-widest text-indigo-400 mb-1">
+                  <div className="flex items-center gap-1.5 text-caption font-black uppercase tracking-widest text-indigo-400 mb-1">
                     <ShoppingBag className="size-3" />{t('clients:history.total_visits', 'Visites')}
                   </div>
-                  <div className="text-2xl font-normal text-indigo-700">{data.total_factures}</div>
+                  <div className="text-2xl font-black text-indigo-700">{data.total_factures}</div>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
-                  <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-widest text-emerald-400 mb-1">
+                  <div className="flex items-center gap-1.5 text-caption font-black uppercase tracking-widest text-emerald-400 mb-1">
                     <Wallet className="size-3" />{t('clients:history.total_ca', 'CA Total')}
                   </div>
-                  <div className="text-2xl font-semibold text-emerald-700">{formatCurrency(data.total_ca ?? 0)}</div>
+                  <div className="text-2xl font-black text-emerald-700">{formatCurrency(data.total_ca ?? 0)}</div>
                 </div>
                 <div className="bg-sky-50 border border-sky-100 rounded-2xl p-4">
-                  <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-widest text-sky-400 mb-1">
+                  <div className="flex items-center gap-1.5 text-caption font-black uppercase tracking-widest text-sky-400 mb-1">
                     <TrendingUp className="size-3" />{t('clients:history.avg_basket', 'Panier Moyen')}
                   </div>
-                  <div className="text-2xl font-semibold text-sky-700">{formatCurrency(data.avg_basket ?? 0)}</div>
+                  <div className="text-2xl font-black text-sky-700">{formatCurrency(data.avg_basket ?? 0)}</div>
                 </div>
                 <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4">
-                  <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-widest text-amber-400 mb-1">
+                  <div className="flex items-center gap-1.5 text-caption font-black uppercase tracking-widest text-amber-400 mb-1">
                     <Clock className="size-3" />{t('clients:history.frequency', 'Fréquence')}
                   </div>
-                  <div className="text-2xl font-normal text-amber-700">
+                  <div className="text-2xl font-black text-amber-700">
                     {data.visit_frequency != null
                       ? t('clients:history.every_n_days', '/ {{n}}j', { n: data.visit_frequency })
                       : '—'}
@@ -251,7 +251,7 @@ export default function PurchaseHistoryDrawer({
                   <span className="text-xs text-slate-500 font-medium">
                     {t('clients:history.last_visit', 'Dernière visite')} :
                   </span>
-                  <span className="text-xs font-normal text-slate-700">{formatDateFr(data.last_visit)}</span>
+                  <span className="text-xs font-black text-slate-700">{formatDateFr(data.last_visit)}</span>
                 </div>
               )}
 
@@ -260,19 +260,19 @@ export default function PurchaseHistoryDrawer({
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <Medal className="size-4 text-amber-500" />
-                    <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                    <h4 className="text-xs font-black uppercase tracking-widest text-slate-500">
                       {t('clients:history.top_products', 'Produits habituels')}
                     </h4>
                   </div>
                   <div className="space-y-2">
                     {data.top_products.map((p, i) => (
                       <div key={p.nom} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <span className={`size-6 rounded-lg flex items-center justify-center text-caption font-normal shrink-0 ${i === 0 ? 'bg-amber-400 text-amber-950' : i === 1 ? 'bg-slate-300 text-slate-900' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`size-6 rounded-lg flex items-center justify-center text-caption font-black shrink-0 ${i === 0 ? 'bg-amber-400 text-amber-950' : i === 1 ? 'bg-slate-300 text-slate-900' : 'bg-slate-100 text-slate-500'}`}>
                           {i + 1}
                         </span>
-                        <span className="flex-1 text-xs font-normal text-slate-700 truncate">{p.nom}</span>
-                        <span className="text-xs font-normal text-indigo-600 shrink-0">×{p.quantite}</span>
-                        <span className="text-caption font-semibold text-slate-400 shrink-0">{formatCurrency(p.total)}</span>
+                        <span className="flex-1 text-xs font-semibold text-slate-700 truncate">{p.nom}</span>
+                        <span className="text-xs font-black text-indigo-600 shrink-0">×{p.quantite}</span>
+                        <span className="text-caption font-bold text-slate-400 shrink-0">{formatCurrency(p.total)}</span>
                       </div>
                     ))}
                   </div>
@@ -284,7 +284,7 @@ export default function PurchaseHistoryDrawer({
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <BarChart2 className="size-4 text-indigo-500" />
-                    <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                    <h4 className="text-xs font-black uppercase tracking-widest text-slate-500">
                       {t('clients:history.ca_trend', 'CA 12 derniers mois')}
                     </h4>
                   </div>
@@ -302,8 +302,8 @@ export default function PurchaseHistoryDrawer({
                     ))}
                   </div>
                   <div className="flex justify-between mt-1 px-1">
-                    <span className="text-micro text-slate-300 font-normal">{data.ca_12_mois[0]?.mois}</span>
-                    <span className="text-micro text-slate-300 font-normal">{data.ca_12_mois[data.ca_12_mois.length - 1]?.mois}</span>
+                    <span className="text-micro text-slate-300 font-bold">{data.ca_12_mois[0]?.mois}</span>
+                    <span className="text-micro text-slate-300 font-bold">{data.ca_12_mois[data.ca_12_mois.length - 1]?.mois}</span>
                   </div>
                 </div>
               )}
@@ -334,16 +334,16 @@ export default function PurchaseHistoryDrawer({
                         <PackageCheck className="size-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-normal text-slate-800">{t('clients:history.invoice_no', { no: facture.numero_facture })}</div>
-                        <div className="text-caption font-normal text-slate-400 flex items-center gap-1">
+                        <div className="text-sm font-black text-slate-800">{t('clients:history.invoice_no', { no: facture.numero_facture })}</div>
+                        <div className="text-caption font-bold text-slate-400 flex items-center gap-1">
                           <CalendarDays className="size-3" /> {formatDateFr(facture.date)}
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <div className="text-sm font-semibold text-slate-800">{formatCurrency(facture.total_ttc)}</div>
-                        <div className={`text-micro font-normal uppercase px-1.5 py-0.5 rounded leading-none mt-0.5 ${facture.status === 'VAL' || facture.status === 'VALIDEE' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'}`}>
+                        <div className="text-sm font-black text-slate-800">{formatCurrency(facture.total_ttc)}</div>
+                        <div className={`text-micro font-black uppercase px-1.5 py-0.5 rounded leading-none mt-0.5 ${facture.status === 'VAL' || facture.status === 'VALIDEE' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'}`}>
                           {facture.status === 'VAL' || facture.status === 'VALIDEE' ? t('clients:history.status_validee') : facture.status}
                         </div>
                       </div>
@@ -357,20 +357,20 @@ export default function PurchaseHistoryDrawer({
                         <table className="w-full text-xs">
                           <thead className="bg-slate-50">
                             <tr>
-                              <th className="py-2 px-3 text-micro uppercase font-normal tracking-widest text-slate-400 text-left">{t('common:product')}</th>
-                              <th className="py-2 px-3 text-micro uppercase font-normal tracking-widest text-slate-400 text-center">{t('clients:history.quantity_short')}</th>
-                              <th className="py-2 px-3 text-micro uppercase font-normal tracking-widest text-slate-400 text-right">{t('common:total')}</th>
+                              <th className="py-2 px-3 text-micro uppercase font-black tracking-widest text-slate-400 text-left">{t('common:product')}</th>
+                              <th className="py-2 px-3 text-micro uppercase font-black tracking-widest text-slate-400 text-center">{t('clients:history.quantity_short')}</th>
+                              <th className="py-2 px-3 text-micro uppercase font-black tracking-widest text-slate-400 text-right">{t('common:total')}</th>
                             </tr>
                           </thead>
                           <tbody>
                             {facture.produits.map((prod) => (
                               <tr key={prod.nom} className="border-t border-slate-100 hover:bg-slate-50">
                                 <td className="py-2 px-3">
-                                  <div className="font-normal text-slate-700 truncate">{prod.nom}</div>
+                                  <div className="font-semibold text-slate-700 truncate">{prod.nom}</div>
                                   <div className="text-micro text-slate-400 font-mono">{prod.prix_unitaire} {t('clients:units.per_unit')}</div>
                                 </td>
-                                <td className="py-2 px-3 text-center font-normal text-slate-600">×{prod.quantite}</td>
-                                <td className="py-2 px-3 text-right font-semibold text-slate-700">{formatCurrency(prod.total)}</td>
+                                <td className="py-2 px-3 text-center font-black text-slate-600">×{prod.quantite}</td>
+                                <td className="py-2 px-3 text-right font-black text-slate-700">{formatCurrency(prod.total)}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -387,7 +387,7 @@ export default function PurchaseHistoryDrawer({
             <div className="p-6 space-y-5 animate-in fade-in duration-200">
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-orange-50 border border-orange-100">
                 <ShieldAlert className="size-5 text-orange-500 shrink-0" />
-                <p className="text-xs font-normal text-orange-700">
+                <p className="text-xs font-semibold text-orange-700">
                   {t('clients:history.alerte_desc', "L'alerte s'affichera lors de chaque vente à ce client.")}
                 </p>
               </div>
@@ -397,7 +397,7 @@ export default function PurchaseHistoryDrawer({
                 <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="size-4 text-red-500 mt-0.5 shrink-0" />
-                    <p className="text-sm font-normal text-red-700">{data.message_alerte}</p>
+                    <p className="text-sm font-semibold text-red-700">{data.message_alerte}</p>
                   </div>
                   <button onClick={() => setEditingAlerte(true)} aria-label={t('common:edit')} className="text-red-400 hover:text-red-600 shrink-0">
                     <Edit3 className="size-4" />
@@ -408,12 +408,12 @@ export default function PurchaseHistoryDrawer({
               {!data?.message_alerte && !editingAlerte && (
                 <div className="flex flex-col items-center gap-3 py-8 text-center">
                   <CheckCircle2 className="size-10 text-emerald-400" />
-                  <p className="text-sm text-slate-400 font-normal">
+                  <p className="text-sm text-slate-400 font-semibold">
                     {t('clients:history.no_alerte', 'Aucune alerte active pour ce client.')}
                   </p>
                   <button
                     onClick={() => setEditingAlerte(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-normal transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors"
                   >
                     <Edit3 className="size-3.5" />
                     {t('clients:history.add_alerte', 'Ajouter une alerte')}
@@ -446,7 +446,7 @@ export default function PurchaseHistoryDrawer({
                     >
                       <div className={`absolute top-0.5 left-0.5 size-4 bg-white rounded-full shadow transition-transform ${alerteBlocking ? 'translate-x-5' : ''}`} />
                     </div>
-                    <span className="text-xs font-normal text-slate-600">
+                    <span className="text-xs font-bold text-slate-600">
                       {t('clients:history.blocking_alerte', 'Alerte bloquante')}
                       <span className="ml-1 font-normal text-slate-400">
                         {t('clients:history.blocking_alerte_hint', '(empêche la vente)')}
@@ -457,7 +457,7 @@ export default function PurchaseHistoryDrawer({
                     <button
                       onClick={handleSaveAlerte}
                       disabled={savingAlerte}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white text-xs font-normal transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white text-xs font-bold transition-colors"
                     >
                       <Save className="size-3.5" />
                       {savingAlerte ? t('common:saving', 'Enregistrement...') : t('common:save', 'Enregistrer')}
@@ -465,7 +465,7 @@ export default function PurchaseHistoryDrawer({
                     <button
                       onClick={() => { setEditingAlerte(false); setAlerteText(data?.message_alerte || ''); }}
                       aria-label={t('common:cancel')}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 text-xs font-normal transition-colors"
+                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 text-xs font-bold transition-colors"
                     >
                       <XCircle className="size-4" />
                     </button>

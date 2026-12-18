@@ -109,19 +109,19 @@ export default function JournalCaisseTable({ state }: Props) {
                   <div key={item.id} className="py-3 px-4 active:bg-slate-100 transition-colors flex flex-col gap-2">
                     <div className="flex justify-between items-start">
                       <div className="flex flex-col">
-                        <span className="text-caption font-normal text-slate-400 uppercase tracking-tighter">{info.date}</span>
-                        <span className="font-normal text-sm text-slate-700 leading-tight mt-0.5">{info.title}</span>
+                        <span className="text-caption font-black text-slate-400 uppercase tracking-tighter">{info.date}</span>
+                        <span className="font-bold text-sm text-slate-700 leading-tight mt-0.5">{info.title}</span>
                         <span className="text-label text-slate-500 font-medium flex items-center gap-1">
                                 <User className="size-3" />
                                 {info.subtitle}
                               </span>
                       </div>
                       <div className="text-right flex flex-col items-end">
-                        <span className={cn("font-normal text-base", isMouvement ? (item.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600') : 'text-slate-700')}>
+                        <span className={cn("font-black text-base", isMouvement ? (item.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600') : 'text-slate-700')}>
                           {isMouvement && (item.type === 'ENTREE' ? '+' : '-')}
                           {formatCurrencyLocal(info.amount)}
                         </span>
-                        <span className={cn("inline-flex items-center rounded-md px-2 py-0.5 text-caption font-normal mt-1", isMouvement ? (item.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white') : 'bg-slate-100 text-slate-700')}>
+                        <span className={cn("inline-flex items-center rounded-md px-2 py-0.5 text-caption font-bold mt-1", isMouvement ? (item.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white') : 'bg-slate-100 text-slate-700')}>
                           {info.badge}
                         </span>
                       </div>
@@ -135,14 +135,14 @@ export default function JournalCaisseTable({ state }: Props) {
             <Table containerClassName="hidden md:block overflow-x-visible overflow-y-visible rounded-none border-0" className="min-w-[920px] table-fixed border-separate border-spacing-0">
               <TableHeader className="sticky top-0 z-30 bg-slate-100 opacity-100">
                 <tr className="border-b border-slate-200">
-                  <th scope="col" className="w-36 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.date_time')}</th>
-                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.cashier')}</th>
-                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.entered_by')}</th>
-                  <th scope="col" className="w-[20%] sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.client_label')}</th>
-                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.piece_num')}</th>
-                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2 text-right">{t('table.amount')}</th>
-                  <th scope="col" className="w-24 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.mode')}</th>
-                  <th scope="col" className="w-24 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 px-3 py-2 text-right">{t('table.status')}</th>
+                  <th scope="col" className="w-36 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.date_time')}</th>
+                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.cashier')}</th>
+                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.entered_by')}</th>
+                  <th scope="col" className="w-[20%] sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.client_label')}</th>
+                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.piece_num')}</th>
+                  <th scope="col" className="w-28 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2 text-right">{t('table.amount')}</th>
+                  <th scope="col" className="w-24 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2">{t('table.mode')}</th>
+                  <th scope="col" className="w-24 sticky top-0 bg-slate-100 border-b-2 border-slate-200 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 px-3 py-2 text-right">{t('table.status')}</th>
                 </tr>
               </TableHeader>
               <TableBody className="divide-y divide-slate-100 bg-white">
@@ -154,12 +154,12 @@ export default function JournalCaisseTable({ state }: Props) {
                         <td className="font-mono text-xs whitespace-nowrap px-3 py-2">{formatDate(mouv.date)}</td>
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-3">
-                            <div className="size-8 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-normal text-slate-500 border border-slate-200">
+                            <div className="size-8 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500 border border-slate-200">
                               {(mouv.user_nom || 'U')[0]}
                             </div>
                             <div className="flex flex-col">
-                              <span className="font-normal text-sm text-slate-700">{mouv.user_nom || t('table.user')}</span>
-                              <span className="text-caption text-slate-500 uppercase tracking-wider font-normal">{t('table.operation')}</span>
+                              <span className="font-bold text-sm text-slate-700">{mouv.user_nom || t('table.user')}</span>
+                              <span className="text-caption text-slate-500 uppercase tracking-wider font-bold">{t('table.operation')}</span>
                             </div>
                           </div>
                         </td>
@@ -167,16 +167,16 @@ export default function JournalCaisseTable({ state }: Props) {
                           <span className="text-xs text-slate-300 italic">-</span>
                         </td>
                         <td className="px-3 py-2">
-                          <div className="font-normal text-sm text-slate-700">{mouv.motif}</div>
+                          <div className="font-bold text-sm text-slate-700">{mouv.motif}</div>
                           <div className="text-xs text-slate-500 italic max-w-xs truncate" title={mouv.description}>{mouv.description || t('table.no_description')}</div>
                         </td>
                         <td className="font-mono text-caption px-3 py-2 text-slate-500">MOUV-{mouv.id}</td>
-                        <td className={cn("text-right font-normal text-base px-3 py-2", mouv.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600')}>
+                        <td className={cn("text-right font-black text-base px-3 py-2", mouv.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600')}>
                           {mouv.type === 'ENTREE' ? '+' : '-'}{formatCurrencyLocal(normalizeNumberInput(mouv.montant))}
                         </td>
                         <td className="px-3 py-2">
                           <div className="flex flex-col gap-1">
-                            <span className={cn("inline-flex items-center rounded-md font-normal text-caption gap-1 py-1 px-2 w-fit", mouv.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white')}>
+                            <span className={cn("inline-flex items-center rounded-md font-bold text-caption gap-1 py-1 px-2 w-fit", mouv.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white')}>
                               {mouv.type === 'ENTREE' ? t('filter_caps.entry') : t('filter_caps.exit')}
                             </span>
                             <span className="inline-flex items-center gap-1 text-caption text-slate-500 font-medium">
@@ -186,7 +186,7 @@ export default function JournalCaisseTable({ state }: Props) {
                           </div>
                         </td>
                         <td className="px-3 py-2 text-right">
-                          <span className="inline-flex items-center gap-1 text-emerald-600 font-normal text-caption bg-emerald-50 px-2 py-1 rounded-md uppercase">
+                          <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-caption bg-emerald-50 px-2 py-1 rounded-md uppercase">
                             {t('table.validated')}
                           </span>
                         </td>
@@ -215,7 +215,7 @@ export default function JournalCaisseTable({ state }: Props) {
                           <div className="flex flex-col">
                             <span>{formatDate(transaction.date_paiement)}</span>
                             {transaction.isReleveGroup && (
-                              <span className="text-micro font-normal text-emerald-600 uppercase mt-1 flex items-center gap-1 bg-white px-1.5 py-0.5 rounded-full border border-emerald-500/20 w-fit">
+                              <span className="text-micro font-black text-emerald-600 uppercase mt-1 flex items-center gap-1 bg-white px-1.5 py-0.5 rounded-full border border-emerald-500/20 w-fit">
                                 {isExpanded ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />} {t('table.grouped_releve')}
                               </span>
                             )}
@@ -223,11 +223,11 @@ export default function JournalCaisseTable({ state }: Props) {
                         </td>
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-3">
-                            <div className="size-8 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-normal text-emerald-600 border border-emerald-500/20">
+                            <div className="size-8 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-600 border border-emerald-500/20">
                               {(transaction.user_details?.full_name || 'U')[0]}
                             </div>
                             <div className="flex flex-col">
-                              <span className="font-normal text-sm">
+                              <span className="font-semibold text-sm">
                                 {transaction.user_details?.full_name || t('caisse:common.unknown')}
                               </span>
                               <span className="text-caption text-slate-400 font-mono tracking-tight">
@@ -239,7 +239,7 @@ export default function JournalCaisseTable({ state }: Props) {
                         <td className="px-3 py-2">
                           {transaction.facture_created_by_name ? (
                             <div className="flex items-center gap-2">
-                              <div className="size-6 rounded-full bg-slate-100 flex items-center justify-center text-caption font-normal text-slate-500">
+                              <div className="size-6 rounded-full bg-slate-100 flex items-center justify-center text-caption font-bold text-slate-500">
                                 {transaction.facture_created_by_name[0]}
                               </div>
                               <span className="text-sm border-b border-dashed border-slate-200" title={t('table.user_who_billed')}>
@@ -252,23 +252,23 @@ export default function JournalCaisseTable({ state }: Props) {
                         </td>
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-normal text-sm text-slate-700">{transaction.client_name}</span>
+                            <span className="font-bold text-sm text-slate-700">{transaction.client_name}</span>
                             {transaction.is_creance_settlement && (
-                              <span className="inline-flex items-center rounded-md bg-sky-500 text-white font-normal text-micro px-1.5 py-0.5">{t('caisse:common.creance')}</span>
+                              <span className="inline-flex items-center rounded-md bg-sky-500 text-white font-bold text-micro px-1.5 py-0.5">{t('caisse:common.creance')}</span>
                             )}
                           </div>
                           {transaction.isReleveGroup && (
-                            <div className="text-caption text-emerald-600 font-normal mt-1">{t('caisse:journal.table.ref_label')} {transaction.releve_reference}</div>
+                            <div className="text-caption text-emerald-600 font-bold mt-1">{t('caisse:journal.table.ref_label')} {transaction.releve_reference}</div>
                           )}
                         </td>
                         <td className="font-mono text-xs px-3 py-2">
                           {transaction.isReleveGroup ? (
-                            <span className="text-emerald-600/70 font-normal italic">{transaction.items?.length} {t('caisse:common.pieces')}</span>
+                            <span className="text-emerald-600/70 font-bold italic">{transaction.items?.length} {t('caisse:common.pieces')}</span>
                           ) : (
-                            <span className="bg-slate-100 px-2 py-1 rounded font-normal text-slate-600 whitespace-nowrap">{transaction.facture_numero || '-'}</span>
+                            <span className="bg-slate-100 px-2 py-1 rounded font-bold text-slate-600 whitespace-nowrap">{transaction.facture_numero || '-'}</span>
                           )}
                         </td>
-                        <td className="text-right font-normal text-base px-3 py-2 text-slate-700">
+                        <td className="text-right font-black text-base px-3 py-2 text-slate-700">
                           {formatCurrencyLocal(normalizeNumberInput(transaction.montant))}
                         </td>
                         <td className="px-3 py-2">
@@ -279,7 +279,7 @@ export default function JournalCaisseTable({ state }: Props) {
                               (transaction.reference && transaction.reference.includes('[RECOUV]'));
                             return (
                               <div className="flex flex-col">
-                                <span className={cn("inline-flex items-center rounded-md font-normal text-caption gap-1.5 py-1 px-2", isRecouvrement ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')}>
+                                <span className={cn("inline-flex items-center rounded-md font-bold text-caption gap-1.5 py-1 px-2", isRecouvrement ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')}>
                                   {isRecouvrement ? <Banknote className="size-3.5" /> : getModeIcon(transaction.mode_paiement)} {isRecouvrement ? t('common:payment_modes.recouvrement_caps') || 'RECOUVREMENT' : getPaymentModeLabel(transaction.mode_paiement, t, settings?.custom_payment_modes).toUpperCase()}
                                 </span>
                                 {transaction.reference && (
@@ -293,11 +293,11 @@ export default function JournalCaisseTable({ state }: Props) {
                         </td>
                         <td className="px-3 py-2 text-right">
                           {transaction.statut === 'completee' ? (
-                            <span className="inline-flex items-center text-emerald-600 font-normal text-caption bg-emerald-50 px-2 py-1 rounded-md uppercase">{t('table.paid')}</span>
+                            <span className="inline-flex items-center text-emerald-600 font-bold text-caption bg-emerald-50 px-2 py-1 rounded-md uppercase">{t('table.paid')}</span>
                           ) : transaction.statut === 'annulee' ? (
-                            <span className="inline-flex items-center text-red-600 font-normal text-caption bg-red-50 px-2 py-1 rounded-md uppercase">{t('table.cancelled')}</span>
+                            <span className="inline-flex items-center text-red-600 font-bold text-caption bg-red-50 px-2 py-1 rounded-md uppercase">{t('table.cancelled')}</span>
                           ) : (
-                            <span className="inline-flex items-center text-amber-600 font-normal text-caption bg-amber-50 px-2 py-1 rounded-md uppercase">{t('table.pending')}</span>
+                            <span className="inline-flex items-center text-amber-600 font-bold text-caption bg-amber-50 px-2 py-1 rounded-md uppercase">{t('table.pending')}</span>
                           )}
                         </td>
                       </tr>
@@ -312,14 +312,14 @@ export default function JournalCaisseTable({ state }: Props) {
                           </td>
                           <td className="py-2 opacity-40 text-label">-</td>
                           <td className="py-2 opacity-40 text-label">-</td>
-                          <td className="font-mono text-label py-2 font-normal text-emerald-600/70 whitespace-nowrap">{subItem.facture_numero}</td>
-                          <td className="text-right text-label py-2 pr-4 font-normal text-slate-700">
+                          <td className="font-mono text-label py-2 font-bold text-emerald-600/70 whitespace-nowrap">{subItem.facture_numero}</td>
+                          <td className="text-right text-label py-2 pr-4 font-bold text-slate-700">
                             {formatCurrencyLocal(normalizeNumberInput(subItem.montant))}
                           </td>
                           <td className="py-2 pr-4">
                             <span className="text-caption opacity-60 italic">{subItem.reference || '-'}</span>
                           </td>
-                          <td className="py-2 text-caption font-normal text-emerald-600/40 pr-6 text-right">{t('caisse:common.piece')}</td>
+                          <td className="py-2 text-caption font-black text-emerald-600/40 pr-6 text-right">{t('caisse:common.piece')}</td>
                         </tr>
                       ))}
                     </React.Fragment>
@@ -338,7 +338,7 @@ export default function JournalCaisseTable({ state }: Props) {
 
         {!loading && totalCount > 0 && (
           <div className="flex items-center gap-3">
-            <span className="text-xs font-normal text-slate-400 uppercase tracking-widest">{t('caisse:closing_history.pagination.page', { current: page, total: totalPages })}</span>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('caisse:closing_history.pagination.page', { current: page, total: totalPages })}</span>
             <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} size="xs" />
           </div>
         )}

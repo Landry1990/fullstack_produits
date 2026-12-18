@@ -9,7 +9,7 @@ export interface ReportTableColumn {
 export function ReportTableHead({ columns }: { columns: ReportTableColumn[] }) {
   return (
     <thead>
-      <tr className="bg-slate-50 text-label font-normal text-slate-400 uppercase tracking-widest">
+      <tr className="bg-slate-50 text-label font-black text-slate-400 uppercase tracking-widest">
         {columns.map((col, i) => (
           <th
             key={col.key}

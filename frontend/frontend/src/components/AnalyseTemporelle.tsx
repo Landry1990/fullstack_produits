@@ -44,12 +44,12 @@ function PanelHeader({ icon, iconClassName, title, summary, selectValue, onSelec
           {icon}
         </div>
         <div>
-          <h3 className="font-normal text-lg text-slate-800">{title}</h3>
+          <h3 className="font-bold text-lg text-slate-800">{title}</h3>
           <p className="text-sm text-slate-500">{summary}</p>
         </div>
       </div>
       <select
-        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+        className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
         value={selectValue}
         onChange={(e) => onSelectChange(Number(e.target.value))}
         aria-label={selectAriaLabel}
@@ -104,7 +104,7 @@ export default function AnalyseTemporelle() {
             <button
               key={tab.id}
               type="button"
-              className={`h-8 px-4 rounded-lg text-xs font-normal transition-all ${
+              className={`h-8 px-4 rounded-lg text-xs font-bold transition-all ${
                 activeTab === tab.id ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-200'
               }`}
               onClick={() => setActiveTab(tab.id)}
@@ -255,11 +255,11 @@ export default function AnalyseTemporelle() {
                           <tr key={day.day_number} className={`transition-colors ${day.is_best ? 'bg-emerald-50' : 'hover:bg-slate-50'}`}>
                             <td className="py-2.5 pl-4 flex items-center gap-2 font-medium text-slate-700">
                               {day.day}
-                              {day.is_best && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-normal">Top</span>}
+                              {day.is_best && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-bold">Top</span>}
                             </td>
                             <td className="py-2.5 text-right text-slate-600">{day.sales_count}</td>
                             <td className="py-2.5 text-right text-slate-600">{formatCurrency(Math.round(day.avg_basket))}</td>
-                            <td className="py-2.5 text-right font-semibold text-slate-800 pr-4">{formatCurrency(Math.round(day.revenue))}</td>
+                            <td className="py-2.5 text-right font-bold text-slate-800 pr-4">{formatCurrency(Math.round(day.revenue))}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -297,7 +297,7 @@ export default function AnalyseTemporelle() {
                 <div className="space-y-8">
                   {/* Monthly Trend Chart */}
                   <div className="h-72 w-full">
-                    <h4 className="text-sm font-normal uppercase text-slate-400 mb-2">{t('stock:temporal_analysis.global_revenue_evolution')}</h4>
+                    <h4 className="text-sm font-bold uppercase text-slate-400 mb-2">{t('stock:temporal_analysis.global_revenue_evolution')}</h4>
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={seasonalityData?.monthly_trends || []}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
@@ -317,7 +317,7 @@ export default function AnalyseTemporelle() {
 
                   {/* Seasonal Products Table */}
                   <div>
-                    <h4 className="text-sm font-normal uppercase text-slate-400 mb-2">{t('stock:temporal_analysis.top_seasonal_products')}</h4>
+                    <h4 className="text-sm font-bold uppercase text-slate-400 mb-2">{t('stock:temporal_analysis.top_seasonal_products')}</h4>
                     <div className="overflow-x-auto border border-slate-200 rounded-xl">
                       <table className="w-full border-separate border-spacing-0 text-sm">
                         <ReportTableHead columns={[
@@ -332,13 +332,13 @@ export default function AnalyseTemporelle() {
                             <tr key={prod.id} className="hover:bg-slate-50 transition-colors">
                               <td className="py-2.5 pl-4 font-medium text-slate-700">{prod.name}</td>
                               <td className="py-2.5">
-                                <span className="inline-flex items-center px-2.5 py-1 rounded-full border border-amber-200 bg-amber-50 text-amber-700 text-xs font-normal">
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-full border border-amber-200 bg-amber-50 text-amber-700 text-xs font-bold">
                                   {prod.peak_month}
                                 </span>
                               </td>
                               <td className="py-2.5 text-right text-slate-600">{prod.peak_quantity}</td>
                               <td className="py-2.5 text-right text-slate-600">{prod.avg_monthly}</td>
-                              <td className="py-2.5 text-right font-normal text-amber-600 pr-4">
+                              <td className="py-2.5 text-right font-bold text-amber-600 pr-4">
                                 +{Math.round(prod.variation_pct)}%
                               </td>
                             </tr>

@@ -18,7 +18,7 @@ export default function UserMenusTab({ form, menuHierarchy }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 border-l-2 border-secondary pl-3 bg-secondary/10 py-1 rounded-r-lg">
-        <h4 className="font-normal text-xs uppercase tracking-widest text-secondary">{t('modal.authorized_menus')}</h4>
+        <h4 className="font-bold text-xs uppercase tracking-widest text-secondary">{t('modal.authorized_menus')}</h4>
       </div>
       <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
         {menuHierarchy.map(menu => {

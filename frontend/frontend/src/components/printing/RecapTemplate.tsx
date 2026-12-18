@@ -106,7 +106,7 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
               <img src={settings.logo} alt={t('common:aria.logo')} className="w-20 h-20 object-contain shrink-0" />
             )}
             <div>
-            <h1 className="text-2xl font-normal uppercase tracking-tight text-base-content mb-1 leading-none">
+            <h1 className="text-2xl font-black uppercase tracking-tight text-base-content mb-1 leading-none">
                 {settings.pharmacy_name}
             </h1>
             
@@ -116,10 +116,10 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
 
         {/* Right: Document Info Boxed */}
         <div className="text-right">
-            <div className="border-2 border-slate-900 text-base-content px-6 py-2 rounded-sm text-lg font-normal mb-2 inline-block uppercase tracking-wider">
+            <div className="border-2 border-slate-900 text-base-content px-6 py-2 rounded-sm text-lg font-black mb-2 inline-block uppercase tracking-wider">
                 {t('recap:document_title')}
             </div>
-            <div className="text-base-content/60 font-normal text-caption uppercase tracking-widest">
+            <div className="text-base-content/60 font-bold text-caption uppercase tracking-widest">
                 {data.recap.nombre_factures} {t('recap:tickets_label')}
             </div>
         </div>
@@ -128,34 +128,34 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
       {/* METADATA BOXES */}
       <div className="grid grid-cols-2 gap-6 mb-6">
         <div className="bg-base-100 p-4 rounded-xl border border-base-200">
-            <div className="text-micro uppercase tracking-widest font-normal text-base-content/40 mb-2 border-b border-slate-100 pb-1.5">
+            <div className="text-micro uppercase tracking-widest font-black text-base-content/40 mb-2 border-b border-slate-100 pb-1.5">
                 {t('invoice.client')}
             </div>
             <div className="flex flex-col gap-1 text-sm">
-              <p className="font-normal text-base-content uppercase">{data.client_name || t('invoice.walk_in_customer')}</p>
+              <p className="font-bold text-base-content uppercase">{data.client_name || t('invoice.walk_in_customer')}</p>
             </div>
         </div>
 
         <div className="bg-base-100 p-4 rounded-xl border border-base-200">
-            <div className="text-micro uppercase tracking-widest font-normal text-base-content/40 mb-2 border-b border-slate-100 pb-1.5">
+            <div className="text-micro uppercase tracking-widest font-black text-base-content/40 mb-2 border-b border-slate-100 pb-1.5">
                 {t('recap:details_title')}
             </div>
             <div className="space-y-1 text-label">
                 <div className="flex justify-between">
                     <span className="text-base-content/60">{t('recap:generated_on')} :</span>
-                    <span className="font-normal">{new Date().toLocaleDateString(docLocale)}</span>
+                    <span className="font-bold">{new Date().toLocaleDateString(docLocale)}</span>
                 </div>
                 {data.recap.periode.debut && (
                   <div className="flex justify-between">
                       <span className="text-base-content/60">{t('recap:period')} :</span>
-                      <span className="font-normal">
+                      <span className="font-bold">
                         {formatLocaleDate(data.recap.periode.debut, docLocale)} — {formatLocaleDate(data.recap.periode.fin || '', docLocale)}
                       </span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-slate-100 pt-1 mt-1">
                     <span className="text-base-content/60">{t('recap:nb_tickets')} :</span>
-                    <span className="font-normal">{data.recap.nombre_factures}</span>
+                    <span className="font-bold">{data.recap.nombre_factures}</span>
                 </div>
             </div>
         </div>
@@ -166,26 +166,26 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
         <table className="w-full mb-4 border-collapse">
             <thead className="table-header-group">
                 <tr className="bg-base-200/50 text-base-content border-b-2 border-slate-900 text-micro uppercase tracking-[0.1em]">
-                    <th className="py-2.5 px-3 text-left font-normal rounded-l w-24">{t('recap:col_ticket')}</th>
-                    <th className="py-2.5 px-2 text-left font-normal w-20">{t('invoice.date')}</th>
-                    <th className="py-2.5 px-3 text-left font-normal">{t('invoice.designation')}</th>
-                    <th className="py-2.5 px-2 text-center font-normal w-12">{t('invoice.qty')}</th>
-                    <th className="py-2.5 px-2 text-right font-normal w-24">{t('recap:col_pu')}</th>
-                    <th className="py-2.5 px-3 text-right font-normal w-28 rounded-r">{t('recap:col_total')}</th>
+                    <th className="py-2.5 px-3 text-left font-black rounded-l w-24">{t('recap:col_ticket')}</th>
+                    <th className="py-2.5 px-2 text-left font-black w-20">{t('invoice.date')}</th>
+                    <th className="py-2.5 px-3 text-left font-black">{t('invoice.designation')}</th>
+                    <th className="py-2.5 px-2 text-center font-black w-12">{t('invoice.qty')}</th>
+                    <th className="py-2.5 px-2 text-right font-black w-24">{t('recap:col_pu')}</th>
+                    <th className="py-2.5 px-3 text-right font-black w-28 rounded-r">{t('recap:col_total')}</th>
                 </tr>
             </thead>
             <tbody className="text-caption">
                 {allLines.map((line) => (
                   <tr key={`${line.ticket}-${line.name}-${line.qty}-${line.price}-${line.total}`} className={`group border-b border-slate-50 hover:bg-base-200/30 transition-colors break-inside-avoid ${line.cancelled ? 'opacity-40' : ''}`}>
-                      <td className="py-2 px-3 font-mono font-normal text-base-content/80">
+                      <td className="py-2 px-3 font-mono font-bold text-base-content/80">
                         <span className={line.cancelled ? 'line-through' : ''}>{line.ticket}</span>
-                        {line.ticket && line.cancelled && <div className="text-[7px] font-sans uppercase font-normal text-base-content/60 no-underline">{t('recap:cancelled_label')}</div>}
+                        {line.ticket && line.cancelled && <div className="text-[7px] font-sans uppercase font-black text-base-content/60 no-underline">{t('recap:cancelled_label')}</div>}
                       </td>
                       <td className="py-2 px-2 text-base-content/60 text-micro">
                         {line.date ? new Date(line.date).toLocaleDateString(docLocale) : ''}
                       </td>
                       <td className="py-2 px-3">
-                          <div className={`font-normal text-base-content text-[10.5px] uppercase leading-tight ${line.cancelled ? 'line-through' : ''}`}>{line.name}</div>
+                          <div className={`font-bold text-base-content text-[10.5px] uppercase leading-tight ${line.cancelled ? 'line-through' : ''}`}>{line.name}</div>
                           {(line.lot || line.dateExp) && (
                             <div className="text-[7.5px] text-base-content/60 font-mono mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
                                 {line.lot && <span>{t('invoice.lot', { defaultValue: 'Lot' })}: {line.lot}</span>}
@@ -193,15 +193,15 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
                             </div>
                           )}
                       </td>
-                      <td className={`py-2 px-2 text-center align-middle font-normal text-base-content ${line.cancelled ? 'line-through' : ''}`}>{line.qty || ''}</td>
+                      <td className={`py-2 px-2 text-center align-middle font-bold text-base-content ${line.cancelled ? 'line-through' : ''}`}>{line.qty || ''}</td>
                       <td className={`py-2 px-2 text-right align-middle text-base-content/80 font-medium ${line.cancelled ? 'line-through' : ''}`}>{line.price > 0 ? formatNumber(line.price, 0, docLocale) : ''}</td>
-                      <td className={`py-2 px-3 text-right align-middle font-semibold text-base-content text-[10.5px] ${line.cancelled ? 'line-through' : ''}`}>{line.total > 0 ? formatNumber(line.total, 0, docLocale) : ''}</td>
+                      <td className={`py-2 px-3 text-right align-middle font-black text-base-content text-[10.5px] ${line.cancelled ? 'line-through' : ''}`}>{line.total > 0 ? formatNumber(line.total, 0, docLocale) : ''}</td>
                   </tr>
                 ))}
             </tbody>
         </table>
         
-        <div className="px-3 py-2 bg-base-200/50 rounded-lg flex justify-between items-center text-micro uppercase font-normal text-base-content/40 tracking-widest">
+        <div className="px-3 py-2 bg-base-200/50 rounded-lg flex justify-between items-center text-micro uppercase font-bold text-base-content/40 tracking-widest">
              <div className="flex gap-6">
                <span>{t('invoice.lines')} : <span className="text-base-content">{allLines.length}</span></span>
                <span>{t('invoice.items')} : <span className="text-base-content">{totalQuantity}</span></span>
@@ -217,7 +217,7 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
             {/* Left: Note */}
             <div className="flex-1">
                 <div className="bg-base-200/50 border border-slate-100 rounded-lg p-3">
-                    <div className="text-[8.5px] uppercase tracking-[0.2em] font-normal text-base-content/40 mb-1.5">
+                    <div className="text-[8.5px] uppercase tracking-[0.2em] font-black text-base-content/40 mb-1.5">
                       {t('recap:note_title')}
                     </div>
                     <div className="text-caption text-base-content/70 italic">
@@ -232,16 +232,16 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
                     
                     {/* Total HT */}
                     <div className="grid grid-cols-[1fr,115px] items-center px-1 text-base-content/60">
-                        <span className="text-micro uppercase font-normal tracking-widest pl-1">{t('invoice.subtotal_ht')}</span>
-                        <div className="text-right font-mono font-normal text-base-content pr-2">
+                        <span className="text-micro uppercase font-bold tracking-widest pl-1">{t('invoice.subtotal_ht')}</span>
+                        <div className="text-right font-mono font-bold text-base-content pr-2">
                           {formatCurrency(Math.round(data.recap.total_ht), docLocale)}
                         </div>
                     </div>
 
                     {data.recap.total_tva > 0 && (
                       <div className="grid grid-cols-[1fr,115px] items-center px-1 text-base-content/60">
-                          <span className="text-micro uppercase font-normal tracking-widest pl-1">{t('invoice.taxes_tva')}</span>
-                          <div className="text-right font-mono font-normal text-base-content pr-2">
+                          <span className="text-micro uppercase font-bold tracking-widest pl-1">{t('invoice.taxes_tva')}</span>
+                          <div className="text-right font-mono font-bold text-base-content pr-2">
                             {formatCurrency(Math.round(data.recap.total_tva), docLocale)}
                           </div>
                       </div>
@@ -249,8 +249,8 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
 
                     {data.recap.total_remise > 0 && (
                       <div className="grid grid-cols-[1fr,115px] items-center px-1 py-1 bg-error/10/50 rounded-md text-error border border-red-100/50">
-                          <span className="text-micro uppercase font-normal tracking-widest pl-1">{t('invoice.discount_label')}</span>
-                          <div className="text-right font-mono font-normal pr-2">
+                          <span className="text-micro uppercase font-black tracking-widest pl-1">{t('invoice.discount_label')}</span>
+                          <div className="text-right font-mono font-black pr-2">
                             -{formatCurrency(Math.round(data.recap.total_remise), docLocale)}
                           </div>
                       </div>
@@ -261,10 +261,10 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
                     {/* TOTAL TTC */}
                     <div className="mx-0 rounded-lg py-2.5 shadow-sm bg-slate-900 text-white overflow-hidden relative">
                         <div className="grid grid-cols-[1fr,115px] items-center px-1">
-                          <span className="text-[8px] uppercase font-normal tracking-[0.2em] pl-1 text-white/60">
+                          <span className="text-[8px] uppercase font-black tracking-[0.2em] pl-1 text-white/60">
                             {t('recap:total_label')}
                           </span>
-                          <div className="text-right font-normal font-mono tracking-tighter pr-2 text-xl">
+                          <div className="text-right font-black font-mono tracking-tighter pr-2 text-xl">
                             {formatCurrency(Math.round(data.recap.total_ttc), docLocale)}
                           </div>
                         </div>
@@ -272,7 +272,7 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
                 </div>
 
                 <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col items-center">
-                    <div className="text-[8px] uppercase font-normal tracking-widest text-base-content/40 mb-6 text-center">{t('invoice.stamp_signature')}</div>
+                    <div className="text-[8px] uppercase font-black tracking-widest text-base-content/40 mb-6 text-center">{t('invoice.stamp_signature')}</div>
                     <div className="w-full h-20 border-2 border-dashed border-slate-100 rounded-xl flex items-center justify-center text-[8px] text-slate-200 bg-base-200/10 italic">
                         {t('invoice.stamp_placeholder')}
                     </div>
@@ -282,9 +282,9 @@ const RecapTemplate: React.FC<RecapTemplateProps> = ({ settings, data }) => {
 
         {/* LEGAL FOOTER */}
         <div className="mt-8 pt-4 border-t border-base-200 text-center">
-            <p className="font-normal text-base-content text-[10.5px] mb-1.5">{settings.ticket_footer_message || t('invoice.thank_you')}</p>
+            <p className="font-bold text-base-content text-[10.5px] mb-1.5">{settings.ticket_footer_message || t('invoice.thank_you')}</p>
             
-            <div className="flex justify-center flex-wrap gap-x-8 gap-y-1 text-[8.5px] uppercase tracking-[0.1em] font-normal text-base-content/30">
+            <div className="flex justify-center flex-wrap gap-x-8 gap-y-1 text-[8.5px] uppercase tracking-[0.1em] font-bold text-base-content/30">
                {settings.niu && <div className="flex items-center gap-1">{t('invoice.niu')}: <span className="text-base-content/80">{settings.niu}</span></div>}
                {settings.registre_commerce && <div className="flex items-center gap-1">{t('invoice.rc')}: <span className="text-base-content/80">{settings.registre_commerce}</span></div>}
             </div>

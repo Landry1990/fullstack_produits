@@ -1,4 +1,6 @@
+import calendar
 import csv
+import re
 from datetime import datetime, timedelta
 from decimal import Decimal
 
@@ -11,7 +13,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from api.audit_helpers import log_audit
-from api.models import AuditLog, AvoirClient, Facture, FactureProduit, Fournisseur, LigneAvoirClient
+from api.models import AuditLog, AvoirClient, Facture, FactureProduit, Fournisseur, LigneAvoirClient, Produit
 from api.services.ventes_lots import collect_sales_records, money, taux
 from api.utils.validation import parse_id, parse_int
 
@@ -549,3 +551,82 @@ class RapportSalesMixin:
             })
 
         return self.paginator.get_paginated_response(results) if page is not None else Response(results)
+
+    @action(detail=False, methods=['get'])
+    def ventilation_produits(self, request):
+        """
+        Ventilation des produits : quantités vendues (vendues + unités
+        gratuites) ventilées par mois, sur une période en mois entiers.
+
+        Params : mois_debut=YYYY-MM, nb_mois=1..12 (400 sinon).
+        Lignes : uniquement les produits vendus sur la période, triés par ID.
+        Colonnes dynamiques « YYYY-MM » + code (ID interne), name, qte_total,
+        rotation (rotation_moyenne), stock (rayon + réserve, instantané),
+        dernier_achat, dernier_vente.
+        """
+        mois_str = (request.query_params.get('mois_debut') or '').strip()
+        m = re.fullmatch(r'(\d{4})-(0[1-9]|1[0-2])', mois_str)
+        if not m:
+            return Response({'error': 'mois_debut invalide (format attendu YYYY-MM)'}, status=400)
+        nb_mois = parse_int(
+            request.query_params.get('nb_mois') or '12',
+            field='nb_mois', min_value=1, max_value=12,
+        )
+
+        months = []
+        y, mo = int(m.group(1)), int(m.group(2))
+        for _ in range(nb_mois):
+            months.append(f'{y:04d}-{mo:02d}')
+            mo += 1
+            if mo > 12:
+                mo, y = 1, y + 1
+
+        last_y, last_mo = int(months[-1][:4]), int(months[-1][5:])
+        date_debut = parse_api_datetime(f'{months[0]}-01')
+        date_fin = parse_api_datetime(
+            f'{last_y:04d}-{last_mo:02d}-{calendar.monthrange(last_y, last_mo)[1]:02d}',
+            end_of_day=True,
+        )
+
+        # Agrégation produit × mois (quantités vendues + unités gratuites).
+        month_set = set(months)
+        per_produit = {}
+        names = {}
+        for r in collect_sales_records(date_debut, date_fin):
+            d = r['date']
+            if not d:
+                continue
+            d = timezone.localtime(d) if timezone.is_aware(d) else d
+            key = f'{d.year:04d}-{d.month:02d}'
+            if key not in month_set:
+                continue
+            pid = r['produit_id'] if r['produit_id'] is not None else f"nom:{r['p_nom']}"
+            names[pid] = r['p_nom']
+            p = per_produit.setdefault(pid, dict.fromkeys(months, 0))
+            p[key] += (r['qte'] or 0) + (r['ug'] or 0)
+
+        produits = Produit.objects.in_bulk(pid for pid in per_produit if isinstance(pid, int))
+
+        rows = []
+        for pid in sorted(per_produit, key=lambda k: (0, k) if isinstance(k, int) else (1, str(k))):
+            prod = produits.get(pid) if isinstance(pid, int) else None
+            row = {
+                'id': pid,
+                'code': pid if isinstance(pid, int) else '-',
+                'name': prod.name if prod else names.get(pid) or 'N/A',
+            }
+            total = 0
+            for mk in months:
+                q = per_produit[pid][mk]
+                row[mk] = q
+                total += q
+            row['qte_total'] = total
+            row['rotation'] = float(prod.rotation_moyenne or 0) if prod else 0
+            row['stock'] = prod.total_stock if prod else 0
+            row['dernier_achat'] = prod.dernier_achat.isoformat() if prod and prod.dernier_achat else None
+            row['dernier_vente'] = prod.dernier_vente.isoformat() if prod and prod.dernier_vente else None
+            rows.append(row)
+
+        self._check_pagination_params(request)
+        page = self.paginator.paginate_queryset(rows, request, view=self)
+        return self.paginator.get_paginated_response(page) if page is not None else Response(rows)

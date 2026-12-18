@@ -14,13 +14,13 @@ import { formatDistanceToNow, parseISO } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 
 function RangBadge({ rang, total }: { rang: number | null; total: number }) {
-    if (rang === null) return <span className="text-slate-400 text-xs font-normal">—</span>;
+    if (rang === null) return <span className="text-slate-400 text-xs font-bold">—</span>;
     const Icon = rang === 1 ? Trophy : rang === 2 ? Award : rang === 3 ? Star : null;
     return (
         <div className="flex items-center gap-1.5">
             {Icon && <Icon className="size-6 text-amber-600" />}
             <div>
-                <span className={`text-2xl font-normal ${rang <= 3 ? 'text-amber-700' : 'text-slate-700'}`}>
+                <span className={`text-2xl font-black ${rang <= 3 ? 'text-amber-700' : 'text-slate-700'}`}>
                     #{rang}
                 </span>
                 <span className="text-xs text-slate-400 font-medium ml-1">/ {total}</span>
@@ -91,12 +91,12 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
             {/* ── Header vendeur ──────────────────────────────────────────── */}
             <m.div variants={fadeInUp} className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="size-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-normal text-lg shadow-lg">
+                    <div className="size-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-lg">
                         {data.vendeur[0]?.toUpperCase() ?? '?'}
                     </div>
                     <div>
-                        <p className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('vendeur.my_dashboard')}</p>
-                        <p className="text-lg font-normal text-slate-800 leading-tight">{data.vendeur}</p>
+                        <p className="text-caption font-black uppercase tracking-widest text-slate-400">{t('vendeur.my_dashboard')}</p>
+                        <p className="text-lg font-black text-slate-800 leading-tight">{data.vendeur}</p>
                     </div>
                 </div>
                 <button
@@ -115,10 +115,10 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                     <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                             <Target className={`size-4 ${data.progression_perso >= 100 ? 'text-emerald-600' : 'text-indigo-600'}`} />
-                            <span className="text-xs font-normal uppercase text-slate-500 tracking-widest">{t('vendeur.daily_target')}</span>
+                            <span className="text-xs font-black uppercase text-slate-500 tracking-widest">{t('vendeur.daily_target')}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <span className={`text-xs font-normal px-2 py-0.5 rounded-full ${
+                            <span className={`text-xs font-black px-2 py-0.5 rounded-full ${
                                 data.progression_perso >= 100
                                     ? 'bg-emerald-100 text-emerald-700'
                                     : data.progression_perso >= 70
@@ -131,11 +131,11 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                     </div>
                     <div className="flex items-end justify-between mb-2">
                         <div>
-                            <p className="text-2xl font-semibold text-slate-800">{formatCurrencyLocal(data.ca_jour)}</p>
+                            <p className="text-2xl font-black text-slate-800">{formatCurrencyLocal(data.ca_jour)}</p>
                             <p className="text-caption text-slate-400 font-medium">{t('vendeur.on_estimated', { value: formatCurrencyLocal(data.objectif_jour_perso) })}</p>
                         </div>
                         <div className="text-right">
-                            <p className="text-xs font-normal text-slate-400">{t('vendeur.sales_count', { count: data.nb_jour })}</p>
+                            <p className="text-xs font-bold text-slate-400">{t('vendeur.sales_count', { count: data.nb_jour })}</p>
                             {data.panier_jour > 0 && (
                                 <p className="text-caption text-slate-300">moy. {formatCurrencyLocal(data.panier_jour)}</p>
                             )}
@@ -186,8 +186,8 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                         <div className={`inline-flex p-2.5 bg-white rounded-xl shadow-sm mb-2 ${kpi.color}`}>
                             <kpi.icon className="size-5" />
                         </div>
-                        <p className="text-xs font-normal uppercase tracking-wider text-slate-500 mb-0.5 leading-tight">{kpi.label}</p>
-                        {kpi.custom ?? <p className="text-xl font-normal text-slate-800">{kpi.value}</p>}
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-0.5 leading-tight">{kpi.label}</p>
+                        {kpi.custom ?? <p className="text-xl font-bold text-slate-800">{kpi.value}</p>}
                         <p className="text-caption text-slate-400 font-medium mt-0.5">{kpi.sub}</p>
                     </m.div>
                 ))}
@@ -200,7 +200,7 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                         <div className="p-1.5 bg-indigo-100 text-indigo-600 rounded-lg">
                             <Zap className="size-3.5" />
                         </div>
-                        <span className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('vendeur.last_7_days')}</span>
+                        <span className="text-caption font-black uppercase tracking-widest text-slate-400">{t('vendeur.last_7_days')}</span>
                     </div>
                     {lastRefresh && <span className="text-micro text-slate-300 font-medium">{t('vendeur.updated_ago', { time: lastRefresh })}</span>}
                 </div>
@@ -234,7 +234,7 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                 <div className="flex justify-around mt-1">
                     {data.sparkline.map((d, _i) => (
                         <div key={d.label} className="flex flex-col items-center">
-                            <span className={`text-micro font-normal ${d.is_today ? 'text-indigo-600' : 'text-slate-300'}`}>
+                            <span className={`text-micro font-black ${d.is_today ? 'text-indigo-600' : 'text-slate-300'}`}>
                                 {d.nb > 0 ? d.nb : ''}
                             </span>
                         </div>
@@ -249,16 +249,16 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                         <div className="p-1.5 bg-amber-100 text-amber-600 rounded-lg">
                             <Star className="size-3.5" />
                         </div>
-                        <span className="text-caption font-normal uppercase tracking-widest text-slate-400">{t('vendeur.top_products_month')}</span>
+                        <span className="text-caption font-black uppercase tracking-widest text-slate-400">{t('vendeur.top_products_month')}</span>
                     </div>
                     <div className="divide-y divide-slate-100">
                         {data.top_produits.map((p, i) => {
                             const maxRev = data.top_produits[0]?.revenue ?? 1;
                             return (
                                 <div key={p.id} className="px-4 py-2.5 flex items-center gap-3">
-                                    <span className="text-xs font-normal text-slate-300 w-4 shrink-0">{i + 1}</span>
+                                    <span className="text-xs font-black text-slate-300 w-4 shrink-0">{i + 1}</span>
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-xs font-normal text-slate-700 truncate">{p.name}</p>
+                                        <p className="text-xs font-bold text-slate-700 truncate">{p.name}</p>
                                         <div className="mt-1 h-1 bg-slate-100 rounded-full overflow-hidden">
                                             <div
                                                 className="h-full bg-indigo-300 rounded-full"
@@ -267,7 +267,7 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                                         </div>
                                     </div>
                                     <div className="text-right shrink-0">
-                                        <p className="text-xs font-semibold text-slate-700">{formatCurrencyLocal(p.revenue)}</p>
+                                        <p className="text-xs font-black text-slate-700">{formatCurrencyLocal(p.revenue)}</p>
                                         <p className="text-micro text-slate-400">{t('vendeur.units_count', { count: p.qty })}</p>
                                     </div>
                                 </div>
@@ -282,14 +282,14 @@ export default function DashboardVendeur({ formatCurrencyLocal }: { formatCurren
                 <m.div variants={fadeInUp} className="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
                     <Clock className="size-4 text-slate-400 shrink-0" />
                     <div className="flex-1 min-w-0">
-                        <p className="text-xs font-normal text-slate-600">
+                        <p className="text-xs font-black text-slate-600">
                             {t('vendeur.last_sale')} · <span className="text-indigo-600">{data.derniere_vente.numero}</span>
                         </p>
                         <p className="text-caption text-slate-400 font-medium">
                             {formatDistanceToNow(parseISO(data.derniere_vente.date), { addSuffix: true, locale: dateLocale })}
                         </p>
                     </div>
-                    <p className="text-sm font-semibold text-slate-700 shrink-0">{formatCurrencyLocal(data.derniere_vente.montant)}</p>
+                    <p className="text-sm font-black text-slate-700 shrink-0">{formatCurrencyLocal(data.derniere_vente.montant)}</p>
                 </m.div>
             )}
         </m.div>

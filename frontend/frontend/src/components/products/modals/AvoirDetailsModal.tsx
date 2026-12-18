@@ -96,7 +96,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <FileText className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.numero_label')}</p>
-                      <p className="font-normal text-slate-900 font-mono">{avoir.numero}</p>
+                      <p className="font-bold text-slate-900 font-mono">{avoir.numero}</p>
                     </div>
                   </div>
                 </Card>
@@ -106,7 +106,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <Calendar className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.date_label')}</p>
-                      <p className="font-normal text-slate-900">{formatAvoirDate(avoir.date, i18n.language)}</p>
+                      <p className="font-bold text-slate-900">{formatAvoirDate(avoir.date, i18n.language)}</p>
                     </div>
                   </div>
                 </Card>
@@ -116,7 +116,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <Building2 className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.fournisseur_label')}</p>
-                      <p className="font-normal text-slate-900">{avoir.fournisseur_name || '—'}</p>
+                      <p className="font-bold text-slate-900">{avoir.fournisseur_name || '—'}</p>
                     </div>
                   </div>
                 </Card>
@@ -126,7 +126,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <Package className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.type_label', { defaultValue: 'Type' })}</p>
-                      <p className="font-normal text-slate-900">{avoir.type_avoir_display || avoir.type_avoir || '—'}</p>
+                      <p className="font-bold text-slate-900">{avoir.type_avoir_display || avoir.type_avoir || '—'}</p>
                     </div>
                   </div>
                 </Card>
@@ -136,7 +136,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <User className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.status_label')}</p>
-                      <p className="font-normal text-slate-900">{avoir.status_display || avoir.status || '—'}</p>
+                      <p className="font-bold text-slate-900">{avoir.status_display || avoir.status || '—'}</p>
                     </div>
                   </div>
                 </Card>
@@ -146,7 +146,7 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                     <FileText className="size-5 text-emerald-600" />
                     <div>
                       <p className="text-xs text-slate-500">{t('stock:avoirs.details.total_label')}</p>
-                      <p className="font-semibold text-slate-900">{formatCurrency(Number(avoir.total_ht || 0))}</p>
+                      <p className="font-bold text-slate-900">{formatCurrency(Number(avoir.total_ht || 0))}</p>
                     </div>
                   </div>
                 </Card>
@@ -188,9 +188,9 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                             <TableCell className="font-medium text-slate-900">{ligne.produit_nom}</TableCell>
                             <TableCell className="text-slate-600 font-mono text-xs">{ligne.lot || '—'}</TableCell>
                             <TableCell className="text-slate-600 text-xs">{ligne.motif || '—'}</TableCell>
-                            <TableCell className="text-right font-normal text-slate-700">{ligne.quantity}</TableCell>
+                            <TableCell className="text-right font-bold text-slate-700">{ligne.quantity}</TableCell>
                             <TableCell className="text-right font-mono text-slate-600">{formatCurrency(Number(ligne.price || 0))}</TableCell>
-                            <TableCell className="text-right font-mono font-semibold text-slate-700">{formatCurrency(Number(ligne.total || (ligne.quantity * Number(ligne.price))))}</TableCell>
+                            <TableCell className="text-right font-mono font-bold text-slate-700">{formatCurrency(Number(ligne.total || (ligne.quantity * Number(ligne.price))))}</TableCell>
                           </TableRow>
                         ))
                       ) : (

@@ -87,8 +87,8 @@ interface MonthlyReportViewProps {
 
 const formatMoney = (v: number | undefined | null) => formatCurrency(Math.round(v || 0));
 
-const KPI_LABEL = 'flex items-center gap-1.5 text-[11px] font-normal uppercase tracking-wider text-slate-500 mb-1';
-const KPI_VALUE = 'text-xl font-normal text-slate-800';
+const KPI_LABEL = 'flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1';
+const KPI_VALUE = 'text-xl font-bold text-slate-800';
 
 export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) => {
     const { t } = useTranslation(['reports', 'common']);
@@ -134,7 +134,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                         <CreditCard className="size-3.5 text-amber-500" />
                         <span>{t('monthly_report.receivables', 'Créances')}</span>
                     </div>
-                    <div className="text-xl font-semibold text-amber-600">{formatMoney(data.creances?.total)}</div>
+                    <div className="text-xl font-bold text-amber-600">{formatMoney(data.creances?.total)}</div>
                     <div className="text-xs text-slate-400 mt-0.5">{t('monthly_report.invoices', { count: data.creances?.nb_factures || 0 })}</div>
                 </div>
             </div>
@@ -143,7 +143,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {/* Encaissements */}
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                     <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                        <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                        <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                             <DollarSign className="size-4 text-slate-400" />
                             {t('monthly_report.payments', 'Encaissements')}
                         </h3>
@@ -168,7 +168,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {/* TVA */}
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                     <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                        <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                        <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                             <BarChart3 className="size-4 text-slate-400" />
                             {t('monthly_report.tva_split', 'Répartition TVA')}
                         </h3>
@@ -187,7 +187,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {data.mouvements_caisse && (
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                         <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                            <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                                 <TrendingUp className="size-4 text-slate-400" />
                                 {t('monthly_report.cash_movements', 'Mouvements Caisse')}
                             </h3>
@@ -219,7 +219,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {data.achats_par_fournisseur && data.achats_par_fournisseur.length > 0 && (
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                         <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                            <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                                 <Package className="size-4 text-slate-400" />
                                 {t('monthly_report.top_suppliers', 'Top Fournisseurs')}
                             </h3>
@@ -239,7 +239,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {data.clients_professionnels && (data.clients_professionnels.ca_total ?? 0) > 0 && (
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                         <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                            <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                                 <Users className="size-4 text-slate-400" />
                                 {t('monthly_report.pro_clients', 'Clients Professionnels')}
                             </h3>
@@ -269,7 +269,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                 {data.unites_gratuites && (data.unites_gratuites.valeur_totale ?? 0) > 0 && (
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
                         <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                            <h3 className="text-sm font-normal text-slate-700 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-slate-700 flex items-center gap-2">
                                 <Gift className="size-4 text-slate-400" />
                                 {t('monthly_report.free_units', 'Unités Gratuites')}
                             </h3>
@@ -281,7 +281,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({ data }) =>
                             </div>
                             <div className="flex justify-between text-xs font-medium text-slate-500">
                                 <span>{t('monthly_report.given_quantity', 'Quantité Donnée')}</span>
-                                <span className="font-normal text-slate-800">{data.unites_gratuites.quantite_totale}</span>
+                                <span className="font-semibold text-slate-800">{data.unites_gratuites.quantite_totale}</span>
                             </div>
                             <div className="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
                                 <span className="text-slate-400">{t('monthly_report.ca_impact', 'Impact sur CA')}</span>

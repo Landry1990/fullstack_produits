@@ -195,7 +195,7 @@ const HistoriqueVentes = () => {
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 sm:gap-4 bg-slate-50/50 p-3 sm:p-4 rounded-xl border border-slate-100">
           <div className="w-full sm:min-w-[200px] sm:flex-1">
-            <label htmlFor="ventes-date-debut" className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">
+            <label htmlFor="ventes-date-debut" className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">
               {t('start_date')}
             </label>
             <div className="relative">
@@ -209,7 +209,7 @@ const HistoriqueVentes = () => {
             </div>
           </div>
           <div className="w-full sm:min-w-[200px] sm:flex-1">
-            <label htmlFor="ventes-date-fin" className="block text-xs font-normal uppercase text-slate-500 tracking-wider mb-1.5">
+            <label htmlFor="ventes-date-fin" className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-1.5">
               {t('end_date')}
             </label>
             <div className="relative">
@@ -246,30 +246,30 @@ const HistoriqueVentes = () => {
               <table className="min-w-full table-fixed divide-y divide-slate-200">
                 <thead className="bg-slate-100 sticky top-0 z-10 opacity-100">
                   <tr>
-                    <th className="py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.date')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.ca_ttc')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.cash')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.card')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.check')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.virement')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.mobiles')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.coupons')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.en_compte')}</th>
-                    <th className="text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.nb_ventes')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.avg_basket')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.margin')}</th>
-                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.discounts')}</th>
-                    <th className="text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-normal whitespace-nowrap">{t('columns.telegram')}</th>
+                    <th className="py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.date')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.ca_ttc')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.cash')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.card')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.check')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.virement')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.mobiles')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.coupons')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.en_compte')}</th>
+                    <th className="text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.nb_ventes')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.avg_basket')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.margin')}</th>
+                    <th className="text-right py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.discounts')}</th>
+                    <th className="text-center py-2 px-3 text-caption lg:text-xs tracking-wide uppercase text-slate-500 font-semibold whitespace-nowrap">{t('columns.telegram')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 bg-white">
                   {data.map((row) => (
                     <tr key={row.date} className="hover:bg-slate-50 transition-colors">
-                      <td className="font-normal text-slate-700 whitespace-nowrap py-2 px-3">
+                      <td className="font-semibold text-slate-700 whitespace-nowrap py-2 px-3">
                         <span className="text-sm">{formatDate(row.date)}</span>
                       </td>
                       <td className="text-right py-2 px-3">
-                        <Badge variant="default" className="font-normal">
+                        <Badge variant="default" className="font-bold">
                           {formatMoney(row.ca_ttc)}
                         </Badge>
                       </td>
@@ -320,7 +320,7 @@ const HistoriqueVentes = () => {
                 </tbody>
                 {globalTotals && (
                   <tfoot className="bg-slate-50 border-t-2 border-slate-200">
-                    <tr className="text-slate-700 font-normal">
+                    <tr className="text-slate-700 font-bold">
                       <td className="py-2 px-3 whitespace-nowrap">
                         <span className="uppercase text-caption tracking-tight">{t('total_period')}</span>
                       </td>
@@ -348,10 +348,10 @@ const HistoriqueVentes = () => {
             {/* Pagination Controls */}
             <div className="bg-white border-t border-slate-200 p-4 flex items-center justify-between shrink-0">
               <span className="text-sm text-slate-500">
-                {t('pagination.showing')} <span className="font-normal text-slate-700">{data.length}</span> {t('pagination.days_of')} <span className="font-normal text-slate-700">{totalItems}</span> {t('pagination.total')}
+                {t('pagination.showing')} <span className="font-bold text-slate-700">{data.length}</span> {t('pagination.days_of')} <span className="font-bold text-slate-700">{totalItems}</span> {t('pagination.total')}
               </span>
               <div className="flex gap-1.5 items-center">
-                <span className="px-3 py-1.5 text-xs font-normal bg-slate-100 rounded-md flex items-center">
+                <span className="px-3 py-1.5 text-xs font-bold bg-slate-100 rounded-md flex items-center">
                   {t('pagination.page')} {currentPage} / {totalPages || 1}
                 </span>
                 <PaginationControls

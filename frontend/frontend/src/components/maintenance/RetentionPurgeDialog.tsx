@@ -43,7 +43,7 @@ export function RetentionPurgeDialog({
             <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-lg p-3 mt-2">
               <AlertTriangle className="size-5 text-red-600 shrink-0" />
               <div>
-                <p className="font-normal text-red-800">{t('purge_modal.irreversible')}</p>
+                <p className="font-bold text-red-800">{t('purge_modal.irreversible')}</p>
                 <p className="text-sm text-red-700">{t('retention.modal.warn')}</p>
               </div>
             </div>
@@ -52,7 +52,7 @@ export function RetentionPurgeDialog({
 
         <div className="mb-4">
           <label htmlFor="retention-password" className="block">
-            <span className="text-sm font-normal text-slate-700">{t('retention.modal.confirm_password')}</span>
+            <span className="text-sm font-semibold text-slate-700">{t('retention.modal.confirm_password')}</span>
           </label>
           <Input
             id="retention-password"

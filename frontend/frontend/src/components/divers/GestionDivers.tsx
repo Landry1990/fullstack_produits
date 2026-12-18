@@ -277,7 +277,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
   const activeDescription = tabDescriptions[activeTab];
 
   const tabTriggerClass =
-    'text-xs font-normal uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700 dark:data-[state=active]:bg-slate-800 dark:data-[state=active]:text-emerald-400';
+    'text-xs font-bold uppercase tracking-widest px-5 data-[state=active]:bg-white data-[state=active]:text-emerald-700 dark:data-[state=active]:bg-slate-800 dark:data-[state=active]:text-emerald-400';
 
   return (
     <m.div
@@ -295,7 +295,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                   <Shapes className="size-6" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="text-xl font-normal text-slate-900 dark:text-slate-100 tracking-tight truncate">{t('divers.title')}</h1>
+                  <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">{t('divers.title')}</h1>
                   <p className="text-sm text-slate-500">{activeDescription}</p>
                 </div>
               </div>
@@ -327,8 +327,8 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
             </Card>
             <Card className="px-4 py-3 flex items-center justify-between gap-4">
               <div>
-                <p className="text-muted-foreground text-[10px] font-normal uppercase tracking-wider">{t('divers.revenue')}</p>
-                <h2 className="text-2xl font-semibold leading-tight mt-0.5 text-emerald-600">{formatAmount(totalCA)} {t('divers.currency')}</h2>
+                <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.revenue')}</p>
+                <h2 className="text-2xl font-bold leading-tight mt-0.5 text-emerald-600">{formatAmount(totalCA)} {t('divers.currency')}</h2>
               </div>
               <div className="flex items-center whitespace-nowrap text-muted-foreground text-[10px]">
                 <CalendarDays className="h-3 w-3 mr-1" />
@@ -339,7 +339,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
 
           <Card className="flex-1 flex flex-col min-h-0 overflow-hidden p-0">
             <div className="px-4 py-3 border-b flex justify-between items-center bg-muted/30">
-              <h3 className="font-normal flex items-center gap-2 text-sm">
+              <h3 className="font-semibold flex items-center gap-2 text-sm">
                 {viewMode === 'daily' ? (
                   <>
                     <CalendarDays className="h-4 w-4 text-emerald-600" />
@@ -448,7 +448,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                           <TableCell className="text-right">{day.nb_produits}</TableCell>
                           <TableCell className="text-right">{day.total_quantity}</TableCell>
                           <TableCell className="text-right">{day.nb_factures}</TableCell>
-                          <TableCell className="text-right font-semibold text-emerald-600">{formatAmount(day.total_ca)} {t('divers.currency')}</TableCell>
+                          <TableCell className="text-right font-bold text-emerald-600">{formatAmount(day.total_ca)} {t('divers.currency')}</TableCell>
                           <TableCell className="text-center">
                             <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleViewDetail(day.date); }} className="text-emerald-600 h-8 w-8 p-0" aria-label={t('common:details')}>
                               <Eye className="h-4 w-4" aria-hidden="true" />
@@ -492,7 +492,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                           <TableCell className="font-mono text-xs text-slate-600">{v.lot}</TableCell>
                           <TableCell className="text-right font-medium">{v.quantity}</TableCell>
                           <TableCell className="text-right text-muted-foreground">{formatAmount(v.selling_price)}</TableCell>
-                          <TableCell className="text-right font-semibold text-emerald-600">{formatAmount(v.total)} {t('divers.currency')}</TableCell>
+                          <TableCell className="text-right font-bold text-emerald-600">{formatAmount(v.total)} {t('divers.currency')}</TableCell>
                         </TableRow>
                       ))
                     )}
@@ -508,7 +508,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                     <span className="text-muted-foreground"><strong className="text-slate-700">{dailyVentes.reduce((s, d) => s + d.total_quantity, 0)}</strong> {t('divers.quantities_count')}</span>
                     <span className="text-muted-foreground"><strong className="text-slate-700">{dailyVentes.reduce((s, d) => s + d.nb_factures, 0)}</strong> {t('divers.invoices_count')}</span>
                   </div>
-                  <div className="text-lg font-normal text-emerald-600">
+                  <div className="text-lg font-bold text-emerald-600">
                     {t('divers.total_label')} : {formatAmount(totalCA)} {t('divers.currency')}
                   </div>
                 </div>
@@ -530,7 +530,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
         <TabsContent value="stock" className="flex-1 min-h-0 overflow-auto space-y-4 mt-0 data-[state=inactive]:hidden">
           <Card className="p-3">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="text-xs font-normal uppercase tracking-wider text-muted-foreground">{t('divers.valuation_method')}</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('divers.valuation_method')}</span>
               <div className="flex gap-2">
                 <Button variant={valorisation === 'ACHAT' ? 'default' : 'outline'} size="sm" onClick={() => setValorisation('ACHAT')} aria-pressed={valorisation === 'ACHAT'}>
                   {t('divers.purchase_cost')}
@@ -551,23 +551,23 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
             <>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <Card className="px-4 py-3">
-                  <p className="text-muted-foreground text-[10px] font-normal uppercase tracking-wider">{t('divers.total_value_ttc')}</p>
-                  <h2 className="text-xl sm:text-2xl font-semibold leading-tight mt-0.5 text-emerald-600">{formatAmount(stockData.total_ttc)} {t('divers.currency')}</h2>
+                  <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.total_value_ttc')}</p>
+                  <h2 className="text-xl sm:text-2xl font-bold leading-tight mt-0.5 text-emerald-600">{formatAmount(stockData.total_ttc)} {t('divers.currency')}</h2>
                   <p className="mt-1 text-muted-foreground text-[10px]">{stockData.type_valorisation === 'PMP' ? t('divers.purchase_cost') : t('divers.selling_price')}</p>
                 </Card>
                 <Card className="px-4 py-3">
-                  <p className="text-muted-foreground text-[10px] font-normal uppercase tracking-wider">{t('divers.value_ht')}</p>
-                  <h2 className="text-lg sm:text-xl font-semibold leading-tight mt-0.5">{formatAmount(stockData.total_ht)} {t('divers.currency')}</h2>
+                  <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.value_ht')}</p>
+                  <h2 className="text-lg sm:text-xl font-bold leading-tight mt-0.5">{formatAmount(stockData.total_ht)} {t('divers.currency')}</h2>
                 </Card>
                 <Card className="px-4 py-3">
-                  <p className="text-muted-foreground text-[10px] font-normal uppercase tracking-wider">{t('divers.total_vat')}</p>
-                  <h2 className="text-lg sm:text-xl font-semibold leading-tight mt-0.5">{formatAmount(stockData.total_tva)} {t('divers.currency')}</h2>
+                  <p className="text-muted-foreground text-[10px] font-semibold uppercase tracking-wider">{t('divers.total_vat')}</p>
+                  <h2 className="text-lg sm:text-xl font-bold leading-tight mt-0.5">{formatAmount(stockData.total_tva)} {t('divers.currency')}</h2>
                 </Card>
               </div>
 
               <Card className="overflow-hidden p-0">
                 <div className="px-4 py-3 border-b bg-muted/30">
-                  <h3 className="font-normal flex items-center gap-2 text-sm">
+                  <h3 className="font-semibold flex items-center gap-2 text-sm">
                     <ClipboardList className="h-4 w-4 text-emerald-600" />
                     {t('divers.vat_breakdown')}
                   </h3>
@@ -588,7 +588,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                           <TableCell className="font-medium">{formatRate(item.rate)}%</TableCell>
                           <TableCell className="text-right text-muted-foreground">{formatAmount(item.ht)} {t('divers.currency')}</TableCell>
                           <TableCell className="text-right text-muted-foreground">{formatAmount(item.tva)} {t('divers.currency')}</TableCell>
-                          <TableCell className="text-right font-semibold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
+                          <TableCell className="text-right font-bold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -598,7 +598,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
 
               <Card className="overflow-hidden p-0">
                 <div className="px-4 py-3 border-b bg-muted/30">
-                  <h3 className="font-normal flex items-center gap-2 text-sm">
+                  <h3 className="font-semibold flex items-center gap-2 text-sm">
                     <Package className="h-4 w-4 text-emerald-600" />
                     {t('divers.section_breakdown')}
                   </h3>
@@ -619,7 +619,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                           <TableCell className="font-medium">{item.name}</TableCell>
                           <TableCell className="text-right text-muted-foreground">{formatAmount(item.ht)} {t('divers.currency')}</TableCell>
                           <TableCell className="text-right text-muted-foreground">{formatAmount(item.tva)} {t('divers.currency')}</TableCell>
-                          <TableCell className="text-right font-semibold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
+                          <TableCell className="text-right font-bold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -634,7 +634,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                 return (
                 <Card className="overflow-hidden p-0">
                   <div className="px-4 py-3 border-b bg-muted/30 flex items-center justify-between gap-3 flex-wrap">
-                    <h3 className="font-normal flex items-center gap-2 text-sm">
+                    <h3 className="font-semibold flex items-center gap-2 text-sm">
                       <Boxes className="h-4 w-4 text-emerald-600" />
                       {t('divers.lot_details')}
                     </h3>
@@ -690,7 +690,7 @@ const GestionDivers: React.FC<{ defaultTab?: DiversTab }> = ({ defaultTab = 'ca'
                             <TableCell className="text-right text-muted-foreground">{formatAmount(item.unit_price)} {t('divers.currency')}</TableCell>
                             <TableCell className="text-right text-muted-foreground">{formatRate(item.tva_rate)}%</TableCell>
                             <TableCell className="text-muted-foreground">{item.date_expiration ? formatDate(item.date_expiration) : t('divers.no_expiry')}</TableCell>
-                            <TableCell className="text-right font-semibold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
+                            <TableCell className="text-right font-bold text-emerald-600">{formatAmount(item.ttc)} {t('divers.currency')}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>

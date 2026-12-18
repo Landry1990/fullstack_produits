@@ -202,7 +202,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           <button
             ref={validateBtnRef}
             onClick={handleConfirm}
-            className={`inline-flex items-center justify-center h-11 px-6 rounded-lg text-base font-normal transition-colors ${peutValider ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}
+            className={`inline-flex items-center justify-center h-11 px-6 rounded-lg text-base font-semibold transition-colors ${peutValider ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}
             disabled={loading || !peutValider}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && peutValider && !loading) {
@@ -259,7 +259,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           {/* Ligne de saisie : Montant + boutons Mode + Ajouter */}
           <div className="flex gap-3 items-end">
             <div className="flex-1">
-              <label htmlFor="payment-amount" className="block py-1 text-sm font-normal text-slate-700">
+              <label htmlFor="payment-amount" className="block py-1 text-sm font-semibold text-slate-700">
                 {t('payment.amount')}
               </label>
               <input
@@ -267,7 +267,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 id="payment-amount"
                 type="number"
                 min={0}
-                className="w-full h-14 px-4 rounded-xl border-2 border-slate-200 bg-white text-right font-mono text-2xl font-normal text-slate-800 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all"
+                className="w-full h-14 px-4 rounded-xl border-2 border-slate-200 bg-white text-right font-mono text-2xl font-semibold text-slate-800 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all"
                 value={montantPaye}
                 onChange={(e) => setMontantPaye(e.target.value)}
                 onKeyDown={(e) => {
@@ -291,7 +291,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             </div>
             <button
               type="button"
-              className="inline-flex items-center justify-center h-14 w-14 rounded-xl text-2xl font-normal bg-emerald-600 text-white hover:bg-emerald-700 transition-colors mb-0.5 shrink-0"
+              className="inline-flex items-center justify-center h-14 w-14 rounded-xl text-2xl font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors mb-0.5 shrink-0"
               onClick={() => handleAddPayment()}
               disabled={!montantPaye || !Number.isFinite(Number(montantPaye)) || Number(montantPaye) <= 0}
               title={t('payment.amount_input_hint')}
@@ -321,7 +321,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
           {/* Modes de paiement en boutons */}
           <div className="w-full">
-            <label className="block py-1 text-sm font-normal text-slate-700">
+            <label className="block py-1 text-sm font-semibold text-slate-700">
               {t('payment.mode')}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -330,7 +330,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   key={m.value}
                   ref={(el) => { modeBtnRefs.current[idx] = el }}
                   type="button"
-                  className={`px-4 py-2.5 text-sm font-normal rounded-lg border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 ${
+                  className={`px-4 py-2.5 text-sm font-semibold rounded-lg border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 ${
                     modePaiement === m.value
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -353,14 +353,14 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           {/* Liste des paiements enregistrés */}
           {paiements.length > 0 && (
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="px-4 py-3 bg-slate-50 text-sm font-normal uppercase tracking-wider text-slate-400">
+              <div className="px-4 py-3 bg-slate-50 text-sm font-bold uppercase tracking-wider text-slate-400">
                 {t('payment.payments_list')}
               </div>
               {paiements.map((p, idx) => (
                 <div key={`${p.mode}-${p.montant}`} className="flex justify-between items-center px-4 py-3 border-t border-slate-100">
                   <span className="text-base text-slate-700">{getModeLabel(p.mode)}</span>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-semibold text-lg text-slate-800">{p.montant} {t('common:currency_symbol', 'F')}</span>
+                    <span className="font-mono font-bold text-lg text-slate-800">{p.montant} {t('common:currency_symbol', 'F')}</span>
                     <button
                       onClick={() => handleRemovePayment(idx)}
                       className="inline-flex items-center justify-center size-7 rounded text-red-500 hover:bg-red-50 transition-colors text-lg"
@@ -372,8 +372,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 </div>
               ))}
               <div className="flex justify-between items-center px-4 py-3 border-t border-slate-200 bg-slate-50/50">
-                <span className="text-base font-normal text-slate-800">{t('payment.total_paid')}</span>
-                <span className="font-mono font-semibold text-lg text-emerald-600">{totalVerse} {t('common:currency_symbol', 'F')}</span>
+                <span className="text-base font-bold text-slate-800">{t('payment.total_paid')}</span>
+                <span className="font-mono font-bold text-lg text-emerald-600">{totalVerse} {t('common:currency_symbol', 'F')}</span>
               </div>
             </div>
           )}
@@ -383,17 +383,17 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             <div className="space-y-2">
               {resteApercu > 0 && (
                 <div className="flex justify-between items-center px-4 py-3 bg-red-50 border border-red-200 rounded-xl">
-                  <span className="text-base font-normal text-red-700">{t('payment.remaining', { amount: '' }).replace(' F', '')}</span>
-                  <span className="font-mono font-semibold text-red-700 text-xl">{resteApercu} {t('common:currency_symbol', 'F')}</span>
+                  <span className="text-base font-semibold text-red-700">{t('payment.remaining', { amount: '' }).replace(' F', '')}</span>
+                  <span className="font-mono font-bold text-red-700 text-xl">{resteApercu} {t('common:currency_symbol', 'F')}</span>
                 </div>
               )}
               {resteApercu < 0 && (
                 <div className="flex justify-between items-center px-4 py-4 bg-emerald-50 border border-emerald-200 rounded-xl">
-                  <span className="text-base font-normal text-emerald-700 flex items-center gap-1">
+                  <span className="text-base font-semibold text-emerald-700 flex items-center gap-1">
                     <Coins className="size-4" />
                     {t('payment.change_back')}
                   </span>
-                  <span className="font-mono font-semibold text-emerald-700 text-3xl">{Math.abs(resteApercu)} {t('common:currency_symbol', 'F')}</span>
+                  <span className="font-mono font-bold text-emerald-700 text-3xl">{Math.abs(resteApercu)} {t('common:currency_symbol', 'F')}</span>
                 </div>
               )}
             </div>

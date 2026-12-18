@@ -28,7 +28,7 @@ export function ReportsTab({ formData, handleChange, t }: SettingsTabProps) {
               <FileText className="size-6 text-indigo-600" />
             </div>
             <div>
-              <h3 className="text-lg font-normal text-slate-800">{t('sections.monthly_report')}</h3>
+              <h3 className="text-lg font-bold text-slate-800">{t('sections.monthly_report')}</h3>
               <p className="text-sm text-slate-500">{t('hints.monthly_report')}</p>
             </div>
           </div>
@@ -127,7 +127,7 @@ export function ReportsTab({ formData, handleChange, t }: SettingsTabProps) {
               <BarChart3 className="size-6 text-emerald-600" />
             </div>
             <div>
-              <h3 className="text-lg font-normal text-slate-800">{t('sections.report_items')}</h3>
+              <h3 className="text-lg font-bold text-slate-800">{t('sections.report_items')}</h3>
               <p className="text-sm text-slate-500">{t('hints.report_items')}</p>
             </div>
           </div>

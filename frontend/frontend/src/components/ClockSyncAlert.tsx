@@ -82,7 +82,7 @@ Write-Host "Horloge synchronisee." -ForegroundColor Green
             <AlertTriangle className="size-4 text-white" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-normal text-amber-900">
+            <p className="text-sm font-bold text-amber-900">
               {t('clock_sync.title')}
             </p>
             <p className="text-label text-amber-700">
@@ -104,7 +104,7 @@ Write-Host "Horloge synchronisee." -ForegroundColor Green
             <span className="text-xs font-medium text-slate-500">
               {t('clock_sync.drift')}
             </span>
-            <span className={`text-sm font-normal ${isAhead ? 'text-red-600' : 'text-orange-600'}`}>
+            <span className={`text-sm font-black ${isAhead ? 'text-red-600' : 'text-orange-600'}`}>
               {isAhead ? '+' : '−'}{formatDrift(driftMs, t)}
             </span>
           </div>
@@ -112,18 +112,18 @@ Write-Host "Horloge synchronisee." -ForegroundColor Green
           {/* Heures */}
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-xl bg-slate-50 px-3 py-2">
-              <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-1.5 text-caption font-bold uppercase tracking-wider text-slate-400">
                 <Clock className="size-3" />
                 {t('clock_sync.server')}
               </div>
-              <p className="text-sm font-semibold text-slate-700 tabular-nums">{formatTime(serverTime, i18n.language)}</p>
+              <p className="text-sm font-bold text-slate-700 tabular-nums">{formatTime(serverTime, i18n.language)}</p>
             </div>
             <div className="rounded-xl bg-slate-50 px-3 py-2">
-              <div className="flex items-center gap-1.5 text-caption font-normal uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-1.5 text-caption font-bold uppercase tracking-wider text-slate-400">
                 <Clock className="size-3" />
                 {t('clock_sync.local')}
               </div>
-              <p className="text-sm font-semibold text-slate-700 tabular-nums">{formatTime(localTime, i18n.language)}</p>
+              <p className="text-sm font-bold text-slate-700 tabular-nums">{formatTime(localTime, i18n.language)}</p>
             </div>
           </div>
 
@@ -139,7 +139,7 @@ Write-Host "Horloge synchronisee." -ForegroundColor Green
           <div className="space-y-2">
             <button
               onClick={handleCopy}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-normal py-2 transition-colors"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2 transition-colors"
             >
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
               {copied

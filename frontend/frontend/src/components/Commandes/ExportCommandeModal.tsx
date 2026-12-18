@@ -168,7 +168,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
         <div className="px-6 py-5 space-y-5 max-h-[60vh] overflow-y-auto">
           {/* Sélection du CIP */}
           <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <div className="text-xs font-normal text-slate-500 uppercase tracking-wider mb-2">
+            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
               {t('select_cip')}
             </div>
             <div className="flex gap-2">
@@ -184,7 +184,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
                       : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50"
                   )}
                 >
-                  <span className="font-normal">{cip.toUpperCase()}</span>
+                  <span className="font-semibold">{cip.toUpperCase()}</span>
                   <span className={cn("text-caption", selectedCip === cip ? "text-emerald-100" : "text-slate-500")}>
                     {t(`${cip}_desc`)}
                   </span>
@@ -204,18 +204,18 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
-                  <div className="text-xl font-normal text-slate-800">{preview.stats.total_produits}</div>
+                  <div className="text-xl font-bold text-slate-800">{preview.stats.total_produits}</div>
                   <div className="text-xs text-slate-500">{t('stats.total')}</div>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center shadow-sm">
-                  <div className="text-xl font-normal text-emerald-600">{preview.stats.avec_cip}</div>
+                  <div className="text-xl font-bold text-emerald-600">{preview.stats.avec_cip}</div>
                   <div className="text-xs text-emerald-600/80">{t('stats.avec_cip')}</div>
                 </div>
                 <div className={cn(
                   "border rounded-xl p-3 text-center shadow-sm",
                   preview.stats.sans_cip > 0 ? "bg-amber-50 border-amber-100" : "bg-white border-slate-200"
                 )}>
-                  <div className={cn("text-xl font-normal", preview.stats.sans_cip > 0 ? "text-amber-600" : "text-slate-800")}>
+                  <div className={cn("text-xl font-bold", preview.stats.sans_cip > 0 ? "text-amber-600" : "text-slate-800")}>
                     {preview.stats.sans_cip}
                   </div>
                   <div className={cn("text-xs", preview.stats.sans_cip > 0 ? "text-amber-600/80" : "text-slate-500")}>
@@ -229,7 +229,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
                 <div className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
                   <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-sm font-normal text-amber-800">{t('alert.sans_cip_title')}</div>
+                    <div className="text-sm font-semibold text-amber-800">{t('alert.sans_cip_title')}</div>
                     <div className="text-xs text-amber-700">{t('alert.sans_cip_desc')}</div>
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
               {/* Liste des produits avec CIP */}
               {preview.produits_avec_cip.length > 0 && (
                 <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                  <div className="bg-slate-50 px-4 py-2 text-sm font-normal text-slate-700 flex items-center gap-2 border-b border-slate-200">
+                  <div className="bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 flex items-center gap-2 border-b border-slate-200">
                     <CheckCircle className="size-4 text-emerald-600" />
                     {t('list.avec_cip')} <Badge variant="default" className="text-caption h-4 px-1.5">{preview.produits_avec_cip.length}</Badge>
                   </div>
@@ -275,7 +275,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
               {/* Liste des produits sans CIP */}
               {preview.produits_sans_cip.length > 0 && (
                 <div className="border border-amber-200 rounded-xl overflow-hidden bg-white">
-                  <div className="bg-amber-50 px-4 py-2 text-sm font-normal text-amber-800 flex items-center gap-2 border-b border-amber-100">
+                  <div className="bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800 flex items-center gap-2 border-b border-amber-100">
                     <AlertCircle className="size-4 text-amber-600" />
                     {t('list.sans_cip')} <Badge variant="destructive" className="text-caption h-4 px-1.5">{preview.produits_sans_cip.length}</Badge>
                   </div>

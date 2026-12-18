@@ -54,7 +54,7 @@ export function CodeManagementCard() {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-slate-400/20 w-full break-words">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-normal flex items-center gap-2">
+        <h2 className="text-lg font-bold flex items-center gap-2">
           <ShieldAlert className="size-5 text-slate-600" />
           {t('code_management.title')}
         </h2>

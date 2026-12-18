@@ -156,6 +156,10 @@
         "rapport_fiscal_mensuel": {
             "name": "Monthly Tax Report",
             "description": "Installment on revenue + withholding on purchases (Standard/Simplified, administered margin)"
+        },
+        "ventilation_produits": {
+            "name": "Product Breakdown",
+            "description": "Quantities sold per product broken down by month (whole-month period, 1 to 12)"
         }
     },
     "stock_valuation": {
@@ -254,7 +258,9 @@
         "fournisseur_id": "Supplier",
         "valorisation": "Valuation method",
         "vue": "Display",
-        "all_vendors": "All vendors"
+        "all_vendors": "All vendors",
+        "mois_debut": "Start month",
+        "nb_mois": "Number of months"
     },
     "results": {
         "title": "Results",
@@ -371,6 +377,10 @@
         "total": "Total",
         "status": "Status",
         "dernier_vente": "Last Sale",
+        "dernier_achat": "Last Purchase",
+        "code": "ID",
+        "rotation": "Turnover",
+        "qte_total": "Total",
         "date_annulation": "Cancellation Date",
         "numero_facture": "Invoice",
         "quantite_annulee": "Qty Canceled",
@@ -456,6 +466,22 @@
         "summary": "{{suppliers}} supplier(s) · {{lots}} lot(s)"
     },
     "query_options": {
+        "ventilation_produits": {
+            "nb_mois": {
+                "1": "1 month",
+                "2": "2 months",
+                "3": "3 months",
+                "4": "4 months",
+                "5": "5 months",
+                "6": "6 months",
+                "7": "7 months",
+                "8": "8 months",
+                "9": "9 months",
+                "10": "10 months",
+                "11": "11 months",
+                "12": "12 months"
+            }
+        },
         "ventes_fournisseur_lots": {
             "vue": {
                 "groupe": "Grouped by lot",

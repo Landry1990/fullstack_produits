@@ -151,22 +151,22 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
             {/* Header section (Same style as Invoice) */}
             <div className="flex justify-between items-start mb-6 border-b-2 border-slate-900 pb-4">
                 <div className="flex-1">
-                    <h1 className="text-2xl font-normal uppercase tracking-tight text-slate-900 mb-1 leading-none">
+                    <h1 className="text-2xl font-black uppercase tracking-tight text-slate-900 mb-1 leading-none">
                         {settings.pharmacy_name}
                     </h1>
                     <div className="space-y-1 text-slate-900/60 max-w-sm text-label">
                         <div className="whitespace-pre-line leading-tight italic">{settings.address}</div>
-                        <div className="flex flex-col gap-0.5 mt-2 font-normal text-slate-900/90">
+                        <div className="flex flex-col gap-0.5 mt-2 font-bold text-slate-900/90">
                             {settings.phone && <div>{t('common:phone_short')}{settings.phone}</div>}
                         </div>
                     </div>
                 </div>
 
                 <div className="text-right">
-                    <div className="border-2 border-slate-900 text-slate-900 px-6 py-2 rounded-sm text-xl font-normal mb-2 inline-block uppercase tracking-wider">
+                    <div className="border-2 border-slate-900 text-slate-900 px-6 py-2 rounded-sm text-xl font-black mb-2 inline-block uppercase tracking-wider">
                         {displayTitle}
                     </div>
-                    <div className="text-slate-900/60 font-normal text-caption uppercase tracking-widest">
+                    <div className="text-slate-900/60 font-bold text-caption uppercase tracking-widest">
                         {t('common:printed_on')}{formatDate(data.date, docLocale)}
                     </div>
                 </div>
@@ -177,14 +177,14 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
                 <div className="space-y-1">
                     {data.filter_name && (
                         <div>
-                            <span className="text-slate-900/40 uppercase font-normal mr-2">{displayGroupLabel}:</span>
-                            <span className="font-normal text-slate-900">{data.filter_name}</span>
+                            <span className="text-slate-900/40 uppercase font-bold mr-2">{displayGroupLabel}:</span>
+                            <span className="font-bold text-slate-900">{data.filter_name}</span>
                         </div>
                     )}
                     {data.stock_label && (
                         <div>
-                            <span className="text-slate-900/40 uppercase font-normal mr-2">{t('common:option')}</span>
-                            <span className="font-normal text-emerald-600">{displayStockLabel}</span>
+                            <span className="text-slate-900/40 uppercase font-bold mr-2">{t('common:option')}</span>
+                            <span className="font-bold text-emerald-600">{displayStockLabel}</span>
                         </div>
                     )}
                 </div>
@@ -195,16 +195,16 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
             <div className="space-y-8">
                 {sortedGroups.map((groupName, groupIdx) => (
                     <div key={groupName} className="group-block" style={{ pageBreakBefore: groupIdx > 0 ? 'auto' : 'avoid' }}>
-                        <h2 className="group-title text-sm font-normal text-slate-900 uppercase tracking-wider mb-2 border-l-4 border-emerald-500 pl-3 bg-slate-100 py-1.5 flex justify-between items-center">
+                        <h2 className="group-title text-sm font-black text-slate-900 uppercase tracking-wider mb-2 border-l-4 border-emerald-500 pl-3 bg-slate-100 py-1.5 flex justify-between items-center">
                             <span>{groupName}</span>
-                            <span className="text-caption font-normal text-slate-900/50 normal-case pr-4">
+                            <span className="text-caption font-bold text-slate-900/50 normal-case pr-4">
                                 {data.groups[groupName].filter(i => !i.is_lot_line).length} {t('common:products')}
                             </span>
                         </h2>
 
                         <table className="w-full border-collapse">
                             <thead>
-                                <tr className="bg-slate-100/50 text-slate-900 border-b-2 border-slate-900 text-micro uppercase tracking-wider font-normal">
+                                <tr className="bg-slate-100/50 text-slate-900 border-b-2 border-slate-900 text-micro uppercase tracking-wider font-bold">
                                     <th className="py-2 px-2 text-left w-12">{t('common:id')}</th>
                                     <th className="py-2 px-2 text-left w-24">{t('common:cip')}</th>
                                     <th className="py-2 px-2 text-left">{t('common:designation')}</th>
@@ -232,11 +232,11 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
                                         <td className="py-1.5 px-2 font-mono text-slate-900/50">{item.id}</td>
                                         <td className="py-1.5 px-2 font-mono">{item.cip1 || '-'}</td>
                                         <td className="py-1.5 px-2">
-                                            <div className={`${item.is_lot_line ? 'pl-4 text-slate-900/60 italic' : 'font-normal text-slate-900'} leading-tight`}>
+                                            <div className={`${item.is_lot_line ? 'pl-4 text-slate-900/60 italic' : 'font-bold text-slate-900'} leading-tight`}>
                                                 {item.is_lot_line && '↳ '}{item.name}
                                             </div>
                                         </td>
-                                        <td className="py-1.5 px-2 text-center font-normal text-slate-900/70 cursor-default" title={t('common:lot_number')}>
+                                        <td className="py-1.5 px-2 text-center font-bold text-slate-900/70 cursor-default" title={t('common:lot_number')}>
                                             {item.lot_numero || '-'}
                                         </td>
                                         <td className="py-1.5 px-2 text-center font-medium text-slate-900/70">
@@ -246,18 +246,18 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
                                             <>
                                                 <td className="py-1.5 px-2 text-right font-medium text-slate-900/60">{item.stock_theorique}</td>
                                                 <td className="py-1.5 px-2 text-right font-medium text-slate-900">{item.quantite_physique}</td>
-                                                <td className={`py-1.5 px-2 text-right font-normal ${item.ecart && item.ecart < 0 ? 'text-red-600' : item.ecart && item.ecart > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
+                                                <td className={`py-1.5 px-2 text-right font-black ${item.ecart && item.ecart < 0 ? 'text-red-600' : item.ecart && item.ecart > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
                                                     {item.ecart && item.ecart > 0 ? `+${item.ecart}` : item.ecart}
                                                 </td>
-                                                <td className={`py-1.5 px-2 text-right font-normal ${item.valeur_ecart && item.valeur_ecart < 0 ? 'text-red-600' : item.valeur_ecart && item.valeur_ecart > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
+                                                <td className={`py-1.5 px-2 text-right font-black ${item.valeur_ecart && item.valeur_ecart < 0 ? 'text-red-600' : item.valeur_ecart && item.valeur_ecart > 0 ? 'text-emerald-600' : 'text-slate-300'}`}>
                                                     {formatNumber(item.valeur_ecart)}
                                                 </td>
                                             </>
                                         ) : (
                                             <>
-                                                <td className="py-1.5 px-2 text-right font-normal text-slate-900 pr-4">{item.stock}</td>
+                                                <td className="py-1.5 px-2 text-right font-bold text-slate-900 pr-4">{item.stock}</td>
                                                 <td className="py-1.5 px-2 text-right text-slate-900/60 pr-4">{formatNumber(item.selling_price)}</td>
-                                                <td className="py-1.5 px-2 border-l border-slate-300 bg-slate-100/20 text-center font-normal text-sm">
+                                                <td className="py-1.5 px-2 border-l border-slate-300 bg-slate-100/20 text-center font-bold text-sm">
                                                     {item.quantite_physique !== undefined ? item.quantite_physique : ''}
                                                 </td>
                                             </>
@@ -274,8 +274,8 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
             {data.is_report && data.total_global_ecart !== undefined && (
                 <div className="mt-8 flex justify-end">
                     <div className="bg-slate-900 text-white rounded-lg px-6 py-3 flex flex-col items-end shadow-lg min-w-[200px]">
-                        <span className="text-[8px] uppercase font-normal tracking-widest opacity-40 mb-1">{t('stock:inventaire.print.total_global_gap')}</span>
-                        <div className="text-xl font-normal font-mono">
+                        <span className="text-[8px] uppercase font-black tracking-widest opacity-40 mb-1">{t('stock:inventaire.print.total_global_gap')}</span>
+                        <div className="text-xl font-black font-mono">
                             {data.total_global_ecart > 0 ? '+' : ''}{formatNumber(data.total_global_ecart)} <span className="text-xs opacity-60">{t('common:currency_symbol')}</span>
                         </div>
                     </div>
@@ -289,7 +289,7 @@ const InventairePrintTemplate: React.FC<InventairePrintTemplateProps> = ({ setti
                         ? t('stock:inventaire.print.report_legend')
                         : t('stock:inventaire.print.fill_legend')}
                 </div>
-                <div className="text-right font-normal text-slate-900/60 uppercase tracking-widest">
+                <div className="text-right font-bold text-slate-900/60 uppercase tracking-widest">
                     {settings.pharmacy_name} · {t('common:software_name')}
                 </div>
             </div>

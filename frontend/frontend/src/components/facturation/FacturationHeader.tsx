@@ -27,7 +27,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
           <div className="p-2 bg-emerald-100 text-emerald-600 rounded-xl shrink-0">
             <FileText className="size-5" />
           </div>
-          <h1 className="text-base font-normal text-slate-900 uppercase tracking-wider truncate">{hook.t('facturation:title')}</h1>
+          <h1 className="text-base font-bold text-slate-900 uppercase tracking-wider truncate">{hook.t('facturation:title')}</h1>
 
           <div className="flex items-center gap-1 border-l border-slate-200 pl-3 ml-1">
             <Button
@@ -77,10 +77,10 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
             <Button
               onClick={() => hook.setShowPendingSales(true)}
               variant="default"
-              className="gap-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-normal shadow-lg shadow-amber-500/20 animate-pulse h-8"
+              className="gap-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-semibold shadow-lg shadow-amber-500/20 animate-pulse h-8"
             >
               <ShoppingCart className="size-3.5" />
-              <span className="font-normal">{hook.ventesEnAttente.length}</span>
+              <span className="font-bold">{hook.ventesEnAttente.length}</span>
               <span className="hidden sm:inline uppercase text-caption tracking-wider">{hook.t('facturation:actions.pending')}</span>
             </Button>
           )}
@@ -89,7 +89,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
         {/* Right: date + shortcuts */}
         <div className="flex flex-col items-end shrink-0">
           <span className="text-xs font-medium text-slate-500">{formatDateShort(new Date())}</span>
-          <div className="hidden xl:flex gap-3 text-caption text-slate-400 mt-0.5 uppercase font-normal tracking-wider">
+          <div className="hidden xl:flex gap-3 text-caption text-slate-400 mt-0.5 uppercase font-semibold tracking-wider">
             <span className="flex items-center gap-1"><kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono text-caption">/</kbd> {hook.t('facturation:shortcuts.search')}</span>
             <span className="flex items-center gap-1"><kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono text-caption">F9</kbd> {hook.t('facturation:shortcuts.pay')}</span>
           </div>
@@ -98,7 +98,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
 
       {/* ── BARRE RAPPEL DE VENTE ── */}
       <div className="flex flex-wrap items-center gap-1.5 px-4 py-1.5 bg-slate-50 border-b border-slate-200 shrink-0 min-w-0">
-        <span className="text-xs font-normal text-slate-700 uppercase tracking-wide">{hook.t('facturation:recall_invoice.title')}</span>
+        <span className="text-xs font-semibold text-slate-700 uppercase tracking-wide">{hook.t('facturation:recall_invoice.title')}</span>
         <div className="relative flex items-center">
           <span className="absolute left-2.5 text-sm text-slate-500 pointer-events-none">FAC-</span>
           <Input
@@ -120,7 +120,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
           size="sm"
           onClick={hook.handleRecallInvoice}
           disabled={hook.isRecalling || !hook.recallNumber.trim()}
-          className="h-8 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-normal rounded-lg disabled:opacity-50"
+          className="h-8 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg disabled:opacity-50"
         >
           {hook.isRecalling ? (
             <Loader2 className="size-3.5 animate-spin" />
@@ -143,7 +143,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
             type="button"
             size="sm"
             onClick={() => setShowOpenPosteModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-normal rounded-lg"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg"
           >
             {hook.hasMyActivePoste ? tCaisse('open_point_vente.banner.activate') : tCaisse('open_point_vente.banner.open')}
           </Button>
@@ -157,7 +157,7 @@ export default function FacturationHeader({ hook, setShowOpenPosteModal }: Factu
             <AlertTriangle className="size-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-normal text-amber-800 uppercase tracking-wide">{hook.t('facturation:modification_mode.title')}</p>
+            <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">{hook.t('facturation:modification_mode.title')}</p>
             <div className="flex flex-wrap gap-2 text-label text-amber-700 mt-0.5">
               <span>{hook.t('facturation:modification_mode.original_total')}: <strong className="font-semibold">{formatCurrency(Math.round(hook.originalTotalTtc))}</strong></span>
               <span>{hook.t('facturation:modification_mode.new_total')}: <strong className="font-semibold">{formatCurrency(Math.round(hook.totals.totalTtc))}</strong></span>

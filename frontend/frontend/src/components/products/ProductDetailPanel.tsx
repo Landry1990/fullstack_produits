@@ -65,7 +65,7 @@ export const ProductDetailPanel: React.FC<ProductDetailPanelProps> = (props) => 
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-normal uppercase">#{selectedProduit.id}</span>
+                <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-semibold uppercase">#{selectedProduit.id}</span>
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${
                   ((selectedProduit.total_stock ?? selectedProduit.stock) ?? 0) <= 0 ? 'bg-error/10 text-error border-error/25' :
                   ((selectedProduit.total_stock ?? selectedProduit.stock) ?? 0) <= (selectedProduit.stock_alert ?? 0) ? 'bg-warning/10 text-warning border-warning/25' :
@@ -73,15 +73,15 @@ export const ProductDetailPanel: React.FC<ProductDetailPanelProps> = (props) => 
                 }`}>
                   {selectedProduit.has_reserve_storage ? (
                     <>
-                      <span className="text-caption font-normal uppercase tracking-wider opacity-75">Rayon</span>
-                      <span className="text-2xl font-semibold tabular-nums leading-none">{selectedProduit.stock ?? 0}</span>
-                      <span className="text-caption font-normal uppercase tracking-wider opacity-75 border-l border-current/25 pl-1.5 ml-1">{t('products:detail.reserve_label')}</span>
-                      <span className="text-2xl font-semibold tabular-nums leading-none">{selectedProduit.stock_reserve ?? 0}</span>
+                      <span className="text-caption font-bold uppercase tracking-wider opacity-75">Rayon</span>
+                      <span className="text-2xl font-black tabular-nums leading-none">{selectedProduit.stock ?? 0}</span>
+                      <span className="text-caption font-bold uppercase tracking-wider opacity-75 border-l border-current/25 pl-1.5 ml-1">{t('products:detail.reserve_label')}</span>
+                      <span className="text-2xl font-black tabular-nums leading-none">{selectedProduit.stock_reserve ?? 0}</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-caption font-normal uppercase tracking-wider opacity-75">{t('products:detail.stock_label')}</span>
-                      <span className="text-2xl font-semibold tabular-nums leading-none">{selectedProduit.stock ?? 0}</span>
+                      <span className="text-caption font-bold uppercase tracking-wider opacity-75">{t('products:detail.stock_label')}</span>
+                      <span className="text-2xl font-black tabular-nums leading-none">{selectedProduit.stock ?? 0}</span>
                     </>
                   )}
                 </span>
@@ -142,7 +142,7 @@ export const ProductDetailPanel: React.FC<ProductDetailPanelProps> = (props) => 
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-lg md:text-xl font-normal text-base-content tracking-tight leading-tight break-words mb-2">
+              <h2 className="text-lg md:text-xl font-bold text-base-content tracking-tight leading-tight break-words mb-2">
                 {selectedProduit.name}
               </h2>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

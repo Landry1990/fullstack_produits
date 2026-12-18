@@ -69,14 +69,14 @@ export function MessageComposer({ users, isAdmin, state, dispatch, onCancel, onS
 
   return (
     <div className={fixedRecipient ? 'shrink-0 border-t border-slate-200 p-3 max-h-[45%] overflow-y-auto' : 'h-full flex flex-col p-4 md:p-6 overflow-y-auto'}>
-      {!fixedRecipient && <h4 className="text-lg font-normal text-slate-700 mb-6 border-b border-slate-200 pb-2">
+      {!fixedRecipient && <h4 className="text-lg font-semibold text-slate-700 mb-6 border-b border-slate-200 pb-2">
         {t('new.title')}
       </h4>}
       <form onSubmit={handleSubmit} className={fixedRecipient ? 'space-y-2' : 'space-y-4 md:space-y-6 flex flex-col flex-1 min-h-0'}>
         {!fixedRecipient && <div className="w-full shrink-0">
           <label
             htmlFor="messaging-recipient"
-            className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5"
+            className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5"
           >
             {t('new.recipient')}
           </label>
@@ -110,7 +110,7 @@ export function MessageComposer({ users, isAdmin, state, dispatch, onCancel, onS
               >
                 <X size={14} aria-hidden />
               </button>
-              <span className="text-xs font-normal text-blue-600 flex items-center gap-1">
+              <span className="text-xs font-semibold text-blue-600 flex items-center gap-1">
                 <Reply size={12} aria-hidden /> {t('new.replying_to', { name: replyingTo.sender_name })}
               </span>
               <p className="text-xs text-slate-500 line-clamp-2 italic border-l-2 border-indigo-300 pl-2">
@@ -120,7 +120,7 @@ export function MessageComposer({ users, isAdmin, state, dispatch, onCancel, onS
           )}
           <label
             htmlFor="messaging-content"
-            className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5"
+            className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5"
           >
             {t('new.content')}
           </label>

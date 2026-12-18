@@ -73,7 +73,7 @@ const SearchPick = ({ placeholder, onSearch, onPick, selected }: {
         <div ref={boxRef} className="relative">
             {selected ? (
                 <div className="flex items-center justify-between h-11 px-3 rounded-xl border border-emerald-200 bg-emerald-50">
-                    <span className="text-sm font-normal text-emerald-800 truncate">{selected.label}</span>
+                    <span className="text-sm font-bold text-emerald-800 truncate">{selected.label}</span>
                     <button type="button" onClick={() => { onPick(null); setQuery(''); }} className="text-emerald-600 hover:text-emerald-800 shrink-0 ml-2">
                         <X className="size-4" />
                     </button>
@@ -103,7 +103,7 @@ const SearchPick = ({ placeholder, onSearch, onPick, selected }: {
                             onClick={() => { onPick(o); setOpen(false); }}
                             className={`w-full text-left px-4 py-2.5 transition-colors ${idx === activeIdx ? 'bg-emerald-50' : ''}`}
                         >
-                            <div className="text-sm font-normal text-slate-800 truncate">{o.label}</div>
+                            <div className="text-sm font-bold text-slate-800 truncate">{o.label}</div>
                             {o.sub && <div className="text-xs text-slate-400 truncate">{o.sub}</div>}
                         </button>
                     ))}
@@ -350,23 +350,23 @@ export default function RappelsTraitement() {
                 <m.div variants={fadeInUp} className="bg-white rounded-2xl shadow-sm border border-slate-200 px-6 py-4 flex flex-wrap items-center gap-4 shrink-0">
                     <div className="flex items-center gap-2 text-slate-500">
                         <Settings2 className="size-4" />
-                        <span className="text-caption font-normal uppercase tracking-widest">{t('rappels:settings.title')}</span>
+                        <span className="text-caption font-bold uppercase tracking-widest">{t('rappels:settings.title')}</span>
                     </div>
                     <label className="flex items-center gap-2 cursor-pointer">
                         <button type="button" onClick={() => setActif(a => !a)}
                             className={`w-10 h-6 rounded-full transition-colors relative ${actif ? 'bg-emerald-500' : 'bg-slate-300'}`}>
                             <span className={`absolute top-0.5 size-5 bg-white rounded-full shadow transition-all ${actif ? 'left-[18px]' : 'left-0.5'}`} />
                         </button>
-                        <span className="text-xs font-normal text-slate-600">{t('rappels:settings.enabled')}</span>
+                        <span className="text-xs font-bold text-slate-600">{t('rappels:settings.enabled')}</span>
                     </label>
                     <div className="flex items-center gap-2">
-                        <span className="text-xs font-normal text-slate-600">{t('rappels:settings.days_before')}</span>
+                        <span className="text-xs font-bold text-slate-600">{t('rappels:settings.days_before')}</span>
                         <input type="number" min={0} value={joursAvant} onChange={e => setJoursAvant(e.target.value)}
-                            className="w-16 h-8 px-2 rounded-lg border border-slate-200 text-center text-sm font-normal text-slate-700 focus:border-emerald-500 outline-none" />
+                            className="w-16 h-8 px-2 rounded-lg border border-slate-200 text-center text-sm font-bold text-slate-700 focus:border-emerald-500 outline-none" />
                         <span className="text-xs text-slate-400">{t('rappels:settings.days_unit')}</span>
                     </div>
                     <button onClick={handleSaveSettings}
-                        className="ml-auto h-8 px-4 rounded-lg bg-slate-700 text-white text-caption font-normal uppercase tracking-widest hover:bg-slate-800 transition-colors">
+                        className="ml-auto h-8 px-4 rounded-lg bg-slate-700 text-white text-caption font-bold uppercase tracking-widest hover:bg-slate-800 transition-colors">
                         {t('rappels:settings.save')}
                     </button>
                 </m.div>
@@ -376,7 +376,7 @@ export default function RappelsTraitement() {
             <m.div variants={fadeInUp} className="flex gap-2 shrink-0">
                 {tabs.map(tb => (
                     <button key={tb.key} onClick={() => setStatutFilter(tb.key)}
-                        className={`h-9 px-4 rounded-xl text-caption font-normal uppercase tracking-widest transition-all ${
+                        className={`h-9 px-4 rounded-xl text-caption font-bold uppercase tracking-widest transition-all ${
                             statutFilter === tb.key
                                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-200'
                                 : 'bg-white text-slate-500 border border-slate-200 hover:text-slate-700'
@@ -392,7 +392,7 @@ export default function RappelsTraitement() {
                     <thead className="bg-slate-50 border-b border-slate-200 sticky top-0">
                         <tr>
                             {[t('rappels:table.client'), t('rappels:table.produit'), t('rappels:table.posologie'), t('rappels:table.debut'), t('rappels:table.fin'), t('rappels:table.reste'), t('rappels:table.statut'), ''].map((h) => (
-                                <th key={h} className="px-4 py-3 text-left text-caption font-normal uppercase tracking-widest text-slate-400 whitespace-nowrap">{h}</th>
+                                <th key={h} className="px-4 py-3 text-left text-caption font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">{h}</th>
                             ))}
                         </tr>
                     </thead>
@@ -406,13 +406,13 @@ export default function RappelsTraitement() {
                         {!loading && rappels.map(r => (
                             <tr key={r.id} className="border-b border-slate-100 hover:bg-slate-50/60">
                                 <td className="px-4 py-3">
-                                    <div className="font-normal text-slate-800">{r.client_name}</div>
+                                    <div className="font-bold text-slate-800">{r.client_name}</div>
                                     <div className="text-xs text-slate-400">{r.client_phone}</div>
                                 </td>
                                 <td className="px-4 py-3">
                                     <div className="font-medium text-slate-700">{r.produit_nom}</div>
                                     {r.produit_stock !== null && (
-                                        <div className={`text-xs font-normal ${r.produit_stock <= 0 ? 'text-red-500' : 'text-slate-400'}`}>
+                                        <div className={`text-xs font-bold ${r.produit_stock <= 0 ? 'text-red-500' : 'text-slate-400'}`}>
                                             {t('rappels:table.stock', { count: r.produit_stock })}
                                         </div>
                                     )}
@@ -423,14 +423,14 @@ export default function RappelsTraitement() {
                                         : `${r.duree_jours}j`}
                                 </td>
                                 <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{new Date(r.date_debut).toLocaleDateString('fr-FR')}</td>
-                                <td className="px-4 py-3 font-normal text-slate-700 whitespace-nowrap">{new Date(r.date_fin_prevue).toLocaleDateString('fr-FR')}</td>
+                                <td className="px-4 py-3 font-bold text-slate-700 whitespace-nowrap">{new Date(r.date_fin_prevue).toLocaleDateString('fr-FR')}</td>
                                 <td className="px-4 py-3 whitespace-nowrap">
-                                    <span className={`font-normal ${r.jours_restants < 0 ? 'text-red-600' : r.jours_restants <= 3 ? 'text-amber-600' : 'text-slate-600'}`}>
+                                    <span className={`font-bold ${r.jours_restants < 0 ? 'text-red-600' : r.jours_restants <= 3 ? 'text-amber-600' : 'text-slate-600'}`}>
                                         {r.jours_restants < 0 ? t('rappels:table.overdue', { count: -r.jours_restants }) : t('rappels:table.days_left', { count: r.jours_restants })}
                                     </span>
                                 </td>
                                 <td className="px-4 py-3">
-                                    <span className={`px-2 py-1 rounded-lg text-caption font-normal uppercase ${statutBadge(r)}`}>{r.statut_display}</span>
+                                    <span className={`px-2 py-1 rounded-lg text-caption font-bold uppercase ${statutBadge(r)}`}>{r.statut_display}</span>
                                 </td>
                                 <td className="px-4 py-3 whitespace-nowrap">
                                     {r.statut === 'EN_ATTENTE' && isAdmin && (
@@ -474,26 +474,26 @@ export default function RappelsTraitement() {
             <PremiumModal isOpen={modalOpen} onClose={() => { setModalOpen(false); resetForm(); }} title={t(editing ? 'rappels:modal.title_edit' : 'rappels:modal.title')} maxWidth="max-w-lg">
                 <div className="p-6 space-y-4">
                     <div className="space-y-1.5">
-                        <label className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.client')}</label>
+                        <label className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.client')}</label>
                         <SearchPick placeholder={t('rappels:modal.client_ph')} onSearch={searchClients} onPick={setClient} selected={client} />
                     </div>
                     <div className="space-y-1.5">
-                        <label className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.produit')}</label>
+                        <label className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.produit')}</label>
                         <SearchPick placeholder={t('rappels:modal.produit_ph')} onSearch={searchProduits}
                             onPick={o => { setProduit(o); setProduitId(o?.id ?? null); }} selected={produit} />
                     </div>
                     <div className="space-y-1.5">
-                        <label htmlFor="rappel-date-debut" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1 flex items-center gap-1.5">
+                        <label htmlFor="rappel-date-debut" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1 flex items-center gap-1.5">
                             <Calendar className="size-3" /> {t('rappels:modal.date_debut')}
                         </label>
                         <LocalizedDateInput id="rappel-date-debut" value={dateDebut} onChange={e => setDateDebut(e.target.value)}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none font-mono text-xs font-normal text-slate-700" />
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none font-mono text-xs font-bold text-slate-700" />
                     </div>
 
                     {/* Mode de calcul de la durée */}
                     <div className="grid grid-cols-2 gap-2">
                         <button type="button" onClick={() => setMode('duree')}
-                            className={`h-9 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
+                            className={`h-9 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
                                 mode === 'duree' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-400'
                             }`}>{t('rappels:modal.mode_duree')}</button>
                         <button type="button" onClick={() => setMode('posologie')}
@@ -503,41 +503,41 @@ export default function RappelsTraitement() {
                     </div>
                     {mode === 'duree' ? (
                         <div className="space-y-1.5">
-                            <label htmlFor="rappel-duree" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.duree')}</label>
+                            <label htmlFor="rappel-duree" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.duree')}</label>
                             <input id="rappel-duree" type="number" min={1} value={duree} onChange={e => setDuree(e.target.value)}
-                                className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-normal text-slate-700" />
+                                className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700" />
                         </div>
                     ) : (
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-1.5">
-                                <label htmlFor="rappel-quantite" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.quantite')}</label>
+                                <label htmlFor="rappel-quantite" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.quantite')}</label>
                                 <input id="rappel-quantite" type="number" min={1} value={quantite} onChange={e => setQuantite(e.target.value)} placeholder="60"
-                                    className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-normal text-slate-700" />
+                                    className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700" />
                             </div>
                             <div className="space-y-1.5">
-                                <label htmlFor="rappel-doses" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.doses')}</label>
+                                <label htmlFor="rappel-doses" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.doses')}</label>
                                 <input id="rappel-doses" type="number" min={0.5} step={0.5} value={doses} onChange={e => setDoses(e.target.value)} placeholder="2"
-                                    className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-normal text-slate-700" />
+                                    className="w-full h-10 px-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold text-slate-700" />
                             </div>
                         </div>
                     )}
                     {finPrevue && (
-                        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-normal text-emerald-700">
+                        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-700">
                             {t('rappels:modal.fin_prevue', { date: new Date(finPrevue).toLocaleDateString('fr-FR'), jours: dureeEffective })}
                         </div>
                     )}
                     <div className="space-y-1.5">
-                        <label htmlFor="rappel-notes" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.notes')}</label>
+                        <label htmlFor="rappel-notes" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">{t('rappels:modal.notes')}</label>
                         <textarea id="rappel-notes" value={notes} onChange={e => setNotes(e.target.value)} rows={2}
                             className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm text-slate-700 resize-none" />
                     </div>
                     <div className="pt-2 flex gap-3">
                         <button onClick={() => { setModalOpen(false); resetForm(); }}
-                            className="flex-1 h-9 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                            className="flex-1 h-9 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
                             {t('common:cancel')}
                         </button>
                         <button onClick={handleCreate} disabled={saving}
-                            className="flex-1 h-9 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors disabled:opacity-50">
+                            className="flex-1 h-9 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors disabled:opacity-50">
                             {saving ? '…' : t(editing ? 'rappels:modal.save' : 'rappels:modal.create')}
                         </button>
                     </div>

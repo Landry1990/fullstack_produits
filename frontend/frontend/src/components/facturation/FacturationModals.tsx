@@ -235,7 +235,7 @@ export default function FacturationModals({ hook, showOpenPosteModal, setShowOpe
         <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-3">
-              <h3 className="font-semibold text-sky-600 border-b border-sky-200 pb-1 mb-2">{hook.t('pos.navigation_search')}</h3>
+              <h3 className="font-bold text-sky-600 border-b border-sky-200 pb-1 mb-2">{hook.t('pos.navigation_search')}</h3>
               <div className="flex justify-between items-center text-sm">
                 <span>{hook.t('pos.search_product')}</span>
                 <kbd>F2</kbd>
@@ -255,17 +255,17 @@ export default function FacturationModals({ hook, showOpenPosteModal, setShowOpe
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-semibold text-slate-600 border-b border-slate-200 pb-1 mb-2">{hook.t('pos.sales_actions')}</h3>
+              <h3 className="font-bold text-slate-600 border-b border-slate-200 pb-1 mb-2">{hook.t('pos.sales_actions')}</h3>
               <div className="flex justify-between items-center text-sm">
-                <span className="font-normal text-emerald-600">{hook.t('pos.pay_cash')}</span>
+                <span className="font-bold text-emerald-600">{hook.t('pos.pay_cash')}</span>
                 <kbd>F9</kbd>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="font-normal text-amber-500">{hook.t('pos.suspend_hold')}</span>
+                <span className="font-bold text-amber-500">{hook.t('pos.suspend_hold')}</span>
                 <kbd>Ctrl + S / F7</kbd>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="font-normal text-amber-600">{hook.t('pos.recall_sale')}</span>
+                <span className="font-bold text-amber-600">{hook.t('pos.recall_sale')}</span>
                 <kbd>F8</kbd>
               </div>
               <div className="flex justify-between items-center text-sm">

@@ -37,11 +37,11 @@ export default function JournalCaisseFilters({ state }: Props) {
           <Banknote className="size-5" />
         </div>
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-normal text-slate-800 tracking-tight leading-tight truncate">{t('title')}</h1>
+          <h1 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight leading-tight truncate">{t('title')}</h1>
           <div className="text-slate-500 text-caption sm:text-xs flex items-center gap-1.5 truncate">
             <span className="hidden sm:inline">{t('subtitle')}</span>
             <span className="hidden sm:inline size-1 rounded-full bg-slate-300" />
-            <span className="font-normal text-emerald-600 truncate">{t('operations_count', { count: totalCount })}</span>
+            <span className="font-semibold text-emerald-600 truncate">{t('operations_count', { count: totalCount })}</span>
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export default function JournalCaisseFilters({ state }: Props) {
             role="status"
             title={closingStatusText}
             className={cn(
-              "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-caption sm:text-xs font-normal",
+              "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-caption sm:text-xs font-bold",
               closingBlocked
                 ? "border-amber-200 bg-amber-50 text-amber-800"
                 : "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -190,7 +190,7 @@ export default function JournalCaisseFilters({ state }: Props) {
 
           {detectedShift?.active && (
             <div className="flex items-center px-1.5 border-l border-slate-200 shrink-0">
-              <Badge variant="outline" className="text-[8px] font-normal text-emerald-600 border-emerald-200 uppercase">Shift</Badge>
+              <Badge variant="outline" className="text-[8px] font-black text-emerald-600 border-emerald-200 uppercase">Shift</Badge>
             </div>
           )}
 
@@ -198,7 +198,7 @@ export default function JournalCaisseFilters({ state }: Props) {
             variant="ghost"
             size="sm"
             onClick={setTodayDateRange}
-            className="h-7 px-1.5 text-emerald-600 hover:bg-emerald-50 text-caption font-normal shrink-0"
+            className="h-7 px-1.5 text-emerald-600 hover:bg-emerald-50 text-caption font-bold shrink-0"
             title={t('today')}
           >
             {t('today_short') || 'Auj.'}

@@ -290,13 +290,21 @@ class SaleFinalizer:
             return target.caisse_id
         if poste_vente and poste_vente.caisse_id:
             return poste_vente.caisse_id
-        caisse_ouverte = open_caisse_postes.first()
-        if not caisse_ouverte:
+        open_postes = list(open_caisse_postes)
+        if not open_postes:
             raise ValueError(
                 "Aucun point de caisse n'est ouvert. "
                 "Veuillez ouvrir un point de caisse avant de réaliser une vente."
             )
-        return caisse_ouverte.caisse_id
+        if len(open_postes) > 1:
+            # En multi-caisses, le fallback « dernière caisse ouverte » routait
+            # silencieusement la vente sur une caisse arbitraire : on exige un
+            # choix explicite (poste_caisse_id) plutôt qu'une vente perdue.
+            raise ValueError(
+                "Plusieurs caisses sont ouvertes. "
+                "Veuillez préciser la caisse destinataire de la vente."
+            )
+        return open_postes[0].caisse_id
 
     @staticmethod
     def _validate_poste_vente(user, poste_vente_id, centralized):
@@ -313,25 +321,29 @@ class SaleFinalizer:
                 )
 
             if poste_vente.caisse_id is not None:
-                # Poste rattaché à une caisse physique : en centralisé, seul
-                # son propriétaire (la caissière) peut y vendre — sinon un POS
-                # se grefferait sur le poste de la caisse et mélangerait les
-                # totaux. Les postes POS purs restent partageables entre
-                # vendeurs (comptoir partagé).
+                # Poste rattaché à une caisse physique : seul son propriétaire
+                # (la caissière) peut y vendre — sinon un POS se grefferait
+                # sur le poste de la caisse et mélangerait les totaux.
                 if poste_vente.vendeur_id != user.id and not user.is_superuser:
                     raise ValueError(
                         f"Le point de vente {poste_vente.nom} est rattaché à la caisse "
                         f"de {poste_vente.vendeur.username}. Ouvrez votre propre point de vente."
                     )
-            elif not centralized and poste_vente.vendeur != user and not user.is_superuser:
-                raise ValueError(
-                    f"Seul {poste_vente.vendeur.username} (qui a ouvert ce point de vente) "
-                    f"peut encaisser ici. Veuillez ouvrir votre propre point de vente."
-                )
+            # Poste sans caisse (POS) : comptoir partagé — n'importe quel
+            # vendeur peut y facturer dans les deux modes. Le vendeur réel
+            # est tracé par le sudo (created_by/validated_by + paiement.user),
+            # pas par le propriétaire du poste.
         else:
+            # D'abord le poste du vendeur, sinon un POS partagé ouvert
+            # (comptoir collectif : le poste de vente physique sert à tous,
+            # le vendeur réel est tracé par validation_user).
             poste_vente = PosteVente.objects.filter(
                 vendeur=user, est_actif=True
             ).select_related('caisse').first()
+            if not poste_vente:
+                poste_vente = PosteVente.objects.filter(
+                    caisse__isnull=True, est_actif=True
+                ).select_related('caisse').first()
 
             if not poste_vente:
                 raise ValueError(

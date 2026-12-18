@@ -293,7 +293,7 @@ export default function SuggestionCommandeModal({
               <Sparkles className="size-5 text-white" />
             </div>
             <div>
-              <DialogTitle id="suggestion-modal-title" className="text-lg font-normal text-slate-900">
+              <DialogTitle id="suggestion-modal-title" className="text-lg font-bold text-slate-900">
                 {t('orders:suggestion_modal.title')}
               </DialogTitle>
               <DialogDescription id="suggestion-modal-desc" className="text-sm text-slate-500 mt-0.5">
@@ -303,7 +303,7 @@ export default function SuggestionCommandeModal({
               </DialogDescription>
             </div>
             {stepSuggestion === 2 && (
-              <Badge className="ml-auto bg-emerald-100 text-emerald-700 border-emerald-200 font-normal">
+              <Badge className="ml-auto bg-emerald-100 text-emerald-700 border-emerald-200 font-semibold">
                 {suggestions.length} {t('orders:suggestion_modal.results_unit')}
               </Badge>
             )}
@@ -314,7 +314,7 @@ export default function SuggestionCommandeModal({
             {[1, 2].map(s => (
               <div key={s} className="flex items-center gap-2">
                 <div className={cn(
-                  'size-6 rounded-full flex items-center justify-center text-xs font-normal transition-all',
+                  'size-6 rounded-full flex items-center justify-center text-xs font-bold transition-all',
                   s < stepSuggestion ? 'bg-emerald-600 text-white' :
                   s === stepSuggestion ? 'bg-emerald-600 text-white ring-4 ring-emerald-100' :
                   'bg-slate-200 text-slate-400'
@@ -340,7 +340,7 @@ export default function SuggestionCommandeModal({
             <div className="overflow-auto p-6 space-y-5">
               {/* Mode Selection */}
               <div>
-                <p className="text-xs font-normal uppercase tracking-wider text-slate-400 mb-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   {t('orders:suggestion_modal.mode_label')}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -362,7 +362,7 @@ export default function SuggestionCommandeModal({
                       )}>
                         {m.icon}
                       </div>
-                      <span className="font-normal text-sm text-slate-800 break-words whitespace-normal w-full">{m.title}</span>
+                      <span className="font-semibold text-sm text-slate-800 break-words whitespace-normal w-full">{m.title}</span>
                       <p className="text-xs text-slate-500 leading-relaxed break-words whitespace-normal w-full">{m.desc}</p>
                       {suggestionParams.mode === m.key && (
                         <span className="absolute top-3 right-3 size-2 rounded-full bg-emerald-500 ring-2 ring-emerald-200" />
@@ -395,7 +395,7 @@ export default function SuggestionCommandeModal({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Supplier */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                       <Package className="size-3 text-emerald-600" />
                       {t('orders:suggestion_modal.supplier_label')}
                     </label>
@@ -415,7 +415,7 @@ export default function SuggestionCommandeModal({
                   {/* Budget */}
                   {suggestionParams.mode !== 'ventes_horaire' && (
                     <div className="space-y-1.5">
-                      <label className="text-xs font-normal text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                         <DollarSign className="size-3 text-emerald-600" />
                         {t('orders:suggestion_modal.budget_label')}
                         <span title={t('orders:suggestion_modal.budget_tooltip')} className="cursor-help"><Info className="size-3 text-slate-300" /></span>
@@ -429,7 +429,7 @@ export default function SuggestionCommandeModal({
                           onChange={(e) => setSuggestionParams(prev => ({ ...prev, budgetMax: e.target.value }))}
                           aria-label={t('orders:suggestion_modal.budget_label')}
                         />
-                        <span className="h-10 px-3 flex items-center bg-slate-100 border border-slate-300 rounded-r-lg text-sm font-normal text-slate-500">
+                        <span className="h-10 px-3 flex items-center bg-slate-100 border border-slate-300 rounded-r-lg text-sm font-semibold text-slate-500">
                           {t('common:currency_symbol', 'F')}
                         </span>
                       </div>
@@ -441,14 +441,14 @@ export default function SuggestionCommandeModal({
                 {suggestionParams.mode === 'ventes_horaire' ? (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-normal text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                         <Clock className="size-3 text-emerald-600" />
                         {t('orders:suggestion_modal.hourly_range_label')}
                       </label>
                       <div className="flex gap-2">
                         <Button
                           type="button"
-                          className="text-caption uppercase font-normal text-emerald-600 hover:text-emerald-700 hover:underline transition-colors h-auto p-0 bg-transparent shadow-none rounded-none"
+                          className="text-caption uppercase font-bold text-emerald-600 hover:text-emerald-700 hover:underline transition-colors h-auto p-0 bg-transparent shadow-none rounded-none"
                           onClick={() => {
                             const d = new Date(new Date().getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 16)
                             setSuggestionParams(p => ({ ...p, dateDebut: d, dateFin: new Date().toISOString().slice(0, 16) }))
@@ -456,7 +456,7 @@ export default function SuggestionCommandeModal({
                         >24h</Button>
                         <Button
                           type="button"
-                          className="text-caption uppercase font-normal text-emerald-600 hover:text-emerald-700 hover:underline transition-colors h-auto p-0 bg-transparent shadow-none rounded-none"
+                          className="text-caption uppercase font-bold text-emerald-600 hover:text-emerald-700 hover:underline transition-colors h-auto p-0 bg-transparent shadow-none rounded-none"
                           onClick={() => {
                             const d = new Date().toISOString().slice(0, 10) + 'T00:00'
                             setSuggestionParams(p => ({ ...p, dateDebut: d, dateFin: new Date().toISOString().slice(0, 16) }))
@@ -489,7 +489,7 @@ export default function SuggestionCommandeModal({
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                       <Calendar className="size-3 text-emerald-600" />
                       {t('orders:suggestion_modal.period_label')}
                     </label>
@@ -500,7 +500,7 @@ export default function SuggestionCommandeModal({
                           type="button"
                           onClick={() => setSuggestionParams(prev => ({ ...prev, periode: p.value }))}
                           className={cn(
-                            'px-3 py-1.5 rounded-full text-xs font-normal transition-all border cursor-pointer h-auto shadow-none',
+                            'px-3 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer h-auto shadow-none',
                             suggestionParams.periode === p.value
                               ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                               : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-400 hover:text-emerald-700'
@@ -512,7 +512,7 @@ export default function SuggestionCommandeModal({
                       <div className="flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-300 rounded-full ml-auto">
                         <Input
                           type="number"
-                          className="w-10 bg-transparent border-none text-right text-xs font-normal text-emerald-700 h-7"
+                          className="w-10 bg-transparent border-none text-right text-xs font-bold text-emerald-700 h-7"
                           value={suggestionParams.periode}
                           aria-label={t('orders:suggestion_modal.period_label')}
                           min={1}
@@ -536,16 +536,16 @@ export default function SuggestionCommandeModal({
                     <TrendingUp className="size-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-normal text-slate-800 text-sm">{t('orders:suggestion_modal.analysis_done')}</p>
+                    <p className="font-semibold text-slate-800 text-sm">{t('orders:suggestion_modal.analysis_done')}</p>
                     <p className="text-xs text-slate-500">{t('orders:suggestion_modal.results_count', { count: suggestions.length })}</p>
                   </div>
                 </div>
                 <div className="text-right bg-emerald-700 text-white rounded-xl px-4 py-2.5">
-                  <div className="text-caption uppercase font-normal text-emerald-200 flex items-center gap-1 justify-end mb-0.5">
+                  <div className="text-caption uppercase font-semibold text-emerald-200 flex items-center gap-1 justify-end mb-0.5">
                     <DollarSign className="size-3" />
                     {t('orders:suggestion_modal.total_estimated')}
                   </div>
-                  <div className="text-lg font-semibold font-mono tabular-nums">
+                  <div className="text-lg font-bold font-mono tabular-nums">
                     {formatPrice(totalHt)} <span className="text-xs font-semibold text-emerald-200">{t('common:currency_symbol')}</span>
                   </div>
                 </div>
@@ -567,12 +567,12 @@ export default function SuggestionCommandeModal({
                             }}
                           />
                         </TableHead>
-                        <TableHead className="px-3 py-3 text-left text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_designation')}</TableHead>
-                        <TableHead className="px-3 py-3 text-center text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_stock')}</TableHead>
-                        <TableHead className="px-3 py-3 text-center text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_sales')}</TableHead>
-                        <TableHead className="px-3 py-3 text-right text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_qty')}</TableHead>
-                        <TableHead className="px-3 py-3 text-right text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_total_ht')}</TableHead>
-                        <TableHead className="px-3 py-3 text-xs font-normal text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_priority')}</TableHead>
+                        <TableHead className="px-3 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_designation')}</TableHead>
+                        <TableHead className="px-3 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_stock')}</TableHead>
+                        <TableHead className="px-3 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_sales')}</TableHead>
+                        <TableHead className="px-3 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_qty')}</TableHead>
+                        <TableHead className="px-3 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_total_ht')}</TableHead>
+                        <TableHead className="px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_priority')}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -607,20 +607,20 @@ export default function SuggestionCommandeModal({
                           </TableCell>
                           <TableCell className="px-3 py-2.5">
                             <div className="flex flex-col gap-1">
-                              <div className="font-normal text-slate-800 flex items-center gap-1.5 flex-wrap text-sm">
+                              <div className="font-semibold text-slate-800 flex items-center gap-1.5 flex-wrap text-sm">
                                 {item.produit_nom}
                                 {item.is_supplier_exclusive && (
-                                  <span className="px-1.5 py-0.5 rounded text-micro font-normal bg-emerald-100 text-emerald-700">{t('orders:suggestion_modal.exclusive_badge')}</span>
+                                  <span className="px-1.5 py-0.5 rounded text-micro font-bold bg-emerald-100 text-emerald-700">{t('orders:suggestion_modal.exclusive_badge')}</span>
                                 )}
                                 {(item.promis_count ?? 0) > 0 && (
-                                  <span className="px-1.5 py-0.5 rounded text-micro font-normal bg-amber-100 text-amber-700">{t('orders:suggestion_modal.promis_badge', { count: item.promis_count })}</span>
+                                  <span className="px-1.5 py-0.5 rounded text-micro font-bold bg-amber-100 text-amber-700">{t('orders:suggestion_modal.promis_badge', { count: item.promis_count })}</span>
                                 )}
                                 {item.en_rupture_fournisseur && (
-                                  <span className="px-1.5 py-0.5 rounded text-micro font-normal bg-red-100 text-red-600 animate-pulse">{t('orders:suggestion_modal.rupture_badge')}</span>
+                                  <span className="px-1.5 py-0.5 rounded text-micro font-bold bg-red-100 text-red-600 animate-pulse">{t('orders:suggestion_modal.rupture_badge')}</span>
                                 )}
                                 {item.signalement_id != null && (
                                   <span
-                                    className="px-1.5 py-0.5 rounded text-micro font-normal bg-violet-100 text-violet-700"
+                                    className="px-1.5 py-0.5 rounded text-micro font-bold bg-violet-100 text-violet-700"
                                     title={[
                                       item.signalement_user,
                                       item.signalement_note,
@@ -635,7 +635,7 @@ export default function SuggestionCommandeModal({
                           </TableCell>
                           <TableCell className="px-3 py-2.5 text-center">
                             <span className={cn(
-                              'px-2 py-0.5 rounded-full text-xs font-normal',
+                              'px-2 py-0.5 rounded-full text-xs font-bold',
                               item.stock_actuel <= 0
                                 ? 'bg-red-100 text-red-600'
                                 : 'bg-slate-100 text-slate-600'
@@ -648,19 +648,19 @@ export default function SuggestionCommandeModal({
                           </TableCell>
                           <TableCell className="px-3 py-2.5 text-right">
                             <div className="flex flex-col items-end">
-                              <span className="text-base font-normal text-emerald-600">{item.quantite_suggeree}</span>
+                              <span className="text-base font-bold text-emerald-600">{item.quantite_suggeree}</span>
                               <span className="text-caption text-slate-400">
                                 {formatPrice(item.prix_achat)} {t('common:currency_symbol', 'F')}/{t('common:units_short')}
                               </span>
                             </div>
                           </TableCell>
-                          <TableCell className="px-3 py-2.5 text-right font-mono font-semibold text-slate-700 tabular-nums text-sm">
+                          <TableCell className="px-3 py-2.5 text-right font-mono font-bold text-slate-700 tabular-nums text-sm">
                             {formatPrice(item.montant_ht ?? (item.prix_achat * item.quantite_suggeree))} {t('common:currency_symbol', 'F')}
                           </TableCell>
                           <TableCell className="px-3 py-2.5">
                             <div className="flex items-center gap-1.5">
                               {item.score_urgence > 50 ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-normal bg-red-100 text-red-600">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-bold bg-red-100 text-red-600">
                                   <AlertTriangle className="size-2.5" />
                                   {t('orders:suggestion_modal.critical_badge')}
                                 </span>

@@ -593,7 +593,11 @@ class FactureSalesMixin:
                 'remise': 0,
                 'centralized_cash_register': True,
                 'is_mobile_sync': True, # Optionnel : flag pour statistiques futures
-                'mobile_uuid': uuid_mobile
+                'mobile_uuid': uuid_mobile,
+                # Caisse destinataire choisie sur l'appareil — sans ces clés la
+                # vente partait systématiquement sur la dernière caisse ouverte.
+                'poste_vente_id': data.get('poste_vente_id'),
+                'poste_caisse_id': data.get('poste_caisse_id'),
             }
 
             # Finalisation standard (qui gère le stock, caisse, etc.)

@@ -352,6 +352,7 @@ function useSaleCompletion(options: UseSaleCompletionOptions = {}): UseSaleCompl
                 type: params.isRetrocession ? 'RETRO' : 'STD',
                 centralized_cash_register: params.centralizedCashRegister,
                 poste_vente_id: params.poste_vente_id,
+                poste_caisse_id: params.poste_caisse_id,
                 coupon_numero: params.couponNumero,
                 existing_id: params.modificationInvoiceId,
                 image_ordonnance: params.prescriptionImage,

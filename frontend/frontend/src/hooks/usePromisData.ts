@@ -4,9 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useConfirm } from './useConfirm';
 import { usePharmacySettings, useDocumentLocale } from './usePharmacySettings';
 import promisService from '../services/promisService';
-import clientService from '../services/clientService';
-import produitService from '../services/produitService';
-import type { Promis, ProduitModel, Client, PaginatedResponse } from '../types';
+import type { Promis, ProduitModel, PaginatedResponse } from '../types';
 import { logger } from '../utils/logger'
 import { translatePromisStatus } from '../utils/documentStatus';
 
@@ -16,8 +14,6 @@ export interface UsePromisDataReturn {
     filteredPromis: Promis[];
     loading: boolean;
     error: string | null;
-    clients: Client[];
-    produits: ProduitModel[];
 
     // Statistics
     stats: {
@@ -75,10 +71,6 @@ export function usePromisData(): UsePromisDataReturn {
     const [filterStatus, setFilterStatus] = useState<'ALL' | 'ATT' | 'PRET' | 'DEL' | 'ANN'>('ALL');
     const [searchQuery, setSearchQuery] = useState('');
 
-    // Form Data (Clients & Products)
-    const [clients, setClients] = useState<Client[]>([]);
-    const [produits, setProduits] = useState<ProduitModel[]>([]);
-
     // Selection state
     const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
     const [bulkLoading, setBulkLoading] = useState(false);
@@ -106,23 +98,9 @@ export function usePromisData(): UsePromisDataReturn {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const fetchFormData = useCallback(async () => {
-        try {
-            const [clientsRes, produitsRes] = await Promise.all([
-                clientService.getAll({ page_size: 1000 }),
-                produitService.getAll({ page_size: 1000 })
-            ]);
-            setClients(Array.isArray(clientsRes) ? clientsRes : (clientsRes as PaginatedResponse<Client>).results || []);
-            setProduits(Array.isArray(produitsRes) ? produitsRes : (produitsRes as PaginatedResponse<ProduitModel>).results || []);
-        } catch (err) {
-            logger.error('Erreur chargement clients/produits (Promis)', err);
-        }
-    }, []);
-
     useEffect(() => {
         fetchPromis();
-        fetchFormData();
-    }, [fetchPromis, fetchFormData]);
+    }, [fetchPromis]);
 
     // --- Computations ---
     const filteredPromis = useMemo(() => {
@@ -366,8 +344,6 @@ export function usePromisData(): UsePromisDataReturn {
         filteredPromis,
         loading,
         error,
-        clients,
-        produits,
         stats,
         filterStatus,
         setFilterStatus,

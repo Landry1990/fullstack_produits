@@ -156,6 +156,10 @@
         "rapport_fiscal_mensuel": {
             "name": "Rapport Fiscal Mensuel",
             "description": "Accompte sur CA + Précompte sur achats (Réel/Simplifié, Marge administrée)"
+        },
+        "ventilation_produits": {
+            "name": "Ventilation des Produits",
+            "description": "Quantités vendues par produit ventilées par mois (période en mois entiers, 1 à 12)"
         }
     },
     "stock_valuation": {
@@ -254,7 +258,9 @@
         "sort_order": "Ordre de tri",
         "poste_caisse_id": "Poste de caisse",
         "vue": "Affichage",
-        "all_vendors": "Tous les vendeurs"
+        "all_vendors": "Tous les vendeurs",
+        "mois_debut": "Mois de début",
+        "nb_mois": "Nombre de mois"
     },
     "results": {
         "title": "Résultats",
@@ -371,6 +377,10 @@
         "total": "Total",
         "status": "Statut",
         "dernier_vente": "Dernière Vente",
+        "dernier_achat": "Dernier achat",
+        "code": "ID",
+        "rotation": "Rotation",
+        "qte_total": "Total",
         "date_annulation": "Date Annulation",
         "numero_facture": "Facture",
         "quantite_annulee": "Qté Annulée",
@@ -456,6 +466,22 @@
         "summary": "{{suppliers}} fournisseur(s) · {{lots}} lot(s)"
     },
     "query_options": {
+        "ventilation_produits": {
+            "nb_mois": {
+                "1": "1 mois",
+                "2": "2 mois",
+                "3": "3 mois",
+                "4": "4 mois",
+                "5": "5 mois",
+                "6": "6 mois",
+                "7": "7 mois",
+                "8": "8 mois",
+                "9": "9 mois",
+                "10": "10 mois",
+                "11": "11 mois",
+                "12": "12 mois"
+            }
+        },
         "ventes_fournisseur_lots": {
             "vue": {
                 "groupe": "Regroupé par lot",

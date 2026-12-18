@@ -48,7 +48,7 @@ export const InventaireQuickStats: React.FC<InventaireQuickStatsProps> = ({ inve
                         <ClipboardList className="size-3" /> {t('inventaire.stats.en_cours')}
                     </div>
                     <div>
-                        <div className="text-base font-normal text-slate-800">{stats.en_cours_count}</div>
+                        <div className="text-base font-semibold text-slate-800">{stats.en_cours_count}</div>
                         <div className="text-xs text-slate-500">
                             {t('inventaire.stats.to_validate')}
                         </div>
@@ -63,7 +63,7 @@ export const InventaireQuickStats: React.FC<InventaireQuickStatsProps> = ({ inve
                         <PackageSearch className="size-3" /> {t('inventaire.stats.val_phys')}
                     </div>
                     <div>
-                        <div className="text-base font-mono font-normal text-slate-800">
+                        <div className="text-base font-mono font-semibold text-slate-800">
                             {formatCurrency(stats.valeur_physique_totale)}
                         </div>
                         <div className="text-xs text-slate-500">
@@ -84,7 +84,7 @@ export const InventaireQuickStats: React.FC<InventaireQuickStatsProps> = ({ inve
                         <TrendingDown className="size-3" /> {t('inventaire.stats.ecart_global')} <HelpCircle className="size-3 text-slate-400" />
                     </div>
                     <div>
-                        <div className={`text-base font-mono font-normal
+                        <div className={`text-base font-mono font-semibold
                             ${stats.ecart_total === 0 ? 'text-slate-700' : stats.ecart_total < -SIGNIFICANT_LOSS_THRESHOLD ? 'text-red-500' : 'text-amber-600'}`}>
                             {stats.ecart_total > 0 ? '+' : ''}{formatCurrency(stats.ecart_total)}
                         </div>

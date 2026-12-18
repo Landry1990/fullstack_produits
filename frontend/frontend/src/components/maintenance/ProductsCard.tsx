@@ -15,7 +15,7 @@ export function ProductsCard({ products }: ProductsCardProps) {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-indigo-500/20">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-normal flex items-center gap-2">
+        <h2 className="text-lg font-bold flex items-center gap-2">
           <Package className="size-5 text-indigo-500" />
           {t('products_title')}
         </h2>
@@ -24,7 +24,7 @@ export function ProductsCard({ products }: ProductsCardProps) {
         <div className="flex items-center justify-between bg-slate-100/50 rounded-lg px-4 py-2">
           <span className="text-sm text-slate-500">{t('products_in_db')}</span>
           <div className="flex items-center gap-2">
-            <span className="font-normal text-lg text-indigo-500">
+            <span className="font-bold text-lg text-indigo-500">
               {products.produitsCount === null ? '...' : products.produitsCount.toLocaleString()}
             </span>
             <Button variant="ghost" size="sm" className="h-auto p-1" onClick={products.refreshProduitsCount}>
@@ -61,7 +61,7 @@ export function ProductsCard({ products }: ProductsCardProps) {
             <div className="space-y-1 animate-in fade-in duration-300">
               <div className="flex justify-between text-xs text-slate-500">
                 <span className="italic">{products.importMessage}</span>
-                <span className="font-normal text-indigo-500">{products.importProgress}%</span>
+                <span className="font-bold text-indigo-500">{products.importProgress}%</span>
               </div>
               <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div className="h-full bg-indigo-600 rounded-full transition-all" style={{ width: `${products.importProgress}%` }} />
@@ -74,15 +74,15 @@ export function ProductsCard({ products }: ProductsCardProps) {
             <div className="bg-slate-100 rounded-lg p-3 space-y-1 text-sm">
               <div className="flex justify-between">
                 <span className="text-slate-500">{t('import_result.created')}</span>
-                <span className="font-normal text-emerald-600">{products.importResult.created}</span>
+                <span className="font-bold text-emerald-600">{products.importResult.created}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">{t('import_result.updated')}</span>
-                <span className="font-normal text-blue-600">{products.importResult.updated}</span>
+                <span className="font-bold text-blue-600">{products.importResult.updated}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">{t('import_result.errors')}</span>
-                <span className={`font-normal ${products.importResult.errors > 0 ? 'text-red-600' : 'text-slate-400'}`}>{products.importResult.errors}</span>
+                <span className={`font-bold ${products.importResult.errors > 0 ? 'text-red-600' : 'text-slate-400'}`}>{products.importResult.errors}</span>
               </div>
               {products.importResult.rapport_xlsx && (
                 <Button
@@ -130,7 +130,7 @@ export function ProductsCard({ products }: ProductsCardProps) {
         {/* Purge */}
         {products.purgeResult && (
           <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-sm">
-            <p className="font-normal text-emerald-600">✅ {t('purge_result_deleted', { count: products.purgeResult.deleted })}</p>
+            <p className="font-bold text-emerald-600">✅ {t('purge_result_deleted', { count: products.purgeResult.deleted })}</p>
             {products.purgeResult.conserves > 0 && (
               <p className="text-xs text-slate-500">{t('purge_result_kept', { count: products.purgeResult.conserves })}</p>
             )}

@@ -168,7 +168,7 @@ export default function ProduitFormModal({
       type="button"
       onClick={() => toggleSection(key)}
       aria-expanded={!collapsed[key]}
-      className={`w-full text-left text-caption font-normal uppercase tracking-widest mb-2 flex items-center gap-1.5 ${colorClass}`}
+      className={`w-full text-left text-caption font-black uppercase tracking-widest mb-2 flex items-center gap-1.5 ${colorClass}`}
     >
       {icon} {label}
       <ChevronDown className={`ml-auto size-4 shrink-0 transition-transform ${collapsed[key] ? '-rotate-90' : ''}`} />
@@ -428,7 +428,7 @@ export default function ProduitFormModal({
             <div className="p-2 bg-indigo-50 rounded-lg">
               <Package className="size-5 text-indigo-600" />
             </div>
-            <h3 className="text-base font-semibold text-slate-800">{titleText}</h3>
+            <h3 className="text-base font-bold text-slate-800">{titleText}</h3>
           </div>
           <button onClick={onClose} aria-label={t('common:close')} className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors">
             <X className="size-5" />
@@ -444,18 +444,18 @@ export default function ProduitFormModal({
 
           {/* Section: Identification */}
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-3">
-            <h4 className="text-caption font-semibold uppercase tracking-widest text-slate-500 mb-2 flex items-center gap-1.5">
+            <h4 className="text-caption font-black uppercase tracking-widest text-slate-500 mb-2 flex items-center gap-1.5">
               <Hash size={12} /> {t('products:form.sections.identification')}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div className="md:col-span-2">
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.name')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.name')}</label>
                 <Input type="text" className={inputBase} aria-label={t('products:form.name')} value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} required autoFocus />
               </div>
               <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {CIP_FIELDS.map((field) => (
                   <div key={field}>
-                    <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t(`products:form.${field}`)}</label>
+                    <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t(`products:form.${field}`)}</label>
                     <Input
                       className={`${inputBase} font-mono ${cipErrors[field] ? 'border-red-400 focus:border-red-500 focus:ring-red-500/20' : ''}`}
                       maxLength={13}
@@ -471,7 +471,7 @@ export default function ProduitFormModal({
                       onBlur={() => handleCipBlur(field)}
                     />
                     {cipErrors[field] && (
-                      <p className="mt-1 text-caption font-normal text-red-500">{t('products:form.cip_invalid')}</p>
+                      <p className="mt-1 text-caption font-semibold text-red-500">{t('products:form.cip_invalid')}</p>
                     )}
                   </div>
                 ))}
@@ -479,12 +479,12 @@ export default function ProduitFormModal({
             </div>
             {/* Sélecteur Type Produit / Service */}
             <div className="mt-3">
-              <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.type_label')}</label>
+              <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.type_label')}</label>
               <div className="grid grid-cols-2 gap-2 max-w-md">
                 <button
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, type_produit: 'PRODUIT' }))}
-                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-normal transition-colors ${
+                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
                     !isService ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
                   }`}
                   aria-pressed={!isService}
@@ -498,7 +498,7 @@ export default function ProduitFormModal({
                 <button
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, type_produit: 'SERVICE' }))}
-                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-normal transition-colors ${
+                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
                     isService ? 'border-violet-500 bg-violet-50 text-violet-700' : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
                   }`}
                   aria-pressed={isService}
@@ -519,18 +519,18 @@ export default function ProduitFormModal({
             {!collapsed.stock_location && (
               <>
             {isService && (
-              <p className="mb-2 text-caption font-normal text-violet-600">{t('products:form.service_no_stock_hint')}</p>
+              <p className="mb-2 text-caption font-semibold text-violet-600">{t('products:form.service_no_stock_hint')}</p>
             )}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               {!isEditMode && !isService && (
                 <div>
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.initial_stock')}</label>
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.initial_stock')}</label>
                   <Input type="number" className={`${inputBase} bg-slate-100 text-slate-400 cursor-not-allowed`} aria-label={t('products:form.initial_stock')} value={form.stock} disabled />
                   <p className="text-caption text-slate-400 mt-1">{t('products:form.initial_stock_hint')}</p>
                 </div>
               )}
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon')}</label>
                 <Select className={selectBase} aria-label={t('products:form.rayon')} value={form.rayon} onChange={(e) => setForm((f) => ({ ...f, rayon: e.target.value }))}>
                   <option value="">{t('products:form.select_rayon')}</option>
                   {renderRayonOptions(rayons)}
@@ -539,15 +539,15 @@ export default function ProduitFormModal({
               {!isService && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
-                    <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.alert')}</label>
+                    <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.alert')}</label>
                     <Input type="number" className={inputSm} aria-label={t('products:form.alert')} value={form.stock_alert} onChange={(e) => setForm((p) => ({ ...p, stock_alert: e.target.value }))} min={0} step={1} />
                   </div>
                   <div>
-                    <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.min')}</label>
+                    <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.min')}</label>
                     <Input type="number" className={inputSm} aria-label={t('products:form.min')} value={form.stock_minimum} onChange={(e) => setForm((p) => ({ ...p, stock_minimum: e.target.value }))} min={0} step={1} />
                   </div>
                   <div>
-                    <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.max')}</label>
+                    <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.max')}</label>
                     <Input type="number" className={inputSm} aria-label={t('products:form.max')} value={form.stock_maximum} onChange={(e) => setForm((p) => ({ ...p, stock_maximum: e.target.value }))} min={0} step={1} />
                   </div>
                 </div>
@@ -563,14 +563,14 @@ export default function ProduitFormModal({
             {!collapsed.classification && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.forme')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.forme')}</label>
                 <Select className={selectBase} aria-label={t('products:form.forme')} value={form.forme} onChange={(e) => setForm((p) => ({ ...p, forme: e.target.value }))}>
                   <option value="">-</option>
                   {formes.map(f => <option key={f.id} value={f.id}>{f.nom}</option>)}
                 </Select>
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.groupe')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.groupe')}</label>
                 <Select className={selectBase} aria-label={t('products:form.groupe')} value={form.groupe} onChange={(e) => setForm((p) => ({ ...p, groupe: e.target.value }))}>
                   <option value="">-</option>
                   {groupes.map(g => <option key={g.id} value={g.id}>{g.nom}</option>)}
@@ -582,21 +582,21 @@ export default function ProduitFormModal({
 
           {/* Section: Tarification */}
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-3">
-            <h4 className="text-caption font-semibold uppercase tracking-widest text-slate-500 mb-2 flex items-center gap-1.5">
+            <h4 className="text-caption font-black uppercase tracking-widest text-slate-500 mb-2 flex items-center gap-1.5">
               <DollarSign size={12} /> {t('products:form.sections.pricing')}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.cost_price')} (HT)</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.cost_price')} (HT)</label>
                 <div className="flex">
                   <Input type="number" className={`${inputBase} rounded-r-none border-r-0`} aria-label={t('products:form.cost_price')} value={form.cost_price} onChange={(e) => handleCostPriceChange(e.target.value)} step="0.01" required />
                   <span className="px-3 flex items-center bg-slate-100 border border-slate-200 border-l-0 rounded-r-lg text-slate-500 text-sm font-medium">F</span>
                 </div>
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.selling_price')} (TTC)</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.selling_price')} (TTC)</label>
                 <div className="flex">
-                  <Input type="number" className={`${inputBase} rounded-r-none border-r-0 font-normal text-indigo-600`} aria-label={t('products:form.selling_price')} value={form.selling_price} onChange={(e) => setForm((p) => ({ ...p, selling_price: e.target.value }))} onBlur={handleSellingPriceBlur} step="1" min="0" required />
+                  <Input type="number" className={`${inputBase} rounded-r-none border-r-0 font-semibold text-indigo-600`} aria-label={t('products:form.selling_price')} value={form.selling_price} onChange={(e) => setForm((p) => ({ ...p, selling_price: e.target.value }))} onBlur={handleSellingPriceBlur} step="1" min="0" required />
                   <span className="px-3 flex items-center bg-slate-100 border border-slate-200 border-l-0 rounded-r-lg text-slate-500 text-sm font-medium">F</span>
                 </div>
                 {sellingPriceHT > 0 && (
@@ -604,7 +604,7 @@ export default function ProduitFormModal({
                 )}
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.tva')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.tva')}</label>
                 <Select className={selectSm} aria-label={t('products:form.tva')} value={form.tva} onChange={(e) => handleTvaChange(e.target.value)} disabled={loadingTVA}>
                   {tvaList.map((t) => (
                     <option key={t.id} value={t.taux}>{t.taux}% {t.libelle ? `(${t.libelle})` : ''}</option>
@@ -616,10 +616,10 @@ export default function ProduitFormModal({
                 </Select>
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_coeff')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_coeff')}</label>
                 <Input
                   type="number"
-                  className={`${inputBase} font-normal ${coefMultiplicateur < 1 ? 'text-red-600' : 'text-indigo-600'}`}
+                  className={`${inputBase} font-bold ${coefMultiplicateur < 1 ? 'text-red-600' : 'text-indigo-600'}`}
                   aria-label={t('products:form.margin_coeff')}
                   value={coefInput !== '' ? coefInput : (costPrice > 0 ? coefMultiplicateur.toFixed(3) : '')}
                   onChange={(e) => handleCoefChange(e.target.value)}
@@ -630,10 +630,10 @@ export default function ProduitFormModal({
                 />
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_percent')}</label>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.margin_percent')}</label>
                 <Input
                   type="number"
-                  className={`${inputBase} font-normal ${pourcMarge < 0 ? 'text-red-600' : 'text-emerald-600'}`}
+                  className={`${inputBase} font-bold ${pourcMarge < 0 ? 'text-red-600' : 'text-emerald-600'}`}
                   aria-label={t('products:form.margin_percent')}
                   value={marginPercentInput !== '' ? marginPercentInput : (costPrice > 0 ? pourcMarge.toFixed(1) : '')}
                   onChange={(e) => handleMarginPercentChange(e.target.value)}
@@ -645,14 +645,14 @@ export default function ProduitFormModal({
                 />
               </div>
               <div>
-                <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:marge_ht_label')}</label>
-                <div className={`${inputSm} flex items-center justify-center font-normal ${margeHT < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{Math.round(margeHT)} F</div>
+                <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:marge_ht_label')}</label>
+                <div className={`${inputSm} flex items-center justify-center font-bold ${margeHT < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{Math.round(margeHT)} F</div>
               </div>
             </div>
             {costPrice > 0 && sellingPriceTTC > 0 && margeHT < 0 && (
               <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-700" role="alert">
                 <AlertTriangle className="size-4 shrink-0" />
-                <span className="text-xs font-normal">{t('products:form.negative_margin_warning')}</span>
+                <span className="text-xs font-semibold">{t('products:form.negative_margin_warning')}</span>
               </div>
             )}
           </div>
@@ -750,12 +750,12 @@ export default function ProduitFormModal({
             {!collapsed.reserve && form.has_reserve_storage && (
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon_capacity')}</label>
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon_capacity')}</label>
                   <Input type="number" className={inputBase} aria-label={t('products:form.rayon_capacity')} placeholder={t('products:form.placeholder_capacity')} value={form.capacite_rayon} onChange={(e) => setForm(p => ({ ...p, capacite_rayon: e.target.value }))} />
                   <p className="text-xs text-slate-400 mt-1">{t('products:form.capacity_desc')}</p>
                 </div>
                 <div>
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon_reorder_threshold')}</label>
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.rayon_reorder_threshold')}</label>
                   <Input type="number" className={inputBase} aria-label={t('products:form.rayon_reorder_threshold')} placeholder={t('products:form.placeholder_reorder')} value={form.min_rayon} onChange={(e) => setForm(p => ({ ...p, min_rayon: e.target.value }))} />
                   <p className="text-xs text-slate-400 mt-1">{t('products:form.reorder_desc')}</p>
                 </div>
@@ -792,7 +792,7 @@ export default function ProduitFormModal({
               </div>
               {form.is_chronic && (
                 <div className="w-full md:w-48">
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.treatment_duration')}</label>
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{t('products:form.treatment_duration')}</label>
                   <div className="flex">
                     <Input type="number" className={`${inputSm} rounded-r-none border-r-0`} aria-label={t('products:form.treatment_duration')} value={form.default_treatment_days} onChange={(e) => setForm((p) => ({ ...p, default_treatment_days: e.target.value }))} min={1} />
                     <span className="px-3 flex items-center bg-slate-100 border border-slate-200 border-l-0 rounded-r-lg text-slate-500 text-xs font-medium">{t('common:days')}</span>

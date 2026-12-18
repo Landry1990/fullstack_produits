@@ -164,7 +164,7 @@ export default function CommandeProductTable({
                 ) : (
                     <Table className="min-w-full relative text-sm">
                         <TableHeader>
-                            <TableRow className="sticky top-0 z-30 bg-slate-100 text-label uppercase tracking-wider text-slate-600 font-normal border-b-2 border-slate-300">
+                            <TableRow className="sticky top-0 z-30 bg-slate-100 text-label uppercase tracking-wider text-slate-600 font-bold border-b-2 border-slate-300">
                                 <TableHead className="bg-slate-100 w-8 px-2 whitespace-nowrap">
                                     <Checkbox
                                         checked={selectedRows.size === commandeProduits.length && commandeProduits.length > 0}
@@ -172,22 +172,22 @@ export default function CommandeProductTable({
                                         aria-label={t('common:maintenance.select_all')}
                                     />
                                 </TableHead>
-                                <TableHead className="bg-slate-100 pl-2 font-normal min-w-[260px] w-full whitespace-nowrap">{t('orders:product_table.headers.product')}</TableHead>
-                                <TableHead className="bg-slate-100 pl-2 font-normal min-w-[96px] whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.cip')}</TableHead>
-                                <TableHead className="bg-slate-100 text-center min-w-[56px] text-amber-600 font-normal border-x border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.stock_short')}</TableHead>
-                                <TableHead className="bg-slate-100 text-center min-w-[56px] text-blue-600 font-normal border-x border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.rotation')}</TableHead>
-                                <TableHead className="bg-slate-100 text-right min-w-[64px] font-normal whitespace-nowrap">{t('orders:product_table.headers.qty')}</TableHead>
-                                <TableHead className="bg-slate-100 text-center min-w-[56px] font-normal text-emerald-600 border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.ug')}</TableHead>
+                                <TableHead className="bg-slate-100 pl-2 font-bold min-w-[260px] w-full whitespace-nowrap">{t('orders:product_table.headers.product')}</TableHead>
+                                <TableHead className="bg-slate-100 pl-2 font-bold min-w-[96px] whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.cip')}</TableHead>
+                                <TableHead className="bg-slate-100 text-center min-w-[56px] text-amber-600 font-bold border-x border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.stock_short')}</TableHead>
+                                <TableHead className="bg-slate-100 text-center min-w-[56px] text-blue-600 font-bold border-x border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.rotation')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[64px] font-bold whitespace-nowrap">{t('orders:product_table.headers.qty')}</TableHead>
+                                <TableHead className="bg-slate-100 text-center min-w-[56px] font-bold text-emerald-600 border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.ug')}</TableHead>
                                 {commandeType === 'DIR' && (
-                                    <TableHead className="bg-slate-100 text-right min-w-[96px] font-normal text-blue-600 border-l border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.dev_price')}</TableHead>
+                                    <TableHead className="bg-slate-100 text-right min-w-[96px] font-bold text-blue-600 border-l border-slate-300/30 whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.dev_price')}</TableHead>
                                 )}
-                                <TableHead className="bg-slate-100 text-right min-w-[96px] font-normal border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.buy_price_ht')}</TableHead>
-                                <TableHead className="bg-slate-100 text-right min-w-[112px] font-normal text-indigo-600 border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.amount')}</TableHead>
-                                <TableHead className="bg-slate-100 text-right min-w-[72px] font-normal whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.tva')}</TableHead>
-                                <TableHead className="bg-slate-100 text-right min-w-[64px] font-normal whitespace-nowrap">{t('orders:product_table.headers.margin')}</TableHead>
-                                <TableHead className="bg-slate-100 text-right min-w-[96px] font-normal border-l border-slate-300/30 pr-3 whitespace-nowrap">{t('orders:product_table.headers.sell_price')}</TableHead>
-                                <TableHead className="bg-slate-100 text-left min-w-[96px] font-normal border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.lot')}</TableHead>
-                                <TableHead className="bg-slate-100 text-left min-w-[96px] font-normal border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.exp_date')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[96px] font-bold border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.buy_price_ht')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[112px] font-bold text-indigo-600 border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.amount')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[72px] font-bold whitespace-nowrap hidden lg:table-cell">{t('orders:product_table.headers.tva')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[64px] font-bold whitespace-nowrap">{t('orders:product_table.headers.margin')}</TableHead>
+                                <TableHead className="bg-slate-100 text-right min-w-[96px] font-bold border-l border-slate-300/30 pr-3 whitespace-nowrap">{t('orders:product_table.headers.sell_price')}</TableHead>
+                                <TableHead className="bg-slate-100 text-left min-w-[96px] font-bold border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.lot')}</TableHead>
+                                <TableHead className="bg-slate-100 text-left min-w-[96px] font-bold border-l border-slate-300/30 whitespace-nowrap">{t('orders:product_table.headers.exp_date')}</TableHead>
                                 <TableHead className="bg-slate-100 min-w-[48px] rounded-tr-lg"></TableHead>
                             </TableRow>
                         </TableHeader>
@@ -226,7 +226,7 @@ export default function CommandeProductTable({
                                     )}
                                 </React.Fragment>
                             ))}
-                            <TableRow className="sticky bottom-0 z-30 bg-slate-100 text-caption uppercase font-normal text-slate-500 border-t-2 border-slate-300 shadow-md">
+                            <TableRow className="sticky bottom-0 z-30 bg-slate-100 text-caption uppercase font-bold text-slate-500 border-t-2 border-slate-300 shadow-md">
                                 <TableHead colSpan={3} className="bg-slate-100 pl-4 py-2">{t('orders:product_table.end_of_list', { count: commandeProduits.length })}</TableHead>
                                 <TableHead className="bg-slate-100 py-2"></TableHead>
                                 <TableHead className="bg-slate-100 py-2"></TableHead>

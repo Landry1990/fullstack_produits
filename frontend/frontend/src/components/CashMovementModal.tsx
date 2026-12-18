@@ -99,12 +99,12 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
         </div>
 
         <div>
-          <label htmlFor="movement-amount" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.amount')}</label>
+          <label htmlFor="movement-amount" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.amount')}</label>
           <input
             id="movement-amount"
             type="number"
             placeholder={t('movement_modal.amount_placeholder')}
-            className="w-full h-12 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-normal"
+            className="w-full h-12 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-bold"
             value={montant}
             onChange={(e) => setMontant(e.target.value)}
             required
@@ -113,7 +113,7 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
         </div>
 
         <div>
-          <label htmlFor="movement-reason" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.reason')}</label>
+          <label htmlFor="movement-reason" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.reason')}</label>
           <input
             id="movement-reason"
             type="text"
@@ -126,7 +126,7 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
         </div>
 
         <div>
-          <label htmlFor="movement-description" className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.description')}</label>
+          <label htmlFor="movement-description" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{t('movement_modal.description')}</label>
           <textarea
             id="movement-description"
             className="w-full h-24 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 resize-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
@@ -144,7 +144,7 @@ export default function CashMovementModal({ isOpen, onClose, onSuccess }: CashMo
           </button>
           <button
             type="submit"
-            className={`inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-normal text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${type === 'SORTIE' ? 'bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20' : 'bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20'}`}
+            className={`inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${type === 'SORTIE' ? 'bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20' : 'bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20'}`}
             disabled={loading}
           >
             {loading ? <div className="animate-spin rounded-full size-4 border-b-2 border-white"></div> : t('movement_modal.save')}

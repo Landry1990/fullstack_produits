@@ -10,13 +10,13 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/pwa-icon-192x192.png?v=20260922",
+      "src": "/pwa-icon-192x192.png?v=20261216",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-icon-512x512.png?v=20260922",
+      "src": "/pwa-icon-512x512.png?v=20261216",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

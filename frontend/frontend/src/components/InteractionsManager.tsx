@@ -202,13 +202,13 @@ export default function InteractionsManager() {
       {/* Stats interactions */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <div className="p-4 rounded-2xl border border-base-200 bg-base-100">
-          <div className="text-caption font-normal uppercase tracking-widest opacity-40">{t('products:interactions.total')}</div>
-          <div className="text-2xl font-normal">{stats?.total ?? '-'}</div>
+          <div className="text-caption font-bold uppercase tracking-widest opacity-40">{t('products:interactions.total')}</div>
+          <div className="text-2xl font-black">{stats?.total ?? '-'}</div>
         </div>
         {(['CONTRE_INDIQUE', 'DECONSEILLE', 'A_PRENDRE_EN_COMPTE', 'PRECAUTION'] as const).map(g => (
           <div key={g} className="p-4 rounded-2xl border border-base-200 bg-base-100">
-            <div className="text-caption font-normal uppercase tracking-widest opacity-40">{t(GRAVITY_KEYS[g])}</div>
-            <div className="text-2xl font-normal">{stats?.by_gravity?.[g] ?? 0}</div>
+            <div className="text-caption font-bold uppercase tracking-widest opacity-40">{t(GRAVITY_KEYS[g])}</div>
+            <div className="text-2xl font-black">{stats?.by_gravity?.[g] ?? 0}</div>
           </div>
         ))}
       </div>
@@ -244,7 +244,7 @@ export default function InteractionsManager() {
 
       {/* CSV Upload */}
       <div className="bg-base-100 rounded-2xl border border-base-200 p-4">
-        <h3 className="font-normal text-sm mb-2">{t('products:interactions.csv_import')}</h3>
+        <h3 className="font-bold text-sm mb-2">{t('products:interactions.csv_import')}</h3>
         <p className="text-xs text-base-content/50 mb-3">
           {t('products:interactions.csv_format')}
         </p>
@@ -284,11 +284,11 @@ export default function InteractionsManager() {
           <table className="w-full border-collapse table-fixed">
             <thead>
               <tr className="border-b border-base-200 bg-base-200/30">
-                <th className="w-[20%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:interactions.col_substance_a')}</th>
-                <th className="w-[20%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:interactions.col_substance_b')}</th>
-                <th className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:interactions.col_gravity')}</th>
-                <th className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('products:interactions.col_description')}</th>
-                <th className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500"></th>
+                <th className="w-[20%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:interactions.col_substance_a')}</th>
+                <th className="w-[20%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:interactions.col_substance_b')}</th>
+                <th className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:interactions.col_gravity')}</th>
+                <th className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:interactions.col_description')}</th>
+                <th className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500"></th>
               </tr>
             </thead>
             <tbody>
@@ -299,8 +299,8 @@ export default function InteractionsManager() {
               ) : (
                 interactions.map(inter => (
                   <tr key={inter.id} className="border-b border-base-200 hover:bg-base-200/30 transition-colors">
-                    <td className="px-3 py-2 font-normal text-sm">{inter.substance_a_nom}</td>
-                    <td className="px-3 py-2 font-normal text-sm">{inter.substance_b_nom}</td>
+                    <td className="px-3 py-2 font-bold text-sm">{inter.substance_a_nom}</td>
+                    <td className="px-3 py-2 font-bold text-sm">{inter.substance_b_nom}</td>
                     <td className="px-3 py-2">
                       <Badge variant={GRAVITY_COLORS[inter.gravity] || 'ghost'} className="px-2 py-0 text-[10px]">
                         {GRAVITY_KEYS[inter.gravity] ? t(GRAVITY_KEYS[inter.gravity]) : inter.gravity}
@@ -332,10 +332,10 @@ export default function InteractionsManager() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowModal(false)}>
           <div className="bg-base-100 rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[92vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label={editingId ? t('products:interactions.edit_title') : t('products:interactions.new_title')} onClick={e => e.stopPropagation()}>
-            <h2 className="text-lg font-normal mb-4">{editingId ? t('products:interactions.edit_title') : t('products:interactions.new_title')}</h2>
+            <h2 className="text-lg font-bold mb-4">{editingId ? t('products:interactions.edit_title') : t('products:interactions.new_title')}</h2>
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-normal uppercase tracking-wider opacity-50">{t('products:interactions.substance_a')}</label>
+                <label className="text-xs font-bold uppercase tracking-wider opacity-50">{t('products:interactions.substance_a')}</label>
                 <select
                   className="w-full rounded-xl bg-base-200/50 border-none h-10 text-sm px-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all mt-1"
                   aria-label={t('products:interactions.substance_a')}
@@ -347,7 +347,7 @@ export default function InteractionsManager() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-normal uppercase tracking-wider opacity-50">{t('products:interactions.substance_b')}</label>
+                <label className="text-xs font-bold uppercase tracking-wider opacity-50">{t('products:interactions.substance_b')}</label>
                 <select
                   className="w-full rounded-xl bg-base-200/50 border-none h-10 text-sm px-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all mt-1"
                   aria-label={t('products:interactions.substance_b')}
@@ -359,7 +359,7 @@ export default function InteractionsManager() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-normal uppercase tracking-wider opacity-50">{t('products:interactions.gravity')}</label>
+                <label className="text-xs font-bold uppercase tracking-wider opacity-50">{t('products:interactions.gravity')}</label>
                 <select
                   className="w-full rounded-xl bg-base-200/50 border-none h-10 text-sm px-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all mt-1"
                   aria-label={t('products:interactions.gravity')}
@@ -373,7 +373,7 @@ export default function InteractionsManager() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-normal uppercase tracking-wider opacity-50">{t('products:interactions.description_label')}</label>
+                <label className="text-xs font-bold uppercase tracking-wider opacity-50">{t('products:interactions.description_label')}</label>
                 <textarea
                   className="w-full rounded-xl bg-base-200/50 border-none mt-1"
                   rows={3}

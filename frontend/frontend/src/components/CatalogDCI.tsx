@@ -73,7 +73,7 @@ export default function CatalogDCI() {
       {/* Sidebar - Liste des DCI */}
       <m.div variants={fadeInUp} className="w-full lg:w-96 min-h-0 max-h-72 lg:max-h-none flex flex-col bg-base-100 rounded-3xl shadow-xl border border-base-200 overflow-hidden">
         <div className="p-6 bg-primary/5 border-b border-base-200">
-          <h2 className="text-xl font-normal flex items-center gap-3 text-primary mb-4">
+          <h2 className="text-xl font-bold flex items-center gap-3 text-primary mb-4">
             <Icons.Pill />
             {t('products:dci.catalog_title')}
           </h2>
@@ -113,7 +113,7 @@ export default function CatalogDCI() {
               }`}
             >
               <div className="flex flex-col">
-                <span className="font-normal text-sm leading-tight">{sub.nom}</span>
+                <span className="font-semibold text-sm leading-tight">{sub.nom}</span>
                 <span className={`text-xs tracking-wide font-medium text-base-content/60 ${selectedSubstance?.id === sub.id ? 'text-primary-content/90' : 'text-primary'}`}>
                   {t('products:dci.linked_products', { count: sub.produits_count })}
                 </span>
@@ -156,7 +156,7 @@ export default function CatalogDCI() {
                   <div className="p-3 bg-primary/10 rounded-2xl text-primary">
                     <Icons.Pill />
                   </div>
-                  <h1 className="text-2xl font-normal tracking-tight text-base-content truncate">{selectedSubstance.nom}</h1>
+                  <h1 className="text-2xl font-semibold tracking-tight text-base-content truncate">{selectedSubstance.nom}</h1>
                 </div>
                 <p className="text-base-content/60 font-medium">{t('products:dci.subtitle')}</p>
               </div>
@@ -173,7 +173,7 @@ export default function CatalogDCI() {
               {/* Produits en Stock */}
               <div className="flex flex-col bg-base-100 rounded-3xl shadow-xl border border-base-200 overflow-hidden">
                 <div className="p-6 border-b border-base-200 flex items-center justify-between">
-                  <h3 className="font-normal flex items-center gap-2">
+                  <h3 className="font-semibold flex items-center gap-2">
                     <Icons.Box />
                     {t('products:dci.pharmacy_products')}
                   </h3>
@@ -187,7 +187,7 @@ export default function CatalogDCI() {
                   ) : (produitsData as { results?: ProduitModel[] })?.results?.map((p: ProduitModel) => (
                     <div key={p.id} className="p-4 rounded-2xl border border-base-200 hover:border-primary/30 transition-all bg-base-200/20 group relative">
                       <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-normal text-sm group-hover:text-primary transition-colors">{p.name}</h4>
+                        <h4 className="font-semibold text-sm group-hover:text-primary transition-colors">{p.name}</h4>
                         <div className="flex items-center gap-2">
                           {p.stock > 0 && (
                             <Badge variant="success" className="px-2 py-0 text-[10px] font-medium">
@@ -214,7 +214,7 @@ export default function CatalogDCI() {
                       </div>
                       <div className="flex items-center justify-between text-sm text-base-content/60">
                         <span>{p.forme_name || t('products:dci.unknown_form')}</span>
-                        <span className="font-normal text-primary">{p.selling_price} F</span>
+                        <span className="font-semibold text-primary">{p.selling_price} F</span>
                       </div>
                     </div>
                   ))}
@@ -231,7 +231,7 @@ export default function CatalogDCI() {
                 /* Références ANSM */
                 <div className="flex flex-col bg-base-100 rounded-3xl shadow-xl border border-base-200 overflow-hidden">
                   <div className="p-6 border-b border-base-200 flex items-center justify-between bg-secondary/5">
-                    <h3 className="font-normal flex items-center gap-2 text-secondary">
+                    <h3 className="font-semibold flex items-center gap-2 text-secondary">
                       <Icons.Search />
                       {t('products:dci.ansm_refs')}
                     </h3>

@@ -99,7 +99,7 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
                                 <MessageCircle className="size-4 text-blue-500" />
                             </div>
                             <div className="text-sm space-y-1">
-                                <div className="font-normal text-blue-900 tracking-tight">{preview.client_name}</div>
+                                <div className="font-bold text-blue-900 tracking-tight">{preview.client_name}</div>
                                 <div className="text-blue-600/70 font-medium flex items-center gap-1.5">
                                     <Phone className="size-3" /> {preview.phone || t('creances:relance_modal.no_phone')}
                                 </div>
@@ -109,15 +109,15 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
                                     </div>
                                 )}
                                 <div className="flex items-center gap-2 pt-1">
-                                    <span className="text-caption font-normal uppercase text-blue-400">{t('creances:relance_modal.balance_due')}</span>
-                                    <span className="text-blue-900 font-semibold">{formatCurrency(preview.solde_du)}</span>
-                                    <span className="text-caption font-normal text-blue-400">· {t('creances:relance_modal.invoices', { count: preview.nb_factures })}</span>
+                                    <span className="text-caption font-bold uppercase text-blue-400">{t('creances:relance_modal.balance_due')}</span>
+                                    <span className="text-blue-900 font-bold">{formatCurrency(preview.solde_du)}</span>
+                                    <span className="text-caption font-bold text-blue-400">· {t('creances:relance_modal.invoices', { count: preview.nb_factures })}</span>
                                 </div>
                             </div>
                         </div>
 
                         {contactMissing && (
-                            <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-normal text-amber-700">
+                            <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold text-amber-700">
                                 <AlertTriangle className="size-4 shrink-0" />
                                 {channel === 'email' ? t('creances:relance_modal.no_email') : t('creances:relance_modal.no_phone')}
                             </div>
@@ -125,7 +125,7 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
 
                         {/* Channel */}
                         <div className="space-y-1.5">
-                            <label className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">
+                            <label className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">
                                 {t('creances:relance_modal.channel')}
                             </label>
                             <div className="grid grid-cols-4 gap-2">
@@ -133,7 +133,7 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
                                     <button
                                         key={c.key}
                                         onClick={() => setChannel(c.key)}
-                                        className={`h-9 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
+                                        className={`h-9 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
                                             channel === c.key
                                                 ? 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-sm'
                                                 : 'bg-white border-slate-200 text-slate-400 hover:text-slate-500'
@@ -151,7 +151,7 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
 
                         {/* Message */}
                         <div className="space-y-1.5">
-                            <label htmlFor="relance-message" className="text-caption font-normal uppercase tracking-widest text-slate-400 ml-1">
+                            <label htmlFor="relance-message" className="text-caption font-bold uppercase tracking-widest text-slate-400 ml-1">
                                 {t('creances:relance_modal.message')}
                             </label>
                             <textarea
@@ -164,13 +164,13 @@ export const RelanceModal: React.FC<RelanceModalProps> = ({ isOpen, onClose, cli
                         </div>
 
                         <div className="pt-2 flex gap-3">
-                            <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                            <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
                                 {t('creances:payment_modal.cancel')}
                             </button>
                             <button
                                 onClick={handleSend}
                                 disabled={sending || !message.trim() || contactMissing}
-                                className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {sending ? <Loader2 className="size-4 animate-spin" /> : channel === 'whatsapp_link' ? <ExternalLink className="size-4" /> : <Send className="size-4" />}
                                 {t('creances:relance_modal.send')}

@@ -368,6 +368,7 @@ export interface SaleCompletionParams {
     prix_validated_by_id?: number | null;
     prix_validated_password?: string;
     poste_vente_id?: number | null;
+    poste_caisse_id?: number | null;
     prescriptionImage?: File | null;
     is_avoir_client?: boolean;
     isFactureA4?: boolean;

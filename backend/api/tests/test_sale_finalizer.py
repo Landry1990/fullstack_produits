@@ -105,7 +105,9 @@ class TestSaleFinalizerValidatePosteVente(TestCase):
             SaleFinalizer._validate_poste_vente(user, poste.id, centralized=False)
 
     def test_validate_poste_vente_wrong_user_non_centralized(self):
-        """Vendeur différent en mode non-centralisé — lève ValueError."""
+        """Poste sans caisse en mode non-centralisé : partageable — un POS
+        est un comptoir collectif (user1 ouvre, user2/3/4 facturent, le
+        sudo identifie le validateur)."""
         owner = User.objects.create_user(username="owner", password="testpass123")
         other = User.objects.create_user(username="other", password="testpass123")
         poste = PosteVente.objects.create(
@@ -114,8 +116,25 @@ class TestSaleFinalizerValidatePosteVente(TestCase):
             est_actif=True,
             mode_pos=False,
         )
-        with self.assertRaisesRegex(ValueError, "Seul"):
-            SaleFinalizer._validate_poste_vente(other, poste.id, centralized=False)
+        result = SaleFinalizer._validate_poste_vente(other, poste.id, centralized=False)
+        assert result is not None
+        assert result.id == poste.id
+
+    def test_validate_poste_vente_foreign_caisse_poste_non_centralized(self):
+        """Non-centralisé : le poste rattaché à la caisse d'un autre vendeur
+        reste refusé (caisse physique = tiroir de la caissière)."""
+        caissiere = User.objects.create_user(username="caissiere-nc", password="testpass123")
+        vendeur = User.objects.create_user(username="vendeur-nc", password="testpass123")
+        caisse = PosteCaisse.objects.create(nom="Caisse NC", code="C-NC")
+        poste = PosteVente.objects.create(
+            vendeur=caissiere,
+            nom="Poste Caisse NC",
+            est_actif=True,
+            mode_pos=False,
+            caisse=caisse,
+        )
+        with self.assertRaisesRegex(ValueError, "rattaché à la caisse"):
+            SaleFinalizer._validate_poste_vente(vendeur, poste.id, centralized=False)
 
     def test_validate_poste_vente_superuser_bypass(self):
         """Superuser peut utiliser le poste d'un autre vendeur."""
@@ -502,6 +521,111 @@ class TestSaleFinalizerFinalizeSale(TestCase):
         }
         facture = SaleFinalizer.finalize_sale(user, data, centralized=False)
         assert facture.poste_caisse_id == caisse.id
+
+    def _make_caisse_ouverte(self, vendeur, nom, code, hours_ago=0):
+        """Helper : caisse physique + poste ouvert rattaché."""
+        from datetime import timedelta
+        from django.utils import timezone
+        caisse = PosteCaisse.objects.create(nom=nom, code=code)
+        PosteVente.objects.create(
+            vendeur=vendeur, nom=f"Poste {nom}", est_actif=True,
+            mode_pos=False, caisse=caisse,
+            date_ouverture=timezone.now() - timedelta(hours=hours_ago),
+        )
+        return caisse
+
+    def test_finalize_sale_centralized_multicaisses_sans_choix_refuse(self):
+        """Multi-caisses sans poste_caisse_id explicite (poste POS vendeur) :
+        refus — le fallback « dernière caisse ouverte » routait la vente sur
+        une caisse arbitraire, invisible pour la caissière visée."""
+        from datetime import date, datetime, timedelta
+        user = User.objects.create_user(username="seller-multi", password="testpass123")
+        caissier = User.objects.create_user(username="caissier-multi", password="testpass123")
+        produit = Produit.objects.create(
+            name="Test Product", selling_price=Decimal("500"), stock=10,
+        )
+        StockLot.objects.create(
+            produit=produit, lot="LOT-MULTI-TEST", quantity_initial=50,
+            quantity_remaining=50, price_cost=Decimal("200"),
+            selling_price=Decimal("500"), date_reception=datetime(2026, 1, 1),
+            date_expiration=date.today() + timedelta(days=365),
+        )
+        poste_pos = PosteVente.objects.create(
+            vendeur=user, nom="POS Multi", est_actif=True,
+            mode_pos=True, caisse=None,
+        )
+        self._make_caisse_ouverte(caissier, "Caisse A", "C-MULTI-A", hours_ago=1)
+        self._make_caisse_ouverte(caissier, "Caisse B", "C-MULTI-B", hours_ago=0)
+        data = {
+            "client": None, "remise": "0",
+            "produits": [{"produit": produit.id, "quantity": 1, "selling_price": "500", "discount": "0", "tva": "0"}],
+            "paiements": [], "poste_vente_id": poste_pos.id,
+        }
+        with self.assertRaisesRegex(ValueError, "Plusieurs caisses"):
+            SaleFinalizer.finalize_sale(user, data, centralized=True)
+        assert Facture.objects.count() == 0
+
+    def test_finalize_sale_centralized_multicaisses_poste_caissiere_resout(self):
+        """Multi-caisses : la caissière vend depuis SON poste rattaché à sa
+        caisse → la caisse du poste prime (pas besoin de poste_caisse_id)."""
+        from datetime import date, datetime, timedelta
+        caissiere = User.objects.create_user(username="caissiere-propre", password="testpass123")
+        autre = User.objects.create_user(username="caissier-autre", password="testpass123")
+        produit = Produit.objects.create(
+            name="Test Product", selling_price=Decimal("500"), stock=10,
+        )
+        StockLot.objects.create(
+            produit=produit, lot="LOT-PROPRE-TEST", quantity_initial=50,
+            quantity_remaining=50, price_cost=Decimal("200"),
+            selling_price=Decimal("500"), date_reception=datetime(2026, 1, 1),
+            date_expiration=date.today() + timedelta(days=365),
+        )
+        caisse_a = PosteCaisse.objects.create(nom="Caisse A", code="C-PROPRE-A")
+        poste_caissiere = PosteVente.objects.create(
+            vendeur=caissiere, nom="Poste Caissière", est_actif=True,
+            mode_pos=False, caisse=caisse_a,
+        )
+        self._make_caisse_ouverte(autre, "Caisse B", "C-PROPRE-B")
+        data = {
+            "client": None, "remise": "0",
+            "produits": [{"produit": produit.id, "quantity": 1, "selling_price": "500", "discount": "0", "tva": "0"}],
+            "paiements": [], "poste_vente_id": poste_caissiere.id,
+        }
+        facture = SaleFinalizer.finalize_sale(caissiere, data, centralized=True)
+        assert facture.poste_caisse_id == caisse_a.id
+        assert facture.poste_vente_id == poste_caissiere.id
+
+    def test_finalize_sale_centralized_flux_web_vendeur(self):
+        """Flux web corrigé : poste_vente_id = poste du vendeur +
+        poste_caisse_id = caisse choisie → facture attribuée au vendeur ET
+        routée vers la bonne caisse, même pour un non-superuser."""
+        from datetime import date, datetime, timedelta
+        vendeur = User.objects.create_user(username="vendeur-web", password="testpass123")
+        caissier = User.objects.create_user(username="caissier-web", password="testpass123")
+        produit = Produit.objects.create(
+            name="Test Product", selling_price=Decimal("500"), stock=10,
+        )
+        StockLot.objects.create(
+            produit=produit, lot="LOT-WEB-TEST", quantity_initial=50,
+            quantity_remaining=50, price_cost=Decimal("200"),
+            selling_price=Decimal("500"), date_reception=datetime(2026, 1, 1),
+            date_expiration=date.today() + timedelta(days=365),
+        )
+        poste_vendeur = PosteVente.objects.create(
+            vendeur=vendeur, nom="POS Vendeur Web", est_actif=True,
+            mode_pos=True, caisse=None,
+        )
+        caisse = self._make_caisse_ouverte(caissier, "Caisse Web", "C-WEB-01")
+        data = {
+            "client": None, "remise": "0",
+            "produits": [{"produit": produit.id, "quantity": 1, "selling_price": "500", "discount": "0", "tva": "0"}],
+            "paiements": [],
+            "poste_vente_id": poste_vendeur.id,
+            "poste_caisse_id": caisse.id,
+        }
+        facture = SaleFinalizer.finalize_sale(vendeur, data, centralized=True)
+        assert facture.poste_caisse_id == caisse.id
+        assert facture.poste_vente_id == poste_vendeur.id
 
 
 class TestSaleFinalizerMultiLotPayload(TestCase):

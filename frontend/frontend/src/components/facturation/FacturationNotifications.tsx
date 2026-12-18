@@ -37,7 +37,7 @@ export default function FacturationNotifications({
         <div role="alert" className="flex items-start gap-3 p-4 rounded-lg bg-error-soft text-error-strong dark:bg-red-900/20 dark:text-red-400 border border-red-200 dark:border-red-800 shadow-lg max-w-md animate-in fade-in slide-in-from-right-5 duration-300">
           <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           <div>
-            <h3 className="font-normal">{t('common:error')}</h3>
+            <h3 className="font-bold">{t('common:error')}</h3>
             <div className="text-xs">{error}</div>
           </div>
           <Button variant="ghost" size="sm" className="rounded-full h-8 w-8 p-0" onClick={() => setError(null)} aria-label={t('common:close')}>✕</Button>
@@ -50,8 +50,8 @@ export default function FacturationNotifications({
           <div className="flex items-center gap-2 w-full">
             <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <div className="flex-1">
-              <h3 className="font-normal">{t('facturation:sale_recorded')}</h3>
-              <div className="text-xs">{t('facturation:invoice')} <span className="font-mono font-normal">{successInfo.numero_facture}</span> • {Math.round(Number(successInfo.total_ttc))} F</div>
+              <h3 className="font-bold">{t('facturation:sale_recorded')}</h3>
+              <div className="text-xs">{t('facturation:invoice')} <span className="font-mono font-bold">{successInfo.numero_facture}</span> • {Math.round(Number(successInfo.total_ttc))} F</div>
             </div>
             <Button variant="ghost" size="sm" className="rounded-full h-8 w-8 p-0 self-start" onClick={() => setSuccessInfo(null)} aria-label={t('common:close')}>✕</Button>
           </div>

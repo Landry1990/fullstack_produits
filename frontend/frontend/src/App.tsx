@@ -68,7 +68,7 @@ function BackendHealthCheck({ children }: { children: React.ReactNode }) {
       <div className="h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="size-8 animate-spin text-emerald-600" />
-          <p className="text-caption font-normal uppercase tracking-[0.2em] text-slate-400">
+          <p className="text-caption font-black uppercase tracking-[0.2em] text-slate-400">
             {t('common:startup.redirect_licence')}
           </p>
         </div>
@@ -84,7 +84,7 @@ function BackendHealthCheck({ children }: { children: React.ReactNode }) {
       <div className="h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4 max-w-md px-4">
           <TriangleAlert className="size-10 text-red-500" />
-          <p className="text-caption font-normal uppercase tracking-[0.2em] text-red-500 animate-pulse">
+          <p className="text-caption font-black uppercase tracking-[0.2em] text-red-500 animate-pulse">
             {t('common:startup.title')}
           </p>
           <p className="text-caption text-slate-500 text-center">

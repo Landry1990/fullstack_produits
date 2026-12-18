@@ -40,7 +40,7 @@ export function EmptyState({
             </div>
             <h3
                 className={cn(
-                    "font-normal",
+                    "font-semibold",
                     compact ? "text-sm" : "text-base",
                     "text-slate-500 dark:text-slate-400"
                 )}

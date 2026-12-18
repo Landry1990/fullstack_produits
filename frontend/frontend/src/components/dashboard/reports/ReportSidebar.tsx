@@ -37,7 +37,7 @@ export const ReportSidebar: React.FC<ReportSidebarProps> = ({ selectedQuery, onS
             ].join(' ')}
         >
             <div className="p-4 border-b border-slate-200 flex items-center justify-between gap-3">
-                <h2 className="text-xs font-normal text-slate-400 uppercase tracking-widest">
+                <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
                     {t('queries_title', 'Rapports Disponibles')}
                 </h2>
                 {onClose && (
@@ -88,7 +88,7 @@ export const ReportSidebar: React.FC<ReportSidebarProps> = ({ selectedQuery, onS
                             <FileText className="size-4" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className={`font-normal text-sm truncate ${selectedQuery?.id === query.id ? 'text-emerald-600' : 'text-slate-800'}`}>
+                            <div className={`font-bold text-sm truncate ${selectedQuery?.id === query.id ? 'text-emerald-600' : 'text-slate-800'}`}>
                                 {t(`queries.${query.id}.name`, { defaultValue: query.name })}
                             </div>
                             <div className="text-caption text-slate-500 font-medium line-clamp-2 mt-0.5 leading-tight">

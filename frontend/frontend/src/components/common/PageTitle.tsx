@@ -15,10 +15,10 @@ export default function PageTitle() {
 
   return (
     <div className="min-w-0 max-w-40 sm:max-w-xs lg:max-w-sm" aria-live="polite">
-      <p className="truncate text-caption font-normal uppercase tracking-wider text-slate-400">
+      <p className="truncate text-caption font-semibold uppercase tracking-wider text-slate-400">
         {t(`categories.${page.category}`)}
       </p>
-      <h1 className="truncate text-sm font-normal text-slate-800 sm:text-base">
+      <h1 className="truncate text-sm font-bold text-slate-800 sm:text-base">
         {t(page.titleKey)}
         {season && (
           <span role="img" aria-label={greeting} title={greeting} className="ml-1.5">

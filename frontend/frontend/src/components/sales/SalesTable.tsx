@@ -17,7 +17,7 @@ import { cn } from '../../lib/utils';
 import { Table, TableBody, TableHeader } from '../shadcn/table';
 
 const menuItemClass = 'gap-2.5 px-3 py-2 rounded-md cursor-pointer';
-const menuItemDangerClass = cn(menuItemClass, 'text-red-600 font-normal focus:bg-red-50 focus:text-red-600 dark:focus:bg-red-950/50');
+const menuItemDangerClass = cn(menuItemClass, 'text-red-600 font-semibold focus:bg-red-50 focus:text-red-600 dark:focus:bg-red-950/50');
 
 // Composant séparé pour éviter les re-renders inutiles
 interface BulkActionsMenuProps {
@@ -179,7 +179,7 @@ export const SalesTable: React.FC<SalesTableProps> = ({
         <div className="overflow-x-auto overflow-y-auto flex-1 min-h-0">
             <Table containerClassName="overflow-visible rounded-none border-0" className="table-fixed border-separate border-spacing-0">
                 <TableHeader className="sticky top-0 z-30">
-                    <tr className="bg-slate-100 text-left text-xs font-normal text-slate-500 uppercase tracking-wide">
+                    <tr className="bg-slate-100 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">
                         <th className="w-12 px-3 py-2 text-center sticky top-0 bg-slate-100 border-b border-slate-200">
                             <input
                                 type="checkbox"
@@ -247,7 +247,7 @@ export const SalesTable: React.FC<SalesTableProps> = ({
                             </td>
                             <td className="w-32 px-3 py-2">
                                 <div className="flex flex-col">
-                                    <span className="font-normal text-slate-700 flex items-center gap-2">
+                                    <span className="font-bold text-slate-700 flex items-center gap-2">
                                         #{facture.numero_facture || facture.id}
                                         {facture.avoirs_clients && facture.avoirs_clients.length > 0 && (
                                             <span
@@ -280,7 +280,7 @@ export const SalesTable: React.FC<SalesTableProps> = ({
                                             {facture.ayant_droit_details?.nom || facture.client_name || facture.client_name_override || t('common:passerby_client')}
                                         </div>
                                         {facture.ayant_droit_details && (
-                                            <div className="text-caption text-slate-500 uppercase font-normal tracking-tight leading-none mt-0.5">
+                                            <div className="text-caption text-slate-500 uppercase font-black tracking-tight leading-none mt-0.5">
                                                 {facture.client_name}
                                             </div>
                                         )}
@@ -293,7 +293,7 @@ export const SalesTable: React.FC<SalesTableProps> = ({
                                 </div>
                             </td>
                             <td className="w-28 px-3 py-2 text-center">
-                                <span className="inline-flex items-center px-1.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono font-normal text-sm border border-slate-200 group-hover:bg-white group-hover:border-emerald-200 group-hover:text-emerald-600 group-hover:shadow-sm transition-all whitespace-nowrap">
+                                <span className="inline-flex items-center px-1.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-sm border border-slate-200 group-hover:bg-white group-hover:border-emerald-200 group-hover:text-emerald-600 group-hover:shadow-sm transition-all whitespace-nowrap">
                                     {formatCurrency(normalizeNumberInput(facture.total_ttc))}
                                 </span>
                             </td>
@@ -301,13 +301,13 @@ export const SalesTable: React.FC<SalesTableProps> = ({
                                 {facture.montant_regle === null || facture.montant_regle === undefined ? (
                                     <span className="text-slate-400 italic text-sm">-</span>
                                 ) : (
-                                    <span className="text-emerald-600 font-normal font-mono text-sm uppercase">
+                                    <span className="text-emerald-600 font-bold font-mono text-sm uppercase">
                                         {formatCurrency(normalizeNumberInput(facture.montant_regle))}
                                     </span>
                                 )}
                             </td>
                             <td className="w-24 px-3 py-2 text-center whitespace-nowrap">
-                                <span className={cn("font-semibold font-mono text-sm uppercase", normalizeNumberInput(facture.montant_en_compte || '0') > 0 ? 'text-amber-600' : 'text-slate-400')}>
+                                <span className={cn("font-bold font-mono text-sm uppercase", normalizeNumberInput(facture.montant_en_compte || '0') > 0 ? 'text-amber-600' : 'text-slate-400')}>
                                     {formatCurrency(normalizeNumberInput(facture.montant_en_compte || '0'))}
                                 </span>
                             </td>
@@ -317,7 +317,7 @@ export const SalesTable: React.FC<SalesTableProps> = ({
                                 </span>
                             </td>
                             <td className="w-24 px-3 py-2 text-center hidden md:table-cell">
-                                <span className={cn("inline-flex items-center px-2.5 py-1 rounded-full text-xs font-normal border", getStatusStyle(facture.status))}>
+                                <span className={cn("inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border", getStatusStyle(facture.status))}>
                                     {getStatusLabel(facture.status)}
                                 </span>
                             </td>

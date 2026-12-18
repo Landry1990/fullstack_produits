@@ -180,7 +180,7 @@ export const ClientCreditsPage: React.FC = () => {
                             )}
 
                             <div className="overflow-x-auto">
-                                <h3 className="font-normal text-slate-800 mb-2">{t('detail.lines')}</h3>
+                                <h3 className="font-semibold text-slate-800 mb-2">{t('detail.lines')}</h3>
                                 <table className="w-full text-left border-separate border-spacing-0">
                                     <thead className="bg-slate-100 text-slate-500 text-xs uppercase">
                                         <tr>
@@ -216,7 +216,7 @@ export const ClientCreditsPage: React.FC = () => {
                         </DialogHeader>
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label htmlFor="refund-method-select" className="block text-xs font-normal text-slate-500 uppercase tracking-wider">
+                                <label htmlFor="refund-method-select" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                     {t('form.refund_method')}
                                 </label>
                                 <Select

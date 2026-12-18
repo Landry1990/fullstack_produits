@@ -105,7 +105,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
             <img src={settings.logo} alt={t('common:aria.logo')} className="h-12 inline-block grayscale object-contain" />
           </div>
         )}
-        <h2 className="mb-1 text-sm font-normal uppercase leading-none tracking-tight">
+        <h2 className="mb-1 text-sm font-bold uppercase leading-none tracking-tight">
             {settings.pharmacy_name || t('ticket.invoice')}
         </h2>
         <div className="mb-2 border-b border-black/40" style={{ width: '66.666%', marginLeft: 'auto', marginRight: 'auto' }}></div>
@@ -130,7 +130,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
       {/* TICKET INFO */}
       <div className="my-2 space-y-1 border-b border-black/35 pb-2">
           {ticket.is_duplicate && (
-              <div className="text-center font-normal text-xs uppercase mb-1 underline">
+              <div className="text-center font-black text-xs uppercase mb-1 underline">
                   *** {t('ticket.duplicate')} ***
               </div>
           )}
@@ -189,7 +189,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
       <div className="mb-2">
           <table className="w-full border-collapse" style={{ tableLayout: 'fixed' }}>
             <thead>
-              <tr className="border-b border-black/40 text-micro font-normal uppercase">
+              <tr className="border-b border-black/40 text-micro font-semibold uppercase">
                 <th className="py-1 text-left" style={{ width: '55%' }}>{t('invoice.designation')}</th>
                 <th className="py-1 text-center" style={{ width: '15%' }}>{t('ticket.qty')}</th>
                 <th className="py-1 text-right" style={{ width: '30%' }}>{t('ticket.total')}</th>
@@ -228,7 +228,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
       {/* TOTALS */}
       <div className="mt-2 space-y-1">
         {hasDiscount && (
-            <div className="flex justify-between text-micro font-normal">
+            <div className="flex justify-between text-micro font-bold">
                 <span>{t('ticket.gross_subtotal')}</span>
                 <span className="font-mono">{formatM(sousTotalBrut)}</span>
             </div>
@@ -262,7 +262,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
             </div>
         )}
 
-        <div className="flex items-center justify-between border-y border-black/40 py-1.5 font-normal">
+        <div className="flex items-center justify-between border-y border-black/40 py-1.5 font-semibold">
             <span className="text-caption uppercase tracking-tight">{t('ticket.net_a_payer_cfa')}</span>
             <span className="font-mono text-sm tabular-nums">
                 {formatM(netClient)}
@@ -302,11 +302,11 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
             {Number(ticket.montant_verse) > 0 && (
                 <div className="flex justify-between text-micro">
                     <span className="uppercase italic">{t('ticket.cash_received')}</span>
-                    <span className="font-mono font-semibold">{formatM(ticket.montant_verse || 0)}</span>
+                    <span className="font-mono font-bold">{formatM(ticket.montant_verse || 0)}</span>
                 </div>
             )}
             {Number(ticket.rendu) > 0 && (
-                <div className="flex justify-between text-caption font-normal">
+                <div className="flex justify-between text-caption font-semibold">
                     <span className="uppercase tracking-tighter">{t('ticket.change_returned')}</span>
                     <span className="font-mono">{formatM(ticket.rendu || 0)}</span>
                 </div>
@@ -344,7 +344,7 @@ export const TicketTemplate = ({ ticket, settings, ref }: TicketTemplateProps) =
             </div>
         )}
 
-        <div className="mt-5 border-t border-black/35 pt-2 text-[8px] font-normal uppercase tracking-[0.2em]">
+        <div className="mt-5 border-t border-black/35 pt-2 text-[8px] font-semibold uppercase tracking-[0.2em]">
           ZENITH POS SYSTEM
         </div>
       </div>

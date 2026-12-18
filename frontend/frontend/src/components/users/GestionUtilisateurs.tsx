@@ -206,7 +206,7 @@ export default function GestionUtilisateurs() {
     <PageContainer variant="dense" className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-4">
-          <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">{t('title')}</h1>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight truncate">{t('title')}</h1>
           <Badge variant="ghost">
             {users.filter(u => u.is_active).length} {t('tabs.active', 'Actifs')}
           </Badge>

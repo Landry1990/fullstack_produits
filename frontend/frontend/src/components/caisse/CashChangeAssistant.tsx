@@ -44,14 +44,14 @@ export default function CashChangeAssistant({ amountDue, amountReceived, onAmoun
                     safeStorage.setItem(PREFERENCE_KEY, String(checked), 'local');
                 }} />
                 <div className="min-w-0">
-                    <label htmlFor={id} className="block cursor-pointer text-sm font-normal text-slate-900">{t('change_assistant.title')}</label>
+                    <label htmlFor={id} className="block cursor-pointer text-sm font-semibold text-slate-900">{t('change_assistant.title')}</label>
                     <p id={`${id}-hint`} className="mt-1 text-xs text-slate-600">{t('change_assistant.option_hint')}</p>
                 </div>
             </div>
             <div aria-live="polite" aria-atomic="true">
                 {suggestion ? (
                     <div className="space-y-3 rounded-lg border border-emerald-200 bg-white p-3">
-                        <p className="flex items-center gap-2 text-sm font-normal text-emerald-900"><Coins className="size-4 shrink-0" aria-hidden="true" />{t('change_assistant.suggestion_title')}</p>
+                        <p className="flex items-center gap-2 text-sm font-semibold text-emerald-900"><Coins className="size-4 shrink-0" aria-hidden="true" />{t('change_assistant.suggestion_title')}</p>
                         <p className="text-sm text-slate-800">{t('change_assistant.suggestion', {
                             original: money(suggestion.originalChange), additional: money(suggestion.additional), change: money(suggestion.newChange),
                         })}</p>

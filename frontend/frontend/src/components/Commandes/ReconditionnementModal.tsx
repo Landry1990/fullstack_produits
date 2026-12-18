@@ -185,7 +185,7 @@ const ReconditionnementModal: React.FC<ReconditionnementModalProps> = ({
                     : 'bg-red-50 border-red-200'
               }`}
             >
-              <div className="flex items-center gap-2 font-normal text-sm">
+              <div className="flex items-center gap-2 font-bold text-sm">
                 {errorCount === 0 ? (
                   <CheckCircle2 className="size-5 text-emerald-600" />
                 ) : (
@@ -212,9 +212,9 @@ const ReconditionnementModal: React.FC<ReconditionnementModalProps> = ({
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-normal text-slate-700 truncate">{r.source_name}</span>
+                    <span className="font-semibold text-slate-700 truncate">{r.source_name}</span>
                     <ArrowRight className="size-3.5 text-slate-400 shrink-0" />
-                    <span className="font-normal text-emerald-700 truncate">{r.destination_name}</span>
+                    <span className="font-semibold text-emerald-700 truncate">{r.destination_name}</span>
                   </div>
                   {!r.ok && r.error && (
                     <div className="text-xs text-red-600 mt-0.5">{r.error}</div>
@@ -263,9 +263,9 @@ const ReconditionnementModal: React.FC<ReconditionnementModalProps> = ({
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 text-sm">
-                            <span className="font-normal text-slate-800 truncate">{tr.source_name}</span>
+                            <span className="font-bold text-slate-800 truncate">{tr.source_name}</span>
                             <ArrowRight className="size-3.5 text-slate-400 shrink-0" />
-                            <span className="font-normal text-emerald-600 truncate">{tr.destination_name}</span>
+                            <span className="font-bold text-emerald-600 truncate">{tr.destination_name}</span>
                           </div>
                           <div className="text-label text-slate-400 mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
                             <span>
@@ -316,7 +316,7 @@ const ReconditionnementModal: React.FC<ReconditionnementModalProps> = ({
                     count: selectedItems.length,
                   })}
                 </span>
-                <span className="font-normal text-emerald-700">
+                <span className="font-bold text-emerald-700">
                   +{totalDestObtained} {t('orders:reconditionnement.units')}
                 </span>
               </div>

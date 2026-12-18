@@ -159,7 +159,7 @@ export default function PosteVenteSettingsSection() {
   return (
     <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
       <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
-        <h2 className="font-normal text-xl flex items-center gap-3">
+        <h2 className="font-bold text-xl flex items-center gap-3">
           <div className="p-2 bg-emerald-50 rounded-lg">
             <Store className="h-5 w-5 text-emerald-600" />
           </div>
@@ -173,7 +173,7 @@ export default function PosteVenteSettingsSection() {
       <div className="p-8 space-y-8">
         {/* Formulaire création */}
         <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-4">
-          <h3 className="font-normal text-lg flex items-center gap-2 text-slate-800">
+          <h3 className="font-bold text-lg flex items-center gap-2 text-slate-800">
             <Plus className="size-5 text-emerald-600" />
             {t('postes_vente.add')}
           </h3>
@@ -224,7 +224,7 @@ export default function PosteVenteSettingsSection() {
           <div className="space-y-8">
             {/* Points de vente créés dans les paramètres */}
             <div>
-              <h4 className="font-normal text-slate-800 mb-3 flex items-center gap-2">
+              <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                 {t('postes_vente.available')}
                 <Badge className="bg-slate-600 text-white">{definitionsDisponibles.length}</Badge>
               </h4>
@@ -239,8 +239,8 @@ export default function PosteVenteSettingsSection() {
                   <table className="w-full text-sm">
                     <thead className="bg-slate-100 text-slate-500">
                       <tr>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.name')}</th>
-                        <th className="px-4 py-3 text-right font-normal">{t('postes_vente.table.actions')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.name')}</th>
+                        <th className="px-4 py-3 text-right font-semibold">{t('postes_vente.table.actions')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -270,7 +270,7 @@ export default function PosteVenteSettingsSection() {
             {/* Points de vente actifs (définitions) */}
             {definitionsActives.length > 0 && (
               <div>
-                <h4 className="font-normal text-slate-800 mb-3 flex items-center gap-2">
+                <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                   {t('postes_vente.active')}
                   <Badge className="bg-emerald-500 text-white">{definitionsActives.length}</Badge>
                 </h4>
@@ -278,10 +278,10 @@ export default function PosteVenteSettingsSection() {
                   <table className="w-full text-sm">
                     <thead className="bg-slate-100 text-slate-500">
                       <tr>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.name')}</th>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.vendeur')}</th>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.opened')}</th>
-                        <th className="px-4 py-3 text-right font-normal">{t('postes_vente.table.actions')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.name')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.vendeur')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.opened')}</th>
+                        <th className="px-4 py-3 text-right font-semibold">{t('postes_vente.table.actions')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -313,7 +313,7 @@ export default function PosteVenteSettingsSection() {
             {/* Caisses physiques */}
             {caisses.length > 0 && (
               <div>
-                <h4 className="font-normal text-slate-800 mb-3 flex items-center gap-2">
+                <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                   {t('postes_vente.caisse_available')}
                   <Badge className="bg-slate-600 text-white">{caisses.length}</Badge>
                 </h4>
@@ -321,9 +321,9 @@ export default function PosteVenteSettingsSection() {
                   <table className="w-full text-sm">
                     <thead className="bg-slate-100 text-slate-500">
                       <tr>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.name')}</th>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.status')}</th>
-                        <th className="px-4 py-3 text-right font-normal">{t('postes_vente.table.actions')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.name')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.status')}</th>
+                        <th className="px-4 py-3 text-right font-semibold">{t('postes_vente.table.actions')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -395,7 +395,7 @@ export default function PosteVenteSettingsSection() {
             {/* Caisses physiques actives */}
             {caisseActives.length > 0 && (
               <div>
-                <h4 className="font-normal text-slate-800 mb-3 flex items-center gap-2">
+                <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
                   {t('postes_vente.caisse_active')}
                   <Badge className="bg-emerald-500 text-white">{caisseActives.length}</Badge>
                 </h4>
@@ -403,10 +403,10 @@ export default function PosteVenteSettingsSection() {
                   <table className="w-full text-sm">
                     <thead className="bg-slate-100 text-slate-500">
                       <tr>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.name')}</th>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.vendeur')}</th>
-                        <th className="px-4 py-3 text-left font-normal">{t('postes_vente.table.opened')}</th>
-                        <th className="px-4 py-3 text-right font-normal">{t('postes_vente.table.actions')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.name')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.vendeur')}</th>
+                        <th className="px-4 py-3 text-left font-semibold">{t('postes_vente.table.opened')}</th>
+                        <th className="px-4 py-3 text-right font-semibold">{t('postes_vente.table.actions')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">

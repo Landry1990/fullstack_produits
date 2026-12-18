@@ -202,7 +202,7 @@ export default function ImportDCIPage() {
       {/* Header — épuré comme CatalogueDCI */}
       <m.div variants={fadeInUp} className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-normal tracking-tight">{t('products:actions.dci_admin.title', 'Gestion DCI & Matching')}</h1>
+          <h1 className="text-3xl font-black tracking-tight">{t('products:actions.dci_admin.title', 'Gestion DCI & Matching')}</h1>
           <p className="text-sm text-base-content/50 mt-1 font-medium">{t('products:actions.dci_admin.subtitle', 'Import de substances et liaison automatique avec la base ANSM')}</p>
         </div>
         <Button onClick={fetchStats} variant="ghost" size="sm" className="opacity-60 hover:opacity-100">
@@ -267,7 +267,7 @@ export default function ImportDCIPage() {
       <m.div variants={fadeInUp} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Upload COMPO.txt */}
         <div className="bg-base-100 rounded-3xl border border-base-200 p-6">
-          <h2 className="font-normal text-lg flex items-center gap-2 mb-1">
+          <h2 className="font-bold text-lg flex items-center gap-2 mb-1">
             <UploadIcon />
             {t('products:actions.dci_admin.import_compo', 'Importer COMPO.txt')}
           </h2>
@@ -297,7 +297,7 @@ export default function ImportDCIPage() {
 
         {/* Auto Match */}
         <div className="bg-base-100 rounded-3xl border border-base-200 p-6">
-          <h2 className="font-normal text-lg flex items-center gap-2 mb-1">
+          <h2 className="font-bold text-lg flex items-center gap-2 mb-1">
             <MagicIcon />
             {t('products:actions.dci_admin.auto_match', 'Matcher automatique')}
           </h2>
@@ -322,7 +322,7 @@ export default function ImportDCIPage() {
 
         {/* Base médicamenteuse MQ */}
         <div className="bg-base-100 rounded-3xl border border-base-200 p-6 lg:col-span-2">
-          <h2 className="font-normal text-lg flex items-center gap-2 mb-1">
+          <h2 className="font-bold text-lg flex items-center gap-2 mb-1">
             <FlaskIcon />
             {t('products:dci.mq.title')}
           </h2>
@@ -370,10 +370,10 @@ export default function ImportDCIPage() {
       {/* Unlinked Products — table épurée, pas de zebra, pas de card */}
       <m.div variants={fadeInUp} className="bg-base-100 rounded-3xl border border-base-200 overflow-hidden">
         <div className="p-6 border-b border-base-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <h2 className="font-normal text-lg flex items-center gap-2">
+          <h2 className="font-bold text-lg flex items-center gap-2">
             <BoxIcon />
             {t('products:actions.dci_admin.unlinked_products', 'Produits non liés')}
-            <Badge variant="secondary" className="px-2 py-0 text-[10px] font-normal">{unlinkedData?.count ?? 0}</Badge>
+            <Badge variant="secondary" className="px-2 py-0 text-[10px] font-bold">{unlinkedData?.count ?? 0}</Badge>
           </h2>
           <div className="relative">
             <input
@@ -391,12 +391,12 @@ export default function ImportDCIPage() {
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-base-200 bg-base-200/30">
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">{t('common:product')}</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">CIP</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">{t('products:dci.col_stock')}</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">{t('products:dci.col_price')}</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">{t('products:actions.dci_admin.suggestion', 'Suggestion')}</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal">{t('products:actions.dci_admin.manual_link', 'Liaison manuelle')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">{t('common:product')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">CIP</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">{t('products:dci.col_stock')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">{t('products:dci.col_price')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">{t('products:actions.dci_admin.suggestion', 'Suggestion')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold">{t('products:actions.dci_admin.manual_link', 'Liaison manuelle')}</th>
                 <th></th>
               </tr>
             </thead>
@@ -426,10 +426,10 @@ export default function ImportDCIPage() {
               ) : (
                 unlinkedData?.results.map(p => (
                   <tr key={p.id} className="border-b border-base-200 hover:bg-base-200/30 transition-colors">
-                    <td className="font-normal text-sm">{p.name}</td>
+                    <td className="font-bold text-sm">{p.name}</td>
                     <td className="font-mono text-xs text-base-content/50">{p.cip1 || '-'}</td>
                     <td className="text-sm text-base-content/70">{p.stock}</td>
-                    <td className="font-mono text-sm font-normal text-primary">{p.selling_price} F</td>
+                    <td className="font-mono text-sm font-bold text-primary">{p.selling_price} F</td>
                     <td>
                       {p.suggestion ? (
                         <Badge variant="outline" className="px-2 py-0 text-[10px] bg-primary/10 text-primary border-none cursor-pointer hover:bg-primary/20 transition-colors"
@@ -617,7 +617,7 @@ function DCISearchCombobox({ placeholder, onSelect, disabled }: DCISearchCombobo
                 key={sub.id}
                 role="option"
                 aria-selected={i === highlightIndex}
-                className={`px-3 py-1.5 text-xs cursor-pointer transition-colors ${i === highlightIndex ? 'bg-primary/10 text-primary font-normal' : 'hover:bg-base-200'}`}
+                className={`px-3 py-1.5 text-xs cursor-pointer transition-colors ${i === highlightIndex ? 'bg-primary/10 text-primary font-bold' : 'hover:bg-base-200'}`}
                 onMouseDown={(e) => { e.preventDefault(); handleSelect(sub); }}
                 onMouseEnter={() => setHighlightIndex(i)}
               >
@@ -638,12 +638,12 @@ function StatCard({ label, value, loading, icon, sub, accent }: { label: string;
     <div className={`p-5 rounded-2xl border transition-colors ${isError ? 'border-error/10 bg-error/[0.02]' : 'border-base-200 bg-base-100'}`}>
       <div className="flex items-center gap-3 mb-2">
         <span className={isError ? 'text-error opacity-60' : 'text-primary opacity-60'}>{icon}</span>
-        <span className="text-caption font-normal uppercase tracking-widest opacity-40">{label}</span>
+        <span className="text-caption font-bold uppercase tracking-widest opacity-40">{label}</span>
       </div>
-      <div className="text-3xl font-normal tracking-tight">
+      <div className="text-3xl font-black tracking-tight">
         {loading ? <Skeleton className="h-9 w-20" /> : value}
       </div>
-      {sub && <div className="text-xs font-normal text-success mt-1 opacity-80">{sub}</div>}
+      {sub && <div className="text-xs font-bold text-success mt-1 opacity-80">{sub}</div>}
     </div>
   );
 }

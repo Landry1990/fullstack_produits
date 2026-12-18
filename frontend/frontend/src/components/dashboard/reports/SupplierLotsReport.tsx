@@ -39,8 +39,8 @@ export const SupplierLotsReport: React.FC<SupplierLotsReportProps> = ({ rows }) 
                 : t('reports:supplier_lots.total', { name, count: agg.count }),
             agg.totals,
             grandTotal
-                ? 'font-normal text-emerald-800 bg-emerald-50 hover:bg-emerald-50 border-t-2 border-emerald-200'
-                : 'font-normal text-slate-800 bg-slate-100 hover:bg-slate-100 border-t border-slate-300'
+                ? 'font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-50 border-t-2 border-emerald-200'
+                : 'font-bold text-slate-800 bg-slate-100 hover:bg-slate-100 border-t border-slate-300'
         ),
         aggregateRow(
             `${key}-avg`,
@@ -56,7 +56,7 @@ export const SupplierLotsReport: React.FC<SupplierLotsReportProps> = ({ rows }) 
         <Card className="overflow-hidden animate-in fade-in duration-500">
             <CardHeader className="border-b border-slate-200 bg-slate-50 py-4 px-6">
                 <div className="flex items-center justify-between gap-3">
-                    <CardTitle className="text-sm font-normal text-slate-700">
+                    <CardTitle className="text-sm font-semibold text-slate-700">
                         {t('results.title')}
                     </CardTitle>
                     <span className="text-xs text-slate-400 font-medium">
@@ -80,7 +80,7 @@ export const SupplierLotsReport: React.FC<SupplierLotsReportProps> = ({ rows }) 
                     {groups.map(group => (
                         <TableBody key={group.fournisseur}>
                             <TableRow className="bg-emerald-50/60 hover:bg-emerald-50/60">
-                                <TableCell colSpan={columns.length} className="font-normal text-emerald-700">
+                                <TableCell colSpan={columns.length} className="font-semibold text-emerald-700">
                                     <span className="inline-flex items-center gap-2">
                                         <Truck className="size-4" />
                                         {group.fournisseur}
@@ -93,7 +93,7 @@ export const SupplierLotsReport: React.FC<SupplierLotsReportProps> = ({ rows }) 
                                         <TableCell
                                             key={col}
                                             className={`${idx === 0 ? 'font-medium' : ''} ${isNumericColumn(col) ? 'text-right' : 'text-left'} ${
-                                                (col === 'marge' || col === 'taux_marge') && Number(row[col]) < 0 ? 'text-red-600 font-normal' : ''
+                                                (col === 'marge' || col === 'taux_marge') && Number(row[col]) < 0 ? 'text-red-600 font-bold' : ''
                                             }`}
                                         >
                                             {formatValue(col, row[col], t)}

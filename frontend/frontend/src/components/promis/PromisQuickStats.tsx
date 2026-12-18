@@ -62,7 +62,7 @@ export const PromisQuickStats: React.FC<PromisQuickStatsProps> = ({ stats }) => 
                             <p className="text-caption font-medium text-slate-500 uppercase tracking-wide">
                                 {item.title}
                             </p>
-                            <p className={cn('text-xl font-normal text-slate-900', item.colorClass)}>{item.value}</p>
+                            <p className={cn('text-xl font-bold text-slate-900', item.colorClass)}>{item.value}</p>
                         </div>
                     </CardContent>
                 </Card>

@@ -140,15 +140,15 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
           {/* Current stock display */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-slate-50 rounded-xl border border-slate-200 p-3 text-center">
-              <span className="text-caption font-normal text-slate-500 uppercase tracking-wider">
+              <span className="text-caption font-semibold text-slate-500 uppercase tracking-wider">
                 {selectedProduit?.has_reserve_storage ? t('products:adjustment.shelf') : t('products:adjustment.current_stock')}
               </span>
-              <div className="text-2xl font-normal text-slate-800">{selectedProduit?.stock ?? 0}</div>
+              <div className="text-2xl font-bold text-slate-800">{selectedProduit?.stock ?? 0}</div>
             </div>
             {selectedProduit?.has_reserve_storage && (
               <div className="bg-indigo-50 rounded-xl border border-indigo-100 p-3 text-center">
-                <span className="text-caption font-normal text-indigo-500 uppercase tracking-wider">{t('products:adjustment.reserve')}</span>
-                <div className="text-2xl font-normal text-indigo-700">{selectedProduit?.stock_reserve ?? 0}</div>
+                <span className="text-caption font-semibold text-indigo-500 uppercase tracking-wider">{t('products:adjustment.reserve')}</span>
+                <div className="text-2xl font-bold text-indigo-700">{selectedProduit?.stock_reserve ?? 0}</div>
               </div>
             )}
           </div>
@@ -161,7 +161,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setForm((prev) => ({ ...prev, new_lot_number: '', new_lot_expiration: '', stock_lot_id: '' }))}
-                  className={`flex-1 px-3 py-2 rounded-lg text-xs font-normal border transition-colors ${
+                  className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                     !form.new_lot_number ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
@@ -170,7 +170,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setForm((prev) => ({ ...prev, new_lot_number: ' ', stock_lot_id: '' }))}
-                  className={`flex-1 px-3 py-2 rounded-lg text-xs font-normal border transition-colors ${
+                  className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                     form.new_lot_number ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
@@ -181,7 +181,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               {/* Existing lot selector */}
               {!form.new_lot_number && lots.length > 0 && (
                 <div className="w-full">
-                <label htmlFor="stock-adjust-lot" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                <label htmlFor="stock-adjust-lot" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                   {t('products:adjustment.lot_concerned')}
                 </label>
                 <Select
@@ -204,7 +204,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               {/* New lot fields */}
               {form.new_lot_number && (
                 <div className="space-y-3 p-3 bg-emerald-50/50 border border-emerald-100 rounded-xl">
-                  <label htmlFor="stock-adjust-new-lot" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="stock-adjust-new-lot" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('products:adjustment.lot_number')}
                   </label>
                   <Input
@@ -217,7 +217,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                     required
                   />
                   <div>
-                    <label htmlFor="stock-adjust-new-lot-expiry" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                    <label htmlFor="stock-adjust-new-lot-expiry" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                       {t('products:adjustment.expiry_date')}
                     </label>
                     <LocalizedDateInput
@@ -249,7 +249,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               type="button"
               onClick={() => { setInputMode('absolute'); setShelfDelta(''); setReserveDelta(''); }}
               aria-pressed={inputMode === 'absolute'}
-              className={`flex-1 px-3 py-2 rounded-lg text-xs font-normal border transition-colors ${
+              className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                 inputMode === 'absolute' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -259,7 +259,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               type="button"
               onClick={() => { setInputMode('delta'); setShelfDelta(''); setReserveDelta(''); setForm((prev) => ({ ...prev, new_quantity: '', new_reserve_quantity: '' })); }}
               aria-pressed={inputMode === 'delta'}
-              className={`flex-1 px-3 py-2 rounded-lg text-xs font-normal border transition-colors ${
+              className={`flex-1 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                 inputMode === 'delta' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -270,7 +270,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
           {inputMode === 'absolute' ? (
             <>
               {/* New shelf quantity (absolute) */}
-              <label htmlFor="stock-adjust-new-qty" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+              <label htmlFor="stock-adjust-new-qty" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                 {selectedProduit?.has_reserve_storage ? t('products:adjustment.new_shelf_stock') : t('products:adjustment.new_quantity')}
               </label>
               <Input
@@ -280,11 +280,11 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                 onChange={(e) => setForm((prev) => ({ ...prev, new_quantity: e.target.value }))}
                 required
                 min={0}
-                className="text-center text-xl font-normal h-12"
+                className="text-center text-xl font-bold h-12"
               />
               {form.new_quantity && selectedProduit && (
                 <div className="text-center -mt-2">
-                  <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal ${
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold ${
                     parseInt(form.new_quantity) > (selectedProduit.stock || 0) ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
                     parseInt(form.new_quantity) < (selectedProduit.stock || 0) ? 'bg-red-50 text-red-700 border border-red-100' :
                     'bg-slate-100 text-slate-500 border border-slate-200'
@@ -298,7 +298,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               {/* New reserve quantity (absolute) */}
               {selectedProduit?.has_reserve_storage && (
                 <>
-                  <label htmlFor="stock-adjust-new-reserve-qty" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="stock-adjust-new-reserve-qty" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('products:adjustment.new_reserve_stock')}
                   </label>
                   <Input
@@ -308,11 +308,11 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                     onChange={(e) => setForm((prev) => ({ ...prev, new_reserve_quantity: e.target.value }))}
                     required
                     min={0}
-                    className="text-center text-xl font-normal h-12"
+                    className="text-center text-xl font-bold h-12"
                   />
                   {form.new_reserve_quantity && (
                     <div className="text-center -mt-2">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal ${
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold ${
                         parseInt(form.new_reserve_quantity) > (selectedProduit.stock_reserve || 0) ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
                         parseInt(form.new_reserve_quantity) < (selectedProduit.stock_reserve || 0) ? 'bg-red-50 text-red-700 border border-red-100' :
                         'bg-slate-100 text-slate-500 border border-slate-200'
@@ -328,7 +328,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
           ) : (
             <>
               {/* Delta mode: shelf */}
-              <label htmlFor="stock-adjust-delta-shelf" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+              <label htmlFor="stock-adjust-delta-shelf" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                 {selectedProduit?.has_reserve_storage ? t('products:adjustment.delta_shelf') : t('products:adjustment.delta_quantity')}
               </label>
               <Input
@@ -340,12 +340,12 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                   applyDelta(selectedProduit?.stock ?? 0, e.target.value, 'new_quantity');
                 }}
                 required
-                className="text-center text-xl font-normal h-12"
+                className="text-center text-xl font-bold h-12"
                 placeholder={t('products:adjustment.delta_placeholder')}
               />
               <div className="text-center -mt-2">
                 {shelfDeltaResult !== null && shelfDeltaResult >= 0 ? (
-                  <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal ${
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold ${
                     shelfDeltaResult > (selectedProduit?.stock || 0) ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
                     shelfDeltaResult < (selectedProduit?.stock || 0) ? 'bg-red-50 text-red-700 border border-red-100' :
                     'bg-slate-100 text-slate-500 border border-slate-200'
@@ -353,7 +353,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                     {t('products:adjustment.result', { value: shelfDeltaResult })}
                   </span>
                 ) : shelfDeltaResult !== null && shelfDeltaResult < 0 ? (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal bg-red-50 text-red-700 border border-red-100">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-red-700 border border-red-100">
                     {t('products:adjustment.delta_invalid')}
                   </span>
                 ) : null}
@@ -362,7 +362,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
               {/* Delta mode: reserve */}
               {selectedProduit?.has_reserve_storage && (
                 <>
-                  <label htmlFor="stock-adjust-delta-reserve" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="stock-adjust-delta-reserve" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('products:adjustment.delta_reserve')}
                   </label>
                   <Input
@@ -374,12 +374,12 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                       applyDelta(selectedProduit?.stock_reserve ?? 0, e.target.value, 'new_reserve_quantity');
                     }}
                     required
-                    className="text-center text-xl font-normal h-12"
+                    className="text-center text-xl font-bold h-12"
                     placeholder={t('products:adjustment.delta_placeholder')}
                   />
                   <div className="text-center -mt-2">
                     {reserveDeltaResult !== null && reserveDeltaResult >= 0 ? (
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal ${
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold ${
                         reserveDeltaResult > (selectedProduit.stock_reserve || 0) ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
                         reserveDeltaResult < (selectedProduit.stock_reserve || 0) ? 'bg-red-50 text-red-700 border border-red-100' :
                         'bg-slate-100 text-slate-500 border border-slate-200'
@@ -387,7 +387,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
                         {t('products:adjustment.result', { value: reserveDeltaResult })}
                       </span>
                     ) : reserveDeltaResult !== null && reserveDeltaResult < 0 ? (
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-normal bg-red-50 text-red-700 border border-red-100">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-red-700 border border-red-100">
                         {t('products:adjustment.delta_invalid')}
                       </span>
                     ) : null}
@@ -399,7 +399,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
 
           {/* Reason selector */}
           <div className="w-full">
-          <label htmlFor="stock-adjust-reason" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+          <label htmlFor="stock-adjust-reason" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
             {t('products:adjustment.reason_type')}
           </label>
           <Select

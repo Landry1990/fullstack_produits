@@ -277,7 +277,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
                       <Upload className="size-8" />
                     </div>
                     <div className="text-center">
-                      <p className="font-normal text-slate-800">{t('facturation:prescription_scanner.drag_image')}</p>
+                      <p className="font-bold text-slate-800">{t('facturation:prescription_scanner.drag_image')}</p>
                       <p className="text-sm text-slate-400">{t('facturation:prescription_scanner.click_browse')}</p>
                     </div>
                   </button>
@@ -322,7 +322,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
                   {!isProcessing && matchResults.length === 0 && (
                     <div className="absolute bottom-6 left-0 right-0 flex justify-center">
                       <button
-                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 transition-colors"
+                        className="inline-flex items-center justify-center h-10 px-8 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 transition-colors"
                         onClick={processOcr}
                         disabled={loadingProducts}
                       >
@@ -336,7 +336,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
 
               {isProcessing && (
                 <div className="mt-4 space-y-2">
-                  <div className="flex justify-between text-xs font-normal uppercase tracking-wider text-slate-400">
+                  <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
                     <span>{t('facturation:prescription_scanner.ocr_processing')}</span>
                     <span>{Math.round(progress * 100)}%</span>
                   </div>
@@ -350,7 +350,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
             {/* Right Column: OCR Results */}
             <div className="flex flex-col bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden">
                 <div className="p-4 border-b border-slate-100 bg-slate-100/80 backdrop-blur-sm flex justify-between items-center">
-                    <h3 className="font-semibold flex items-center gap-2 text-slate-800">
+                    <h3 className="font-bold flex items-center gap-2 text-slate-800">
                         <Search className="size-4 text-emerald-600" />
                         {t('facturation:prescription_scanner.medicines_identified')}
                     </h3>
@@ -368,7 +368,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
                     matchResults.map((result, idx) => (
                       <div key={result.ocrLine} className={`p-3 rounded-xl border transition-all ${result.matchedProduct ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-100'}`}>
                         <div className="flex justify-between items-start mb-2">
-                          <span className="text-caption font-normal text-slate-400 uppercase tracking-tighter">{t('facturation:prescription_scanner.ocr_line_label')}</span>
+                          <span className="text-caption font-bold text-slate-400 uppercase tracking-tighter">{t('facturation:prescription_scanner.ocr_line_label')}</span>
                           {result.matchedProduct && <Check className={`size-4 text-emerald-600 ${matchPulse ? 'animate-ping' : ''}`} />}
                         </div>
                         <p className="font-medium text-sm mb-2 text-slate-800">{result.ocrLine}</p>
@@ -380,7 +380,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
                                 className={`w-full text-left p-2 rounded-lg text-xs flex justify-between items-center transition-colors ${result.matchedProduct?.id === product.id ? 'bg-emerald-600 text-white' : 'hover:bg-slate-100 bg-slate-50'}`}
                                 onClick={() => handleSelectProduct(idx, product)}
                             >
-                                <span className="truncate flex-1 font-normal">{product.name}</span>
+                                <span className="truncate flex-1 font-bold">{product.name}</span>
                                 <span className="ml-2 text-caption text-slate-400">{product.selling_price} F</span>
                             </button>
                           ))}
@@ -413,7 +413,7 @@ const PrescriptionScannerModal: React.FC<PrescriptionScannerModalProps> = ({
             <div className="flex gap-3">
                 <button className="inline-flex items-center justify-center h-9 px-4 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors" onClick={onClose}>{t('facturation:prescription_scanner.cancel')}</button>
                 <button
-                  className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-normal bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center h-9 px-8 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={matchResults.filter(r => r.matchedProduct).length === 0 || isProcessing}
                   onClick={validateScan}
                 >

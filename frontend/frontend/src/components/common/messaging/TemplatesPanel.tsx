@@ -74,7 +74,7 @@ export function TemplatesPanel({ templates, loading, isAdmin, onApply }: Templat
   return (
     <div className="flex-1 min-w-0 flex flex-col p-4 md:p-6 overflow-y-auto">
       <div className="flex items-center justify-between mb-6 sticky top-0 bg-white z-10 pb-2 border-b border-slate-200">
-        <h4 className="text-lg font-normal text-slate-700">{t('templates.title')}</h4>
+        <h4 className="text-lg font-semibold text-slate-700">{t('templates.title')}</h4>
         {isAdmin && !formOpen && (
           <Button type="button" size="sm" variant="outline" onClick={openCreate}>
             <Plus size={14} aria-hidden />
@@ -85,7 +85,7 @@ export function TemplatesPanel({ templates, loading, isAdmin, onApply }: Templat
 
       {formOpen && isAdmin && (
         <form onSubmit={handleSave} className="mb-6 p-4 rounded-xl border border-indigo-200 bg-blue-50 space-y-3">
-          <h5 className="text-sm font-normal text-slate-700">
+          <h5 className="text-sm font-semibold text-slate-700">
             {form.id !== null ? t('templates.edit') : t('templates.add')}
           </h5>
           <Input
@@ -137,7 +137,7 @@ export function TemplatesPanel({ templates, loading, isAdmin, onApply }: Templat
           {templates.map((temp) => (
             <div key={temp.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50">
               <div className="flex justify-between items-start mb-2 min-w-0 gap-2">
-                <h5 className="font-normal text-blue-600 truncate">{temp.title}</h5>
+                <h5 className="font-semibold text-blue-600 truncate">{temp.title}</h5>
                 <Badge variant="ghost" className="shrink-0 italic font-normal px-2 py-0 text-[10px]">
                   {temp.created_by_name}
                 </Badge>

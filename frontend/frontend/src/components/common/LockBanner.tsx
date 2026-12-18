@@ -75,7 +75,7 @@ export function LockBanner({ lock, documentLabel }: LockBannerProps) {
             i18nKey="lock.held_by"
             ns="common"
             values={{ document: label, holder: holder || t('lock.unknown_holder') }}
-            components={[<strong className="font-normal" key="holder" />]}
+            components={[<strong className="font-semibold" key="holder" />]}
           />
         </div>
         <Button

@@ -57,7 +57,7 @@ export default function ProductPharmaPanel({ data, loading }: ProductPharmaPanel
       <div className="px-4 py-3 bg-gradient-to-r from-emerald-50 to-white border-b border-slate-200 shrink-0">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="font-normal text-sm text-slate-800 leading-tight truncate" title={data.product.name}>
+            <h3 className="font-bold text-sm text-slate-800 leading-tight truncate" title={data.product.name}>
               {data.product.name}
             </h3>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption text-slate-500 mt-1">
@@ -258,7 +258,7 @@ function InfoSection({
 }) {
   return (
     <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-      <h4 className="flex items-center gap-1.5 text-xs font-normal uppercase tracking-wider text-slate-500 mb-2">
+      <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
         {icon}
         {title}
       </h4>
@@ -286,7 +286,7 @@ function PosologyBlockView({ block }: { block: PosologyBlock }) {
     <div className="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100 space-y-1.5">
       {fields.map(([key, value]) => (
         <div key={key} className="text-sm">
-          <span className="font-normal text-emerald-800/80">{t(FIELD_LABEL_KEYS[key] || key)}:</span>{' '}
+          <span className="font-semibold text-emerald-800/80">{t(FIELD_LABEL_KEYS[key] || key)}:</span>{' '}
           <span className="text-slate-800">{value}</span>
         </div>
       ))}
@@ -319,7 +319,7 @@ function InteractionsList({ interactions }: { interactions: PharmaInteraction[] 
         const cfg = GRAVITY_CONFIG[gravity] || GRAVITY_CONFIG.A_PRENDRE_EN_COMPTE
         return (
           <div key={gravity}>
-            <h4 className={`text-xs font-normal uppercase tracking-wider mb-1.5 px-1 ${cfg.cls.split(' ')[1]}`}>
+            <h4 className={`text-xs font-bold uppercase tracking-wider mb-1.5 px-1 ${cfg.cls.split(' ')[1]}`}>
               {t(`products:pharma.gravity_${gravity}`)} ({list.length})
             </h4>
             <div className="space-y-2">

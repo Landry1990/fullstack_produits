@@ -85,7 +85,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-100">
           <div>
-            <h2 id="feedback-modal-title" className="text-lg font-semibold text-gray-900">
+            <h2 id="feedback-modal-title" className="text-lg font-bold text-gray-900">
               {t('feedback.title')}
             </h2>
             <p className="text-sm text-gray-500 mt-1">
@@ -105,7 +105,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Category */}
           <div>
-            <label className="block text-xs font-normal uppercase tracking-wider text-gray-400 mb-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
               {t('feedback.category_label')}
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -132,7 +132,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
           {/* Priority */}
           <div>
-            <label className="block text-xs font-normal uppercase tracking-wider text-gray-400 mb-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
               {t('feedback.priority_label')}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -155,7 +155,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
           {/* Subject */}
           <div>
-            <label htmlFor="subject" className="block text-xs font-normal uppercase tracking-wider text-gray-400 mb-2">
+            <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
               {t('feedback.subject_label')}
             </label>
             <input
@@ -172,7 +172,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
           {/* Description */}
           <div>
-            <label htmlFor="description" className="block text-xs font-normal uppercase tracking-wider text-gray-400 mb-2">
+            <label htmlFor="description" className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
               {t('feedback.description_label')}
             </label>
             <textarea

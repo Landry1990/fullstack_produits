@@ -54,10 +54,10 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
                     </Button>
                     <div>
                         <div className="flex items-center gap-3">
-                            <h1 className="text-xl font-normal font-mono">
+                            <h1 className="text-xl font-bold font-mono">
                                 {t('stock:avoirs.details.title', { numero: selectedAvoir.numero })}
                             </h1>
-                            <span className={`px-2.5 py-1 rounded-full text-xs font-normal border uppercase tracking-wider ${getStatusStyle(selectedAvoir.status)}`}>
+                            <span className={`px-2.5 py-1 rounded-full text-xs font-bold border uppercase tracking-wider ${getStatusStyle(selectedAvoir.status)}`}>
                                 {getStatusLabel(selectedAvoir.status, t)}
                             </span>
                         </div>
@@ -184,7 +184,7 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
                         <CardContent className="space-y-4">
                             <div>
                                 <p className="text-sm text-slate-500 mb-1">{t('stock:avoirs.form.fournisseur')}</p>
-                                <p className="font-normal text-lg">{selectedAvoir.fournisseur_name}</p>
+                                <p className="font-bold text-lg">{selectedAvoir.fournisseur_name}</p>
                             </div>
                             {selectedAvoir.observations && (
                                 <div>
@@ -199,22 +199,22 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
 
                     <Card className="flex flex-wrap items-center gap-x-8 gap-y-4 p-4 text-sm">
                         <div className="flex flex-col">
-                            <span className="text-micro font-normal text-slate-400 uppercase leading-none mb-1">{t('stock:avoirs.details.items_count')}</span>
-                            <span className="font-mono font-normal text-slate-500 text-base whitespace-nowrap">
+                            <span className="text-micro font-bold text-slate-400 uppercase leading-none mb-1">{t('stock:avoirs.details.items_count')}</span>
+                            <span className="font-mono font-bold text-slate-500 text-base whitespace-nowrap">
                                 {selectedAvoir.produits?.length || 0}
                             </span>
                         </div>
 
                         <div className="flex flex-col border-l pl-5 border-slate-200">
-                            <span className="text-micro font-normal text-slate-400 uppercase leading-none mb-1">{t('stock:avoirs.details.total_qty')}</span>
-                            <span className="font-mono font-normal text-slate-500 text-base whitespace-nowrap">
+                            <span className="text-micro font-bold text-slate-400 uppercase leading-none mb-1">{t('stock:avoirs.details.total_qty')}</span>
+                            <span className="font-mono font-bold text-slate-500 text-base whitespace-nowrap">
                                 {selectedAvoir.produits?.reduce((sum, p) => sum + Number(p.quantity || 0), 0)}
                             </span>
                         </div>
 
                         <div className="flex flex-col border-l pl-5 border-slate-200">
-                            <span className="text-micro font-normal text-indigo-600 uppercase leading-none mb-1">{t('stock:avoirs.details.total_ht')}</span>
-                            <span className="font-mono font-normal text-2xl text-indigo-600 leading-none whitespace-nowrap">
+                            <span className="text-micro font-black text-indigo-600 uppercase leading-none mb-1">{t('stock:avoirs.details.total_ht')}</span>
+                            <span className="font-mono font-black text-2xl text-indigo-600 leading-none whitespace-nowrap">
                                 {formatCurrency(Number(selectedAvoir.total_ht) || 0)}
                             </span>
                         </div>
@@ -261,14 +261,14 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
                             <Table className="table-fixed">
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="w-12 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
-                                        <TableHead className="w-[30%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_product')}</TableHead>
-                                        <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_lot')}</TableHead>
-                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_motif')}</TableHead>
-                                        <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.form.table_qty')}</TableHead>
-                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.form.table_price')}</TableHead>
-                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.form.table_total')}</TableHead>
-                                        {isDraft && <TableHead className="w-10 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center"></TableHead>}
+                                        <TableHead className="w-12 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.table.status')}</TableHead>
+                                        <TableHead className="w-[30%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_product')}</TableHead>
+                                        <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_lot')}</TableHead>
+                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-left">{t('stock:avoirs.form.table_motif')}</TableHead>
+                                        <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('stock:avoirs.form.table_qty')}</TableHead>
+                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.form.table_price')}</TableHead>
+                                        <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('stock:avoirs.form.table_total')}</TableHead>
+                                        {isDraft && <TableHead className="w-10 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center"></TableHead>}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -288,11 +288,11 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
                                                 </Button>
                                             </TableCell>
                                             <TableCell className="px-3 py-2">
-                                                <div className="font-normal text-slate-700">{ligne.produit_nom}</div>
+                                                <div className="font-bold text-slate-700">{ligne.produit_nom}</div>
                                                 <div className="text-xs text-slate-500 font-mono mt-0.5">{ligne.produit_cip}</div>
                                             </TableCell>
                                             <TableCell className="px-3 py-2">
-                                                <div className="font-mono text-xs bg-slate-100 px-2 py-1 rounded w-fit mb-1 font-normal text-slate-600">
+                                                <div className="font-mono text-xs bg-slate-100 px-2 py-1 rounded w-fit mb-1 font-bold text-slate-600">
                                                     {ligne.lot || t('stock:avoirs.form.no_lot')}
                                                 </div>
                                                 <div className="text-xs text-slate-500">
@@ -305,14 +305,14 @@ export const AvoirsDetails: React.FC<AvoirsDetailsProps> = ({ data }) => {
                                                 </div>
                                             </TableCell>
                                             <TableCell className="px-3 py-2 text-center">
-                                                <span className="font-normal text-base bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
+                                                <span className="font-bold text-base bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
                                                     {ligne.quantity}
                                                 </span>
                                             </TableCell>
                                             <TableCell className="px-3 py-2 text-right font-mono text-slate-700">
                                                 {formatCurrency(Number(ligne.price || 0))}
                                             </TableCell>
-                                            <TableCell className="px-3 py-2 text-right font-normal text-indigo-600 font-mono">
+                                            <TableCell className="px-3 py-2 text-right font-bold text-indigo-600 font-mono">
                                                 {formatCurrency(Number(ligne.total || (Number(ligne.quantity) * Number(ligne.price))))}
                                             </TableCell>
                                             {isDraft && (

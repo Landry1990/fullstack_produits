@@ -71,7 +71,7 @@ const Ventes: React.FC = () => {
                                 <Receipt className="size-6" />
                             </div>
                             <div className="min-w-0">
-                                <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
+                                <h1 className="text-xl font-bold text-slate-900 tracking-tight truncate">
                                     {t('title')}
                                 </h1>
                                 <p className="text-sm text-slate-500">

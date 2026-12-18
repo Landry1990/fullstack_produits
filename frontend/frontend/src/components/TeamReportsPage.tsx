@@ -30,7 +30,7 @@ function TeamDetailRow({ equipe, currencySymbol }: { equipe: TeamReportEquipe; c
         <TableCell className="py-3 px-4">
           <div className="flex items-center gap-2">
             {expanded ? <ChevronDown className="size-4 text-slate-400" /> : <ChevronRight className="size-4 text-slate-400" />}
-            <span className="font-normal text-slate-800">{equipe.nom}</span>
+            <span className="font-semibold text-slate-800">{equipe.nom}</span>
           </div>
         </TableCell>
         <TableCell className="py-3 px-4 text-center">
@@ -39,7 +39,7 @@ function TeamDetailRow({ equipe, currencySymbol }: { equipe: TeamReportEquipe; c
             {equipe.membres_count}
           </Badge>
         </TableCell>
-        <TableCell className="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">
+        <TableCell className="py-3 px-4 text-right font-bold text-slate-900 tabular-nums">
           {fmt(equipe.ca_total)}
         </TableCell>
         <TableCell className="py-3 px-4 text-right tabular-nums text-slate-600">
@@ -53,20 +53,20 @@ function TeamDetailRow({ equipe, currencySymbol }: { equipe: TeamReportEquipe; c
         <TableRow className="bg-slate-50/50">
           <TableCell colSpan={5} className="py-3 px-4">
             <div className="ml-6">
-              <p className="text-caption font-normal uppercase tracking-widest text-slate-400 mb-2">
+              <p className="text-caption font-bold uppercase tracking-widest text-slate-400 mb-2">
                 {t('dashboard:manager_dashboard.teams_report_details', 'Détail par vendeur')}
               </p>
               {equipe.membres.length > 0 ? (
                 <Table>
                   <TableHeader>
                     <TableRow className="border-slate-100">
-                      <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400">
+                      <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400">
                         {t('dashboard:manager_dashboard.teams_report_seller', 'Vendeur')}
                       </TableHead>
-                      <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400 text-right">
+                      <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400 text-right">
                         {t('dashboard:manager_dashboard.teams_report_ca', 'CA')}
                       </TableHead>
-                      <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400 text-right">
+                      <TableHead className="h-7 py-1 px-2 text-caption font-bold uppercase tracking-wider text-slate-400 text-right">
                         {t('dashboard:manager_dashboard.teams_report_nb_ventes', 'Nb Ventes')}
                       </TableHead>
                       <TableHead className="h-7 py-1 px-2 text-caption font-normal uppercase tracking-wider text-slate-400 text-right">
@@ -77,10 +77,10 @@ function TeamDetailRow({ equipe, currencySymbol }: { equipe: TeamReportEquipe; c
                   <TableBody>
                     {equipe.membres.map((m) => (
                       <TableRow key={m.id} className="border-slate-100">
-                        <TableCell className="py-1.5 px-2 text-xs font-normal text-slate-700">
+                        <TableCell className="py-1.5 px-2 text-xs font-semibold text-slate-700">
                           {m.full_name || m.username}
                         </TableCell>
-                        <TableCell className="py-1.5 px-2 text-xs font-semibold text-slate-900 text-right tabular-nums">
+                        <TableCell className="py-1.5 px-2 text-xs font-bold text-slate-900 text-right tabular-nums">
                           {fmt(m.ca)}
                         </TableCell>
                         <TableCell className="py-1.5 px-2 text-xs text-slate-600 text-right tabular-nums">
@@ -131,7 +131,7 @@ export default function TeamReportsPage() {
         <m.div variants={fadeInUp} className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-xl lg:text-2xl font-normal text-slate-900 tracking-tight">
+              <h1 className="text-xl lg:text-2xl font-bold text-slate-900 tracking-tight">
                 {t('dashboard:manager_dashboard.teams_report_title', 'Rapport d\'Équipes')}
               </h1>
             </div>
@@ -146,7 +146,7 @@ export default function TeamReportsPage() {
         <Card>
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <div className="flex items-center gap-2 text-sm font-normal text-slate-600">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
                 <Calendar className="size-4" />
                 {t('dashboard:manager_dashboard.teams_report_period', 'Période')}
               </div>
@@ -191,7 +191,7 @@ export default function TeamReportsPage() {
                 <div className="bg-slate-50 rounded-2xl p-4 mb-3">
                   <Users className="size-8 text-slate-300" />
                 </div>
-                <p className="text-sm font-normal text-slate-600">
+                <p className="text-sm font-semibold text-slate-600">
                   {t('dashboard:manager_dashboard.teams_report_no_teams', 'Aucune équipe configurée')}
                 </p>
                 <p className="text-xs text-slate-400 mt-1 text-center max-w-md">
@@ -221,17 +221,17 @@ export default function TeamReportsPage() {
                             <Icon className={`size-5 ${cfg.color}`} />
                           </div>
                           <div>
-                            <p className="text-caption font-normal uppercase tracking-widest text-slate-400">
+                            <p className="text-caption font-bold uppercase tracking-widest text-slate-400">
                               {t('dashboard:manager_dashboard.teams_report_rank', 'Rang')} {item.rang}
                             </p>
-                            <p className="text-sm font-normal text-slate-900">{item.nom}</p>
+                            <p className="text-sm font-bold text-slate-900">{item.nom}</p>
                           </div>
                         </div>
                       </div>
                       <div className="mt-3 space-y-1">
                         <div className="flex justify-between text-xs">
                           <span className="text-slate-500 font-medium">{t('dashboard:manager_dashboard.teams_report_ca_total', 'CA Total')}</span>
-                          <span className="font-semibold text-slate-900 tabular-nums">{fmt(item.ca_total)}</span>
+                          <span className="font-bold text-slate-900 tabular-nums">{fmt(item.ca_total)}</span>
                         </div>
                         <div className="flex justify-between text-xs">
                           <span className="text-slate-500 font-medium">{t('dashboard:manager_dashboard.teams_report_nb_ventes', 'Nb Ventes')}</span>
@@ -257,7 +257,7 @@ export default function TeamReportsPage() {
                     <TrendingUp className="size-5 text-emerald-600" />
                   </div>
                   <div>
-                    <CardTitle className="text-base font-normal">
+                    <CardTitle className="text-base font-bold">
                       {t('dashboard:manager_dashboard.teams_report_title', 'Rapport d\'Équipes')}
                     </CardTitle>
                     <CardDescription>
@@ -270,16 +270,16 @@ export default function TeamReportsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-400">
+                      <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-400">
                         {t('dashboard:manager_dashboard.teams_report_team', 'Équipe')}
                       </TableHead>
-                      <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-400 text-center">
+                      <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">
                         {t('dashboard:manager_dashboard.teams_report_members', 'Membres')}
                       </TableHead>
-                      <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-400 text-right">
+                      <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-400 text-right">
                         {t('dashboard:manager_dashboard.teams_report_ca_total', 'CA Total')}
                       </TableHead>
-                      <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-400 text-right">
+                      <TableHead className="text-xs font-bold uppercase tracking-wider text-slate-400 text-right">
                         {t('dashboard:manager_dashboard.teams_report_nb_ventes', 'Nb Ventes')}
                       </TableHead>
                       <TableHead className="text-xs font-normal uppercase tracking-wider text-slate-400 text-right">

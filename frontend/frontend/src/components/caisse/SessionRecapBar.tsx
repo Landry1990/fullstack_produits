@@ -24,7 +24,7 @@ export function SessionRecapBar({ sessionRecap }: SessionRecapBarProps) {
       <div className="px-5 py-3 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TrendingUp className="size-4 text-emerald-600" />
-          <span className="text-xs font-normal text-emerald-600 uppercase tracking-widest">
+          <span className="text-xs font-black text-emerald-600 uppercase tracking-widest">
             {t('recap.title')} — {sessionRecap.poste_nom}
           </span>
           {sessionRecap.date_ouverture && (
@@ -43,8 +43,8 @@ export function SessionRecapBar({ sessionRecap }: SessionRecapBarProps) {
       <div className="p-4 flex flex-wrap gap-3 items-center">
         {(sessionRecap.fond_de_caisse ?? 0) > 0 && (
           <div className="flex flex-col items-center px-4 py-2 bg-blue-50 border border-blue-100 rounded-xl min-w-[100px]">
-            <span className="text-caption font-normal text-blue-500/70 uppercase tracking-wider">{t('recap.fond')}</span>
-            <span className="text-base font-semibold text-blue-600">+{formatCurrency(Math.round(sessionRecap.fond_de_caisse ?? 0))}</span>
+            <span className="text-caption font-bold text-blue-500/70 uppercase tracking-wider">{t('recap.fond')}</span>
+            <span className="text-base font-black text-blue-600">+{formatCurrency(Math.round(sessionRecap.fond_de_caisse ?? 0))}</span>
           </div>
         )}
         {Object.entries(sessionRecap.details_par_mode ?? {})
@@ -58,10 +58,10 @@ const _modeConfig = getPaymentMode(mode)
             const isNegative = mode === 'coupon'
             return (
               <div key={mode} className={`flex flex-col items-center px-4 py-2 rounded-xl min-w-[100px] border ${isNegative ? 'bg-red-50 border-red-100' : 'bg-emerald-50 border-emerald-100'}`}>
-                <span className={`text-caption font-normal uppercase tracking-wider ${isNegative ? 'text-red-400' : 'text-emerald-500'}`}>
+                <span className={`text-caption font-bold uppercase tracking-wider ${isNegative ? 'text-red-400' : 'text-emerald-500'}`}>
                   {label}
                 </span>
-                <span className={`text-base font-normal ${isNegative ? 'text-red-600' : 'text-emerald-600'}`}>
+                <span className={`text-base font-black ${isNegative ? 'text-red-600' : 'text-emerald-600'}`}>
                   {isNegative ? '-' : ''}{formatCurrency(Math.round(montant))}
                 </span>
               </div>
@@ -69,10 +69,10 @@ const _modeConfig = getPaymentMode(mode)
           })
         }
         <div className="ml-auto flex flex-col items-end gap-1">
-          <div className="text-caption font-normal text-slate-400 uppercase tracking-wider">
+          <div className="text-caption font-bold text-slate-400 uppercase tracking-wider">
             {sessionRecap.nb_transactions} {t('recap.sales', { count: sessionRecap.nb_transactions ?? 0 })}
           </div>
-          <div className="text-2xl font-normal text-emerald-600">
+          <div className="text-2xl font-black text-emerald-600">
             {formatCurrency(Math.round(sessionRecap.total_avec_fond ?? 0))}
           </div>
           <div className="text-caption text-slate-400">{t('recap.total_register')}</div>

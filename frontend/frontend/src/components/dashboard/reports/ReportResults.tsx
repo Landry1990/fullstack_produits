@@ -87,7 +87,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                 <Card className="border-emerald-200 bg-emerald-50/50 animate-in zoom-in duration-500">
                     <CardContent className="flex flex-col items-center justify-center py-20 text-emerald-700">
                         <Download className="size-16 mb-4" />
-                        <CardTitle className="text-base font-normal">{t('results.export_success_short')}</CardTitle>
+                        <CardTitle className="text-base font-semibold">{t('results.export_success_short')}</CardTitle>
                         {results && typeof results === 'object' && (results as { filename?: string }).filename && (
                             <CardDescription className="mt-2 opacity-70">{(results as { filename?: string }).filename}</CardDescription>
                         )}
@@ -105,14 +105,14 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                             return (
                                 <Card key={key}>
                                     <CardHeader className="pb-3">
-                                        <CardTitle className="text-caption font-normal uppercase text-slate-400 tracking-widest">{key.replace(/_/g, ' ')}</CardTitle>
+                                        <CardTitle className="text-caption font-bold uppercase text-slate-400 tracking-widest">{key.replace(/_/g, ' ')}</CardTitle>
                                     </CardHeader>
                                     <CardContent>
                                         <div className="space-y-2">
                                             {Object.entries(value as object).map(([subKey, subValue]) => (
                                                 <div key={subKey} className="flex justify-between items-center text-sm border-b border-slate-200/50 pb-2 last:border-0 last:pb-0">
-                                                    <span className="text-slate-500 font-normal uppercase text-caption tracking-tight">{subKey.replace(/_/g, ' ')}</span>
-                                                    <span className="font-normal text-slate-800">{formatValue(subKey, subValue, t)}</span>
+                                                    <span className="text-slate-500 font-bold uppercase text-caption tracking-tight">{subKey.replace(/_/g, ' ')}</span>
+                                                    <span className="font-semibold text-slate-800">{formatValue(subKey, subValue, t)}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -123,10 +123,10 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                         return (
                             <Card key={key} className="flex flex-col justify-center">
                                 <CardHeader className="pb-1">
-                                    <CardTitle className="text-caption font-normal uppercase text-slate-400 tracking-widest">{key.replace(/_/g, ' ')}</CardTitle>
+                                    <CardTitle className="text-caption font-bold uppercase text-slate-400 tracking-widest">{key.replace(/_/g, ' ')}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-normal text-slate-800">{formatValue(key, value, t)}</div>
+                                    <div className="text-2xl font-bold text-slate-800">{formatValue(key, value, t)}</div>
                                 </CardContent>
                             </Card>
                         );
@@ -191,7 +191,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                 <Card ref={tableContainerRef} className="overflow-hidden animate-in fade-in duration-500">
                     <CardHeader className="border-b border-slate-200 bg-slate-50 py-4 px-6">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <CardTitle className="text-sm font-normal text-slate-700">
+                            <CardTitle className="text-sm font-semibold text-slate-700">
                                 {t('results.title')}
                             </CardTitle>
                             {/* Filtre marge — visible uniquement pour detail_marges_lots */}
@@ -206,7 +206,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                                             variant={margeFilter === f ? 'default' : 'outline'}
                                             size="sm"
                                             aria-pressed={margeFilter === f}
-                                            className={`h-7 px-3 rounded-full font-normal uppercase tracking-wider text-caption ${
+                                            className={`h-7 px-3 rounded-full font-bold uppercase tracking-wider text-caption ${
                                                 margeFilter === f
                                                     ? f === 'negative' ? 'bg-red-500 hover:bg-red-600' : f === 'low' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-600 hover:bg-emerald-700'
                                                     : 'text-slate-500'
@@ -219,7 +219,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                             )}
                         </div>
                         <div className="mt-2 flex items-center justify-end">
-                            <span className="text-caption text-slate-400 font-normal">
+                            <span className="text-caption text-slate-400 font-bold">
                                 {t('reports:results.lines_count', { filtered: filteredResults.length, total: results.length })}
                             </span>
                         </div>
@@ -251,13 +251,13 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                                         {columns.map((col, subIdx) => (
                                             <TableCell
                                                 key={col}
-                                                className={`${subIdx === 0 ? 'font-normal' : ''} ${isNumericColumn(col) ? 'text-right' : 'text-left'} ${
-                                                    col === 'taux_marge' && Number(row[col]) < 0 ? 'text-red-600 font-normal' :
-                                                    col === 'taux_marge' && Number(row[col]) < 25 ? 'text-amber-600 font-normal' :
-                                                    col === 'marge' && Number(row[col]) < 0 ? 'text-red-600 font-normal' :
-                                                    col === 'statut' && row[col] === 'PERTE' ? 'text-red-600 font-normal' :
-                                                    col === 'statut' && row[col] === 'FAIBLE' ? 'text-amber-600 font-normal' :
-                                                    col === 'statut' && row[col] === 'OK' ? 'text-emerald-600 font-normal' : ''
+                                                className={`${subIdx === 0 ? 'font-bold' : ''} ${isNumericColumn(col) ? 'text-right' : 'text-left'} ${
+                                                    col === 'taux_marge' && Number(row[col]) < 0 ? 'text-red-600 font-bold' :
+                                                    col === 'taux_marge' && Number(row[col]) < 25 ? 'text-amber-600 font-bold' :
+                                                    col === 'marge' && Number(row[col]) < 0 ? 'text-red-600 font-bold' :
+                                                    col === 'statut' && row[col] === 'PERTE' ? 'text-red-600 font-bold' :
+                                                    col === 'statut' && row[col] === 'FAIBLE' ? 'text-amber-600 font-bold' :
+                                                    col === 'statut' && row[col] === 'OK' ? 'text-emerald-600 font-bold' : ''
                                                 }`}
                                             >
                                                 {col === 'statut' ? (
@@ -284,7 +284,7 @@ export const ReportResults: React.FC<ReportResultsProps> = ({
                             {/* Generic Summary Footer for all Table Reports */}
                             {filteredResults.length > 0 && (
                                 <TableBody className="border-t-2 border-emerald-200 bg-emerald-50/60">
-                                    <TableRow className="font-normal text-emerald-700 uppercase hover:bg-emerald-50/60">
+                                    <TableRow className="font-bold text-emerald-700 uppercase hover:bg-emerald-50/60">
                                         {columns.map((col, idx) => {
                                             if (idx === 0) return <TableCell key={col} className="text-caption tracking-widest">{t('common:total', 'TOTAL / MOYENNE')}</TableCell>;
 

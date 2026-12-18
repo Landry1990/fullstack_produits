@@ -121,7 +121,7 @@ export default function SubstancesManager() {
   return (
     <div className="space-y-6">
       <div className="bg-base-100 rounded-3xl border border-base-200 p-6">
-        <h2 className="font-normal text-lg mb-1">{t('products:dci.substances.title')}</h2>
+        <h2 className="font-bold text-lg mb-1">{t('products:dci.substances.title')}</h2>
         <p className="text-sm text-base-content/50 mb-4">{t('products:dci.substances.desc')}</p>
         <div className="flex items-center gap-4 flex-wrap">
           <input
@@ -142,7 +142,7 @@ export default function SubstancesManager() {
             {t('products:dci.substances.unresolved_only')}
           </label>
           {data && (
-            <Badge variant="secondary" className="px-2 py-0 text-[10px] font-normal">
+            <Badge variant="secondary" className="px-2 py-0 text-[10px] font-bold">
               {t('products:dci.substances.count', { count: data.count })}
             </Badge>
           )}
@@ -154,8 +154,8 @@ export default function SubstancesManager() {
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-base-200 bg-base-200/30">
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">{t('products:dci.substances.col_name')}</th>
-                <th className="text-xs uppercase tracking-wider text-base-content/50 font-normal px-4 py-2 text-left">{t('products:dci.substances.col_products')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">{t('products:dci.substances.col_name')}</th>
+                <th className="text-xs uppercase tracking-wider text-base-content/50 font-bold px-4 py-2 text-left">{t('products:dci.substances.col_products')}</th>
                 <th className="px-4 py-2" />
               </tr>
             </thead>
@@ -214,7 +214,7 @@ export default function SubstancesManager() {
                           )}
                         </div>
                       ) : (
-                        <span className={`font-normal ${s.nom.startsWith('MQ-') ? 'text-warning font-mono' : ''}`}>
+                        <span className={`font-bold ${s.nom.startsWith('MQ-') ? 'text-warning font-mono' : ''}`}>
                           {s.nom}
                         </span>
                       )}

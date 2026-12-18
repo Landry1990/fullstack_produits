@@ -286,7 +286,7 @@ export default function StatistiquesFournisseur() {
       <m.div variants={fadeInUp} className="flex flex-col gap-3 md:flex-row md:justify-between md:items-start">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">{t('title')}</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight truncate">{t('title')}</h1>
             <p className="text-sm text-slate-500">{t('subtitle')}</p>
           </div>
           <Button
@@ -371,7 +371,7 @@ export default function StatistiquesFournisseur() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <div>
-                <h3 className="font-normal">{t('sales_tab.calculation_method')}</h3>
+                <h3 className="font-bold">{t('sales_tab.calculation_method')}</h3>
                 <div className="text-sm">
                     {t('sales_tab.info_text')}
                 </div>
@@ -383,19 +383,19 @@ export default function StatistiquesFournisseur() {
                 <Card className="bg-base-100 shadow-sm border border-base-200">
                 <CardContent className="p-4">
                     <p className="text-sm font-medium text-base-content/70">{t('sales_tab.cards.total_ca')}</p>
-                    <h3 className="text-2xl font-semibold text-success">{formatCurrency(Math.round(totaux.ca_ttc), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
+                    <h3 className="text-2xl font-bold text-success">{formatCurrency(Math.round(totaux.ca_ttc), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
                 </CardContent>
                 </Card>
                 <Card className="bg-base-100 shadow-sm border border-base-200">
                 <CardContent className="p-4">
                     <p className="text-sm font-medium text-base-content/70">{t('sales_tab.cards.purchase_cost')}</p>
-                    <h3 className="text-2xl font-semibold text-primary">{formatCurrency(Math.round(totaux.cout_achat), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
+                    <h3 className="text-2xl font-bold text-primary">{formatCurrency(Math.round(totaux.cout_achat), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
                 </CardContent>
                 </Card>
                 <Card className="bg-base-100 shadow-sm border border-base-200">
                 <CardContent className="p-4">
                     <p className="text-sm font-medium text-base-content/70">{t('sales_tab.cards.gross_margin')}</p>
-                    <h3 className="text-2xl font-semibold text-warning">{formatCurrency(Math.round(totaux.marge_brute), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
+                    <h3 className="text-2xl font-bold text-warning">{formatCurrency(Math.round(totaux.marge_brute), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</h3>
                     <p className="text-xs text-base-content/60">
                     {totaux.ca_ht > 0 ? ((totaux.marge_brute / totaux.ca_ht) * 100).toFixed(1) : 0} {t('sales_tab.cards.margin_percentage')}
                     </p>
@@ -404,7 +404,7 @@ export default function StatistiquesFournisseur() {
                 <Card className="bg-base-100 shadow-sm border border-base-200">
                 <CardContent className="p-4">
                     <p className="text-sm font-medium text-base-content/70">{t('sales_tab.cards.units_sold')}</p>
-                    <h3 className="text-2xl font-normal text-info">{totaux.quantite_vendue}</h3>
+                    <h3 className="text-2xl font-bold text-info">{totaux.quantite_vendue}</h3>
                 </CardContent>
                 </Card>
             </div>
@@ -412,7 +412,7 @@ export default function StatistiquesFournisseur() {
             {/* Graphique */}
             <Card className="bg-base-100 shadow-sm border border-base-200">
                 <CardContent className="p-4">
-                <CardTitle className="text-lg font-normal mb-4">{t('sales_tab.chart.title')}</CardTitle>
+                <CardTitle className="text-lg font-bold mb-4">{t('sales_tab.chart.title')}</CardTitle>
                 <div className="h-80">
                     <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={stats} margin={{ top: 20, right: 10, left: 0, bottom: 5 }} barCategoryGap="25%" barGap={4}>
@@ -462,12 +462,12 @@ export default function StatistiquesFournisseur() {
                 <Table className="table-fixed min-w-[640px]">
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="w-[25%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('sales_tab.table.supplier')}</TableHead>
-                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.qty_sold')}</TableHead>
-                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.purchase_cost')}</TableHead>
-                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.ca_ttc')}</TableHead>
-                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.gross_margin')}</TableHead>
-                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.margin_percent')}</TableHead>
+                            <TableHead className="w-[25%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('sales_tab.table.supplier')}</TableHead>
+                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.qty_sold')}</TableHead>
+                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.purchase_cost')}</TableHead>
+                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.ca_ttc')}</TableHead>
+                            <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.gross_margin')}</TableHead>
+                            <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('sales_tab.table.margin_percent')}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -483,7 +483,7 @@ export default function StatistiquesFournisseur() {
                                     <TableCell className="px-3 py-2 font-medium">{stat.nom}</TableCell>
                                     <TableCell className="px-3 py-2 text-right">{stat.quantite_vendue}</TableCell>
                                     <TableCell className="px-3 py-2 text-right">{formatCurrency(Math.round(Number(stat.cout_achat)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
-                                    <TableCell className="px-3 py-2 text-right font-semibold">{formatCurrency(Math.round(Number(stat.ca_ttc)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
+                                    <TableCell className="px-3 py-2 text-right font-bold">{formatCurrency(Math.round(Number(stat.ca_ttc)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
                                     <TableCell className="px-3 py-2 text-right text-success">{formatCurrency(Math.round(Number(stat.marge_brute)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
                                     <TableCell className="px-3 py-2 text-right text-sm">
                                         {caHt(stat) > 0
@@ -508,7 +508,7 @@ export default function StatistiquesFournisseur() {
               <div className="flex items-start gap-3 text-amber-900 dark:text-amber-400">
                 <AlertTriangle className="shrink-0 size-5 mt-0.5" />
                 <div>
-                  <CardTitle className="text-base font-normal">{t('performance_tab.alert_title')}</CardTitle>
+                  <CardTitle className="text-base font-bold">{t('performance_tab.alert_title')}</CardTitle>
                   <p className="text-sm text-amber-800/80 dark:text-amber-400/80 mt-1">{t('performance_tab.alert_text')}</p>
                 </div>
               </div>
@@ -526,11 +526,11 @@ export default function StatistiquesFournisseur() {
                 <Table className="table-fixed min-w-[640px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-48 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('concentration_tab.table.supplier')}</TableHead>
-                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('performance_tab.score')}</TableHead>
-                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.volume')}</TableHead>
-                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.quality')}</TableHead>
-                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.consistency')}</TableHead>
+                      <TableHead className="w-48 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('concentration_tab.table.supplier')}</TableHead>
+                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('performance_tab.score')}</TableHead>
+                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.volume')}</TableHead>
+                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.quality')}</TableHead>
+                      <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('performance_tab.metrics.consistency')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -554,19 +554,19 @@ export default function StatistiquesFournisseur() {
                               </Badge>
                             </TableCell>
                             <TableCell className="px-3 py-2">
-                              <div className="font-normal text-sm text-slate-700">
+                              <div className="font-semibold text-sm text-slate-700">
                                 {formatCurrency(Math.round(item.details.volume.valeur ?? 0), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                               </div>
                               <Progress value={item.details.volume.score} className="mt-2 [&>div]:bg-emerald-500" />
                             </TableCell>
                             <TableCell className="px-3 py-2">
-                              <div className="font-normal text-sm text-slate-700">
+                              <div className="font-semibold text-sm text-slate-700">
                                 {item.details.qualite.incidents ?? 0} {t('performance_tab.metrics.incidents')}
                               </div>
                               <Progress value={item.details.qualite.score} className={`mt-2 [&>div]:${item.details.qualite.score > 80 ? 'bg-emerald-500' : 'bg-red-500'}`} />
                             </TableCell>
                             <TableCell className="px-3 py-2">
-                              <div className="font-normal text-sm text-slate-700">
+                              <div className="font-semibold text-sm text-slate-700">
                                 {item.details.regularite.nb_livraisons ?? 0} {t('performance_tab.metrics.deliveries')}
                               </div>
                               <Progress value={item.details.regularite.score} className="mt-2 [&>div]:bg-sky-500" />
@@ -590,7 +590,7 @@ export default function StatistiquesFournisseur() {
              <div className="flex items-start gap-3 p-4 rounded-lg bg-success-soft text-success-strong border border-success shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <div>
-                <h3 className="font-normal">{t('prices_tab.alert_title')}</h3>
+                <h3 className="font-bold">{t('prices_tab.alert_title')}</h3>
                 <div className="text-sm">{t('prices_tab.alert_text')}</div>
                 </div>
             </div>
@@ -605,10 +605,10 @@ export default function StatistiquesFournisseur() {
                     <Table className="table-fixed min-w-[640px]">
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-[25%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('prices_tab.table.product')}</TableHead>
-                                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('prices_tab.table.max_gap')}</TableHead>
-                                <TableHead className="w-[40%] px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('prices_tab.table.offers')}</TableHead>
-                                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('prices_tab.table.best_price')}</TableHead>
+                                <TableHead className="w-[25%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('prices_tab.table.product')}</TableHead>
+                                <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('prices_tab.table.max_gap')}</TableHead>
+                                <TableHead className="w-[40%] px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('prices_tab.table.offers')}</TableHead>
+                                <TableHead className="w-32 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('prices_tab.table.best_price')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -639,13 +639,13 @@ export default function StatistiquesFournisseur() {
                                             {prod.offres.map((offre) => (
                                                 <div key={offre.fournisseur} className="flex justify-between text-xs w-full py-0.5">
                                                     <span className="truncate pr-2">{offre.fournisseur}</span>
-                                                    <span className={offre.prix_moyen === prod.meilleur_prix ? 'font-normal text-success whitespace-nowrap' : 'whitespace-nowrap'}>
+                                                    <span className={offre.prix_moyen === prod.meilleur_prix ? 'font-bold text-success whitespace-nowrap' : 'whitespace-nowrap'}>
                                                         {formatCurrency(Math.round(offre.prix_moyen), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                                                     </span>
                                                 </div>
                                             ))}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 font-normal text-success text-lg text-right">
+                                        <TableCell className="px-3 py-2 font-bold text-success text-lg text-right">
                                             {formatCurrency(Math.round(prod.meilleur_prix), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                                         </TableCell>
                                     </TableRow>
@@ -703,11 +703,11 @@ export default function StatistiquesFournisseur() {
                                 <Table className="table-fixed min-w-[560px]">
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-12 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-center">{t('concentration_tab.table.color')}</TableHead>
-                                            <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('concentration_tab.table.supplier')}</TableHead>
-                                            <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right pr-8">{t('concentration_tab.table.market_share')}</TableHead>
-                                            <TableHead className="w-48 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right pl-8">{t('concentration_tab.table.volume')}</TableHead>
-                                            <TableHead className="w-40 px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right pl-8">{t('concentration_tab.table.quantity')}</TableHead>
+                                            <TableHead className="w-12 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-center">{t('concentration_tab.table.color')}</TableHead>
+                                            <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('concentration_tab.table.supplier')}</TableHead>
+                                            <TableHead className="w-44 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right pr-8">{t('concentration_tab.table.market_share')}</TableHead>
+                                            <TableHead className="w-48 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right pl-8">{t('concentration_tab.table.volume')}</TableHead>
+                                            <TableHead className="w-40 px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right pl-8">{t('concentration_tab.table.quantity')}</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -740,7 +740,7 @@ export default function StatistiquesFournisseur() {
             <CardContent className="p-4">
               <form onSubmit={handlePaiementSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
                 <div className="w-full">
-                  <label htmlFor="paiement-fournisseur-filter" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="paiement-fournisseur-filter" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('payments_tab.filters.supplier')}
                   </label>
                   <Select
@@ -757,7 +757,7 @@ export default function StatistiquesFournisseur() {
                   </Select>
                 </div>
                 <div className="w-full">
-                  <label htmlFor="paiement-mode-filter" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="paiement-mode-filter" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('payments_tab.filters.mode')}
                   </label>
                   <Select
@@ -776,7 +776,7 @@ export default function StatistiquesFournisseur() {
                   </Select>
                 </div>
                 <div className="w-full">
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
                     {t('payments_tab.filters.from')}
                   </label>
                   <LocalizedDateInput
@@ -787,7 +787,7 @@ export default function StatistiquesFournisseur() {
                   />
                 </div>
                 <div className="w-full">
-                  <label className="block text-caption font-normal text-slate-500 uppercase tracking-wider mb-1.5">
+                  <label className="block text-caption font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
                     {t('payments_tab.filters.to')}
                   </label>
                   <LocalizedDateInput
@@ -798,7 +798,7 @@ export default function StatistiquesFournisseur() {
                   />
                 </div>
                 <div className="w-full">
-                  <label htmlFor="paiement-search" className="block text-caption font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="paiement-search" className="block text-caption font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                     {t('payments_tab.filters.search')}
                   </label>
                   <Input
@@ -832,7 +832,7 @@ export default function StatistiquesFournisseur() {
             <Card className="shadow-sm border border-slate-200">
               <CardContent className="p-4">
                 <p className="text-sm font-medium text-slate-500">{t('payments_tab.cards.total_paid')}</p>
-                <h3 className="text-2xl font-normal text-success">
+                <h3 className="text-2xl font-bold text-success">
                   {formatCurrency(Math.round(paiementsTotals?.total_montant ?? 0), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                 </h3>
               </CardContent>
@@ -840,7 +840,7 @@ export default function StatistiquesFournisseur() {
             <Card className="shadow-sm border border-slate-200">
               <CardContent className="p-4">
                 <p className="text-sm font-medium text-slate-500">{t('payments_tab.cards.total_precompte')}</p>
-                <h3 className="text-2xl font-normal text-rose-600">
+                <h3 className="text-2xl font-bold text-rose-600">
                   {formatCurrency(Math.round(paiementsTotals?.total_precompte ?? 0), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                 </h3>
               </CardContent>
@@ -848,7 +848,7 @@ export default function StatistiquesFournisseur() {
             <Card className="shadow-sm border border-slate-200">
               <CardContent className="p-4">
                 <p className="text-sm font-medium text-slate-500">{t('payments_tab.cards.payments_count')}</p>
-                <h3 className="text-2xl font-normal text-primary">{paiementsTotals?.count ?? paiementsCount}</h3>
+                <h3 className="text-2xl font-bold text-primary">{paiementsTotals?.count ?? paiementsCount}</h3>
               </CardContent>
             </Card>
           </div>
@@ -860,14 +860,14 @@ export default function StatistiquesFournisseur() {
               <Table className="table-fixed min-w-[860px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.date')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.supplier')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.amount')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.precompte')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.mode')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.reference')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.linked_invoices')}</TableHead>
-                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-normal uppercase tracking-wide text-slate-500">{t('payments_tab.table.created_by')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.date')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.supplier')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.amount')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 text-right">{t('payments_tab.table.precompte')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.mode')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.reference')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.linked_invoices')}</TableHead>
+                      <TableHead className="px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">{t('payments_tab.table.created_by')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -892,7 +892,7 @@ export default function StatistiquesFournisseur() {
                         <TableRow key={p.id} title={p.notes || undefined}>
                           <TableCell className="px-3 py-2 whitespace-nowrap text-slate-700">{formatDateDisplay(p.date_paiement)}</TableCell>
                           <TableCell className="px-3 py-2 font-medium text-slate-900">{p.fournisseur_name}</TableCell>
-                          <TableCell className="px-3 py-2 text-right font-semibold text-slate-900">{formatCurrency(Math.round(Number(p.montant)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
+                          <TableCell className="px-3 py-2 text-right font-bold text-slate-900">{formatCurrency(Math.round(Number(p.montant)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}</TableCell>
                           <TableCell className="px-3 py-2 text-right font-mono text-rose-600">
                             {formatCurrency(Math.round(Number(p.precompte ?? 0)), i18n.language === 'fr' ? 'fr-FR' : 'en-GB', t('common:currency'))}
                             {Number(p.taux_precompte ?? 0) > 0 && (

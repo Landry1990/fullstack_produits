@@ -24,7 +24,7 @@ function HighlightText({ text, query }: { text: string; query: string }) {
       {parts.map((part) => {
         const isMatch = regex.test(part)
         return isMatch
-          ? <strong key={`m-${part}`} className="font-normal text-emerald-700">{part}</strong>
+          ? <strong key={`m-${part}`} className="font-bold text-emerald-700">{part}</strong>
           : <span key={`p-${part}`}>{part}</span>
       })}
     </span>
@@ -252,7 +252,7 @@ export default function ClientSection({
   return (
     <div className="w-full p-3 md:p-4">
       <div className="flex items-center justify-between mb-2">
-        <label htmlFor="facturation-client-input" className="text-xs font-normal text-slate-400 uppercase tracking-wider py-0">{t('facturation:client.label')}</label>
+        <label htmlFor="facturation-client-input" className="text-xs font-semibold text-slate-400 uppercase tracking-wider py-0">{t('facturation:client.label')}</label>
         <Button
           type="button"
           variant="ghost"
@@ -336,7 +336,7 @@ export default function ClientSection({
             <div id="facturation-client-listbox" role="listbox" className="absolute z-50 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-200/50 max-h-60 overflow-auto">
               {clientSearch.trim().length === 0 && recentItems.length > 0 && (
                 <>
-                  <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-500 bg-slate-100 border-y border-slate-200">
+                  <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-500 bg-slate-100 border-y border-slate-200">
                     {t('facturation:client.recent_label')}
                   </div>
                   {recentItems.map((r) => (
@@ -383,7 +383,7 @@ export default function ClientSection({
                     return (
                       <React.Fragment key={item.type === 'client' ? `client-${item.data.id}` : `ad-${item.data.id ?? item.data.nom}`}>
                         {isFirstAyant && (
-                          <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
+                          <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
                             {t('facturation:client.ayant_droit.label')}
                           </div>
                         )}
@@ -428,7 +428,7 @@ export default function ClientSection({
                   })}
                   {ayantDroitSearchLoading && (
                     <>
-                      <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
+                      <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
                         {t('facturation:client.ayant_droit.label')}
                       </div>
                       {[1, 2, 3].map((n) => (
@@ -448,7 +448,7 @@ export default function ClientSection({
                 </>
               ) : ayantDroitSearchLoading ? (
                 <>
-                  <div className="px-3 py-1 text-caption font-normal uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
+                  <div className="px-3 py-1 text-caption font-semibold uppercase tracking-wider text-slate-400 bg-slate-50 border-y border-slate-100">
                     {t('facturation:client.ayant_droit.label')}
                   </div>
                   {[1, 2, 3].map((n) => (

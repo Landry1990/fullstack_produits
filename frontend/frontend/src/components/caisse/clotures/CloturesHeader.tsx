@@ -31,7 +31,7 @@ export default function CloturesHeader({ state }: Props) {
     <div className="bg-white border-b border-slate-200 shrink-0 p-6">
       <div className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-end">
         <div>
-          <h1 className="text-xl font-normal text-slate-900 tracking-tight flex items-center gap-3">
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
             <div className="p-2.5 bg-emerald-100 rounded-xl text-emerald-600">
               <Banknote className="size-6" />
             </div>
@@ -48,7 +48,7 @@ export default function CloturesHeader({ state }: Props) {
                 variant="ghost"
                 size="sm"
                 onClick={() => setActiveTab('clotures')}
-                className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-normal transition-all", activeTab === 'clotures' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700')}
+                className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-bold transition-all", activeTab === 'clotures' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700')}
               >
                 <Banknote className="size-4" />
                 {t('tabs.closings')}
@@ -57,12 +57,12 @@ export default function CloturesHeader({ state }: Props) {
                 variant="ghost"
                 size="sm"
                 onClick={() => setActiveTab('sessions')}
-                className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-normal transition-all", activeTab === 'sessions' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700')}
+                className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-bold transition-all", activeTab === 'sessions' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700')}
               >
                 <Clock className="size-4" />
                 {t('tabs.sessions')}
                 {sessions.filter(s => s.est_actif).length > 0 && (
-                  <Badge variant="outline" className="ml-1 px-1.5 py-0.5 text-caption font-normal rounded-full bg-emerald-50 text-emerald-600 border-emerald-200 animate-pulse">
+                  <Badge variant="outline" className="ml-1 px-1.5 py-0.5 text-caption font-bold rounded-full bg-emerald-50 text-emerald-600 border-emerald-200 animate-pulse">
                     {t('sessions.active_badge', { count: sessions.filter(s => s.est_actif).length })}
                   </Badge>
                 )}
@@ -74,7 +74,7 @@ export default function CloturesHeader({ state }: Props) {
         <div className="flex flex-wrap lg:flex-nowrap gap-3 items-end w-full lg:w-auto">
           <div className="flex-1 lg:w-48">
             <label htmlFor="cloture-date-debut" className="block py-1">
-              <span className="text-xs font-normal uppercase tracking-wider text-slate-600">{t('filters.date_start')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{t('filters.date_start')}</span>
             </label>
             <DatePicker
               id="cloture-date-debut"
@@ -94,7 +94,7 @@ export default function CloturesHeader({ state }: Props) {
 
           <div className="flex-1 lg:w-48">
             <label htmlFor="cloture-date-fin" className="block py-1">
-              <span className="text-xs font-normal uppercase tracking-wider text-slate-600">{t('filters.date_end')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{t('filters.date_end')}</span>
             </label>
             <DatePicker
               id="cloture-date-fin"
@@ -115,7 +115,7 @@ export default function CloturesHeader({ state }: Props) {
 
           <div className="flex-1 lg:w-48">
               <label htmlFor="cloture-cashier-select" className="block py-1">
-                  <span className="text-xs font-normal uppercase tracking-wider text-slate-600">{t('filters.cashier')}</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{t('filters.cashier')}</span>
               </label>
               <select
                   id="cloture-cashier-select"
@@ -138,7 +138,7 @@ export default function CloturesHeader({ state }: Props) {
           {isMultiCaisse && (
               <div className="flex-1 lg:w-48">
                   <label htmlFor="cloture-poste-select" className="block py-1">
-                      <span className="text-xs font-normal uppercase tracking-wider text-slate-600">{t('filters.post')}</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{t('filters.post')}</span>
                   </label>
                   <select
                       id="cloture-poste-select"

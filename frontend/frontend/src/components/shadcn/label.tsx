@@ -11,7 +11,7 @@ const Label = ({
   <label
     ref={ref}
     className={cn(
-      "text-xs font-normal text-slate-500 dark:text-slate-400 uppercase tracking-wider leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      "text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
       className
     )}
     {...props}

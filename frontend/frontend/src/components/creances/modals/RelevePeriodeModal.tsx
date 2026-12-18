@@ -77,7 +77,7 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
             maxWidth="max-w-md"
         >
             <div className="space-y-5 p-6">
-                <p className="text-xs font-normal text-slate-400 uppercase tracking-widest">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
                     {t('creances:releve_modal.subtitle')}
                 </p>
 
@@ -87,7 +87,7 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
                         <button
                             key={p.key}
                             onClick={() => applyPreset(p.key)}
-                            className={`h-9 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
+                            className={`h-9 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
                                 preset === p.key
                                     ? 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-sm'
                                     : 'bg-white border-slate-200 text-slate-400 hover:text-slate-500'
@@ -101,25 +101,25 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
                 {/* Dates */}
                 <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                        <label htmlFor="releve-date-debut" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="releve-date-debut" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Calendar className="size-3" /> {t('creances:filters.start_date')}
                         </label>
                         <LocalizedDateInput
                             id="releve-date-debut"
                             value={dateDebut}
                             onChange={(e) => { setPreset('custom'); setDateDebut(e.target.value); }}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-normal text-slate-700"
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-bold text-slate-700"
                         />
                     </div>
                     <div className="space-y-1.5">
-                        <label htmlFor="releve-date-fin" className="text-caption font-normal uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
+                        <label htmlFor="releve-date-fin" className="text-caption font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 ml-1">
                             <Calendar className="size-3" /> {t('creances:filters.end_date')}
                         </label>
                         <LocalizedDateInput
                             id="releve-date-fin"
                             value={dateFin}
                             onChange={(e) => { setPreset('custom'); setDateFin(e.target.value); }}
-                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-normal text-slate-700"
+                            className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all font-mono text-xs font-bold text-slate-700"
                         />
                     </div>
                 </div>
@@ -128,7 +128,7 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
                 <div className="grid grid-cols-2 gap-2">
                     <button
                         onClick={() => setIncludeProducts(false)}
-                        className={`flex items-center justify-center gap-2 h-10 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
+                        className={`flex items-center justify-center gap-2 h-10 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
                             !includeProducts
                                 ? 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-sm'
                                 : 'bg-white border-slate-200 text-slate-400 hover:text-slate-500'
@@ -139,7 +139,7 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
                     </button>
                     <button
                         onClick={() => setIncludeProducts(true)}
-                        className={`flex items-center justify-center gap-2 h-10 rounded-xl border text-caption font-normal uppercase tracking-widest transition-all ${
+                        className={`flex items-center justify-center gap-2 h-10 rounded-xl border text-caption font-bold uppercase tracking-widest transition-all ${
                             includeProducts
                                 ? 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-sm'
                                 : 'bg-white border-slate-200 text-slate-400 hover:text-slate-500'
@@ -151,12 +151,12 @@ export const RelevePeriodeModal: React.FC<RelevePeriodeModalProps> = ({ isOpen, 
                 </div>
 
                 <div className="pt-2 flex gap-3">
-                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+                    <button onClick={onClose} className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
                         {t('creances:payment_modal.cancel')}
                     </button>
                     <button
                         onClick={() => { onGenerate(dateDebut, dateFin, includeProducts); onClose(); }}
-                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-normal uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2"
+                        className="inline-flex items-center justify-center h-9 flex-1 rounded-lg text-xs font-bold uppercase tracking-widest bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-colors gap-2"
                     >
                         <Printer className="size-4" />
                         {t('creances:releve_modal.generate')}

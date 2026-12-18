@@ -14,7 +14,7 @@ export function StockLevelsCard({ recalc }: StockLevelsCardProps) {
   return (
     <div className="bg-white shadow-xl rounded-2xl border border-slate-200">
       <div className="p-6 space-y-4">
-        <h2 className="text-lg font-normal flex items-center gap-2">
+        <h2 className="text-lg font-bold flex items-center gap-2">
           <Gauge className="size-5 text-indigo-600" />
           {t('stock_levels.title')}
         </h2>

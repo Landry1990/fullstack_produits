@@ -253,10 +253,10 @@ export default function StockUGReportShadcn() {
               <PackageOpen className="size-7" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-base-content">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-base-content">
                 {t('stock:rapport_ug.title_part1')} <span className="text-indigo-500 italic">{t('stock:rapport_ug.title_part2')}</span>
               </h1>
-              <p className="text-sm font-normal text-base-content/60 uppercase tracking-widest mt-1">
+              <p className="text-sm font-semibold text-base-content/60 uppercase tracking-widest mt-1">
                 {t('stock:rapport_ug.subtitle')}
               </p>
             </div>
@@ -301,8 +301,8 @@ export default function StockUGReportShadcn() {
                 <kpi.icon className="size-5" />
               </div>
               <div>
-                <p className="text-xs font-normal text-base-content/40 tracking-wider uppercase">{kpi.title}</p>
-                <p className={`text-xl font-normal tracking-tight ${kpi.color}`}>
+                <p className="text-xs font-black text-base-content/40 tracking-wider uppercase">{kpi.title}</p>
+                <p className={`text-xl font-black tracking-tight ${kpi.color}`}>
                   {loading ? '…' : (kpi.isCurrency ? kpi.value : formatNumber(kpi.value as number))}
                 </p>
               </div>
@@ -315,7 +315,7 @@ export default function StockUGReportShadcn() {
         <Card className="overflow-hidden flex flex-col">
           {/* Toolbar */}
           <div className="px-4 py-2.5 border-b border-base-200 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 bg-base-200/50">
-            <h2 className="text-lg font-normal text-base-content flex items-center gap-2">
+            <h2 className="text-lg font-bold text-base-content flex items-center gap-2">
               {t('stock:rapport_ug.filters.supplier_split')}
               {data && <Badge variant="default" className="px-2 py-0 text-[10px]">{filteredSuppliers.length}</Badge>}
             </h2>
@@ -416,7 +416,7 @@ export default function StockUGReportShadcn() {
                     filteredSuppliers.map((stat) => (
                       <TableRow key={stat.fournisseur_id} className="hover:bg-base-200/50">
                         <TableCell>
-                          <span className="font-normal text-base-content/90">{stat.fournisseur_nom}</span>
+                          <span className="font-semibold text-base-content/90">{stat.fournisseur_nom}</span>
                         </TableCell>
                         <TableCell className="text-right">
                           <Badge variant="ghost" className="px-2 py-0 text-[10px]">{t('stock:rapport_ug.table.lots_badge', { count: stat.lots_count })}</Badge>
@@ -425,11 +425,11 @@ export default function StockUGReportShadcn() {
                           {formatNumber(stat.total_ug)}
                         </TableCell>
                         <TableCell className="text-right">
-                          <span className="font-normal text-emerald-600">
+                          <span className="font-bold text-emerald-600">
                             {formatNumber(stat.total_ug_restantes)} {t('stock:rapport_ug.table.ug_suffix')}
                           </span>
                         </TableCell>
-                        <TableCell className="text-right font-normal text-base-content">
+                        <TableCell className="text-right font-black text-base-content">
                           {formatCurrency(stat.total_valeur_restante)}
                         </TableCell>
                         <TableCell className="text-right">
@@ -471,20 +471,20 @@ export default function StockUGReportShadcn() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <Card className="p-3">
-                  <p className="text-caption font-normal text-base-content/40 uppercase">{t('stock:rapport_ug.table.received_ug')}</p>
-                  <p className="text-xl font-semibold text-base-content">{formatNumber(selectedSupplier.total_ug)}</p>
+                  <p className="text-caption font-black text-base-content/40 uppercase">{t('stock:rapport_ug.table.received_ug')}</p>
+                  <p className="text-xl font-black text-base-content">{formatNumber(selectedSupplier.total_ug)}</p>
                 </Card>
                 <Card className="p-3">
-                  <p className="text-caption font-normal text-base-content/40 uppercase">{t('stock:rapport_ug.table.remaining_stock')}</p>
-                  <p className="text-xl font-semibold text-emerald-600">{formatNumber(selectedSupplier.total_ug_restantes)}</p>
+                  <p className="text-caption font-black text-base-content/40 uppercase">{t('stock:rapport_ug.table.remaining_stock')}</p>
+                  <p className="text-xl font-black text-emerald-600">{formatNumber(selectedSupplier.total_ug_restantes)}</p>
                 </Card>
                 <Card className="p-3">
-                  <p className="text-caption font-normal text-base-content/40 uppercase">{t('stock:rapport_ug.stats.estimated_value')}</p>
-                  <p className="text-xl font-semibold text-base-content">{formatCurrency(selectedSupplier.total_valeur)}</p>
+                  <p className="text-caption font-black text-base-content/40 uppercase">{t('stock:rapport_ug.stats.estimated_value')}</p>
+                  <p className="text-xl font-black text-base-content">{formatCurrency(selectedSupplier.total_valeur)}</p>
                 </Card>
                 <Card className="p-3">
-                  <p className="text-caption font-normal text-base-content/40 uppercase">{t('stock:rapport_ug.table.remaining_value')}</p>
-                  <p className="text-xl font-semibold text-blue-600">{formatCurrency(selectedSupplier.total_valeur_restante)}</p>
+                  <p className="text-caption font-black text-base-content/40 uppercase">{t('stock:rapport_ug.table.remaining_value')}</p>
+                  <p className="text-xl font-black text-blue-600">{formatCurrency(selectedSupplier.total_valeur_restante)}</p>
                 </Card>
               </div>
 
@@ -515,8 +515,8 @@ export default function StockUGReportShadcn() {
                         <TableCell className="text-base-content/60 font-mono text-xs whitespace-nowrap">{detail.facture_numero}</TableCell>
                         <TableCell className="text-right text-base-content/80">{formatCurrency(detail.prix_vente)}</TableCell>
                         <TableCell className="text-right text-base-content/40">{formatNumber(detail.quantity_free)}</TableCell>
-                        <TableCell className="text-right font-semibold text-emerald-600">{formatNumber(detail.quantity_free_remaining)}</TableCell>
-                        <TableCell className="text-right font-semibold text-blue-600">{formatCurrency(detail.valeur_restante)}</TableCell>
+                        <TableCell className="text-right font-bold text-emerald-600">{formatNumber(detail.quantity_free_remaining)}</TableCell>
+                        <TableCell className="text-right font-bold text-blue-600">{formatCurrency(detail.valeur_restante)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

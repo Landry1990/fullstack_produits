@@ -41,11 +41,11 @@ export default function ClotureDetailDialog({ state }: Props) {
             {/* En-tête Date / Période */}
             <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 sm:items-center">
                <div className="flex-1">
-                 <p className="text-xs uppercase font-normal text-slate-500">{t('modal.date_label')}</p>
+                 <p className="text-xs uppercase font-bold text-slate-500">{t('modal.date_label')}</p>
                  <p className="font-mono text-lg">{formatDate(selectedCloture.date)}</p>
                </div>
                <div className="border-t border-slate-200 pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
-                 <p className="text-xs uppercase font-normal text-slate-500">{t('modal.period_label')}</p>
+                 <p className="text-xs uppercase font-bold text-slate-500">{t('modal.period_label')}</p>
                  <p className="text-sm">{t('modal.period_from', { date: selectedCloture.date_debut ? formatDate(selectedCloture.date_debut) : '...' })}</p>
                  <p className="text-sm">{t('modal.period_to', { date: selectedCloture.date_fin ? formatDate(selectedCloture.date_fin) : '...' })}</p>
                </div>
@@ -54,18 +54,18 @@ export default function ClotureDetailDialog({ state }: Props) {
             {/* Stats principales */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 [&>div]:min-w-0 [&>div]:p-4 [&>div]:rounded-xl [&>div]:border [&>div]:tabular-nums">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
-                <div className="text-xs uppercase font-normal text-slate-500 mb-1">{t('modal.theoretical_label')}</div>
-                <div className="break-words text-xl font-semibold tabular-nums">{formatMoney(selectedCloture.montant_theorique)}</div>
+                <div className="text-xs uppercase font-bold text-slate-500 mb-1">{t('modal.theoretical_label')}</div>
+                <div className="break-words text-xl font-bold tabular-nums">{formatMoney(selectedCloture.montant_theorique)}</div>
               </div>
               <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
-                <div className="text-xs uppercase font-normal text-emerald-600 mb-1">{t('modal.real_label')}</div>
-                <div className="break-words text-xl font-semibold tabular-nums text-emerald-600">{formatMoney(selectedCloture.montant_reel)}</div>
+                <div className="text-xs uppercase font-bold text-emerald-600 mb-1">{t('modal.real_label')}</div>
+                <div className="break-words text-xl font-bold tabular-nums text-emerald-600">{formatMoney(selectedCloture.montant_reel)}</div>
               </div>
 
             {/* Écart */}
               <div className={cn('flex flex-col justify-between gap-1', normalizeNumberInput(selectedCloture.ecart_caisse) >= 0 ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-red-200 bg-red-50 text-red-700')}>
-                <div className="text-xs font-normal uppercase">{t('modal.gap_label')}</div>
-                <div className="break-words text-xl font-semibold tabular-nums">
+                <div className="text-xs font-bold uppercase">{t('modal.gap_label')}</div>
+                <div className="break-words text-xl font-bold tabular-nums">
                   {normalizeNumberInput(selectedCloture.ecart_caisse) > 0 ? '+' : ''}{formatMoney(selectedCloture.ecart_caisse)}
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function ClotureDetailDialog({ state }: Props) {
 
             {/* Flux financiers */}
             <div className="space-y-3">
-              <h4 className="font-semibold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.flows_summary')}</h4>
+              <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.flows_summary')}</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white border border-slate-200 p-3 rounded-lg text-center flex flex-col justify-center relative">
                   <div className="text-sm text-slate-700 font-semibold">{t('modal.ventes')} : {formatMoney(selectedCloture.total_ventes)}</div>
@@ -83,12 +83,12 @@ export default function ClotureDetailDialog({ state }: Props) {
                   )}
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-lg text-center">
-                  <div className="text-xs font-normal text-emerald-700 uppercase">{t('modal.entries')}</div>
-                  <div className="font-semibold text-emerald-600">{formatMoney(selectedCloture.total_entrees)}</div>
+                  <div className="text-xs font-semibold text-emerald-700 uppercase">{t('modal.entries')}</div>
+                  <div className="font-bold text-emerald-600">{formatMoney(selectedCloture.total_entrees)}</div>
                 </div>
                 <div className="bg-red-50 border border-red-200 p-3 rounded-lg text-center">
-                  <div className="text-xs font-normal text-red-700 uppercase">{t('modal.exits')}</div>
-                  <div className="font-semibold text-red-600">{formatMoney(selectedCloture.total_sorties)}</div>
+                  <div className="text-xs font-semibold text-red-700 uppercase">{t('modal.exits')}</div>
+                  <div className="font-bold text-red-600">{formatMoney(selectedCloture.total_sorties)}</div>
                 </div>
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function ClotureDetailDialog({ state }: Props) {
             {/* Détails Paiement */}
             {selectedCloture.details_paiement && Object.keys(selectedCloture.details_paiement).length > 0 && (
               <div className="space-y-3">
-                <h4 className="font-semibold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.mode_details')}</h4>
+                <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500 border-b border-slate-200 pb-2">{t('modal.mode_details')}</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {Object.entries(selectedCloture.details_paiement).flatMap(([mode, montant]) => mode !== '__meta__' ? [(
                     <div key={mode} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5 text-sm tabular-nums">
@@ -122,7 +122,7 @@ export default function ClotureDetailDialog({ state }: Props) {
                 <button
                   type="button"
                   onClick={() => setShowBilletage(s => !s)}
-                  className="w-full px-4 py-2 bg-slate-50 text-xs font-normal uppercase tracking-wider text-slate-500 flex items-center justify-between hover:bg-slate-100 transition-colors"
+                  className="w-full px-4 py-2 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between hover:bg-slate-100 transition-colors"
                   aria-expanded={showBilletage}
                 >
                   <span className="flex items-center gap-2">
@@ -136,11 +136,11 @@ export default function ClotureDetailDialog({ state }: Props) {
                     {/* Billets */}
                     {selectedCloture.billetage.billets && Object.entries(selectedCloture.billetage.billets).filter(([, q]) => q > 0).length > 0 && (
                       <div>
-                        <div className="text-caption font-normal uppercase text-slate-400 mb-1">{t('modal.billetage_billets')}</div>
+                        <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_billets')}</div>
                         {Object.entries(selectedCloture.billetage.billets).filter(([, q]) => q > 0).map(([valeur, qte]) => (
                           <div key={valeur} className="flex justify-between text-xs py-0.5">
                             <span>{qte} × {formatMoney(parseInt(valeur))}</span>
-                            <span className="font-semibold">{formatMoney(qte * parseInt(valeur))}</span>
+                            <span className="font-bold">{formatMoney(qte * parseInt(valeur))}</span>
                           </div>
                         ))}
                       </div>
@@ -148,11 +148,11 @@ export default function ClotureDetailDialog({ state }: Props) {
                     {/* Pièces */}
                     {selectedCloture.billetage.pieces && Object.entries(selectedCloture.billetage.pieces).filter(([, q]) => q > 0).length > 0 && (
                       <div>
-                        <div className="text-caption font-normal uppercase text-slate-400 mb-1">{t('modal.billetage_pieces')}</div>
+                        <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_pieces')}</div>
                         {Object.entries(selectedCloture.billetage.pieces).filter(([, q]) => q > 0).map(([valeur, qte]) => (
                           <div key={valeur} className="flex justify-between text-xs py-0.5">
                             <span>{qte} × {formatMoney(parseInt(valeur))}</span>
-                            <span className="font-semibold">{formatMoney(qte * parseInt(valeur))}</span>
+                            <span className="font-bold">{formatMoney(qte * parseInt(valeur))}</span>
                           </div>
                         ))}
                       </div>
@@ -160,24 +160,24 @@ export default function ClotureDetailDialog({ state }: Props) {
                     {/* Mobile Money */}
                     {((selectedCloture.billetage.orange_money ?? 0) > 0 || (selectedCloture.billetage.mtn_momo ?? 0) > 0) && (
                       <div>
-                        <div className="text-caption font-normal uppercase text-slate-400 mb-1">{t('modal.billetage_mobile_money')}</div>
+                        <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_mobile_money')}</div>
                         {(selectedCloture.billetage.orange_money ?? 0) > 0 && (
                           <div className="flex justify-between text-xs py-0.5">
                             <span>Orange Money</span>
-                            <span className="font-semibold">{formatMoney(selectedCloture.billetage.orange_money ?? 0)}</span>
+                            <span className="font-bold">{formatMoney(selectedCloture.billetage.orange_money ?? 0)}</span>
                           </div>
                         )}
                         {(selectedCloture.billetage.mtn_momo ?? 0) > 0 && (
                           <div className="flex justify-between text-xs py-0.5">
                             <span>MTN MoMo</span>
-                            <span className="font-semibold">{formatMoney(selectedCloture.billetage.mtn_momo ?? 0)}</span>
+                            <span className="font-bold">{formatMoney(selectedCloture.billetage.mtn_momo ?? 0)}</span>
                           </div>
                         )}
                       </div>
                     )}
                     {/* Total */}
                     {(selectedCloture.billetage.total ?? 0) > 0 && (
-                      <div className="flex justify-between text-sm font-normal pt-2 border-t border-slate-200">
+                      <div className="flex justify-between text-sm font-black pt-2 border-t border-slate-200">
                         <span>{t('modal.billetage_total')}</span>
                         <span>{formatMoney(selectedCloture.billetage.total ?? 0)}</span>
                       </div>
@@ -189,12 +189,12 @@ export default function ClotureDetailDialog({ state }: Props) {
 
             {selectedCloture.observation && (
               <div className="space-y-2">
-                <h4 className="font-semibold uppercase tracking-wider text-xs text-slate-500">{t('modal.observations')}</h4>
+                <h4 className="font-bold uppercase tracking-wider text-xs text-slate-500">{t('modal.observations')}</h4>
                 <p className="text-sm bg-slate-50 p-3 rounded-lg border border-slate-200 italic">"{selectedCloture.observation}"</p>
               </div>
             )}
             <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="cloture-sales-label">
-              <label id="cloture-sales-label" htmlFor="cloture-sales-detail" className="block text-xs font-normal uppercase tracking-wide text-slate-600">{t('sales.content')}</label>
+              <label id="cloture-sales-label" htmlFor="cloture-sales-detail" className="block text-xs font-bold uppercase tracking-wide text-slate-600">{t('sales.content')}</label>
               <Select id="cloture-sales-detail" value={salesDetail} onChange={event => { const v = event.target.value; setSalesDetail(v === 'produits' || v === 'produits_rayon' || v === 'produits_forme' ? v : 'ventes') }} disabled={salesAction !== null} className="w-full bg-white">
                 <option value="ventes">{t('sales.by_sale')}</option>
                 <option value="produits">{t('sales.by_product')}</option>

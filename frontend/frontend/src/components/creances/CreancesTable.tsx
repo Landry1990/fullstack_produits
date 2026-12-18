@@ -5,6 +5,7 @@ import { formatDate, formatTime } from '../../utils/dateUtils';
 import { Eye, DollarSign, ArrowUpRight, ChevronRight, Hash, Calendar, Users, Clock, MessageCircle } from 'lucide-react';
 import type { Creance } from '../../types';
 import type { GroupedClient } from '../../hooks/useCreancesData';
+import { useVirtualRows } from '../../hooks/useVirtualRows';
 import { EmptyState } from '../ui/EmptyState';
 import SkeletonTable from '../ui/SkeletonTable';
 
@@ -68,6 +69,20 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
 }) => {
     const { t } = useTranslation(['creances', 'common']);
 
+    // Virtualisation au-delà de 200 lignes (fetch page_size=1000) — même
+    // pattern que l'éditeur d'inventaire : fenêtre rendue + spacers.
+    const clientsHeadRef = React.useRef<HTMLTableSectionElement>(null);
+    const invoicesHeadRef = React.useRef<HTMLTableSectionElement>(null);
+    const clientsV = useVirtualRows(groupedClients, {
+        threshold: 200, rowHeight: 64,
+        headerHeight: clientsHeadRef.current?.offsetHeight ?? 0,
+    });
+    const invoicesV = useVirtualRows(filteredCreances, {
+        threshold: 200, rowHeight: 56,
+        headerHeight: invoicesHeadRef.current?.offsetHeight ?? 0,
+    });
+    const selectedSet = React.useMemo(() => new Set(selectedIds), [selectedIds]);
+
     if (loading) {
         return (
             <div className="p-4">
@@ -88,9 +103,9 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
         }
 
         return (
-            <div className="overflow-auto h-full w-full relative">
+            <div className="overflow-auto h-full w-full relative" ref={clientsV.scrollRef} onScroll={clientsV.onScroll}>
                 <table className="w-full min-w-[900px] text-sm">
-                    <thead>
+                    <thead ref={clientsHeadRef}>
                         <tr className="bg-slate-50">
                             <th className="text-caption font-normal uppercase tracking-widest text-slate-400 py-2 px-3">{t('creances:client_list.client')}</th>
                             <th className="text-caption font-normal uppercase tracking-widest text-slate-400 text-right py-2 px-3">{t('creances:client_list.nb_invoices')}</th>
@@ -103,7 +118,12 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                        {groupedClients.map((groupe) => (
+                        {clientsV.spacerTop > 0 && (
+                            <tr aria-hidden="true" style={{ borderTop: 'none' }}>
+                                <td colSpan={8} style={{ height: clientsV.spacerTop, padding: 0 }} />
+                            </tr>
+                        )}
+                        {clientsV.visibleItems.map((groupe) => (
                             <tr
                                 key={groupe.client.id}
                                 className="hover:bg-slate-50/50 transition-all cursor-pointer group"
@@ -212,6 +232,11 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                                 </td>
                             </tr>
                         ))}
+                        {clientsV.spacerBottom > 0 && (
+                            <tr aria-hidden="true" style={{ borderTop: 'none' }}>
+                                <td colSpan={8} style={{ height: clientsV.spacerBottom, padding: 0 }} />
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>
@@ -230,9 +255,9 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
     }
 
     return (
-        <div className="overflow-auto h-full w-full relative">
+        <div className="overflow-auto h-full w-full relative" ref={invoicesV.scrollRef} onScroll={invoicesV.onScroll}>
             <table className="w-full min-w-[900px] text-sm border-separate border-spacing-0">
-                <thead>
+                <thead ref={invoicesHeadRef}>
                     <tr className="bg-slate-50 border-b border-slate-200">
                         <th className="sticky top-0 z-30 bg-slate-50 border-b border-slate-200 w-12 h-9 text-center px-3">
                             <input
@@ -275,8 +300,12 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                    {filteredCreances.map((creance) => {
-                        const selectedSet = new Set(selectedIds);
+                    {invoicesV.spacerTop > 0 && (
+                        <tr aria-hidden="true" style={{ borderTop: 'none' }}>
+                            <td colSpan={10} style={{ height: invoicesV.spacerTop, padding: 0 }} />
+                        </tr>
+                    )}
+                    {invoicesV.visibleItems.map((creance) => {
                         const isSelected = selectedSet.has(creance.id);
                         const remaining = normalizeNumberInput(creance.reste_a_payer);
                         const isPaid = remaining <= 0;
@@ -370,6 +399,11 @@ export const CreancesTable: React.FC<CreancesTableProps> = ({
                             </tr>
                         );
                     })}
+                    {invoicesV.spacerBottom > 0 && (
+                        <tr aria-hidden="true" style={{ borderTop: 'none' }}>
+                            <td colSpan={10} style={{ height: invoicesV.spacerBottom, padding: 0 }} />
+                        </tr>
+                    )}
                 </tbody>
             </table>
         </div>

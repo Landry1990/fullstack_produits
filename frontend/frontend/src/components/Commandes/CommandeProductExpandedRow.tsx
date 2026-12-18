@@ -36,12 +36,12 @@ export function CommandeProductExpandedRow({ p, colSpan }: CommandeProductExpand
             <TableCell colSpan={colSpan} className="p-0">
                 <div className="p-4 md:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-sm">
                     <div>
-                        <div className="text-xs uppercase font-normal text-slate-400 mb-1">{t('orders:product_table.info_row.purchase_history')}</div>
+                        <div className="text-xs uppercase font-bold text-slate-400 mb-1">{t('orders:product_table.info_row.purchase_history')}</div>
                         <div className="font-medium text-slate-800">{formatAchat}</div>
                         <div className="text-xs text-slate-500 mt-0.5">{t('orders:product_table.info_row.last_buy_price')}: {s.cost_price ? formatCurrency(Number(s.cost_price)) : '-'}</div>
                     </div>
                     <div>
-                        <div className="text-xs uppercase font-normal text-slate-400 mb-1">{t('orders:product_table.info_row.sales_history')}</div>
+                        <div className="text-xs uppercase font-bold text-slate-400 mb-1">{t('orders:product_table.info_row.sales_history')}</div>
                         <div className="font-medium text-slate-800">{formatVente}</div>
                         {s.rotation_moyenne && Number(s.rotation_moyenne) > 0 && (
                             <div className="text-xs text-blue-600 mt-0.5 font-medium">
@@ -51,7 +51,7 @@ export function CommandeProductExpandedRow({ p, colSpan }: CommandeProductExpand
                         )}
                     </div>
                     <div>
-                        <div className="text-xs uppercase font-normal text-slate-400 mb-1">{t('orders:product_table.info_row.stock_alerts')}</div>
+                        <div className="text-xs uppercase font-bold text-slate-400 mb-1">{t('orders:product_table.info_row.stock_alerts')}</div>
                         <div className="font-medium">
                             {t('orders:product_table.min')}: <span className="text-amber-600">{s.stock_minimum}</span> / {t('orders:product_table.max')}: <span className="text-emerald-600">{s.stock_maximum}</span>
                         </div>
@@ -60,7 +60,7 @@ export function CommandeProductExpandedRow({ p, colSpan }: CommandeProductExpand
                         )}
                     </div>
                     <div>
-                        <div className="text-xs uppercase font-normal text-slate-400 mb-1">{t('orders:product_table.info_row.indicators')}</div>
+                        <div className="text-xs uppercase font-bold text-slate-400 mb-1">{t('orders:product_table.info_row.indicators')}</div>
                         <div className="flex flex-col gap-1">
                             {s.stock <= 0 ? (
                                 <div className="text-xs text-red-600 font-medium flex items-center gap-1">
@@ -69,7 +69,7 @@ export function CommandeProductExpandedRow({ p, colSpan }: CommandeProductExpand
                                 </div>
                             ) : s.rotation_moyenne && Number(s.rotation_moyenne) > 0 ? (
                                 <div className="text-xs">
-                                    {t('orders:product_table.info_row.stock_life')}: <span className="font-normal">~{Math.round(s.stock / (Number(s.rotation_moyenne) / 30))} {t('orders:product_table.day')}</span>
+                                    {t('orders:product_table.info_row.stock_life')}: <span className="font-bold">~{Math.round(s.stock / (Number(s.rotation_moyenne) / 30))} {t('orders:product_table.day')}</span>
                                 </div>
                             ) : (
                                 <div className="text-xs text-slate-400">{t('orders:product_table.info_row.rotation_unknown')}</div>

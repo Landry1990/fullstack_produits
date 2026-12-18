@@ -55,7 +55,7 @@ export function SalesGoalNotifications() {
       {achieved.length > 1 && (
         <button
           onClick={() => setCollapsed(c => !c)}
-          className="pointer-events-auto self-end flex items-center gap-1.5 px-3 h-7 rounded-full bg-slate-800 text-white text-xs font-normal shadow-lg hover:bg-slate-700 transition-colors"
+          className="pointer-events-auto self-end flex items-center gap-1.5 px-3 h-7 rounded-full bg-slate-800 text-white text-xs font-bold shadow-lg hover:bg-slate-700 transition-colors"
         >
           <Trophy className="size-3.5" />
           {t('dashboard:manager_dashboard.goal_popup.count', { count: achieved.length })}
@@ -72,7 +72,7 @@ export function SalesGoalNotifications() {
                 <Trophy className="size-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="font-normal text-sm leading-tight text-amber-700">
+                <div className="font-bold text-sm leading-tight text-amber-700">
                   {t(`dashboard:manager_dashboard.goal_popup.title_${p}`)}
                 </div>
                 <div className="text-xs mt-1 text-slate-600">
@@ -85,7 +85,7 @@ export function SalesGoalNotifications() {
                 <div className="flex gap-2 mt-2.5">
                   <button
                     onClick={() => navigate('/app/manager-dashboard')}
-                    className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-amber-600 text-white text-xs font-normal hover:bg-amber-700 transition-colors"
+                    className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition-colors"
                   >
                     <ExternalLink className="size-3.5" /> {t('dashboard:manager_dashboard.goal_popup.open')}
                   </button>

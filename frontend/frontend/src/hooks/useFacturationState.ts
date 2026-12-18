@@ -491,9 +491,21 @@ export function useFacturationState() {
         ?? multiCaisse.activePostesVente.find((p) => !!p.caisse)
       : null
 
-    const posteVenteId = multiCaisse.centralizedCashRegister
-      ? (activeCaissePosteVente?.id ?? null)
-      : (multiCaisse.myActivePoste?.id ?? null)
+    // La facture porte le poste du VENDEUR s'il en a un — sinon n'importe
+    // quel poste POS ouvert : un POS est un comptoir partagé (user1 ouvre,
+    // user2/3/4 facturent, le sudo identifie le validateur). Jamais un poste
+    // rattaché à une caisse — refusé côté backend pour un non-propriétaire.
+    const posteVenteId =
+      multiCaisse.myActivePoste?.id
+      ?? multiCaisse.activePostesVente.find((p) => !p.caisse)?.id
+      ?? null
+    // Caisse destinataire explicite (poste_caisse_id) = la caisse affichée
+    // comme sélectionnée dans PaymentModal (même fallback « 1er poste avec
+    // caisse »). Sans elle, le backend routait vers la dernière caisse
+    // ouverte — pas forcément celle choisie.
+    const posteCaisseId = multiCaisse.centralizedCashRegister
+      ? (activeCaissePosteVente?.caisse ?? null)
+      : null
 
     // Clé d'idempotence DÉTERMINISTE dérivée du contenu du panier : un appel
     // doublon via un callback sudo figé sur l'ancien panier (double Enter)
@@ -539,6 +551,7 @@ export function useFacturationState() {
       prix_validated_password: prixSudoCreds?.password || undefined,
       modificationInvoiceStatus: ui.modificationInvoiceStatus || undefined,
       poste_vente_id: posteVenteId,
+      poste_caisse_id: posteCaisseId,
       prescriptionImage: ui.prescriptionImage,
       modificationInvoiceId: ui.modificationInvoiceId,
       isFactureA4: isFactureA4,

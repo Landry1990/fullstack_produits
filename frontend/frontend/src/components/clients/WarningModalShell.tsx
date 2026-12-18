@@ -35,7 +35,7 @@ export function WarningModalShell({ title, subtitle, onClose, closeLabel, action
               <AlertTriangle className="size-8 text-warning" />
             </div>
             <div className="flex-1">
-              <h3 className="text-xl font-semibold text-warning">
+              <h3 className="text-xl font-black text-warning">
                 {title}
               </h3>
               <p className="text-base-content/70 mt-1">
@@ -61,7 +61,7 @@ export function WarningModalShell({ title, subtitle, onClose, closeLabel, action
         <div className="p-6 border-t border-base-300 bg-base-200/50">
           <button
             onClick={onClose}
-            className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-amber-500 text-white rounded-xl text-sm font-normal hover:bg-warning transition-colors"
+            className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-amber-500 text-white rounded-xl text-sm font-bold hover:bg-warning transition-colors"
           >
             <X className="size-4" />
             {actionLabel}
@@ -77,9 +77,9 @@ export function StatCard({ icon, title, value, subtitle }: { icon: ReactNode; ti
     <div className="bg-error/10 border border-red-200 rounded-xl p-4">
       <div className="flex items-center gap-2 text-error mb-2">
         {icon}
-        <span className="font-normal text-sm">{title}</span>
+        <span className="font-bold text-sm">{title}</span>
       </div>
-      <p className="text-3xl font-normal text-error">{value}</p>
+      <p className="text-3xl font-black text-error">{value}</p>
       {subtitle && <p className="text-xs text-base-content/50">{subtitle}</p>}
     </div>
   );
@@ -89,7 +89,7 @@ export function InfoBox({ boxClassName, textClassName, label, children }: { boxC
   return (
     <div className={`border rounded-xl p-4 ${boxClassName}`}>
       <p className={`text-sm font-medium ${textClassName}`}>
-        <span className="font-normal">{label}</span> {children}
+        <span className="font-bold">{label}</span> {children}
       </p>
     </div>
   );

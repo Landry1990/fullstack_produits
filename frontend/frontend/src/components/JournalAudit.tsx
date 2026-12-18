@@ -201,7 +201,7 @@ const JournalAudit: React.FC = () => {
 
   return <PageContainer variant="dense" className="lg:px-10">
     <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex flex-wrap items-start justify-between gap-2 mb-3 px-4 py-2.5">
-      <div className="flex items-center gap-2"><div className="p-2 bg-slate-800 text-white rounded-xl"><ClipboardList className="size-5" /></div><div><h2 className="text-xl font-normal text-slate-800">{t('title')}</h2><p className="hidden xl:block text-xs text-slate-500">{t('subtitle')}</p></div></div>
+      <div className="flex items-center gap-2"><div className="p-2 bg-slate-800 text-white rounded-xl"><ClipboardList className="size-5" /></div><div><h2 className="text-xl font-black text-slate-800">{t('title')}</h2><p className="hidden xl:block text-xs text-slate-500">{t('subtitle')}</p></div></div>
       <div className="flex gap-2">
         {user?.is_superuser && (
           <Button variant="outline" size="sm" onClick={() => setShowPurgeModal(true)} className="border-red-200 text-red-700 hover:border-red-500 hover:text-red-700 hover:bg-red-50">
@@ -216,7 +216,7 @@ const JournalAudit: React.FC = () => {
     {statistics && <m.div variants={fadeInUp} initial="hidden" animate="show" className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">{[
       ['stats.total', formatNumber(statistics.total_logs), 'stats.all_time'], ['stats.last_24h', statistics.recent_activity.last_24h, 'stats.today'],
       ['stats.last_7d', statistics.recent_activity.last_7d, 'stats.this_week'], ['stats.last_30d', statistics.recent_activity.last_30d, 'stats.this_month'],
-    ].map(([label, value, sub]) => <Card key={label} className="px-3 py-2"><div className="text-caption lg:text-xs font-normal uppercase text-slate-500">{t(String(label))}</div><div className="text-xl font-normal text-slate-800">{value}</div><div className="text-caption lg:text-xs text-slate-500">{t(String(sub))}</div></Card>)}</m.div>}
+    ].map(([label, value, sub]) => <Card key={label} className="px-3 py-2"><div className="text-caption lg:text-xs font-black uppercase text-slate-500">{t(String(label))}</div><div className="text-xl font-black text-slate-800">{value}</div><div className="text-caption lg:text-xs text-slate-500">{t(String(sub))}</div></Card>)}</m.div>}
     <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex flex-wrap gap-1.5 mb-4">
       {QUICK_FILTERS.map(item => <Button key={item.key} size="sm" variant={quickFilter === item.value ? 'secondary' : 'outline'} onClick={() => { setQuickFilter(item.value); setPage(1); }} className={`rounded-full ${quickFilter === item.value ? 'bg-indigo-600 hover:bg-indigo-700 shadow-none' : ''}`}>{t(item.key)}</Button>)}
       <div className="relative sm:ml-auto flex-1 sm:flex-none min-w-48"><Search className="absolute left-2.5 top-2.5 size-3.5 text-slate-400 pointer-events-none" /><Input disableUppercase value={search} onChange={e => setSearch(e.target.value)} placeholder={t('filters.search_placeholder')} aria-label={t('filters.search_label')} className="w-full sm:w-56 h-8 pl-8 rounded-full text-xs" /></div>
@@ -227,8 +227,8 @@ const JournalAudit: React.FC = () => {
       <FilterInput label={t('filters.date_from')} value={dateFrom} onChange={setDateFrom} /><FilterInput label={t('filters.date_to')} value={dateTo} onChange={setDateTo} />
       <Button variant="outline" size="sm" onClick={reset} className="self-end"><RotateCcw className="size-3.5" />{t('filters.reset')}</Button>
     </Card></m.div>}
-    <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex gap-2 items-center mb-2 text-xs font-normal text-slate-500 uppercase"><Activity className="size-3.5" />{t('view.flux')}<span className="text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">{logsData?.count || 0} {t('view.items')}</span></m.div>
-    {loading ? <m.div variants={fadeInUp} initial="hidden" animate="show" className="py-20 flex justify-center"><Loader2 className="size-7 animate-spin text-indigo-500" /><span className="sr-only">{t('view.loading')}</span></m.div> : !logs.length ? <m.div variants={fadeInUp} initial="hidden" animate="show" className="py-16 text-center border-2 border-dashed rounded-2xl text-slate-500"><p className="font-normal">{t('view.empty_title')}</p><p className="text-sm">{t('view.empty_subtitle')}</p></m.div> : <m.div variants={fadeInUp} initial="hidden" animate="show" className="space-y-4">{groups.map(group => <section key={group.dateKey}><div className="flex items-center gap-2 mb-1 text-caption lg:text-xs font-normal uppercase text-slate-500"><span>{group.label}</span><span>· {t('view.action_count', { count: group.dayLogs.length })}</span><div className="h-px bg-slate-200 flex-1" /></div><div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">{group.dayLogs.map(log => <AuditRow key={log.id} log={log} expanded={expandedLog === log.id} onToggle={() => setExpandedLog(expandedLog === log.id ? null : log.id)} t={t} />)}</div></section>)}</m.div>}
+    <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex gap-2 items-center mb-2 text-xs font-black text-slate-500 uppercase"><Activity className="size-3.5" />{t('view.flux')}<span className="text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">{logsData?.count || 0} {t('view.items')}</span></m.div>
+    {loading ? <m.div variants={fadeInUp} initial="hidden" animate="show" className="py-20 flex justify-center"><Loader2 className="size-7 animate-spin text-indigo-500" /><span className="sr-only">{t('view.loading')}</span></m.div> : !logs.length ? <m.div variants={fadeInUp} initial="hidden" animate="show" className="py-16 text-center border-2 border-dashed rounded-2xl text-slate-500"><p className="font-bold">{t('view.empty_title')}</p><p className="text-sm">{t('view.empty_subtitle')}</p></m.div> : <m.div variants={fadeInUp} initial="hidden" animate="show" className="space-y-4">{groups.map(group => <section key={group.dateKey}><div className="flex items-center gap-2 mb-1 text-caption lg:text-xs font-bold uppercase text-slate-500"><span>{group.label}</span><span>· {t('view.action_count', { count: group.dayLogs.length })}</span><div className="h-px bg-slate-200 flex-1" /></div><div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">{group.dayLogs.map(log => <AuditRow key={log.id} log={log} expanded={expandedLog === log.id} onToggle={() => setExpandedLog(expandedLog === log.id ? null : log.id)} t={t} />)}</div></section>)}</m.div>}
     {!loading && totalPages > 1 && <m.div variants={fadeInUp} initial="hidden" animate="show" className="flex justify-center items-center gap-3 mt-6">
       <span className="text-xs text-slate-500">{t('view.page', { page, total: totalPages })}</span>
       <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} />
@@ -243,11 +243,11 @@ const JournalAudit: React.FC = () => {
         <div className="grid gap-3 py-2">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-caption font-normal uppercase text-slate-500">{t('purge.date_from')}</label>
+              <label className="text-caption font-black uppercase text-slate-500">{t('purge.date_from')}</label>
               <Input type="date" value={purgeDateFrom} onChange={e => { setPurgeDateFrom(e.target.value); setPurgePreview(null); }} className="h-9 text-xs mt-1" />
             </div>
             <div>
-              <label className="text-caption font-normal uppercase text-slate-500">{t('purge.date_to')}</label>
+              <label className="text-caption font-black uppercase text-slate-500">{t('purge.date_to')}</label>
               <Input type="date" value={purgeDateTo} onChange={e => { setPurgeDateTo(e.target.value); setPurgePreview(null); }} className="h-9 text-xs mt-1" />
             </div>
           </div>
@@ -261,7 +261,7 @@ const JournalAudit: React.FC = () => {
             <p className="text-xs text-emerald-600 font-medium">{t('purge.result_count', { count: purgeResult.deleted })}</p>
           )}
           <div>
-            <label className="text-caption font-normal uppercase text-slate-500">{t('purge.password_label')}</label>
+            <label className="text-caption font-black uppercase text-slate-500">{t('purge.password_label')}</label>
             <Input type="password" value={purgePassword} onChange={e => setPurgePassword(e.target.value)} placeholder={t('purge.password_placeholder')} className="h-9 text-xs mt-1" />
           </div>
         </div>
@@ -277,8 +277,8 @@ const JournalAudit: React.FC = () => {
   </PageContainer>;
 };
 
-function FilterSelect({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) { return <label className="text-caption font-normal uppercase text-slate-500">{label}<Select value={value} onChange={e => onChange(e.target.value)} className="mt-1 h-9 text-xs">{children}</Select></label>; }
-function FilterInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) { return <label className="text-caption font-normal uppercase text-slate-500">{label}<Input type="datetime-local" value={value} onChange={e => onChange(e.target.value)} className="mt-1 h-9 text-xs" /></label>; }
+function FilterSelect({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) { return <label className="text-caption font-black uppercase text-slate-500">{label}<Select value={value} onChange={e => onChange(e.target.value)} className="mt-1 h-9 text-xs">{children}</Select></label>; }
+function FilterInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) { return <label className="text-caption font-black uppercase text-slate-500">{label}<Input type="datetime-local" value={value} onChange={e => onChange(e.target.value)} className="mt-1 h-9 text-xs" /></label>; }
 function CompactDetails({ details }: { details: Record<string, unknown> }) {
   return (
     <div className="flex flex-wrap gap-2">
@@ -288,7 +288,7 @@ function CompactDetails({ details }: { details: Record<string, unknown> }) {
           const remaining = value.length - preview.length;
           return (
             <span key={key} className="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-700">
-              <span className="font-normal text-slate-500 uppercase text-[10px]">{key}:</span>
+              <span className="font-semibold text-slate-500 uppercase text-[10px]">{key}:</span>
               <span className="font-mono font-medium">{value.length}</span>
               {preview.length > 0 && (
                 <span className="inline-flex items-center gap-1 overflow-x-auto max-w-[180px] sm:max-w-[260px] lg:max-w-sm align-bottom">
@@ -304,14 +304,14 @@ function CompactDetails({ details }: { details: Record<string, unknown> }) {
         if (value !== null && typeof value === 'object') {
           return (
             <span key={key} className="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-700 break-all">
-              <span className="font-normal text-slate-500 uppercase text-[10px]">{key}:</span>
+              <span className="font-semibold text-slate-500 uppercase text-[10px]">{key}:</span>
               <span className="font-mono">{JSON.stringify(value)}</span>
             </span>
           );
         }
         return (
           <span key={key} className="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-700">
-            <span className="font-normal text-slate-500 uppercase text-[10px]">{key}:</span>
+            <span className="font-semibold text-slate-500 uppercase text-[10px]">{key}:</span>
             <span className="break-all">{String(value)}</span>
           </span>
         );
@@ -322,6 +322,6 @@ function CompactDetails({ details }: { details: Record<string, unknown> }) {
 
 function AuditRow({ log, expanded, onToggle, t }: { log: AuditLog; expanded: boolean; onToggle: () => void; t: TFunction }) {
   const cfg = ACTION_CONFIG[log.action] || { Icon: Settings, labelKey: '', severity: 'neutral' as Severity }; const chips = buildDetailChips(log, t); const isSudo = Boolean(log.details?.sudo_validation); const hasDetails = Boolean(log.details && Object.keys(log.details).length);
-  return <div className="bg-white"><div className="min-h-11 px-2 sm:px-3 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2"><span className="w-11 lg:w-14 shrink-0 text-caption lg:text-xs font-normal text-slate-500">{formatTime(log.timestamp)}</span><cfg.Icon className="size-3.5 lg:size-4 shrink-0 text-slate-500" /><Badge variant="outline" className={`shrink-0 text-micro lg:text-label font-normal border-transparent ${SEVERITY_BADGE[cfg.severity]}`}>{cfg.labelKey ? t(cfg.labelKey) : (log.action_display || log.action)}</Badge>{isSudo && <Badge variant="outline" className="text-micro lg:text-label font-normal text-purple-700 border-transparent bg-purple-50"><Shield className="inline size-3" /> {t('view.sudo_badge')}</Badge>}<p className="basis-[calc(100%-5rem)] sm:basis-auto sm:flex-1 min-w-0 text-xs lg:text-sm font-normal text-slate-700 sm:truncate">{log.description || `${log.model_name} #${log.object_id}`}</p><div className="flex flex-wrap gap-1 basis-full sm:basis-auto">{chips.slice(0, 3).map((chip) => <Badge key={chip.key} variant="outline" className={`text-micro lg:text-label border-transparent font-medium ${chip.highlight ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}><span className="opacity-60">{chip.label}:</span>&nbsp;{chip.value}</Badge>)}</div><div className="ml-auto flex items-center gap-1 lg:gap-1.5 shrink-0"><span className="size-5 lg:size-6 rounded-full bg-slate-200 text-micro lg:text-caption font-normal grid place-items-center">{(log.user_name || t('view.system_user'))[0]}</span><span className="max-w-20 lg:max-w-32 truncate text-caption lg:text-xs text-slate-500">{log.user_name || t('view.system_user')}</span>{hasDetails && <Button variant="ghost" size="icon" onClick={onToggle} title={t('view_technical_details')} aria-label={t('view_technical_details')} className="size-7 text-slate-400">{expanded ? <ChevronUp className="size-3.5 lg:size-4" /> : <ChevronDown className="size-3.5 lg:size-4" />}</Button>}</div></div>{expanded && log.details && <div className="border-t bg-slate-50 p-3"><div className="text-micro lg:text-label font-normal uppercase text-slate-500 mb-2"><BadgeAlert className="inline size-3" /> {t('view.technical_data', { id: log.id })}</div><CompactDetails details={log.details} /></div>}</div>;
+  return <div className="bg-white"><div className="min-h-11 px-2 sm:px-3 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2"><span className="w-11 lg:w-14 shrink-0 text-caption lg:text-xs font-bold text-slate-500">{formatTime(log.timestamp)}</span><cfg.Icon className="size-3.5 lg:size-4 shrink-0 text-slate-500" /><Badge variant="outline" className={`shrink-0 text-micro lg:text-label font-black border-transparent ${SEVERITY_BADGE[cfg.severity]}`}>{cfg.labelKey ? t(cfg.labelKey) : (log.action_display || log.action)}</Badge>{isSudo && <Badge variant="outline" className="text-micro lg:text-label font-black text-purple-700 border-transparent bg-purple-50"><Shield className="inline size-3" /> {t('view.sudo_badge')}</Badge>}<p className="basis-[calc(100%-5rem)] sm:basis-auto sm:flex-1 min-w-0 text-xs lg:text-sm font-semibold text-slate-700 sm:truncate">{log.description || `${log.model_name} #${log.object_id}`}</p><div className="flex flex-wrap gap-1 basis-full sm:basis-auto">{chips.slice(0, 3).map((chip) => <Badge key={chip.key} variant="outline" className={`text-micro lg:text-label border-transparent font-medium ${chip.highlight ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}><span className="opacity-60">{chip.label}:</span>&nbsp;{chip.value}</Badge>)}</div><div className="ml-auto flex items-center gap-1 lg:gap-1.5 shrink-0"><span className="size-5 lg:size-6 rounded-full bg-slate-200 text-micro lg:text-caption font-black grid place-items-center">{(log.user_name || t('view.system_user'))[0]}</span><span className="max-w-20 lg:max-w-32 truncate text-caption lg:text-xs text-slate-500">{log.user_name || t('view.system_user')}</span>{hasDetails && <Button variant="ghost" size="icon" onClick={onToggle} title={t('view_technical_details')} aria-label={t('view_technical_details')} className="size-7 text-slate-400">{expanded ? <ChevronUp className="size-3.5 lg:size-4" /> : <ChevronDown className="size-3.5 lg:size-4" />}</Button>}</div></div>{expanded && log.details && <div className="border-t bg-slate-50 p-3"><div className="text-micro lg:text-label font-black uppercase text-slate-500 mb-2"><BadgeAlert className="inline size-3" /> {t('view.technical_data', { id: log.id })}</div><CompactDetails details={log.details} /></div>}</div>;
 }
 export default JournalAudit;

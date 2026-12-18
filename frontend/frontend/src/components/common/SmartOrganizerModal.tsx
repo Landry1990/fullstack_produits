@@ -129,7 +129,7 @@ function SuggestionField({ id, label, placeholder, value, onChange, suggestions,
 
     return (
         <div className="relative">
-            <label htmlFor={id} className="block text-xs font-normal uppercase tracking-wider text-slate-400 mb-2">
+            <label htmlFor={id} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                 {label}
             </label>
             <div className="relative">
@@ -211,14 +211,14 @@ const ProductRow = ({ index, style, data }: ListChildComponentProps<ProductListD
                 }`}
             >
                 <div className="flex items-center gap-2 min-w-0">
-                    {excluded && <span className="shrink-0 text-micro font-normal text-red-400 uppercase tracking-wider">{excludedLabel}</span>}
+                    {excluded && <span className="shrink-0 text-micro font-bold text-red-400 uppercase tracking-wider">{excludedLabel}</span>}
                     <span className={`font-medium truncate ${excluded ? 'text-red-400 line-through' : 'text-slate-700'}`}>
                         {p.name}
                     </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-2">
                     <span
-                        className={`text-micro font-normal px-1.5 py-0.5 rounded ${
+                        className={`text-micro font-bold px-1.5 py-0.5 rounded ${
                             (p.stock ?? 0) > 0
                                 ? 'bg-emerald-50 text-emerald-600'
                                 : 'bg-slate-100 text-slate-400'
@@ -599,11 +599,11 @@ export default function SmartOrganizerModal({ isOpen, onClose, targetCategory, o
                             <div className="flex flex-col min-h-0 flex-1">
                                 <div className="flex justify-between items-center p-4 pb-2 border-b border-slate-100 shrink-0 gap-2 flex-wrap">
                                     <div className="flex items-center gap-2" aria-live="polite" aria-atomic="true">
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-normal">
+                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-caption font-bold">
                                             {t('stock:organisation.smart_organizer.products_found', { count: finalProducts.length })}
                                         </span>
                                         {excludedIds.size > 0 && (
-                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-caption font-normal">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-caption font-bold">
                                                 {excludedIds.size} {t('stock:organisation.smart_organizer.excluded')}
                                             </span>
                                         )}
@@ -652,7 +652,7 @@ export default function SmartOrganizerModal({ isOpen, onClose, targetCategory, o
                                             </>
                                         )}
                                         <span
-                                            className="inline-flex items-center px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-caption font-normal"
+                                            className="inline-flex items-center px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-caption font-bold"
                                             title={t('stock:organisation.smart_organizer.preview_hint')}
                                         >
                                             {t('stock:organisation.smart_organizer.preview')}
@@ -693,7 +693,7 @@ export default function SmartOrganizerModal({ isOpen, onClose, targetCategory, o
                             {t('common:cancel')}
                         </button>
                         <button
-                            className="inline-flex items-center gap-2 h-9 px-8 bg-purple-600 text-white rounded-xl text-sm font-normal hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
+                            className="inline-flex items-center gap-2 h-9 px-8 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
                             onClick={() => setConfirmOpen(true)}
                             disabled={finalProducts.length === 0 || processing}
                         >
@@ -718,16 +718,16 @@ export default function SmartOrganizerModal({ isOpen, onClose, targetCategory, o
                     </DialogHeader>
                     <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-2 text-sm text-slate-700">
                         <p>
-                            <span className="font-normal">{t('stock:organisation.smart_organizer.from_label')} :</span> {fromName || '-'}
+                            <span className="font-semibold">{t('stock:organisation.smart_organizer.from_label')} :</span> {fromName || '-'}
                         </p>
                         <p>
-                            <span className="font-normal">{t('stock:organisation.smart_organizer.to_label')} :</span> {toName || '-'}
+                            <span className="font-semibold">{t('stock:organisation.smart_organizer.to_label')} :</span> {toName || '-'}
                         </p>
                         <p>
-                            <span className="font-normal">{t('stock:organisation.smart_organizer.contains_label')} :</span> {contains || '-'}
+                            <span className="font-semibold">{t('stock:organisation.smart_organizer.contains_label')} :</span> {contains || '-'}
                         </p>
                         <p>
-                            <span className="font-normal">{t('stock:organisation.smart_organizer.products_found', { count: finalProducts.length })}</span>
+                            <span className="font-semibold">{t('stock:organisation.smart_organizer.products_found', { count: finalProducts.length })}</span>
                         </p>
                         {migratingCount > 0 && (
                             <p className="text-amber-700 font-medium">
@@ -746,7 +746,7 @@ export default function SmartOrganizerModal({ isOpen, onClose, targetCategory, o
                         <button
                             onClick={executeApply}
                             disabled={finalProducts.length === 0 || processing}
-                            className="inline-flex items-center gap-2 h-9 px-6 bg-purple-600 text-white rounded-xl text-sm font-normal hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
+                            className="inline-flex items-center gap-2 h-9 px-6 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 transition-colors shadow-sm disabled:opacity-50"
                         >
                             {processing ? (
                                 <><span className="size-4 border-2 border-purple-400 border-t-white rounded-full animate-spin" />{t('stock:organisation.smart_organizer.processing')}</>

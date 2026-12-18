@@ -18,9 +18,9 @@ import PaginationControls from '../ui/PaginationControls';
 /*  Helpers                                                             */
 /* ------------------------------------------------------------------ */
 function stockClass(stock: number): string {
-  if (stock < 0) return 'text-red-600 font-normal'
+  if (stock < 0) return 'text-red-600 font-bold'
   if (stock === 0) return 'text-slate-400 font-medium'
-  return 'text-slate-800 font-normal'
+  return 'text-slate-800 font-bold'
 }
 
 interface ProductListPanelProps {
@@ -150,7 +150,7 @@ export const ProductListPanel: React.FC<ProductListPanelProps> = ({
       <Card className="flex-1 min-h-0 flex flex-col overflow-hidden p-0">
         {/* Table Header */}
         <div className="shrink-0 px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-normal text-slate-500 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <span>{t('products:table.cip')}</span>
             <span className="ml-6">{t('products:table.product')}</span>
           </div>
@@ -228,17 +228,17 @@ export const ProductListPanel: React.FC<ProductListPanelProps> = ({
         {/* Footer stats */}
         <div className="shrink-0 px-4 py-2 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-sm">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-normal text-slate-400 uppercase tracking-wider">{t('products:footer.global')}</span>
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{t('products:footer.global')}</span>
             <Badge variant="default" className="px-2 py-0 text-[10px]">{totalCount}</Badge>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5" title={t('products:footer.low_stock_title')}>
               <div className="size-2 rounded-full bg-amber-400" />
-              <span className="text-amber-600 font-normal text-sm">{lowStockCount}</span>
+              <span className="text-amber-600 font-semibold text-sm">{lowStockCount}</span>
             </div>
             <div className="flex items-center gap-1.5" title={t('products:footer.out_of_stock_title')}>
               <div className="size-2 rounded-full bg-red-500" />
-              <span className="text-red-600 font-normal text-sm">{outOfStockCount}</span>
+              <span className="text-red-600 font-semibold text-sm">{outOfStockCount}</span>
             </div>
           </div>
         </div>

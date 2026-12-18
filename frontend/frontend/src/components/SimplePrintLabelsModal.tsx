@@ -975,7 +975,7 @@ ${labelsHTML}
 
         {/* ── Format Selection ── */}
         <div>
-          <label className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2.5">{t('format_label')}</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2.5">{t('format_label')}</label>
           <div className="flex gap-3">
             <label className={`flex items-center cursor-pointer gap-2 border rounded-xl p-3 flex-1 transition-all ${labelFormat === '40x20' ? 'border-primary bg-primary/5 shadow-sm' : 'hover:bg-base-200'}`}>
               <input
@@ -986,7 +986,7 @@ ${labelsHTML}
                 onChange={() => setLabelFormat('40x20')}
               />
               <div className="flex-1">
-                <span className="text-sm font-normal">40×20mm</span>
+                <span className="text-sm font-semibold">40×20mm</span>
                 <p className="text-xs text-base-content/50">{t('format_standard')}</p>
               </div>
             </label>
@@ -999,7 +999,7 @@ ${labelsHTML}
                 onChange={() => setLabelFormat('30x15')}
               />
               <div className="flex-1">
-                <span className="text-sm font-normal">30×15mm</span>
+                <span className="text-sm font-semibold">30×15mm</span>
                 <p className="text-xs text-base-content/50">{t('format_compact')}</p>
               </div>
             </label>
@@ -1008,7 +1008,7 @@ ${labelsHTML}
 
         {/* ── Barcode Type Selection ── */}
         <div>
-          <label className="block text-xs font-normal uppercase tracking-wider text-base-content/40 mb-2.5">
+          <label className="block text-xs font-bold uppercase tracking-wider text-base-content/40 mb-2.5">
             {t('labels:barcode_type')}
           </label>
           <div className="flex gap-3">
@@ -1021,7 +1021,7 @@ ${labelsHTML}
                 onChange={() => setBarcodeType('CODE128')}
               />
               <div className="flex-1">
-                <span className="text-sm font-normal">{t('labels:barcode')}</span>
+                <span className="text-sm font-semibold">{t('labels:barcode')}</span>
                 <p className="text-xs text-base-content/50">{t('labels:code128_linear')}</p>
               </div>
             </label>
@@ -1035,7 +1035,7 @@ ${labelsHTML}
                 onChange={() => setBarcodeType('DATAMATRIX')}
               />
               <div className="flex-1">
-                <span className="text-sm font-normal">Datamatrix</span>
+                <span className="text-sm font-semibold">Datamatrix</span>
                 <p className="text-xs text-base-content/50">{t('labels:gs1_desc')}</p>
               </div>
             </label>
@@ -1054,7 +1054,7 @@ ${labelsHTML}
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span className="font-normal text-sm">{t('info_title')}</span>
+              <span className="font-bold text-sm">{t('info_title')}</span>
               <Badge variant="default" className="px-2 py-0 text-[10px] font-mono">{enabledFieldsCount}/{visibleFields.length}</Badge>
             </div>
             <svg
@@ -1092,7 +1092,7 @@ ${labelsHTML}
                   style={{ cursor: 'grab' }}
                 >
                   {/* Drag handle */}
-                  <span className="text-base-content/30 hover:text-base-content/60 text-sm font-normal shrink-0" style={{ cursor: 'grab', lineHeight: 1 }}>
+                  <span className="text-base-content/30 hover:text-base-content/60 text-sm font-bold shrink-0" style={{ cursor: 'grab', lineHeight: 1 }}>
                     ⠿
                   </span>
                   <input
@@ -1148,7 +1148,7 @@ ${labelsHTML}
 
         {/* ── Quantity Selection ── */}
         <div className="space-y-3">
-          <label className="block text-xs font-normal uppercase tracking-wider text-base-content/40">{t('quantity_label')}</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-base-content/40">{t('quantity_label')}</label>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {!isProductMode && (
@@ -1161,7 +1161,7 @@ ${labelsHTML}
                 onChange={() => setQtyMode('received')}
               />
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-normal block whitespace-normal leading-tight">{t('qty.by_unit')}</span>
+                <span className="text-sm font-bold block whitespace-normal leading-tight">{t('qty.by_unit')}</span>
                 <p className="text-caption text-base-content/50 mt-0.5 leading-snug whitespace-normal">{t('qty.received_desc')}</p>
               </div>
             </label>
@@ -1176,7 +1176,7 @@ ${labelsHTML}
                 onChange={() => setQtyMode('fixed')}
               />
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-normal block whitespace-normal leading-tight">{t('qty.fixed')}</span>
+                <span className="text-sm font-bold block whitespace-normal leading-tight">{t('qty.fixed')}</span>
                 <p className="text-caption text-base-content/50 mt-0.5 leading-snug whitespace-normal">{t('qty.fixed_desc')}</p>
               </div>
             </label>
@@ -1198,7 +1198,7 @@ ${labelsHTML}
                   type="number"
                   min="0"
                   aria-label={t('qty.fixed_count_label', { defaultValue: "Nombre d'étiquettes par produit" })}
-                  className="w-16 text-center font-normal rounded-lg border border-base-300 bg-base-100 h-9 text-xs px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-16 text-center font-bold rounded-lg border border-base-300 bg-base-100 h-9 text-xs px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                   value={fixedQty}
                   onChange={(e) => setFixedQty(Math.max(0, parseInt(e.target.value) || 0))}
                 />
@@ -1219,7 +1219,7 @@ ${labelsHTML}
         {labelsData.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-normal uppercase tracking-wider text-base-content/40">
+              <label className="text-xs font-bold uppercase tracking-wider text-base-content/40">
                 {t('preview')} ({labelsData.length})
               </label>
               <Badge variant="outline" className="px-2 py-0 text-[10px] text-caption text-base-content/50">Zoom 200%</Badge>

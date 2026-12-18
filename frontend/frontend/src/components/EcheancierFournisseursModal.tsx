@@ -165,8 +165,8 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
                   <card.icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-caption font-normal uppercase tracking-wider text-base-content/50">{card.label}</div>
-                  <div className="text-base font-semibold text-base-content tabular-nums">{formatCurrency(card.amount)}</div>
+                  <div className="text-caption font-bold uppercase tracking-wider text-base-content/50">{card.label}</div>
+                  <div className="text-base font-black text-base-content tabular-nums">{formatCurrency(card.amount)}</div>
                 </div>
               </Card>
             ))}
@@ -231,7 +231,7 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
                   {filteredEcheances.map((e) => (
                     <TableRow key={`${e.fournisseur_id}-${e.commande_id || 'releve'}`}>
                       <TableCell>
-                        <div className="font-normal text-base-content">{e.fournisseur_nom}</div>
+                        <div className="font-bold text-base-content">{e.fournisseur_nom}</div>
                       </TableCell>
                       <TableCell>
                         <div className="font-mono text-xs font-medium bg-base-200 px-2 py-0.5 rounded inline-block text-base-content/80">
@@ -242,12 +242,12 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
                         </div>
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className={`font-semibold tracking-tight tabular-nums ${e.status === 'EN RETARD' ? 'text-red-600' : 'text-base-content'}`}>
+                        <div className={`font-black tracking-tight tabular-nums ${e.status === 'EN RETARD' ? 'text-red-600' : 'text-base-content'}`}>
                           {formatCurrency(e.montant_du)}
                         </div>
                       </TableCell>
                       <TableCell className="text-center">
-                        <div className="font-normal text-sm text-base-content">
+                        <div className="font-semibold text-sm text-base-content">
                           {new Date(e.date_echeance).toLocaleDateString(i18n.language.startsWith('en') ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </div>
                       </TableCell>

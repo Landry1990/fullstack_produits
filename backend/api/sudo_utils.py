@@ -16,6 +16,31 @@ logger = logging.getLogger(__name__)
 # le même validateur + mêmes permissions peut passer sans mot de passe.
 SUDO_SESSION_TTL = 600  # repli si le réglage est illisible
 
+# Libellés métier courts affichés dans le journal d'audit (action SUDO_VAL).
+SUDO_ACTION_LABELS = {
+    'can_cash_out': 'Encaissement',
+    'can_validate_sales': 'Validation vente',
+    'can_validate_zero_amount': 'Validation vente à montant nul',
+    'can_modify_price': 'Modification de prix',
+    'can_do_remise': 'Remise',
+    'can_cancel_invoice': 'Annulation de facture',
+    'can_modify_invoice': 'Modification de facture',
+    'can_delete_product': 'Suppression de produit',
+    'can_adjust_stock': 'Ajustement de stock',
+    'can_delete_fournisseur': 'Suppression de fournisseur',
+    'can_delete_commande': 'Suppression de commande',
+    'can_close_commande': 'Clôture de commande',
+    'can_cancel_promis': 'Annulation de promis',
+    'can_manage_perimes': 'Gestion des périmés',
+    'can_manage_avoirs': 'Gestion des avoirs',
+    'can_create_client_credit': "Création d'avoir client",
+    'can_manage_challenges': 'Gestion des challenges',
+    'can_generate_coupon': 'Génération de coupon',
+    'can_sell_negative_stock': 'Vente en stock négatif',
+    'can_do_returns': 'Retour produit',
+    'can_close_cash': 'Clôture de caisse',
+}
+
 
 def _sudo_session_ttl():
     """TTL configuré dans InvoiceSettings (0 = session désactivée)."""
@@ -31,14 +56,15 @@ def _sudo_cache_key(requester_id, validator_id, required_permissions):
     return f"sudo_ok:{requester_id}:{validator_id}:{perms}"
 
 
-def validate_sudo_mode(request, permission_attr=None, data_source=None):
+def validate_sudo_mode(request, permission_attr=None, data_source=None, action_label=None):
     """
     Centralise la validation du mode Sudo (tiers validateur).
-    
+
     Args:
         request: L'objet DRF Request
         permission_attr: Un attribut de permission, ou une liste d'attributs à vérifier sur le profil (ex: 'can_modify_price').
         data_source: Le dictionnaire contenant les données (par défaut request.data)
+        action_label: Libellé métier pour le journal d'audit quand aucune permission n'est fournie.
         
     Returns:
         tuple: (validation_user, error_response)
@@ -136,9 +162,8 @@ def validate_sudo_mode(request, permission_attr=None, data_source=None):
 
     # Enregistrement AuditLog (Optionnel mais recommandé si validé par un tiers)
     if validation_user != request.user:
-        action_name = "Action nécessitant privilège d'encaissement/modification"
-        if required_permissions:
-            action_name = f"Privilèges: {', '.join(required_permissions)}"
+        labels = [SUDO_ACTION_LABELS.get(p, p) for p in required_permissions]
+        action_name = action_label or (', '.join(labels) if labels else 'Action sensible')
 
         try:
             with transaction.atomic():
@@ -147,7 +172,7 @@ def validate_sudo_mode(request, permission_attr=None, data_source=None):
                     action='SUDO_VAL', # The newly added Action
                     model_name='SudoMode',
                     object_id=request.user.username, # The user who requested it
-                    description=f"Validation Sudo accordée à {request.user.username} - {action_name} - Route: {request.path}",
+                    description=f"{action_name} — accordée à {request.user.username}",
                     details={
                         'requested_by': request.user.username,
                         'permissions': required_permissions,

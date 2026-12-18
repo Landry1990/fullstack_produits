@@ -629,25 +629,25 @@ const _navigate = useNavigate()
       >
         <div className="p-5 space-y-2 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <span className="font-mono font-normal text-slate-700">↑ ↓ / j k</span>
+            <span className="font-mono font-bold text-slate-700">↑ ↓ / j k</span>
             <span className="text-slate-600">{t('settings:shortcuts.navigate')}</span>
-            <span className="font-mono font-normal text-slate-700">Home / End</span>
+            <span className="font-mono font-bold text-slate-700">Home / End</span>
             <span className="text-slate-600">{t('settings:shortcuts.home_end')}</span>
-            <span className="font-mono font-normal text-slate-700">PageUp / PageDown</span>
+            <span className="font-mono font-bold text-slate-700">PageUp / PageDown</span>
             <span className="text-slate-600">{t('settings:shortcuts.page')}</span>
-            <span className="font-mono font-normal text-slate-700">1 - 9</span>
+            <span className="font-mono font-bold text-slate-700">1 - 9</span>
             <span className="text-slate-600">{t('settings:shortcuts.quick_select')}</span>
-            <span className="font-mono font-normal text-slate-700">Entrée</span>
+            <span className="font-mono font-bold text-slate-700">Entrée</span>
             <span className="text-slate-600">{t('settings:shortcuts.cash_in')}</span>
-            <span className="font-mono font-normal text-slate-700">Espace</span>
+            <span className="font-mono font-bold text-slate-700">Espace</span>
             <span className="text-slate-600">{t('settings:shortcuts.view_products')}</span>
-            <span className="font-mono font-normal text-slate-700">c</span>
+            <span className="font-mono font-bold text-slate-700">c</span>
             <span className="text-slate-600">{t('settings:shortcuts.coupon')}</span>
-            <span className="font-mono font-normal text-slate-700">r</span>
+            <span className="font-mono font-bold text-slate-700">r</span>
             <span className="text-slate-600">{t('settings:shortcuts.refresh')}</span>
-            <span className="font-mono font-normal text-slate-700">?</span>
+            <span className="font-mono font-bold text-slate-700">?</span>
             <span className="text-slate-600">{t('settings:shortcuts.help')}</span>
-            <span className="font-mono font-normal text-slate-700">Esc</span>
+            <span className="font-mono font-bold text-slate-700">Esc</span>
             <span className="text-slate-600">{t('settings:shortcuts.close')}</span>
           </div>
         </div>

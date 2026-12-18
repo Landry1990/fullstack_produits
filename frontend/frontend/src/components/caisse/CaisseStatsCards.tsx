@@ -22,10 +22,10 @@ export function CaisseStatsCards({
       {/* Pending Invoices */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <div className="text-xs font-normal text-amber-700 uppercase tracking-wider mb-1 flex items-center gap-1">
+          <div className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1 flex items-center gap-1">
             <Clock className="size-3" /> {t('stats_pending_title')}
           </div>
-          <div className="text-xl font-normal text-slate-800">{facturesCount}</div>
+          <div className="text-xl font-bold text-slate-800">{facturesCount}</div>
           <div className="text-xs text-slate-500">{t('stats_pending_desc')}</div>
         </div>
         <div className="p-3 bg-amber-50 rounded-lg text-amber-700">
@@ -36,10 +36,10 @@ export function CaisseStatsCards({
       {/* Total Amount */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <div className="text-xs font-normal text-emerald-600 uppercase tracking-wider mb-1 flex items-center gap-1">
+          <div className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1 flex items-center gap-1">
             <Banknote className="size-3" /> {t('stats_total_title')}
           </div>
-          <div className="text-xl font-semibold text-slate-800">{formatCurrency(Math.round(totalMontantEnAttente))}</div>
+          <div className="text-xl font-bold text-slate-800">{formatCurrency(Math.round(totalMontantEnAttente))}</div>
           <div className="text-xs text-slate-500">{t('stats_total_desc')}</div>
         </div>
         <div className="p-3 bg-emerald-50 rounded-lg text-emerald-600">
@@ -50,10 +50,10 @@ export function CaisseStatsCards({
       {/* Active Coupons */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <div className="text-xs font-normal text-blue-600 uppercase tracking-wider mb-1 flex items-center gap-1">
+          <div className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1 flex items-center gap-1">
             <Ticket className="size-3" /> {t('stats_coupons_title')}
           </div>
-          <div className="text-xl font-normal text-slate-800">{activeCouponsCount}</div>
+          <div className="text-xl font-bold text-slate-800">{activeCouponsCount}</div>
           <div className="text-xs text-slate-500">{appliedCouponsCount > 0 ? t('coupons_applied', { count: appliedCouponsCount }) : t('stats_coupons_desc')}</div>
         </div>
         <div className="p-3 bg-blue-50 rounded-lg text-blue-600">
