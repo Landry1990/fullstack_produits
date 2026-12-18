@@ -92,3 +92,30 @@ Avant toute release en production :
 - [ ] Build Docker prod : `docker compose -f docker-compose.prod.yml build backend [frontend]`
 - [ ] Redémarrage : `docker compose -f docker-compose.prod.yml up -d`
 - [ ] Client prévenu de faire **Ctrl+F5** pour invalider le cache PWA
+
+### Données pharmaco MQ (monographies, interactions)
+
+Les CSV `backend/dci/export/mq_*.csv` (~75 Mo) sont **versionnés** — ils
+servent au runtime du panneau pharma (`product_pharma_service._load_mq_data`)
+et à l'import `Substance`/`DrugInteraction` en base.
+
+Chez un client déjà installé (one-shot, via `deploy.ps1 -Target all-full`
+ou manuellement) :
+
+```bash
+# Import substances + interactions + liaison CIP (idempotent, dédup paires)
+docker exec zenith-pharma-backend python manage.py import_mq_data
+# Matching produits sans CIP par nom normalisé (safe à rejouer)
+docker exec zenith-pharma-backend python manage.py match_mq_by_name
+# Liaison dci_reference pour la substitution générique (safe à rejouer)
+docker exec zenith-pharma-backend python manage.py link_dci_produits
+```
+
+`deploy.ps1 -Target all-full` / `backend-full` les lance automatiquement :
+l'import MQ n'est rejoué que si `DrugInteraction` est vide ; le matching
+produits tourne à chaque release. Si `dci/export/` est absent de l'image,
+l'étape est ignorée.
+
+Smoke test post-install : fiche produit → panneau pharma rempli ; vente en
+caisse de 2 produits interagissants → alerte `ClinicalAlerts` dans le
+panneau droit (`POST /api/clinical/check/`).

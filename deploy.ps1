@@ -6,7 +6,9 @@
 .DESCRIPTION
     Frontend : npm run build -> docker cp dist/ -> nginx reload.
     Backend  : docker cp de TOUT le dossier api/ -> restart.
-               Avec -IncludeModels (backend-full ou all-full) : migrations + setup_dci_prod.
+               Avec -IncludeModels (backend-full ou all-full) : migrations + setup_dci_prod
+               + import pharmaco MQ (substances/interactions, one-shot si base vide)
+               + matching produits (match_mq_by_name + link_dci_produits).
     'all'      = frontend + backend SANS migrations ni DCI (rapide, usage courant).
     'all-full' = frontend + backend AVEC migrations + setup_dci_prod (changements de modèles).
     Avec -Rebuild : reconstruit les images Docker via docker compose build.
@@ -214,6 +216,41 @@ function Deploy-Backend {
                     ForEach-Object { Write-Host "    $_" }
             } finally {
                 $ErrorActionPreference = $oldPreference
+            }
+
+            # Données pharmaco MQ (substances + interactions) — one-shot par
+            # client : on ne l'importe que si la base n'en contient pas encore.
+            # (import_mq_data est idempotent mais la boucle d'update sur 200k+
+            # paires prendrait des minutes à chaque release.)
+            docker exec $BACKEND_CONTAINER sh -c "test -f /app/dci/export/mq_inter.csv"
+            if ($LASTEXITCODE -eq 0) {
+                $hasInteractions = (docker exec $BACKEND_CONTAINER python manage.py shell -c "from api.models import DrugInteraction; print('Y' if DrugInteraction.objects.exists() else 'N')" 2>$null | Out-String).Trim()
+                if ($hasInteractions -match 'Y\s*$') {
+                    Write-Host "  Pharmaco MQ : interactions déjà présentes — import ignoré" -ForegroundColor Gray
+                } else {
+                    Write-Host "  Import pharmaco MQ (substances + interactions)..." -ForegroundColor Yellow
+                    $ErrorActionPreference = "Continue"
+                    try {
+                        docker exec $BACKEND_CONTAINER python manage.py import_mq_data 2>&1 |
+                            ForEach-Object { Write-Host "    $_" }
+                    } finally {
+                        $ErrorActionPreference = $oldPreference
+                    }
+                }
+                # Matching produits ↔ DCI/substances : sûr à rejouer à chaque
+                # release (ne touche que les produits non encore liés).
+                Write-Host "  Matching produits ↔ substances/DCI..." -ForegroundColor Yellow
+                $ErrorActionPreference = "Continue"
+                try {
+                    docker exec $BACKEND_CONTAINER python manage.py match_mq_by_name 2>&1 |
+                        ForEach-Object { Write-Host "    $_" }
+                    docker exec $BACKEND_CONTAINER python manage.py link_dci_produits 2>&1 |
+                        ForEach-Object { Write-Host "    $_" }
+                } finally {
+                    $ErrorActionPreference = $oldPreference
+                }
+            } else {
+                Write-Host "  Pharmaco MQ : dci/export absent de l'image — étape ignorée" -ForegroundColor Gray
             }
 
             # Nettoyage des fichiers temporaires dans le conteneur
