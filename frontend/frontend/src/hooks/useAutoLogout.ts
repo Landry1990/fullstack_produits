@@ -45,11 +45,16 @@ export function useAutoLogout() {
     }, [logout, user, timeoutMinutes]);
 
     const resetTimer = useCallback(() => {
-        if (!user || timeoutMinutes <= 0) return;
+        if (!user) return;
 
-        // Update last activity in persistent storage
+        // Update last activity in persistent storage — TOUJOURS, même si
+        // l'auto-logout est désactivé (poste ouvert) : ce timestamp localStorage
+        // est partagé entre onglets. Sinon il vieillit et une fenêtre fraîche
+        // (ex. impression, où activePoste est null) déclenche un logout qui
+        // révoque le token serveur pour toute la session.
         safeStorage.setItem(LAST_ACTIVITY_KEY, Date.now().toString(), 'local');
 
+        if (timeoutMinutes <= 0) return;
         if (timerRef.current) clearTimeout(timerRef.current);
 
         const ms = timeoutMinutes * 60 * 1000;
@@ -60,7 +65,7 @@ export function useAutoLogout() {
     }, [user, timeoutMinutes, checkAndLogout]);
 
     useEffect(() => {
-        if (!user || timeoutMinutes <= 0) {
+        if (!user) {
             if (timerRef.current) clearTimeout(timerRef.current);
             if (intervalRef.current) clearInterval(intervalRef.current);
             return;
@@ -73,11 +78,12 @@ export function useAutoLogout() {
         }
 
         // Run an immediate check in case we just loaded/returned from background
-        checkAndLogout();
+        if (timeoutMinutes > 0) {
+            checkAndLogout();
+            // Safety interval check (useful if setTimeout is throttled/paused)
+            intervalRef.current = setInterval(checkAndLogout, CHECK_INTERVAL);
+        }
         resetTimer();
-
-        // Safety interval check (useful if setTimeout is throttled/paused)
-        intervalRef.current = setInterval(checkAndLogout, CHECK_INTERVAL);
 
         const handleActivity = () => {
             resetTimer();
