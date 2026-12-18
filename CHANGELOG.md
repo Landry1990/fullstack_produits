@@ -2,6 +2,291 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-18 — Rollout pharmaco MQ chez les clients installés
+
+Objectif : activer monographies/contre-indications/interactions chez les
+clients prod (l'app était déjà codée — `ClinicalService`, `clinical/check`,
+`ClinicalAlerts` en caisse, panneau pharma — mais les données ne
+partaient pas).
+
+- `backend/dci/export/mq_*.csv` (~75 Mo) désormais **versionnés** : le
+  `.gitignore` n'exclut plus que les binaires MyISAM (`*.MYD/MYI/FRM`).
+  Les CSV servent au runtime du panneau pharma ET à l'import en base.
+- `deploy.ps1` (`all-full`/`backend-full`) : après `setup_dci_prod`,
+  lance `import_mq_data` **uniquement si `DrugInteraction` est vide**
+  (one-shot — l'idempotence existe mais la boucle d'update coûte des
+  minutes), puis `match_mq_by_name` + `link_dci_produits` à chaque
+  release (safe, ne touche que les produits non liés). Étape ignorée si
+  `dci/export/` absent de l'image.
+- Doc : procédure ajoutée à `docs/agent/deploiement.md`.
+
+## 2026-12-18 — Fix : recherche client sans effet dans le Journal des Ventes
+
+Symptôme : taper un nom client dans la recherche ne retournait rien.
+
+Cause : le nom affiché en liste vient de `Facture.client_name_override`
+(nom saisi manuellement à la vente — ex. « HAPPI ANDRE » alors que le
+client lié est « CLIENTS DIVERS »), or `FactureSearchFilter` ne cherchait
+que sur `client__name`, `numero_facture` et produits.
+
+Fix : critères étendus à `client_name_override__icontains` et
+`ayant_droit__nom__icontains` (le nom du bénéficiaire assurance est
+aussi affiché/recherchable). Vérifié : `?search=HAPPI` → FAC-026190.
+Fichier : `backend/api/views/ventes/factures.py`.
+
+## 2026-12-18 — Facture A4 : QR code, icônes, police Inter, filigrane
+
+- **QR code de vérification** dans l'en-tête à gauche du badge FACTURE
+  (composant `InvoiceQrCode`, `bwip-js` `toSVG` `bcid: qrcode` en import
+  dynamique, 64 px) — contenu `numero_facture|date|total_ttc`.
+- **Icônes lucide** dans l'en-tête et les boîtes : `MapPin`/`Phone`/`Mail`
+  dans `PharmacyContactBlock` (partagé — bénéficie à tous les documents),
+  `User`/`Phone` boîte client, `Calendar`/`User`/`CreditCard` détails.
+- **Police Inter** pour le texte du document (montants conservés en
+  `font-mono`/Zenith Numeric).
+- **Filigrane** : `settings.logo` centré à 6% d'opacité derrière le
+  contenu, repli sur `/logo.png` (logo appli) si la pharmacie n'a pas
+  de logo — s'ajuste automatiquement dès qu'un logo est configuré.
+- Fichiers : `InvoiceTemplate.tsx`, `PharmacyContactBlock.tsx`.
+  Build Vite OK, rendu vérifié sur FAC-026190.
+
+## 2026-12-17 — Facture A4 : template densifié (trop de blanc)
+
+- Conteneur `p-4` → `px-4 py-2`, en-tête `mb-4/pb-3` → `mb-3/pb-2`,
+  logo `w-20` → `w-16`, titre `text-2xl` → `text-xl`, badge
+  FACTURE `px-6 py-2` → `px-5 py-1`.
+- Boîtes Client/Détails `gap-4 mb-4 p-3` → `gap-3 mb-3 p-2.5`.
+- Table produits : en-tête `py-2` → `py-1.5`, lignes `py-1.5` → `py-1`,
+  `mb-4` → `mb-2`, barre récap `py-2` → `py-1.5`.
+- Pied : `mt-4/pt-3` → `mt-3/pt-2`, analyse TVA `p-3 mb-4` → `p-2 mb-2`,
+  montant en lettres `p-3` → `p-2`, totaux `mt-4` → `mt-1`.
+- **Bloc cachet** (principal blanc) : `mt-4 pt-4` + label `mb-6` +
+  cadre `h-20` → `mt-2 pt-2` + `mb-1` + `h-10`.
+- **Pied fusionné** : « Analyse TVA » et « Montant en lettres » regroupés
+  en un seul cadre (titre intégré, montant en ligne `label + valeur`,
+  lignes TVA `py-0.5`) — 2 boîtes et ~50 px de gagnés.
+- **Suppressions demandées** : ligne « Validé par » des détails de
+  facturation, mention « Document système certifié » de la barre récap,
+  et **bloc « Cachet & Signature » entièrement retiré** (label + cadre
+  pointillé) sur demande utilisateur.
+- **Totaux sur une ligne** : `TOTAL HT | TAXES (TVA) | NET À PAYER`
+  (segments inline ; tiers-payant patient/assurance passe sur une 2e
+  ligne seulement si présent). Helper `TotalRow` supprimé.
+- **« Montant en toutes lettres »** sorti du cadre TVA → bandeau pleine
+  largeur sous le pied, une seule ligne (`whitespace-nowrap` + ellipsis).
+- **QR code de vérification** dans l'en-tête, à gauche du badge FACTURE
+  (composant `InvoiceQrCode`, `bwip-js` `toSVG` `bcid: qrcode` en import
+  dynamique, 64 px) — contenu `numero_facture|date|total_ttc`.
+- Fichier : `frontend/frontend/src/components/printing/InvoiceTemplate.tsx`.
+  Build Vite OK, rendu vérifié sur FAC-026190.
+
+## 2026-12-17 — Fix : le bouton Imprimer déconnectait l'utilisateur
+
+Symptôme : cliquer « Imprimer » (modale nom client → fenêtre A4) tuait la
+session — le user était renvoyé au login et déconnecté partout.
+
+Cause racine : `useAutoLogout` ne rafraîchissait `lastActivityTime`
+(localStorage partagé entre onglets) que lorsque le timeout était actif.
+Or avec un poste/caisse ouvert (`activePoste`), le timeout est désactivé
+→ les listeners d'activité n'étaient jamais attachés → le timestamp
+vieillissait indéfiniment. La fenêtre d'impression (`PrintPage` sous
+`ProtectedRoute` → même hook) charge sans `POS_TAB_KEY` → `activePoste`
+null → timeout actif (30 min) → `checkAndLogout()` immédiat lisait le
+timestamp périmé → `logout()` → `POST /api/auth/logout/` révoque le
+token côté serveur (`users.py` `Token.objects.filter(user).delete()`)
+→ 401 sur l'onglet principal. Reproductible dès que le poste était
+ouvert depuis plus longtemps que le timeout configuré.
+
+Fix : `lastActivityTime` est désormais mis à jour sur toute activité
+**même quand l'auto-logout est désactivé** (listeners attachés dès qu'un
+user est connecté ; seul le déclenchement du logout reste conditionné au
+timeout). Le timestamp partagé reste frais → plus de logout parasite
+dans les fenêtres d'impression.
+
+- Fichier : `frontend/frontend/src/hooks/useAutoLogout.ts`.
+- Vérif : tsc + ESLint propres, 18/18 tests `RouteGuards` OK ; endpoints
+  PATCH `factures/{id}/`, `print_data`, `invoice-settings`,
+  `pharmacy-settings` testés en 200.
+
+## 2026-12-17 — Restauration des graisses typographiques (revert c293a0d4)
+
+Le commit d'harmonisation `c293a0d4` (14/12) avait aplatit toutes les
+graisses (`font-bold`/`font-semibold` → `font-normal`) sur ~320 fichiers :
+noms de produits, quantités en stock, montants, titres — l'UI perdait
+toute hiérarchie visuelle (plainte : « beaucoup d'éléments devenus moches »).
+
+- Restauration mécanique de **3542 poids** via script d'analyse du diff
+  (alignement des lignes avant/après, remise du poids le plus fort quand
+  il avait été réduit). 33 lignes ignorées dans `CreancesTable.tsx`
+  (fichier déjà modifié localement).
+- Conserve tous les autres changements du commit (sudo, audit, prints) —
+  seuls les poids `font-*` sont restaurés.
+- Exemples : recherche produit → nom `font-bold`, stock `font-semibold`
+  émeraude, prix `font-bold` ; montants et totaux re-gras partout.
+
+## 2026-12-16 — POS partagé : n'importe quel vendeur facture sur un POS ouvert
+
+Besoin : user1 ouvre un point de vente (comptoir physique) ; user2/3/4
+doivent pouvoir facturer dessus — le sudo (`validation_user` →
+`Facture.created_by`/`validated_by` + `paiement.user`) identifie le
+vendeur réel, le poste n'est qu'un comptoir partagé.
+
+- **`SaleFinalizer._validate_poste_vente`** : suppression du blocage
+  propriétaire sur les postes **sans caisse** en mode non-centralisé
+  (« Seul X peut encaisser ici ») — un POS est désormais utilisable par
+  tous dans les deux modes. Les postes rattachés à une caisse restent
+  réservés à leur caissière (totaux de clôture mélangés sinon).
+- **Fallback `poste_vente_id` absent** : poste du vendeur → sinon
+  n'importe quel POS ouvert (`caisse__isnull=True`), couvre aussi
+  `sync_mobile` et les clients n'envoyant pas le poste.
+- **Web (`useFacturationState`)** : `poste_vente_id` = poste du user, sinon
+  un POS partagé ouvert — un vendeur sans poste peut vendre sur le
+  comptoir. Jamais un poste rattaché à une caisse (refusé backend).
+- **`CaisseViewSet._check_poste_vente`** (encaissement) : accepte tout
+  POS partagé ouvert, pas seulement le poste du user.
+- Tests : `test_validate_poste_vente_wrong_user_non_centralized` adapté
+  (un autre vendeur peut vendre sur un POS), +1 cas. 29/29 OK.
+- Fichiers : `backend/api/services/sale_finalizer.py`,
+  `backend/api/views/ventes/caisse.py`,
+  `backend/api/tests/test_sale_finalizer.py`,
+  `frontend/frontend/src/hooks/useFacturationState.ts`.
+
+## 2026-12-16 — Audit routage vente → caisse : 3 trous corrigés
+
+Vérification demandée après observation d'un autre logiciel où des ventes
+n'arrivaient pas à la caisse. Audit du chemin `Facture.poste_caisse` /
+`poste_vente` — trois défauts trouvés et corrigés :
+
+- **Web centralisé bloqué pour les vendeurs non-superuser** : le frontend
+  envoyait le `poste_vente_id` de la caissière (sans `poste_caisse_id`) ;
+  `_validate_poste_vente` refuse un poste rattaché à la caisse d'un autre
+  user → 400, la vente n'arrivait jamais. Désormais le web envoie le
+  poste du **vendeur** + `poste_caisse_id` explicite (la caisse affichée
+  comme sélectionnée dans PaymentModal, même fallback « 1er poste avec
+  caisse ») — attribution correcte au poste vendeur au passage (les
+  ventes superuser étaient créditées au poste de la caissière).
+- **Fallback « dernière caisse ouverte » supprimé en multi-caisses**
+  (`SaleFinalizer._resolve_poste_caisse`) : sans caisse explicite ni
+  poste rattaché à une caisse, >1 caisse ouverte → 400 « préciser la
+  caisse destinataire » au lieu de router silencieusement vers la plus
+  récente. Mono-caisse : fallback conservé.
+- **`sync_mobile` (`POST /factures/mobile/`)** : `poste_vente_id` et
+  `poste_caisse_id` étaient ignorés du payload → toujours le fallback.
+  Ils sont maintenant transmis.
+
+- Tests : +3 dans `test_sale_finalizer.py` (multi-caisses sans choix →
+  refus ; caissière sur son poste en multi-caisses ; flux web complet
+  vendeur non-superuser). 28/28 OK, Facturation vitest OK.
+- ⚠️ `test_facturation.test_totals_with_tva` échoue aussi sans ces
+  changements (1195 vs 1193, arrondi) — échec pré-existant non lié.
+- Fichiers : `backend/api/services/sale_finalizer.py`,
+  `backend/api/views/ventes/facture_mixins/sales_actions.py`,
+  `backend/api/tests/test_sale_finalizer.py`,
+  `frontend/frontend/src/hooks/{useFacturationState,useSaleCompletion}.ts`,
+  `frontend/frontend/src/types/finance.ts`.
+
+## 2026-12-16 — Nouveaux logos (normal / Noël / Pâques) + icônes
+
+- Remplacement de `public/logo.png` par le nouveau logo croix+feuille et
+  ajout des variantes saisonnières détourées : `logo-christmas.png`
+  (bonnet) et `logo-easter.png` (œufs). Fond blanc retiré (flood-fill
+  depuis les bords) pour rester propre sur la sidebar sombre.
+- `ZenithLogo` sélectionne l'image via `useSeason()` (décembre = Noël,
+  semaine pascale = Pâques, override `?season=` inchangé) — les overlays
+  SVG bonnet et emoji 🐰 sont supprimés.
+- `favicon.png`, `apple-touch-icon.png` (fond blanc : iOS remplit la
+  transparence en noir) et `pwa-icon-{192,512}` régénérés depuis le logo
+  normal ; `?v=` passé à `20261216` dans `index.html` et `manifest.json`.
+- Fichiers : `frontend/frontend/public/{logo,logo-christmas,logo-easter,
+  favicon,apple-touch-icon,pwa-icon-*}.png`,
+  `frontend/frontend/src/components/ZenithLogo.tsx`,
+  `frontend/frontend/{index.html,public/manifest.json}`.
+
+## 2026-12-14 — Perf frontend : virtualisation Créances + code mort Promis
+
+- Audit perf : les grands écrans paginent déjà côté serveur (produits 50,
+  ventes 31, audit 50, clients) et l'éditeur d'inventaire est déjà
+  virtualisé — les deux seules cibles réelles étaient Créances et Promis.
+- **Créances** (`page_size: 1000`) : nouveau hook réutilisable
+  `hooks/useVirtualRows.ts` (fenêtrage + spacers, pattern de
+  `InventaireDataTab`) appliqué aux deux modes de `CreancesTable`
+  (clients groupés rowHeight 64, factures rowHeight 56, seuil 200).
+  Bonus : `selectedSet` (Set) hoisted hors du map — O(n) au lieu de O(n²).
+- **Promis** : suppression de `fetchFormData` dans `usePromisData` — code
+  mort qui chargeait jusqu'à 1000 clients + 1000 produits à chaque
+  ouverture de page sans être jamais consommé par `Promis.tsx`.
+- `tsc --noEmit` + ESLint propres ; 639/639 tests vitest passent.
+- Fichiers : `hooks/useVirtualRows.ts` (nouveau),
+  `components/creances/CreancesTable.tsx`, `hooks/usePromisData.ts`.
+
+## 2026-12-14 — Ventilation : total affiché en devise + export 404
+
+- Colonne `total` renommée `qte_total` : `formatValue` traitait tout
+  champ contenant « total » comme une devise (« 5 F ») — les quantités
+  (`qte_total` + colonnes `YYYY-MM`) sont désormais formatées en nombre.
+- Export Excel : `pagination.next` (`/api/...`) passé brut à axios dont
+  le `baseURL` contient déjà `/api` → URL `/api/api/...` en 404. Le
+  préfixe est retiré avant la requête. Même correction dans
+  `executeQuery`/`urlOverride` — la navigation de pagination du centre
+  de rapports (next/previous) avait le même bug latent.
+- Fichiers : `backend/api/views/rapports/sales.py`,
+  `backend/api/tests/test_ventilation_produits.py`,
+  `frontend/frontend/src/hooks/{useCentreRapports.ts,reports/utils.ts}`,
+  `frontend/frontend/public/locales/{fr,en}/reports.json`.
+
+## 2026-12-14 — Ventilation des Produits : en-têtes compacts + export Excel complet
+
+- En-têtes de colonnes `YYYY-MM` affichés en format compact `jan-26`
+  (3 lettres localisées + année courte) pour gagner en largeur.
+- Export Excel des rapports paginés : `downloadExcel` suit désormais
+  les liens `next` et récupère toutes les pages — avant, seule la page
+  courante (20 lignes) était exportée. Vaut pour tous les rapports
+  paginés du centre de rapports.
+- Fichiers : `frontend/frontend/src/hooks/useCentreRapports.ts`,
+  `frontend/frontend/src/hooks/reports/utils.ts`.
+
+## 2026-12-14 — Centre de rapports : « Ventilation des Produits »
+
+- Nouveau rapport : quantités vendues par produit (vendues + unités
+  gratuites) ventilées par mois, sur une période en mois entiers —
+  paramètres `mois_debut` (YYYY-MM) + `nb_mois` borné 1–12 côté API
+  (400 sinon : pas de 13 mois ni de mois à cheval).
+- Lignes : uniquement les produits vendus sur la période, triées par ID ;
+  colonnes dynamiques `YYYY-MM` + ID interne, nom, total, rotation
+  (`rotation_moyenne`), stock instantané (rayon + réserve), dernier
+  achat et dernière vente.
+- Ventes collectées via `services.ventes_lots.collect_sales_records`
+  (règles centralisées : factures validées/payées, allocations lots).
+- Frontend : les colonnes `YYYY-MM` sont traduites (« Décembre 2025 »),
+  alignées à droite et sommées en pied de tableau ; `stock`/`rotation`
+  passées en colonnes numériques ; `formatValue` formate désormais les
+  dates seules `YYYY-MM-DD` (améliore aussi `dernier_vente` & co dans
+  les autres rapports).
+- i18n fr + en (requête, params, options 1–12 mois, nouveaux libellés
+  de colonnes) ; export Excel réutilise les mêmes colonnes.
+- 8 tests `test_ventilation_produits` : validations 400 (mois invalide,
+  `nb_mois` hors 1–12), ventilation mensuelle avec UG, période à cheval
+  sur 2 années, produits non vendus et factures annulées exclus,
+  dernier achat/vente. Garde-fous stock/index OK, build Vite OK.
+- Fichiers : `backend/api/views/rapports/sales.py`,
+  `backend/api/tests/test_ventilation_produits.py`,
+  `frontend/frontend/src/hooks/reports/{queries,utils}.ts`,
+  `frontend/frontend/public/locales/{fr,en}/reports.json`.
+
+## 2026-12-14 — Journal d'audit : libellés métier pour les validations Sudo
+
+- Les entrées `SUDO_VAL` affichent désormais un libellé court et lisible
+  (`"Validation vente — accordée à admin"`, `"Encaissement — accordée à …"`)
+  au lieu de `"Validation Sudo accordée à X - Action nécessitant privilège
+  d'encaissement/modification - Route: /api/…"` ou `"Privilèges: can_…"`.
+- Ajout de `SUDO_ACTION_LABELS` (permission → libellé métier) dans
+  `sudo_utils.py` et d'un paramètre optionnel `action_label` pour les appels
+  sans permission (purge/vidage corbeille, remise à zéro du stock).
+- La route reste tracée dans `details.path` du log (déjà le cas) ; aucun
+  changement de schéma ni de flux de validation.
+- Fichiers : `backend/api/sudo_utils.py`, `backend/api/views/corbeille.py`,
+  `backend/api/views/produit_actions/stock.py`.
+
 ## 2026-12-13 — Sécurité : premier lot de corrections de l’audit
 
 - Vérification sudo limitée à 5 appels/minute par utilisateur connecté et par IP,
