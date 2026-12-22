@@ -13,7 +13,6 @@ from rest_framework.test import APIClient
 from api.models import (
     Facture,
     HistoriqueTransformation,
-    LigneInventaire,
     MouvementStock,
     RelationTransformation,
     StockLot,
@@ -43,7 +42,7 @@ class InventoryConsistencyTestCase(TestCase):
 
     def _make_sale(self, produit, quantity=3):
         """Helper: finalise une vente et retourne la facture."""
-        session = self.factory.create_session_caisse(user=self.user)
+        self.factory.create_session_caisse(user=self.user)
         client = self.factory.create_client()
         payload = {
             'client': client.id,
@@ -154,7 +153,6 @@ class InventoryConsistencyTestCase(TestCase):
         # Coherence globale: l'historique des mouvements doit etre complet
         # SORTIE (-15) + RETOUR (+15) + AJUSTEMENT (-25)
         mouvements = MouvementStock.objects.filter(produit=produit).order_by('date')
-        total_quantite = sum(m.quantite for m in mouvements)
         # Le total des mouvements + stock initial doit donner le stock final
         # Mais les mouvements incluent aussi les ENTREE des lots initiaux
         # On verifie juste que les 3 mouvements attendus sont presents

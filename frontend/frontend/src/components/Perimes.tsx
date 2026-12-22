@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, Fragment } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import { fadeInUp, tabContent } from '../lib/motion'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -24,6 +24,8 @@ import {
   ExternalLink,
   Pin,
   PinOff,
+  ChevronDown,
+  ChevronRight,
   Banknote,
   TrendingDown,
   BarChart3,
@@ -102,6 +104,32 @@ interface PerimesStats {
   }
 }
 
+// Pertes périmés par mois de sortie (endpoint stock-adjustments/perimes_par_mois/)
+interface PerimeMonthItem {
+  id: number
+  produit_id: number | null
+  produit_name: string
+  lot_number: string | null
+  date_expiration: string | null
+  quantity: number
+  valorisation: number
+  sens: 'sortie' | 'retour'
+  created_at: string
+}
+
+interface PerimeMonth {
+  month: string // 'YYYY-MM'
+  count: number
+  quantity: number
+  valeur: number
+  items: PerimeMonthItem[]
+}
+
+interface PerimesMonthlyResponse {
+  periode_mois: number
+  months: PerimeMonth[]
+}
+
 const toLocalISODate = (date: Date) => {
   const y = date.getFullYear()
   const m = String(date.getMonth() + 1).padStart(2, '0')
@@ -141,7 +169,7 @@ const isExpiredByEndOfMonth = (dateString: string, expiryCutoff?: string) => {
 }
 
 export default function Perimes() {
-  const { t } = useTranslation(['stock', 'common'])
+  const { t, i18n } = useTranslation(['stock', 'common'])
   const navigate = useNavigate()
   const openProduct = (productId: number) => navigate('/app/produits', { state: { searchProduitId: productId } })
   const openSupplier = (supplierId: number) => navigate('/app/fournisseurs', { state: { selectedSupplierId: supplierId } })
@@ -152,6 +180,10 @@ export default function Perimes() {
   const { settings: pharmacySettings } = usePharmacySettings()
   const [lots, setLots] = useState<StockLot[]>([])
   const [stats, setStats] = useState<PerimesStats | null>(null)
+  const [monthly, setMonthly] = useState<PerimeMonth[]>([])
+  const [monthlyPeriod, setMonthlyPeriod] = useState(24)
+  const [loadingMonthly, setLoadingMonthly] = useState(false)
+  const [expandedMonths, setExpandedMonths] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(false)
   const [loadingStats, setLoadingStats] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -210,6 +242,11 @@ export default function Perimes() {
   }, [])
 
   useEffect(() => {
+    fetchMonthly()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monthlyPeriod])
+
+  useEffect(() => {
     if (activeTab === 'list') {
       fetchLots()
     } else if (activeTab === 'shelf') {
@@ -231,6 +268,30 @@ export default function Perimes() {
     } finally {
       setLoadingStats(false)
     }
+  }
+
+  const fetchMonthly = async () => {
+    setLoadingMonthly(true)
+    try {
+      const response = await api.get<PerimesMonthlyResponse>('stock-adjustments/perimes_par_mois/', {
+        params: { periode_mois: monthlyPeriod }
+      })
+      setMonthly(response.data.months)
+    } catch (err) {
+      logger.error('Erreur chargement pertes mensuelles:', err)
+      gooeyToast.error(t('perimes.monthly.error_loading'))
+    } finally {
+      setLoadingMonthly(false)
+    }
+  }
+
+  const toggleMonth = (month: string) => {
+    setExpandedMonths(prev => {
+      const next = new Set(prev)
+      if (next.has(month)) next.delete(month)
+      else next.add(month)
+      return next
+    })
   }
 
   const fetchAdjustments = async () => {
@@ -486,6 +547,47 @@ export default function Perimes() {
       sheetName: docT('stock:perimes.excel_sheet'),
       filename: `perimes_${toLocalISODate(new Date())}.xlsx`,
       title: docT('stock:perimes.risk_lots'),
+    })
+  }
+
+  const monthLabel = (month: string, locale: string) => {
+    const [y, m] = month.split('-').map(Number)
+    const label = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1))
+    return label.charAt(0).toUpperCase() + label.slice(1)
+  }
+
+  // Export Excel des pertes mensuelles : une ligne par opération (sortie ou
+  // remise en stock), le total net en ligne de fin.
+  const handleExportMonthly = () => {
+    if (monthly.length === 0) return
+    const rows = monthly.flatMap(month =>
+      month.items.map(item => ({
+        [docT('stock:perimes.monthly.col_month')]: monthLabel(month.month, docLocale),
+        [docT('stock:perimes.monthly.col_date')]: formatDate(item.created_at, docLocale),
+        [docT('stock:perimes.monthly.col_product')]: item.produit_name,
+        [docT('stock:perimes.monthly.col_lot')]: item.lot_number ?? '',
+        [docT('stock:perimes.monthly.col_expiration')]: item.date_expiration ? formatDate(item.date_expiration, docLocale) : '',
+        [docT('stock:perimes.monthly.col_type')]: docT(`stock:perimes.monthly.sens.${item.sens}`),
+        [docT('stock:perimes.monthly.col_qty')]: -item.quantity,
+        [docT('stock:perimes.monthly.col_value')]: Math.round(item.valorisation),
+      }))
+    )
+    const total = monthly.reduce((sum, m) => sum + m.valeur, 0)
+    rows.push({
+      [docT('stock:perimes.monthly.col_month')]: docT('stock:perimes.monthly.total'),
+      [docT('stock:perimes.monthly.col_date')]: '',
+      [docT('stock:perimes.monthly.col_product')]: '',
+      [docT('stock:perimes.monthly.col_lot')]: '',
+      [docT('stock:perimes.monthly.col_expiration')]: '',
+      [docT('stock:perimes.monthly.col_type')]: '',
+      [docT('stock:perimes.monthly.col_qty')]: monthly.reduce((sum, m) => sum + m.quantity, 0),
+      [docT('stock:perimes.monthly.col_value')]: Math.round(total),
+    })
+    exportToExcel(rows, pharmacySettings, {
+      sheetName: docT('stock:perimes.monthly.excel_sheet'),
+      filename: `pertes_perimes_mensuelles_${toLocalISODate(new Date())}.xlsx`,
+      title: docT('stock:perimes.monthly.title'),
+      totalRow: true,
     })
   }
 
@@ -745,6 +847,108 @@ export default function Perimes() {
                         </div>
                       ))}
                     </div>
+                  </CardContent>
+                </Card>
+
+                {/* Pertes par mois (sorties de stock) */}
+                <Card className="overflow-hidden">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0">
+                    <CardTitle className="text-lg flex items-center gap-2"><Calendar className="size-5 text-slate-500" /> {t('perimes.monthly.title')}</CardTitle>
+                    <div className="flex items-center gap-2">
+                      <select
+                        className="rounded-lg border border-slate-200 bg-white h-8 px-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-red-400 transition-all"
+                        aria-label={t('perimes.monthly.period')}
+                        value={monthlyPeriod}
+                        onChange={(e) => setMonthlyPeriod(parseInt(e.target.value))}
+                      >
+                        <option value={6}>{t('common:last_6_months')}</option>
+                        <option value={12}>{t('common:last_12_months')}</option>
+                        <option value={24}>{t('common:last_24_months')}</option>
+                      </select>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleExportMonthly}
+                        disabled={monthly.length === 0}
+                        className="gap-2"
+                        aria-label={t('perimes.monthly.export')}
+                      >
+                        <FileSpreadsheet className="size-4" aria-hidden="true" />
+                        {t('perimes.monthly.export')}
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {loadingMonthly ? (
+                      <Skeleton className="h-32 w-full rounded-xl" />
+                    ) : monthly.length === 0 ? (
+                      <p className="text-sm text-slate-400 text-center py-6">{t('perimes.monthly.empty')}</p>
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <Table className="w-full text-sm">
+                          <TableHeader>
+                            <TableRow className="bg-slate-50 hover:bg-slate-50">
+                              <TableHead className="w-8 px-2 py-3" />
+                              <TableHead className="text-left px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.monthly.col_month')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.monthly.col_operations')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.monthly.col_qty')}</TableHead>
+                              <TableHead className="text-right px-4 py-3 text-caption font-black uppercase tracking-widest text-slate-400">{t('perimes.monthly.col_value')}</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {monthly.map(month => {
+                              const expanded = expandedMonths.has(month.month)
+                              return (
+                                <Fragment key={month.month}>
+                                  <TableRow
+                                    className="hover:bg-slate-50 transition-colors cursor-pointer"
+                                    onClick={() => toggleMonth(month.month)}
+                                    aria-expanded={expanded}
+                                  >
+                                    <TableCell className="px-2 py-2.5 text-slate-400">
+                                      {expanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
+                                    </TableCell>
+                                    <TableCell className="font-medium px-4 py-2.5 text-slate-700 capitalize">{monthLabel(month.month, i18n.language)}</TableCell>
+                                    <TableCell className="text-right px-4 py-2.5 text-slate-500">{month.count}</TableCell>
+                                    <TableCell className="text-right font-bold px-4 py-2.5 text-slate-700">{month.quantity}</TableCell>
+                                    <TableCell className="text-right px-4 py-2.5 text-red-500 font-medium">{formatCurrency(month.valeur)}</TableCell>
+                                  </TableRow>
+                                  {expanded && month.items.map(item => (
+                                    <TableRow key={item.id} className="bg-slate-50/60">
+                                      <TableCell className="px-2 py-2" />
+                                      <TableCell className="px-4 py-2 text-slate-600" colSpan={1}>
+                                        {item.produit_id ? (
+                                          <button
+                                            type="button"
+                                            onClick={(e) => { e.stopPropagation(); openProduct(item.produit_id!) }}
+                                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                                            aria-label={t('perimes.view_product', { name: item.produit_name })}
+                                          >
+                                            <span className="truncate">{item.produit_name}</span>
+                                            <ExternalLink className="size-3.5 shrink-0" />
+                                          </button>
+                                        ) : item.produit_name}
+                                        <span className="ml-2 font-mono text-xs text-slate-400">{item.lot_number || '-'}</span>
+                                        {item.date_expiration && (
+                                          <Badge variant="outline" className="ml-2 bg-red-50 text-red-500 border-red-200">{t('perimes.monthly.exp_badge')} {formatDate(item.date_expiration)}</Badge>
+                                        )}
+                                        {item.sens === 'retour' && (
+                                          <Badge variant="outline" className="ml-2 bg-emerald-50 text-emerald-600 border-emerald-200">{t('perimes.monthly.sens.retour')}</Badge>
+                                        )}
+                                        <span className="ml-2 text-xs text-slate-400">{t('perimes.monthly.exit_on')} {formatDate(item.created_at)}</span>
+                                      </TableCell>
+                                      <TableCell className="text-right px-4 py-2 text-slate-400" />
+                                      <TableCell className={cn("text-right px-4 py-2", item.sens === 'retour' ? "text-emerald-600" : "text-slate-600")}>{-item.quantity}</TableCell>
+                                      <TableCell className={cn("text-right px-4 py-2", item.sens === 'retour' ? "text-emerald-600" : "text-red-400")}>{formatCurrency(item.valorisation)}</TableCell>
+                                    </TableRow>
+                                  ))}
+                                </Fragment>
+                              )
+                            })}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
 

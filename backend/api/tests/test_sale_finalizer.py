@@ -17,7 +17,6 @@ from api.models import (
     Produit,
     Promis,
     StockLot,
-    Caisse as CaisseModel,
 )
 from api.services.sale_finalizer import SaleFinalizer
 

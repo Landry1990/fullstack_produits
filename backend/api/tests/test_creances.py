@@ -450,7 +450,7 @@ class RelevesEmisTestCase(TestCase):
         self.assertEqual(response.data['clients_sans_creance'], [self.client_b.id])
 
     def test_transmettre_dedouble_reference(self):
-        f1 = self._creance(total=10000)
+        self._creance(total=10000)
         r1 = self._transmettre([self.client_a.id])
         self.assertEqual(len(r1.data['releves']), 1)
 

@@ -7,7 +7,6 @@ détail marges, stats marges, rapport dynamique, export Sage i7,
 rapport fiscal mensuel.
 """
 import io
-import json
 from datetime import timedelta
 from decimal import Decimal
 
@@ -19,7 +18,6 @@ from rest_framework.test import APIClient
 
 from ..models import (
     Caisse,
-    Commande,
     FactureProduitAllocation,
     PharmacySettings,
 )

@@ -12,7 +12,6 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from api.models import Profile
 from api.tests.factories import TestDataFactory
 
 

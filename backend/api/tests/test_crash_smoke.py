@@ -22,11 +22,9 @@ Lancer :
 """
 from django.core.cache import cache
 from django.urls import URLPattern, URLResolver, reverse
-from rest_framework import status
 from rest_framework.test import APITestCase
 
 from api import urls as api_urls
-from api.models import PosteVente
 
 from .factories import TestDataFactory
 
@@ -311,7 +309,7 @@ class CrashSmokeTest(APITestCase):
                 continue
             try:
                 url = reverse(name, kwargs={'pk': 'abc'})
-            except Exception:
+            except Exception:  # noqa: S112 — route sans ce paramètre : on l'ignore
                 continue
             try:
                 code = self.client.get(url).status_code
@@ -327,7 +325,7 @@ class CrashSmokeTest(APITestCase):
                 continue
             try:
                 url = reverse(name)
-            except Exception:
+            except Exception:  # noqa: S112 — route irrésolvable : on l'ignore
                 continue
             try:
                 response = self.client.get(url, params)

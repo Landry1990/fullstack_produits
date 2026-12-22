@@ -30,7 +30,6 @@ from rest_framework.test import APIClient
 from ..models import (
     AuditLog,
     ConfigurationOption,
-    Facture,
     Inventaire,
     InvoiceSettings,
     LigneInventaire,
@@ -780,8 +779,8 @@ class TelegramRapportFlashViewTest(SettingsBase):
         Couvre le fix : status='VALIDEE' → Facture.Status.VALIDEE ('VAL')
         et stock_quantity/est_actif → stock/is_active (FieldError → 500)."""
         PharmacySettings.objects.create(telegram_enabled=True)
-        produit = F.create_produit(stock=0)  # rupture → compté par is_active/stock
-        facture = F.create_facture(
+        F.create_produit(stock=0)  # rupture → compté par is_active/stock
+        F.create_facture(
             status='VAL', numero_facture='FAC-SET-FLASH',
             total_ttc=Decimal('10000'))
         resp = self.api.post(reverse(self.URL), {}, format='json')

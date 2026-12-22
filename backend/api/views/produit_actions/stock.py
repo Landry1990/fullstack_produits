@@ -11,7 +11,6 @@ from ...idempotency import idempotent_action
 from ...models import (
     AuditLog,
     Avoir,
-    AvoirClient,
     Commande,
     FactureProduit,
     MouvementStock,

@@ -542,7 +542,7 @@ export function useFacturationActions({
         })
         _resetSale()
         gooeyToast.success(t('facturation:messages.pending_sale_success'))
-    }, [cart.lignesFacture, clientsHook, pendingSales, ui, setError, _resetSale, t, isRetrocession, isFactureA4])
+    }, [cart.lignesFacture, clientsHook, pendingSales, ui, setError, _resetSale, t, isRetrocession, isFactureA4, user])
 
     const annulerVente = useCallback(() => {
         if (cart.lignesFacture.length > 0) {
@@ -626,7 +626,7 @@ export function useFacturationActions({
         if (setIsRetrocession) setIsRetrocession(!!vente.isRetrocession)
         if (setIsFactureA4) setIsFactureA4(!!vente.isFactureA4)
         void _flagStaleLots(appliedLines)
-    }, [cart, clientsHook, ui, setIsRetrocession, setIsFactureA4, t, _flagStaleLots])
+    }, [cart, clientsHook, ui, setIsRetrocession, setIsFactureA4, t, _flagStaleLots, pendingSales])
 
     const restaurerVente = useCallback(async (id: number) => {
         const vente = pendingSales.ventesEnAttente.find((v) => v.id === id)
@@ -645,7 +645,7 @@ export function useFacturationActions({
         pendingSales.deletePendingSale(id)
         pendingSales.setShowPendingSales(false)
         gooeyToast.success(t('facturation:messages.save_success'))
-    }, [pendingSales, cart, clientsHook, ui, t, confirm, _applyRestoredVente])
+    }, [pendingSales, cart, t, confirm, _applyRestoredVente])
 
     const fusionnerVenteEnAttente = useCallback(async (id: number) => {
         const vente = pendingSales.ventesEnAttente.find((v) => v.id === id)
@@ -654,7 +654,7 @@ export function useFacturationActions({
         pendingSales.deletePendingSale(id)
         pendingSales.setShowPendingSales(false)
         gooeyToast.success(t('facturation:messages.pending_merge_success'))
-    }, [pendingSales, _applyRestoredVente])
+    }, [pendingSales, _applyRestoredVente, t])
 
     const supprimerVenteEnAttente = useCallback((id: number) => {
         ui.setConfirmModal({

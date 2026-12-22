@@ -409,7 +409,7 @@ export function useCart({ onRequirePrescription, onAlert, onSubstitution, onForc
                 }
                 : ligne
         ))
-    }, [user?.can_do_returns, lignesFacture, onQuantityExceedsLot])
+    }, [user?.can_do_returns, lignesFacture, onQuantityExceedsLot, t])
 
     const updatePrix = useCallback((lineId: string, prix: string) => {
         setLignesFacture(prevLignes => prevLignes.map(ligne =>

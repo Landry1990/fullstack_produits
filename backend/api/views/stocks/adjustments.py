@@ -85,6 +85,66 @@ class StockAdjustmentViewSet(MultiTermSearchMixin, viewsets.ReadOnlyModelViewSet
             'negative_sum': stats['negative_sum'] or 0
         })
 
+    @action(detail=False, methods=['get'])
+    def perimes_par_mois(self, request):
+        """Pertes « périmés » regroupées par mois de péremption du lot
+        (pas par mois de sortie : un lot expiré en nov. destocké en déc.
+        compte en novembre). Valorisées au prix d'achat du lot (coût réel).
+
+        Les sorties (quantity_change < 0) comptent en positif ; les remises en
+        stock (« Annulation sortie périmée », quantity_change > 0) viennent en
+        déduction du mois de péremption du lot, d'où une perte nette par mois.
+        """
+        from datetime import datetime
+
+        from django.utils import timezone as tz
+
+        try:
+            periode_mois = int(request.query_params.get('periode_mois', 12))
+        except (TypeError, ValueError):
+            periode_mois = 12
+        periode_mois = max(1, min(periode_mois, 120))
+
+        today = tz.localdate()
+        year, month = today.year, today.month - (periode_mois - 1)
+        while month <= 0:
+            month += 12
+            year -= 1
+        debut = tz.make_aware(datetime(year, month, 1)).date()
+
+        adjustments = (
+            StockAdjustment.objects
+            .filter(
+                reason_type=StockAdjustment.ReasonType.PERIME,
+                stock_lot__date_expiration__gte=debut,
+            )
+            .select_related('produit', 'stock_lot')
+            .order_by('-created_at')
+        )
+
+        months = {}
+        for adj in adjustments:
+            key = adj.stock_lot.date_expiration.strftime('%Y-%m')
+            # Sortie : -(-qty) = +perte ; remise en stock : -(+qty) = -perte
+            valorisation = -adj.quantity_change * float(adj.stock_lot.price_cost or 0) if adj.stock_lot else 0.0
+            entry = months.setdefault(key, {'month': key, 'count': 0, 'quantity': 0, 'valeur': 0.0, 'items': []})
+            entry['count'] += 1
+            entry['quantity'] += -adj.quantity_change
+            entry['valeur'] += valorisation
+            entry['items'].append({
+                'id': adj.id,
+                'produit_id': adj.produit_id,
+                'produit_name': adj.produit.name if adj.produit else (adj.produit_nom or 'Inconnu'),
+                'lot_number': adj.stock_lot.lot if adj.stock_lot else None,
+                'date_expiration': adj.stock_lot.date_expiration.isoformat() if adj.stock_lot and adj.stock_lot.date_expiration else None,
+                'quantity': adj.quantity_change,
+                'valorisation': valorisation,
+                'sens': 'sortie' if adj.quantity_change < 0 else 'retour',
+                'created_at': adj.created_at.isoformat(),
+            })
+
+        return Response({'periode_mois': periode_mois, 'months': [months[k] for k in sorted(months, reverse=True)]})
+
     @action(detail=True, methods=['post'])
     @transaction.atomic
     def restaurer_sortie_perimee(self, request, pk=None):

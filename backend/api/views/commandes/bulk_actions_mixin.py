@@ -154,15 +154,6 @@ class CommandeBulkActionsMixin:
         produits_sans_fournisseur = [p for p in produits if not p.fournisseur]
         fallback_fournisseurs = {}
         if produits_sans_fournisseur:
-            # Subquery: latest CommandeProduit per produit, then get fournisseur from commande
-            from django.db.models import Max
-            latest_cp_dates = (
-                CommandeProduit.objects.filter(
-                    produit__in=produits_sans_fournisseur
-                ).values('produit').annotate(
-                    max_date=Max('commande__date')
-                ).values('produit', 'max_date')
-            )
             # Fetch the actual CommandeProduit records with their commande__fournisseur
             for cp in CommandeProduit.objects.filter(
                 produit__in=produits_sans_fournisseur

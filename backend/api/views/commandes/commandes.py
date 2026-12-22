@@ -237,7 +237,6 @@ class CommandeViewSet(
         return validation_user
 
     def perform_destroy(self, instance):
-        from django.utils import timezone
         validation_user = self._check_delete_permission(self.request)
         # Vérification manuelle avant soft delete
         lots = StockLot.objects.filter(commande_produit__commande=instance)

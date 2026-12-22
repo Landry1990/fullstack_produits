@@ -10,7 +10,6 @@ Couvre :
 - calculer_reapprovisionnement_cumulatif (schedules auto)
 """
 from datetime import timedelta
-from decimal import Decimal
 
 from django.core.cache import cache
 from django.test import TestCase

@@ -15,7 +15,6 @@ Lancer :
     docker exec fullstack_produits-backend-1 \\
         python manage.py test api.tests.test_routes_smoke -v 2 --noinput
 """
-import re
 
 from django.core.cache import cache
 from django.urls import URLPattern, URLResolver, reverse
@@ -228,7 +227,7 @@ class ApiRoutesSmokeTest(APITestCase):
                 continue
             try:
                 code = self.client.get(url).status_code
-            except Exception:
+            except Exception:  # noqa: S112 — endpoint en échec ≠ accessible sans auth
                 continue
             if 200 <= code < 400:
                 public.append(entry['name'])

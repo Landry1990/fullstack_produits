@@ -2,6 +2,149 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-22 — Revue de code + correctifs (caisse tactile, échéances, périmes)
+
+Revue complète des changements non commités (2 sous-agents) puis corrections :
+
+- **Fix réel « Échéancier »** : les hooks `useCommandes.ts` corrigés
+  précédemment sont du code mort — la page Commandes passe par
+  `useCommandeActions.ts`. Ajout de l'invalidation
+  `['dashboard','echeances']` dans `handleCloturerCommande` et
+  `handleAnnulerReception` (le widget se rafraîchit désormais
+  vraiment après réception/annulation).
+- `CaisseTouchGrid` : borne de pagination ajoutée (retour page 1 si la
+  liste rétrécit — même logique que `FacturesTable`) ; `part_client`
+  `!== null` → `!= null` (évite `NaN F` si `undefined`), idem
+  `FacturesTable`.
+- `Numpad` : la touche ⏎ n'est plus rendue quand `onEnter` est absent
+  (ex. `CouponGenerateModal`) ; `0`/`00` s'élargissent à `col-span-2`.
+- `useIsTouchDevice` : état initial paresseux (`maxTouchPoints` /
+  `pointer:coarse`) — supprime le flash du tableau dense sur tactile.
+- `Perimes` : sélecteur de période pour « Pertes par mois » (6/12/24 mois,
+  `periode_mois` n'est plus en dur à 24) + clé `perimes.monthly.period`
+  fr/en.
+- Backend : suppression des instructions mortes laissées par la passe
+  ruff F841 (`bulk_actions_mixin.py` bloc queryset inutilisé +
+  `import Max`, `test_mise_en_place.py` `date.today()` nu,
+  `test_inventory_consistency.py` `sum(...)` nu).
+
+Vérif : `eslint` + `tsc --noEmit` propres, locales JSON valides,
+`py_compile` OK, tests `test_mise_en_place` + `test_inventory_consistency`
+**15/15 OK**.
+
+## 2026-12-22 — Doc : plan haute disponibilité (serveur auxiliaire)
+
+Nouveau `docs/agent/haute-disponibilite.md` : failover d'un serveur
+auxiliaire si le principal ne démarre pas / tombe en panne, avec
+priorité rendue au retour. La config PG actuelle (`wal_level=replica`,
+`archive_mode=on`) permet déjà le streaming. Options A (standby
+manuel, recommandée) / B (semi-auto watchdog) / C (Patroni) +
+checklist promotion, `pg_rewind`, bascule réseau 2 IPs, points zenith
+(licence hardware, wal_archive à shipper). Statut : **prévisionnel**.
+
+## 2026-12-22 — Postgres : cache dimensionné pour la croissance
+
+Contexte : 10 postes simultanés visés, la DB pharma grossit vite
+(MouvementStock, Facture, AuditLog). Limite conteneur inchangée (2G).
+
+- `shared_buffers` 256MB → **512MB** (~25 % de la limite, couvre une
+  DB jusqu'à ~1-2 GB en cache partagé ; mesuré : 287 MB aujourd'hui).
+- `effective_cache_size` 1GB → **1,5GB** (cohérent avec la limite 2G).
+- `maintenance_work_mem` 64MB → **128MB** (VACUUM/CREATE INDEX plus
+  rapides sur les grosses tables).
+- `work_mem=16MB` et `max_connections=300` inchangés — 10 postes ≈
+  20-50 connexions réelles, très loin du plafond.
+- Fichiers : `docker-compose.yml` + `docker-compose.prod.yml`.
+  Dev appliqué (db recréée) ; **prod : pris au prochain déploiement client**.
+
+## 2026-12-22 — Fix : « Échéancier prioritaire » pas rafraîchi après un règlement
+
+Symptôme : après un règlement fournisseur, le widget dashboard gardait
+les anciennes échéances (cache React Query `['dashboard','echeances']`,
+staleTime 5 min, jamais invalidé).
+
+- `useInvalidateSupplierDashboard` (`hooks/useSupplierDashboard.ts`)
+  invalide désormais aussi `['dashboard','echeances']` — couvre
+  `createPaiement` et `deletePaiement` (`useFinanceFournisseurs`).
+- `useClotureCommande` et `useAnnulerReception`
+  (`hooks/useCommandes.ts`) : même invalidation (une réception crée la
+  dette, son annulation la supprime).
+
+## 2026-12-22 — Backend : passe ruff ciblée (95 problèmes → 0)
+
+`ruff check` (0.17.6, venv `backend/my_env01`) sur règles ciblées
+`F401,F841,F811,F541,RUF100,S112` — ~52 fichiers, diffs minimaux :
+
+- **F401/F811** : imports inutilisés ou redéfinis supprimés (~70 sites).
+  Exception : `apps.py` `ready()` — imports signals à effet de bord
+  marqués `# noqa: F401` (les retirer casserait l'enregistrement des
+  handlers).
+- **F841** : variables assignées jamais utilisées (`--unsafe-fixes`,
+  l'expression à effet de bord est conservée) — ex. `latest_cp_dates`
+  dans `bulk_actions_mixin.py`.
+- **S112** (`try/except: continue`) : 8 sites volontaires (smoke tests,
+  catégories optionnelles purge/audit_indexes) → `# noqa: S112` avec
+  justification.
+- **F541/RUF100** : f-string sans placeholder, directives noqa mortes.
+- Vérif : `py_compile` OK, `manage.py test` smoke (crash/routes/post/
+  documents) **13/13 OK**.
+
+## 2026-12-21 — Frontend : lint et typecheck à zéro
+
+- **3 erreurs `tsc --noEmit`** corrigées : `aria-label`/`title` en
+  `string | null` (`CaisseTouchGrid`, `PageTitle` → `?? undefined`),
+  `decode_range(ws['!ref'])` → fallback `'A1'` (`excelExport.ts`).
+- **12 warnings eslint** corrigés : deps `react-hooks/exhaustive-deps`
+  (`useCallback` pour fetchEcheances/fetchTVAs, `useMemo` pour
+  allProducts, deps `t`/`user`/`pendingSales`, suppression deps
+  inutiles `clientsHook`/`ui`), directive disable inutilisée
+  (`usePrint`), `react-refresh/only-export-components` (export nommé
+  dans `ErrorBoundary`, helper `admin()` étendu dans `routes.tsx`).
+- `eslint.config.js` : `coverage/` ajouté aux ignores (fichiers générés).
+- Résultat : `npm run lint` 0 problème, `tsc` exit 0.
+
+## 2026-12-20 — Périmés : pertes par mois dans le Dashboard
+
+Objectif : voir le montant des périmés sortis du stock par mois, avec le
+détail produits et un export Excel.
+
+- Backend : action `stock-adjustments/perimes_par_mois/`
+  (`api/views/stocks/adjustments.py`) — ajustements `PERIME` groupés par
+  mois de **péremption du lot** (`stock_lot__date_expiration`), pas de
+  sortie : un lot expiré en nov. destocké en déc. compte en novembre.
+  Valorisés au **prix d'achat** du lot
+  (`-quantity_change × price_cost` : sorties en positif, remises en stock
+  « Annulation sortie périmée » en déduction du mois). Param
+  `?periode_mois=` (défaut 12, max 120), items détaillés inline par mois.
+- Frontend `Perimes.tsx`, onglet Dashboard : carte « Pertes par mois »
+  entre Prévisions et Top Produits — tableau des mois (opérations, qté
+  nette, valeur coût), ligne cliquable → toggle affichant le détail
+  (produit cliquable, lot, date, badge « Remise en stock », qté, valeur).
+  Bouton Excel : export de toutes les lignes (mois, date, produit, lot,
+  expiration, type, qté, valeur) + ligne TOTAL, via `exportToExcel`
+  existant.
+- i18n `perimes.monthly.*` en fr et en (`locales/{fr,en}/stock.json`).
+
+## 2026-12-18 — Caisse centralisée : adaptation écrans tactiles
+
+Objectif : rendre la caisse centralisée utilisable au doigt sur tout
+terminal tactile (borne POS, PC tactile, tablette — toute taille).
+
+- `src/hooks/useIsTouchDevice.ts` : détection `navigator.maxTouchPoints
+  > 0 || pointer:coarse` (couvre les portables tactiles hybrides dont le
+  pointeur principal reste la souris).
+- `src/components/ui/Numpad.tsx` : pavé numérique tactile (chiffres,
+  `00`, `.`, C, ⌫, ⏎=ajouter), clés 48 px, état contrôlé par `value`/
+  `onChange`.
+- `PaymentModal` (caisse) + `CouponGenerateModal` : numpad affiché sous
+  le champ montant quand `isTouch` ; `inputMode="none"` sur le champ pour
+  supprimer le clavier virtuel OS en doublon (le clavier physique/scanner
+  reste fonctionnel). La touche ⏎ reproduit la logique Entrée
+  (montant < reste → choix du mode ; sinon ajout direct).
+- `FacturesTable` : sur écran tactile, lignes `py-4` (~56 px), bouton
+  « Encaisser » `h-11`, menu actions `size-11`, suppression coupon
+  `size-8` — cibles ≥ 44 px. Rien ne change sur écran non tactile.
+
 ## 2026-12-18 — Rollout pharmaco MQ chez les clients installés
 
 Objectif : activer monographies/contre-indications/interactions chez les

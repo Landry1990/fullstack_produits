@@ -47,5 +47,8 @@ export function useInvalidateSupplierDashboard() {
     const queryClient = useQueryClient();
     return () => {
         queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+        // Widget « Échéancier prioritaire » du dashboard principal : un
+        // règlement fournisseur change aussi ses montants/statuts.
+        queryClient.invalidateQueries({ queryKey: ['dashboard', 'echeances'] });
     };
 }

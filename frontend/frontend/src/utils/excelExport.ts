@@ -99,7 +99,7 @@ export function exportToExcel(
     // Style du tableau : bordures fines sur toutes les cellules + en-tête bleu.
     const thinSide = { style: 'thin', color: { rgb: 'FFBFBFBF' } } as const;
     const tableBorder = { top: thinSide, bottom: thinSide, left: thinSide, right: thinSide };
-    const range = XLSX.utils.decode_range(ws['!ref']);
+    const range = XLSX.utils.decode_range(ws['!ref'] ?? 'A1');
     for (let r = dataStartRow; r <= range.e.r; r++) {
         for (let c = range.s.c; c <= range.e.c; c++) {
             const addr = XLSX.utils.encode_cell({ r, c });

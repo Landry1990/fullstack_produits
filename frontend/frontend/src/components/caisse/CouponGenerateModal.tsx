@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import PremiumModal from '../common/PremiumModal'
+import { Numpad } from '../ui/Numpad'
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice'
 
 interface CouponGenerateModalProps {
   isOpen: boolean
@@ -23,6 +25,7 @@ export function CouponGenerateModal({
   loading = false
 }: CouponGenerateModalProps) {
   const { t } = useTranslation('caisse')
+  const isTouch = useIsTouchDevice()
 
   return (
     <PremiumModal
@@ -57,12 +60,20 @@ export function CouponGenerateModal({
           <input
             id="coupon-amount"
             type="number"
+            inputMode={isTouch ? 'none' : 'numeric'}
             className="w-full h-12 rounded-lg border border-slate-200 bg-white px-3 text-2xl font-bold text-center text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             placeholder={t('coupons.generate_modal.amount_placeholder')}
             value={montant}
             onChange={(e) => onMontantChange(e.target.value)}
             autoFocus
           />
+          {isTouch && (
+            <Numpad
+              className="mt-3"
+              value={montant}
+              onChange={onMontantChange}
+            />
+          )}
         </div>
 
         <div className="w-full mb-4">

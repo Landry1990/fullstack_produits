@@ -92,4 +92,6 @@ class ErrorBoundary extends Component<Props, State> {
   }
 }
 
-export default withTranslation('common')(ErrorBoundary);
+const TranslatedErrorBoundary = withTranslation('common')(ErrorBoundary);
+
+export default TranslatedErrorBoundary;

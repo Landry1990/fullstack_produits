@@ -19,7 +19,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from api.models import PharmacySettings, StockLot
+from api.models import PharmacySettings
 from api.tests.factories import TestDataFactory
 from api.utils.expiry import expired_before, is_expired
 
@@ -93,7 +93,7 @@ class ExpiryCutoffSaleTestCase(TestCase):
         self.produit.refresh_from_db()
 
     def _make_sale(self, quantity=10):
-        session = self.factory.create_session_caisse(user=self.user)
+        self.factory.create_session_caisse(user=self.user)
         client = self.factory.create_client()
         payload = {
             'client': client.id,

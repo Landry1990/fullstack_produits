@@ -15,7 +15,6 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from api.models import (
-    Facture,
     FactureProduitAllocation,
     MouvementStock,
     StockAdjustment,
@@ -45,7 +44,7 @@ class ExpiredLotHandlingTestCase(TestCase):
 
     def _make_sale(self, produit, quantity=3):
         """Helper: finalise une vente et retourne la facture."""
-        session = self.factory.create_session_caisse(user=self.user)
+        self.factory.create_session_caisse(user=self.user)
         client = self.factory.create_client()
         payload = {
             'client': client.id,

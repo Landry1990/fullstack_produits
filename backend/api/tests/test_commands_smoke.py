@@ -22,7 +22,6 @@ Lancer :
     docker exec fullstack_produits-backend-1 \\
         python manage.py test api.tests.test_commands_smoke -v 2 --noinput
 """
-import os
 from io import StringIO
 
 from django.core.management import call_command, get_commands, load_command_class
@@ -159,7 +158,7 @@ class CommandsSmokeTest(TestCase):
         for name in app_commands:
             try:
                 load_command_class('api', name)
-            except Exception as exc:  # noqa: BLE001 — on collecte tout
+            except Exception as exc:
                 failures.append(f'{name}: {type(exc).__name__}: {exc}')
 
         print(f'\n[CMD] {len(app_commands)} commandes api détectées')
@@ -182,7 +181,7 @@ class CommandsSmokeTest(TestCase):
                 controlled.append(f'{name}: {exc}')
             except SystemExit as exc:
                 controlled.append(f'{name}: SystemExit({exc.code})')
-            except Exception as exc:  # noqa: BLE001 — crash = échec du test
+            except Exception as exc:
                 crashes.append(f'{name}: {type(exc).__name__}: {exc}')
 
         print(f'\n[CMD] {len(SAFE_RUN)} commandes exécutées')
@@ -208,7 +207,7 @@ class CommandsSmokeTest(TestCase):
                 silent_success.append(name)
             except (CommandError, SystemExit, EOFError):
                 pass  # échec bruyant attendu
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 crashes.append(f'{name}: {type(exc).__name__}: {exc}')
 
         self.assertEqual(

@@ -16,7 +16,6 @@ On verifie que l'endpoint accepte ce format et cree la facture correctement.
 from decimal import Decimal
 
 from django.urls import reverse
-from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -26,7 +25,6 @@ from ..models import (
     FactureProduitAllocation,
     MouvementStock,
     Promis,
-    StockLot,
     StockObligation,
 )
 from .factories import TestDataFactory

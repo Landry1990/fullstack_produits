@@ -22,7 +22,6 @@ Lancer :
 """
 from django.core.cache import cache
 from django.urls import URLPattern, URLResolver, reverse
-from rest_framework import status
 from rest_framework.test import APITestCase
 
 from api import urls as api_urls
@@ -417,12 +416,12 @@ class PostSmokeTest(APITestCase):
             kwargs = flow['kwargs'](self) if flow['kwargs'] else None
             try:
                 url = self._reverse(flow['route'], kwargs)
-            except Exception:
+            except Exception:  # noqa: S112 — route irrésolvable : on l'ignore
                 continue
             try:
                 if self.client.post(url, {}, format='json').status_code < 400:
                     public.append(flow['id'])
-            except Exception:
+            except Exception:  # noqa: S112 — endpoint en échec ≠ accessible sans auth
                 continue
         self.assertFalse(
             public, f'Endpoints métier accessibles sans auth : {public}'

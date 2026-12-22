@@ -57,7 +57,7 @@ def collect_extra_data(date_debut, date_fin, lang: str | None = None):
     if not lang:
         lang = get_document_language()
 
-    from django.db.models import Count, DecimalField, F, Q, Sum
+    from django.db.models import Count, Q, Sum
     from django.db.models.functions import Coalesce
     from django.utils import timezone
 

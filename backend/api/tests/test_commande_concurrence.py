@@ -24,14 +24,13 @@ Protections vérifiées :
   avec clôturer/annuler_reception).
 """
 import threading
-from decimal import Decimal
 
 from django.test import TransactionTestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 
-from ..models import Commande, CommandeProduit, MouvementStock, Produit, StockLot
+from ..models import Commande, CommandeProduit, Produit, StockLot
 from .factories import TestDataFactory
 
 
@@ -152,7 +151,7 @@ class CancelThenRecloseTests(_CommandeBase, APITestCase):
             name='Produit B', stock=0, cost_price=100, selling_price=300,
             use_lot_management=True,
         )
-        item2 = CommandeProduit.objects.create(
+        CommandeProduit.objects.create(
             commande=self.commande, produit=produit2, quantity=3,
             price=100, price_cost=100,
         )

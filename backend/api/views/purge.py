@@ -494,8 +494,8 @@ class PurgeViewSet(ViewSet):
                 continue
             try:
                 count = entry['queryset'].count()
-            except Exception:
-                continue  # Catégorie optionnelle indisponible (ex: table sessions absente)
+            except Exception:  # noqa: S112 — Catégorie optionnelle indisponible (ex: table sessions absente)
+                continue
             categories.append({
                 'key': entry['key'],
                 'label': entry['label'],

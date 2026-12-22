@@ -14,11 +14,9 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from ..models import (
-    Commande,
     HistoriqueTransformation,
     MouvementStock,
     RelationTransformation,
-    StockLot,
 )
 from .factories import TestDataFactory
 

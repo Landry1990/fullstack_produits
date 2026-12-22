@@ -15,9 +15,7 @@ from rest_framework.test import APITestCase
 
 from ..models import (
     Caisse,
-    FactureProduit,
     FactureProduitAllocation,
-    StockLot,
 )
 from .factories import TestDataFactory
 

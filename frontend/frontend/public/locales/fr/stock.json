@@ -126,6 +126,30 @@
             "lots_count": "{{count}} lots",
             "potential_risk": "Valeur vente potentielle à risque"
         },
+        "monthly": {
+            "title": "Pertes par mois de péremption",
+            "period": "Période",
+            "export": "Excel",
+            "empty": "Aucune sortie de périmés sur la période",
+            "error_loading": "Erreur chargement des pertes mensuelles",
+            "total": "TOTAL",
+            "excel_sheet": "Pertes mensuelles",
+            "col_month": "Mois",
+            "col_date": "Date",
+            "col_product": "Produit",
+            "col_lot": "Lot",
+            "col_expiration": "Expiration",
+            "col_type": "Type",
+            "col_operations": "Opérations",
+            "col_qty": "Qté",
+            "col_value": "Valeur (Coût)",
+            "exp_badge": "Exp.",
+            "exit_on": "Sortie le",
+            "sens": {
+                "sortie": "Sortie",
+                "retour": "Remise en stock"
+            }
+        },
         "top_perimes": "Produits Périmés en Stock",
         "risk_lots": "Lots à Risque",
         "no_result": "Aucun lot à risque trouvé",

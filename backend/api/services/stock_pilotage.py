@@ -23,7 +23,6 @@ VMD résiduelle subsiste (dormant_stock_days < 90 j configuré).
 """
 import math
 from datetime import timedelta
-from decimal import Decimal
 
 from django.core.cache import cache
 from django.db.models import Exists, OuterRef, Q, Sum

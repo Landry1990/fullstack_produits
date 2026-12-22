@@ -420,7 +420,7 @@ class InteractionsUploadCsvTest(InteractionsBase):
         self.assertIn('Ligne 2', resp.data['errors'][0])
 
     def test_csv_meme_substance_skippee(self):
-        s = self.sub('MEME')
+        self.sub('MEME')
         resp = self.upload(
             "substance_a,substance_b,gravity,description\n"
             "MEME,meme,PRECAUTION,Même substance\n"

@@ -9,11 +9,9 @@ from rest_framework.test import APITestCase
 from api.models import (
     Avoir,
     Commande,
-    CommandeProduit,
     LigneAvoir,
     MouvementStock,
     OrderSchedule,
-    Produit,
     StockLot,
 )
 from api.services.auto_order import create_order_from_suggestions

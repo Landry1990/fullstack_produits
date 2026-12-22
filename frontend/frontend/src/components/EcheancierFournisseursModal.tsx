@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo } from 'react';
+﻿import { useState, useEffect, useMemo, useCallback } from 'react';
 import api from '../services/api';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '../utils/formatters';
@@ -71,15 +71,7 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('TOUS');
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchEcheances();
-      setSearchTerm('');
-      setStatusFilter('TOUS');
-    }
-  }, [isOpen]);
-
-  async function fetchEcheances() {
+  const fetchEcheances = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -91,7 +83,15 @@ export default function EcheancierFournisseursModal({ isOpen, onClose, onPointer
     } finally {
       setLoading(false);
     }
-  }
+  }, [t]);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchEcheances();
+      setSearchTerm('');
+      setStatusFilter('TOUS');
+    }
+  }, [isOpen, fetchEcheances]);
 
   const filteredEcheances = useMemo(() => {
     return echeances.filter(e => {

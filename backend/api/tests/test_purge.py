@@ -23,7 +23,6 @@ from ..models import (
     Caisse,
     Facture,
     FactureProduit,
-    MouvementCaisse,
     Produit,
 )
 from .factories import TestDataFactory as F

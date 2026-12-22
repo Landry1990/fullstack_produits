@@ -141,7 +141,6 @@ class Command(BaseCommand):
         # Précharger les substances existantes
         existing = {self._normalize(s.nom): s for s in Substance.objects.all()}
         created_count = 0
-        updated_count = 0
 
         # Créer/maj depuis MQ_MONOG nommés
         to_create = []

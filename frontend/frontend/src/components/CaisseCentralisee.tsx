@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext'
 import { usePharmacySettings } from '../hooks/usePharmacySettings'
 import type { Facture, TicketCaisse, CouponMonnaie } from '../types'
 import { FacturesTable } from './caisse/FacturesTable'
+import { CaisseTouchGrid } from './caisse/CaisseTouchGrid'
 import { CouponPanel } from './caisse/CouponPanel'
 import { CaisseModals } from './caisse/CaisseModals'
 import PremiumModal from './common/PremiumModal'
@@ -27,6 +28,7 @@ import { CaisseHeader } from './caisse/CaisseHeader'
 import { CaisseStatsCards } from './caisse/CaisseStatsCards'
 import { SessionRecapBar } from './caisse/SessionRecapBar'
 import { useConfirm } from '../hooks/useConfirm'
+import { useIsTouchDevice } from '../hooks/useIsTouchDevice'
 import { logger } from '../utils/logger'
 
 export default function CaisseCentralisee() {
@@ -34,6 +36,7 @@ const _queryClient = useQueryClient()
   const { t } = useTranslation('caisse')
 const _navigate = useNavigate()
   const confirm = useConfirm()
+  const isTouch = useIsTouchDevice()
   const { user } = useAuth()
   const { settings: pharmacySettings } = usePharmacySettings()
   const [facturesEnAttente, setFacturesEnAttente] = useState<Facture[]>([])
@@ -488,29 +491,47 @@ const _navigate = useNavigate()
         {/* Table Card */}
         <div className="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col min-h-0">
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-            <FacturesTable
-              sortedFactures={sortedFactures}
-              loading={loading}
-              selectedRowIndex={selectedRowIndex}
-              onSelectRow={setSelectedRowIndex}
-              onEncaisser={handleEncaisser}
-              onRemoveCoupon={handleRetirerCouponWrapper}
-              onModify={handleModifier}
-              onCancel={handleAnnuler}
-              onApplyCoupon={openCouponSelectionForFacture}
-              onUpdateProductQuantity={handleUpdateProductQuantity}
-              onRemoveProduct={handleRemoveProduct}
-              couponsParFacture={couponsParFacture}
-              user={user}
-              myActivePoste={myActivePoste}
-              selectedIds={selectedFactureIds}
-              onToggleSelect={toggleSelectFacture}
-              onSelectAll={selectAllFactures}
-              forcePreviewFactureId={previewFactureId}
-              onPreviewClosed={() => setPreviewFactureId(null)}
-            />
+            {isTouch ? (
+              <CaisseTouchGrid
+                sortedFactures={sortedFactures}
+                loading={loading}
+                onEncaisser={handleEncaisser}
+                onRemoveCoupon={handleRetirerCouponWrapper}
+                onModify={handleModifier}
+                onCancel={handleAnnuler}
+                onApplyCoupon={openCouponSelectionForFacture}
+                couponsParFacture={couponsParFacture}
+                user={user}
+                myActivePoste={myActivePoste}
+                selectedIds={selectedFactureIds}
+                onToggleSelect={toggleSelectFacture}
+              />
+            ) : (
+              <FacturesTable
+                sortedFactures={sortedFactures}
+                loading={loading}
+                selectedRowIndex={selectedRowIndex}
+                onSelectRow={setSelectedRowIndex}
+                onEncaisser={handleEncaisser}
+                onRemoveCoupon={handleRetirerCouponWrapper}
+                onModify={handleModifier}
+                onCancel={handleAnnuler}
+                onApplyCoupon={openCouponSelectionForFacture}
+                onUpdateProductQuantity={handleUpdateProductQuantity}
+                onRemoveProduct={handleRemoveProduct}
+                couponsParFacture={couponsParFacture}
+                user={user}
+                myActivePoste={myActivePoste}
+                selectedIds={selectedFactureIds}
+                onToggleSelect={toggleSelectFacture}
+                onSelectAll={selectAllFactures}
+                forcePreviewFactureId={previewFactureId}
+                onPreviewClosed={() => setPreviewFactureId(null)}
+              />
+            )}
           </div>
-          {/* Keyboard Shortcuts Footer */}
+          {/* Keyboard Shortcuts Footer — masqué en tactile */}
+          {!isTouch && (
           <div className="p-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-400 bg-white">
             <div className="flex items-center gap-1">
               <Keyboard className="size-3.5" />
@@ -526,6 +547,7 @@ const _navigate = useNavigate()
               <span><kbd className="inline-block px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-caption font-mono">Esc</kbd> {t('shortcuts.close')}</span>
             </div>
           </div>
+          )}
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import type { TVA } from '../types';
@@ -10,7 +10,7 @@ export function useTVA() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const fetchTVAs = async (signal?: AbortSignal) => {
+    const fetchTVAs = useCallback(async (signal?: AbortSignal) => {
         try {
             setLoading(true);
             const response = await api.get('tva/', { signal });
@@ -25,7 +25,7 @@ export function useTVA() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [t]);
 
     const addTVA = async (taux: string, libelle: string) => {
         try {
@@ -81,7 +81,7 @@ export function useTVA() {
         const controller = new AbortController();
         fetchTVAs(controller.signal);
         return () => controller.abort();
-    }, []);
+    }, [fetchTVAs]);
 
     return { tvaList, loading, error, addTVA, updateTVA, deleteTVA, refreshTVAs: fetchTVAs };
 }

@@ -134,5 +134,5 @@ def build_snapshot(cloture):
             'produits': produits,
             'totaux': {key: format(value, '.2f') for key, value in totals.items()},
         }
-    except Exception:  # noqa: BLE001 — l'archivage ne doit jamais bloquer la clôture
+    except Exception:
         return None

@@ -193,7 +193,6 @@ function usePrint(): UsePrintReturn {
         </p>
       </div>
     `;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings, docLocale, docT]);
 
   /**

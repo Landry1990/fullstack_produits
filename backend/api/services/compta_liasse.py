@@ -9,7 +9,6 @@ SYSCOHADA révisé (bilan actif AD…BZ, passif CA…DZ ; résultat TA…XF).
 Usage : EcritureComptableViewSet.export_document?type=liasse
 """
 
-from collections import OrderedDict
 from decimal import Decimal
 
 from django.db.models import F, Sum

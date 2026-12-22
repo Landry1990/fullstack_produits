@@ -6,6 +6,8 @@ import type { Facture, CouponMonnaie } from '../../types'
 import PremiumModal from '../common/PremiumModal'
 import { getCaissePaymentModes, getPaymentModeLabel } from '../../config/paymentModes'
 import { usePharmacySettings } from '../../hooks/usePharmacySettings'
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice'
+import { Numpad } from '../ui/Numpad'
 import CashChangeAssistant from './CashChangeAssistant'
 import { formatCurrencyPrecise } from '../../utils/formatters'
 
@@ -28,6 +30,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 }) => {
   const { t } = useTranslation('caisse')
   const { settings } = usePharmacySettings()
+  const isTouch = useIsTouchDevice()
   const [montantPaye, setMontantPaye] = useState('')
   const [modePaiement, setModePaiement] = useState('especes')
   const [paiements, setPaiements] = useState<{ mode: string; montant: number }[]>([])
@@ -145,6 +148,18 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     modeBtnRefs.current[0]?.focus()
   }
 
+  // Entrée / ⏎ du pavé : montant insuffisant → choix du mode de règlement ;
+  // montant suffisant → ajout direct avec le mode sélectionné.
+  const handleAmountSubmit = () => {
+    const montant = Number(montantPaye)
+    if (!Number.isFinite(montant) || montant <= 0) return
+    if (montant < resteReel) {
+      focusFirstModeBtn()
+    } else {
+      handleAddPayment()
+    }
+  }
+
   const handleModeKeyDown = (e: React.KeyboardEvent, index: number) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -193,7 +208,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       footer={
         <div className="flex justify-end gap-3 w-full">
           <button
-            className="inline-flex items-center justify-center h-11 px-6 rounded-lg text-base font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+            className={`inline-flex items-center justify-center ${isTouch ? 'h-14 px-8 text-lg' : 'h-11 px-6 text-base'} rounded-lg font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors`}
             onClick={onClose}
             disabled={loading}
           >
@@ -202,7 +217,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           <button
             ref={validateBtnRef}
             onClick={handleConfirm}
-            className={`inline-flex items-center justify-center h-11 px-6 rounded-lg text-base font-semibold transition-colors ${peutValider ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}
+            className={`inline-flex items-center justify-center ${isTouch ? 'h-14 px-8 text-lg' : 'h-11 px-6 text-base'} rounded-lg font-semibold transition-colors ${peutValider ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}
             disabled={loading || !peutValider}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && peutValider && !loading) {
@@ -267,23 +282,14 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 id="payment-amount"
                 type="number"
                 min={0}
+                inputMode={isTouch ? 'none' : 'numeric'}
                 className="w-full h-14 px-4 rounded-xl border-2 border-slate-200 bg-white text-right font-mono text-2xl font-semibold text-slate-800 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all"
                 value={montantPaye}
                 onChange={(e) => setMontantPaye(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault()
-                    const montant = Number(montantPaye)
-                    if (!Number.isFinite(montant) || montant <= 0) return
-                    if (montant < resteReel) {
-                      // Montant insuffisant: focus sur les modes de règlement
-                      // L'utilisateur choisira un mode avec Entrée, puis le focus
-                      // reviendra ici automatiquement avec le nouveau reste.
-                      focusFirstModeBtn()
-                    } else {
-                      // Montant suffisant (>= reste): ajout direct avec le mode par défaut
-                      handleAddPayment()
-                    }
+                    handleAmountSubmit()
                   }
                 }}
                 placeholder="0"
@@ -300,6 +306,16 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               <Plus className="size-7" />
             </button>
           </div>
+
+          {/* Pavé numérique tactile (écrans sans clavier) */}
+          {isTouch && (
+            <Numpad
+              value={montantPaye}
+              onChange={setMontantPaye}
+              onEnter={handleAmountSubmit}
+              disabled={loading}
+            />
+          )}
 
           {modePaiement === 'especes' && paymentModes.some(mode => mode.value === 'especes') && (
             <CashChangeAssistant
@@ -330,7 +346,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   key={m.value}
                   ref={(el) => { modeBtnRefs.current[idx] = el }}
                   type="button"
-                  className={`px-4 py-2.5 text-sm font-semibold rounded-lg border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 ${
+                  className={`${isTouch ? 'px-6 h-14 text-base' : 'px-4 py-2.5 text-sm'} font-semibold rounded-lg border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 ${
                     modePaiement === m.value
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -363,7 +379,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                     <span className="font-mono font-bold text-lg text-slate-800">{p.montant} {t('common:currency_symbol', 'F')}</span>
                     <button
                       onClick={() => handleRemovePayment(idx)}
-                      className="inline-flex items-center justify-center size-7 rounded text-red-500 hover:bg-red-50 transition-colors text-lg"
+                      className={`inline-flex items-center justify-center ${isTouch ? 'size-11' : 'size-7'} rounded text-red-500 hover:bg-red-50 transition-colors text-lg`}
                       aria-label={t('payment.remove')}
                     >
                       <X className="size-4" />

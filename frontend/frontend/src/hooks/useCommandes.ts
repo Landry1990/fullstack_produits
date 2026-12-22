@@ -140,6 +140,7 @@ export const useClotureCommande = () => {
         },
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: ['commandes'] });
+            queryClient.invalidateQueries({ queryKey: ['dashboard', 'echeances'] });
             queryClient.setQueryData(['commande', result.commande.id], result.commande);
         },
     });
@@ -172,6 +173,7 @@ export const useAnnulerReception = () => {
         },
         onSuccess: (result) => {
             queryClient.invalidateQueries({ queryKey: ['commandes'] });
+            queryClient.invalidateQueries({ queryKey: ['dashboard', 'echeances'] });
             queryClient.setQueryData(['commande', result.commande.id], result.commande);
         },
     });

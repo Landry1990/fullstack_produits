@@ -18,7 +18,6 @@ from ..models import (
     FactureProduitAllocation,
     MouvementStock,
     PosteVente,
-    StockLot,
 )
 from .factories import TestDataFactory
 

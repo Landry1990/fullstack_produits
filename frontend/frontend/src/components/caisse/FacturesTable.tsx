@@ -32,6 +32,7 @@ import { EmptyState } from '../ui/EmptyState'
 import PaginationControls from '../ui/PaginationControls'
 import SkeletonTable from '../ui/SkeletonTable'
 import { useConfirm } from '../../hooks/useConfirm'
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice'
 
 interface FacturesTableProps {
   sortedFactures: Facture[]
@@ -98,6 +99,10 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
 }) => {
   const { t, i18n } = useTranslation('caisse')
   const confirm = useConfirm()
+  const isTouch = useIsTouchDevice()
+  // Cibles tactiles ≥ 48 px : lignes et boutons agrandis sur écran tactile
+  const cellPad = isTouch ? 'px-3 py-4' : 'px-3 py-2'
+  const actionBtnSize = isTouch ? 'size-11' : 'size-8'
   const [previewFacture, setPreviewFacture] = useState<Facture | null>(null)
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
@@ -215,12 +220,12 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
               // Récupérer le coupon appliqué à CETTE facture spécifique
               const couponPourCetteFacture = couponsParFacture[facture.id]
               const montantAPayer = Math.round(
-                (facture.part_client !== null
+                (facture.part_client != null
                   ? Number(facture.part_client)
                   : Number(facture.total_ttc))
                 - (couponPourCetteFacture ? Number(couponPourCetteFacture.montant) : 0)
               )
-              const hasTiersPayant = facture.part_client !== null && facture.part_client !== undefined && Number(facture.part_client) >= 0 && Number(facture.part_client) < Number(facture.total_ttc)
+              const hasTiersPayant = facture.part_client != null && Number(facture.part_client) >= 0 && Number(facture.part_client) < Number(facture.total_ttc)
               const isSelected = index === selectedRowIndex
               
               const isChecked = selectedIds ? selectedIds.has(facture.id) : false
@@ -246,7 +251,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   }}
                 >
                   {onToggleSelect && (
-                    <TableCell className="px-3 py-2 text-center" onClick={(e) => e.stopPropagation()}>
+                    <TableCell className={`${cellPad} text-center`} onClick={(e) => e.stopPropagation()}>
                       <Checkbox
                         checked={isChecked}
                         onCheckedChange={() => { if (onToggleSelect) onToggleSelect(facture.id) }}
@@ -254,12 +259,12 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       />
                     </TableCell>
                   )}
-                  <TableCell className="px-3 py-2">
+                  <TableCell className={`${cellPad}`}>
                     <span className="inline-flex items-center justify-center min-w-[1.75rem] px-2 h-6 rounded-md bg-slate-800 text-white text-xs font-bold shadow-sm">
                       {facture.session_ticket_number || '?'}
                     </span>
                   </TableCell>
-                  <TableCell className="px-3 py-2">
+                  <TableCell className={`${cellPad}`}>
                     <div className="font-bold text-sky-600">#{facture.numero_facture}</div>
                     {hasTiersPayant && (
                       <Badge variant="outline" className="bg-amber-100 text-amber-700 border-amber-200 mt-1 text-caption">{t('table.tiers_payant')}</Badge>
@@ -268,10 +273,10 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       <Badge variant="outline" className="bg-emerald-100 text-emerald-700 border-emerald-200 mt-1 text-caption">{t('table.coupon_applied')}</Badge>
                     )}
                   </TableCell>
-                  <TableCell className="px-3 py-2">
+                  <TableCell className={`${cellPad}`}>
                     <div className="truncate font-bold" title={facture.client_name || t('table.passerby_client')}>{facture.client_name || t('table.passerby_client')}</div>
                   </TableCell>
-                  <TableCell className="px-3 py-2 text-xs hidden lg:table-cell text-slate-600">
+                  <TableCell className={`${cellPad} text-xs hidden lg:table-cell text-slate-600`}>
                     <div className="font-medium">{new Date(facture.date).toLocaleDateString(dateLocale, {
                       day: '2-digit',
                       month: '2-digit',
@@ -282,7 +287,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       minute: '2-digit'
                     })}</div>
                   </TableCell>
-                  <TableCell className="hidden px-3 py-2 text-xs xl:table-cell">
+                  <TableCell className={`hidden ${cellPad} text-xs xl:table-cell`}>
                     <button
                       type="button"
                       className="block w-full truncate text-left font-medium text-sky-600 hover:text-sky-700 hover:underline"
@@ -297,10 +302,10 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       {getProductsSummary(facture)}
                     </button>
                   </TableCell>
-                  <TableCell className="hidden px-3 py-2 text-xs md:table-cell">
+                  <TableCell className={`hidden ${cellPad} text-xs md:table-cell`}>
                     <div className="truncate font-medium" title={facture.created_by_name || '-'}>{facture.created_by_name || '-'}</div>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap px-3 py-2 text-right font-mono text-lg font-bold text-slate-800">
+                  <TableCell className={`whitespace-nowrap ${cellPad} text-right font-mono text-lg font-bold text-slate-800`}>
                     {montantAPayer} {t('common:currency_symbol', 'F')}
                     {couponPourCetteFacture && (
                       <div className="text-xs font-normal text-slate-500 line-through flex items-center justify-end gap-1">
@@ -308,7 +313,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                          <Button
                           variant="ghost"
                           size="icon"
-                          className="size-4 text-red-500 hover:bg-red-50"
+                          className={`${isTouch ? 'size-8' : 'size-4'} text-red-500 hover:bg-red-50`}
                           onClick={(e) => {
                             e.stopPropagation()
                             onRemoveCoupon(facture.id)
@@ -322,14 +327,14 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       </div>
                     )}
                   </TableCell>
-                  <TableCell className="px-3 py-2 text-center">
+                  <TableCell className={`${cellPad} text-center`}>
                     <div className="flex justify-center items-center gap-2">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="size-8 shrink-0 text-slate-500 hover:text-slate-800"
+                            className={`${actionBtnSize} shrink-0 text-slate-500 hover:text-slate-800`}
                             onClick={(e) => e.stopPropagation()}
                             onDoubleClick={(e) => e.stopPropagation()}
                             title={t('table.actions')}
@@ -371,7 +376,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       <Button
                         variant="default"
                         size="sm"
-                        className="bg-emerald-600 text-white hover:bg-emerald-700 gap-1 shadow-sm h-8 px-3"
+                        className={`bg-emerald-600 text-white hover:bg-emerald-700 gap-1 shadow-sm ${isTouch ? 'h-11 px-4 text-base' : 'h-8 px-3'}`}
                         onClick={(e) => {
                           e.stopPropagation()
                           onEncaisser(facture)
@@ -467,13 +472,13 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
 
                       return (
                         <TableRow key={p.id ?? p.produit_id ?? p.produit ?? `row-${name}-${p.lot}`} className="group">
-                          <TableCell className="px-3 py-2">
+                          <TableCell className={`${cellPad}`}>
                             <div className="flex flex-col">
                               <span className="font-semibold text-slate-800">{name}</span>
                               {p.lot && <span className="text-caption text-slate-400">Lot: {p.lot}</span>}
                             </div>
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-center">
+                          <TableCell className={`${cellPad} text-center`}>
                             <div className="flex items-center justify-center gap-1">
                               {canModify ? (
                                 <>
@@ -517,9 +522,9 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                               )}
                             </div>
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-right font-mono text-sm text-slate-600">{Math.round(price)} {t('common:currency_symbol', 'F')}</TableCell>
-                          <TableCell className="px-3 py-2 text-right font-mono font-bold text-sm text-slate-800">{Math.round(qty * price)} {t('common:currency_symbol', 'F')}</TableCell>
-                          <TableCell className="px-3 py-2 text-right">
+                          <TableCell className={`${cellPad} text-right font-mono text-sm text-slate-600`}>{Math.round(price)} {t('common:currency_symbol', 'F')}</TableCell>
+                          <TableCell className={`${cellPad} text-right font-mono font-bold text-sm text-slate-800`}>{Math.round(qty * price)} {t('common:currency_symbol', 'F')}</TableCell>
+                          <TableCell className={`${cellPad} text-right`}>
                             {canModify && (
                               <Button
                                 variant="ghost"

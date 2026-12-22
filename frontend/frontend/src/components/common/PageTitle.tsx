@@ -21,7 +21,7 @@ export default function PageTitle() {
       <h1 className="truncate text-sm font-bold text-slate-800 sm:text-base">
         {t(page.titleKey)}
         {season && (
-          <span role="img" aria-label={greeting} title={greeting} className="ml-1.5">
+          <span role="img" aria-label={greeting ?? undefined} title={greeting ?? undefined} className="ml-1.5">
             {season === 'christmas' ? '🎄' : '🐣'}
           </span>
         )}

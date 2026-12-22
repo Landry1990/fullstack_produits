@@ -6,7 +6,6 @@ Covers: creation (CA, BOITES, POINTS), teams, point tiers, ranking endpoint,
 from datetime import timedelta
 from decimal import Decimal
 
-from django.test import TestCase
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -18,8 +17,6 @@ from ..models import (
     Facture,
     FactureProduit,
     FactureProduitAllocation,
-    Produit,
-    StockLot,
 )
 from .factories import TestDataFactory
 

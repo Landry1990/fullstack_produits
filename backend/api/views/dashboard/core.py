@@ -28,7 +28,6 @@ from ...models import (
     Client,
     Commande,
     Facture,
-    FactureProduitAllocation,
     ObjectifCommercial,
     Produit,
     Promis,

@@ -33,7 +33,7 @@ class ApiConfig(AppConfig):
         _tz.make_aware = _safe_make_aware
 
 
-        from . import (
+        from . import (  # noqa: F401 — imports à effet de bord (enregistrement des signals)
             cache_invalidation,
             cache_signals,
             signals_depot,

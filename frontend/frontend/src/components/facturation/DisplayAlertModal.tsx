@@ -43,10 +43,12 @@ export default function DisplayAlertModal({ alerts, onAcknowledge }: DisplayAler
         }
     }, [alerts, dismissed]);
 
+    const currentAlertId = alerts[0]?.id;
+
     // Reset checkbox when current alert changes
     useEffect(() => {
         setDontShowAgain(false);
-    }, [alerts[0]?.id]);
+    }, [currentAlertId]);
 
     const currentAlert = alerts[0];
 

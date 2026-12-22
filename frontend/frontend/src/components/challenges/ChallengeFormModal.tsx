@@ -162,7 +162,7 @@ const ChallengeFormModal: React.FC<Props> = ({ isOpen, onClose, challenge }) => 
     }, []);
 
     const allUsers = users ?? [];
-    const allProducts = productResults ?? [];
+    const allProducts = useMemo(() => productResults ?? [], [productResults]);
 
     // Sets for O(1) membership checks inside render loops
     const participantsSet = useMemo(() => new Set(form.participants), [form.participants]);

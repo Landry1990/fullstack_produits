@@ -9,7 +9,6 @@ couplée à un lot physique :
 import logging
 from decimal import Decimal
 
-from django.db import transaction
 from django.db.models import Case, F, IntegerField, Sum, When
 from django.utils import timezone
 

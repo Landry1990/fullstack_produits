@@ -388,7 +388,7 @@ class DocumentRoutesSmokeTest(APITestCase):
             try:
                 VALIDATORS[spec['expect']](_body(response))
                 results['OK'].append((name, spec['expect']))
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 results['FAIL'].append((name, f'contenu invalide: {exc}'))
 
         self._print_report('DOCUMENTS POST', results)
@@ -427,7 +427,7 @@ class DocumentRoutesSmokeTest(APITestCase):
         for name, spec in sorted(GET_DOCUMENT_ROUTES.items()):
             try:
                 response = self._fetch(name, spec)
-            except Exception:
+            except Exception:  # noqa: S112 — route irrésolvable : on l'ignore
                 continue
             if response.status_code < 400:
                 public.append(name)

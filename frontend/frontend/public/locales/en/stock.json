@@ -969,6 +969,30 @@
             "lots_count": "{{count}} lots",
             "potential_risk": "Potential sales value at risk"
         },
+        "monthly": {
+            "title": "Losses by expiration month",
+            "period": "Period",
+            "export": "Excel",
+            "empty": "No expired stock exit over the period",
+            "error_loading": "Error loading monthly losses",
+            "total": "TOTAL",
+            "excel_sheet": "Monthly losses",
+            "col_month": "Month",
+            "col_date": "Date",
+            "col_product": "Product",
+            "col_lot": "Lot",
+            "col_expiration": "Expiration",
+            "col_type": "Type",
+            "col_operations": "Operations",
+            "col_qty": "Qty",
+            "col_value": "Value (Cost)",
+            "exp_badge": "Exp.",
+            "exit_on": "Exited on",
+            "sens": {
+                "sortie": "Exit",
+                "retour": "Returned to stock"
+            }
+        },
         "top_perimes": "Expired Products in Stock",
         "risk_lots": "At-Risk Lots",
         "no_result": "No at-risk lot found",

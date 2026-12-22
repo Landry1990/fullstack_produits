@@ -18,7 +18,6 @@ Fenêtres « expire bientôt » : la borne basse (`date_expiration__gt/lte`)
 doit utiliser `expired_before()` pour ne pas mélanger lots déjà périmés
 avec lots « qui vont expirer ».
 """
-from datetime import timedelta
 
 
 def expired_before(today=None):

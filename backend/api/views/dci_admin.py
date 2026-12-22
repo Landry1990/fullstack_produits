@@ -44,7 +44,7 @@ def _run_mq_job(job_id, action_name):
     try:
         call_command(command, stdout=out, **kwargs)
         job['status'] = 'done'
-    except Exception as exc:  # noqa: BLE001 — remonter l'erreur dans l'UI
+    except Exception as exc:
         job['status'] = 'error'
         job['error'] = str(exc)
     finally:

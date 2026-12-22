@@ -117,3 +117,4 @@ Ne jamais (même pour débloquer un build) :
 | `operations.md` | Backup/restore DB, erreurs fréquentes et solutions, toasts, i18n |
 | `sauvegarde-cloud.md` | Sauvegarde off-site rclone (Drive/OneDrive), `backup-cloud`, `restore-cloud`, rétention cloud |
 | `parallelisation.md` | Quand/comment déléguer aux sous-agents, agent de contrôle final |
+| `haute-disponibilite.md` | Serveur auxiliaire/failover (réplication PG, promotion, switchback) — plan prévisionnel |

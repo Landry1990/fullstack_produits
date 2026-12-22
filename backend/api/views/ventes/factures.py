@@ -9,7 +9,6 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
-from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 
 from api.audit_helpers import log_audit
@@ -147,7 +146,6 @@ class FactureViewSet(
         )
         
         # FIX BUG: Utilisation de Subquery pour éviter le produit cartésien (multiplication des montants par le nombre d'articles)
-        from api.models import Caisse
         
         base_caisse_regle = Caisse.objects.filter(
             facture=OuterRef('pk'), 

@@ -4,7 +4,6 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.test import TestCase
 from rest_framework.exceptions import ValidationError
-from rest_framework.test import APIRequestFactory, force_authenticate
 
 from api.models import (
     CompteComptable, CreanceDouteuse, DepreciationStock,

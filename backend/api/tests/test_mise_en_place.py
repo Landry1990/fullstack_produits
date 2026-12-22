@@ -16,11 +16,9 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from ..models import (
-    Commande,
-    CommandeProduit,
     PaiementFournisseur,
 )
-from ..services.supplier_finance import build_supplier_schedule, build_supplier_detailed_schedule
+from ..services.supplier_finance import build_supplier_detailed_schedule
 from .factories import TestDataFactory
 
 
@@ -265,8 +263,6 @@ class MiseEnPlaceScheduleTestCase(APITestCase):
 
     def test_schedule_isole_mise_en_place_du_releve(self):
         """Le schedule traite la mise en place individuellement, pas dans une tranche relevé."""
-        today = date.today()
-
         # Commande mise en place (délai négocié 45j)
         commande_mep = TestDataFactory.create_commande(
             fournisseur=self.fournisseur,

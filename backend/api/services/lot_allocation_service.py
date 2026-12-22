@@ -6,7 +6,7 @@ Factorise la logique commune entre SaleValidator, SaleCanceller et SaleModifier.
 """
 import logging
 
-from django.db.models import F, OuterRef, Q, Subquery, Sum, Value
+from django.db.models import F, Q, Sum
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 

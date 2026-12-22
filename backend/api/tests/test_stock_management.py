@@ -857,8 +857,6 @@ class PMPAfterAdjustmentTestCase(APITestCase):
         Apres un ajustement qui ajoute du stock (new_quantity > stock actuel),
         le PMP du produit doit etre recalcule.
         """
-        initial_pmp = self.produit.pmp
-        initial_stock = self.produit.stock
 
         # Ajustement positif : 100 -> 130 (ajout de 30 unites)
         url = reverse('produit-adjust-stock', kwargs={'pk': self.produit.pk})

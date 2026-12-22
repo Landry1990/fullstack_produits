@@ -103,7 +103,6 @@ const StockUGReport = lazyWithRetry(() => import('./components/StockUGReportShad
 const UtilisateursPage = lazyWithRetry(() => import('./components/UtilisateursPage'));
 const GuideFinancier = lazyWithRetry(() => import('./components/GuideFinancier'));
 const HelpTraining = lazyWithRetry(() => import('./components/HelpTraining'));
-const UtilisateursSessionsPage = () => <UtilisateursPage defaultTab="sessions" />;
 const PharmacySettingsForm = lazyWithRetry(() => import('./components/settings/PharmacySettingsForm'));
 const Maintenance = lazyWithRetry(() => import('./components/Maintenance'));
 const Corbeille = lazyWithRetry(() => import('./components/Corbeille'));
@@ -127,10 +126,10 @@ const perm = (permission: string | string[], Component: React.ComponentType<any>
 });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const admin = (Component: React.ComponentType<any>) => ({
+const admin = (Component: React.ComponentType<any>, props?: Record<string, unknown>) => ({
   element: (
     <AdminRoute>
-      <Component />
+      <Component {...props} />
     </AdminRoute>
   ),
 });
@@ -248,7 +247,7 @@ export const router = createBrowserRouter([
           { path: 'utilisateurs', ...admin(UtilisateursPage) },
           { path: 'planning-operateurs', ...perm('utilisateurs', PlanningOperateurs) },
           { path: 'rapport-equipes', ...perm('manager_sidebar', TeamReportsPage) },
-          { path: 'user-sessions', ...admin(UtilisateursSessionsPage) },
+          { path: 'user-sessions', ...admin(UtilisateursPage, { defaultTab: 'sessions' }) },
           { path: 'journal-audit', ...admin(JournalAudit) },
           { path: 'import-dci', ...admin(ImportDCIPage) },
           { path: 'maintenance', ...perm('maintenance', Maintenance) },

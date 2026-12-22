@@ -246,6 +246,7 @@ export function useCommandeActions({
 
             // Invalider le cache de la liste en dernier (refetch async)
             fetchCommandes();
+            queryClient.invalidateQueries({ queryKey: ['dashboard', 'echeances'] });
         } catch (err) {
             // Rollback : restaurer le statut original en cas d'échec
             setSelectedCommande(commande);
@@ -298,6 +299,7 @@ export function useCommandeActions({
             await commandeService.annulerReception(commande.id, payload);
             gooeyToast.success(t('orders:messages.cancel_reception_success'));
             fetchCommandes();
+            queryClient.invalidateQueries({ queryKey: ['dashboard', 'echeances'] });
             const updated = await commandeService.getById(commande.id);
             setSelectedCommande(updated);
         } catch (err) {

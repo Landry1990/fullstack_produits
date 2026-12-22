@@ -5,7 +5,7 @@ Extrait de commandes.py pour séparer la logique métier complexe de clôture
 """
 import logging
 import time
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 
 from django.core.cache import cache

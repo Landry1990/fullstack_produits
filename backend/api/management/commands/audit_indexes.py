@@ -80,7 +80,7 @@ def _actual_indexes():
         for table in sorted(tables):
             try:
                 constraints = connection.introspection.get_constraints(cur, table)
-            except Exception:
+            except Exception:  # noqa: S112 — table absente/inintrospectable : on l'ignore
                 continue
             for name, c in constraints.items():
                 # Une contrainte unique couvre aussi l'attendu en index ;

@@ -7,7 +7,6 @@ from api.models import (
     AvoirClient,
     AyantDroit,
     Caisse,
-    Client,
     DepotClient,
     Facture,
     LoyaltyHistory,

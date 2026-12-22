@@ -143,7 +143,7 @@ def start_background_tasks():
         _scheduler_lock_handle = True
     else:
         lock_path = os.path.join(tempfile.gettempdir(), 'pharma_background_scheduler.lock')
-        lock_handle = open(lock_path, 'w')  # noqa: SIM115 — kept open as file lock
+        lock_handle = open(lock_path, 'w')
         try:
             fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

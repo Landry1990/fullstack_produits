@@ -583,7 +583,7 @@ class StockLotViewSet(BaseViewSetConfig, OptimizedSerializerMixin, viewsets.Mode
 
         if not lot:
             return Response(
-                {'detail': f'Lot introuvable pour ce produit.'},
+                {'detail': 'Lot introuvable pour ce produit.'},
                 status=status.HTTP_404_NOT_FOUND
             )
 

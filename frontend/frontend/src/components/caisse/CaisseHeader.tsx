@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { RefreshCw, Ticket, Monitor, Unlock, Lock, Trash2 } from 'lucide-react'
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice'
 import type { PosteCaisse, PosteVente } from '../../types'
 
 interface CaisseHeaderProps {
@@ -44,6 +45,11 @@ export function CaisseHeader({
   canManageSecurity = false
 }: CaisseHeaderProps) {
   const { t } = useTranslation('caisse')
+  const isTouch = useIsTouchDevice()
+  // Cibles ≥ 48 px au doigt
+  const btnH = isTouch ? 'h-12' : 'h-9'
+  const btnText = isTouch ? 'text-base' : 'text-sm'
+  const subBtnText = isTouch ? 'text-sm' : 'text-xs'
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col">
@@ -65,7 +71,7 @@ export function CaisseHeader({
             </div>
             <select
               aria-label={t('poste_label')}
-              className="h-8 px-2 rounded-md bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-300"
+              className={`${isTouch ? 'h-11 text-sm' : 'h-8 text-xs'} px-2 rounded-md bg-white border border-slate-200 font-bold text-slate-700 focus:outline-none focus:border-emerald-300`}
               value={selectedPosteCaisseId}
               onChange={(e) => onPosteCaisseChange(e.target.value)}
             >
@@ -80,7 +86,7 @@ export function CaisseHeader({
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-wrap">
           {/* Statut de la caisse */}
           <div
-            className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold border ${
+            className={`inline-flex items-center gap-1.5 ${btnH} px-3 rounded-full ${subBtnText} font-semibold border ${
               myActivePoste
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -95,7 +101,7 @@ export function CaisseHeader({
           {myActivePoste ? (
             <button
               onClick={onCloseSession}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold bg-amber-500 text-white shadow-sm hover:bg-amber-600 transition-colors"
+              className={`inline-flex items-center gap-2 ${btnH} px-4 rounded-lg ${btnText} font-semibold bg-amber-500 text-white shadow-sm hover:bg-amber-600 transition-colors`}
               title={t('cash_session.close_title')}
             >
               <Lock className="size-4" />
@@ -107,7 +113,7 @@ export function CaisseHeader({
           ) : (
             <button
               onClick={onOpenSession}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors"
+              className={`inline-flex items-center gap-2 ${btnH} px-4 rounded-lg ${btnText} font-semibold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition-colors`}
               title={t('cash_session.open_title')}
             >
               <Unlock className="size-4" />
@@ -125,7 +131,7 @@ export function CaisseHeader({
                 type="button"
                 onClick={() => onHideAmountsChange(!hideAmounts)}
                 aria-pressed={hideAmounts}
-                className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-semibold border transition-colors ${
+                className={`inline-flex items-center gap-2 ${btnH} px-3 rounded-lg ${subBtnText} font-semibold border transition-colors ${
                   hideAmounts
                     ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
                     : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -139,7 +145,7 @@ export function CaisseHeader({
 
             <button
               onClick={onToggleCouponPanel}
-              className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-semibold transition-all ${isCouponPanelOpen ? 'bg-emerald-600 text-white shadow-sm' : 'border-2 border-slate-200 bg-white text-emerald-600 hover:border-emerald-500'}`}
+              className={`inline-flex items-center gap-2 ${btnH} px-3 rounded-lg ${subBtnText} font-semibold transition-all ${isCouponPanelOpen ? 'bg-emerald-600 text-white shadow-sm' : 'border-2 border-slate-200 bg-white text-emerald-600 hover:border-emerald-500'}`}
               title={t('coupons.title')}
             >
               <Ticket className="size-4" />
@@ -154,7 +160,7 @@ export function CaisseHeader({
               <button
                 onClick={onBulkCancelClick}
                 disabled={selectedFactureIds.size === 0 && facturesCount === 0}
-                className="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold bg-red-600 text-white shadow-sm hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className={`inline-flex items-center gap-2 ${btnH} px-4 rounded-lg ${btnText} font-semibold bg-red-600 text-white shadow-sm hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
                 title={t('bulk_cancel_tooltip')}
               >
                 <Trash2 className="size-4" />

@@ -15,7 +15,7 @@ from decimal import Decimal
 from collections import defaultdict
 
 from ..audit_helpers import log_audit
-from ..models import AuditLog, Challenge, ChallengeEquipe, ChallengePointTier, Facture, FactureProduit, FactureProduitAllocation, StockLot
+from ..models import AuditLog, Challenge, Facture, FactureProduit, FactureProduitAllocation, StockLot
 from ..serializers.challenges import ChallengeSerializer
 from ..pagination import StandardResultsSetPagination
 from ..utils.dates import day_start
