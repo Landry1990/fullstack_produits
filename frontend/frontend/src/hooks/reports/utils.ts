@@ -72,6 +72,7 @@ export const COLUMN_LABELS: Record<string, string> = {
     date_peremption: 'Péremption',
     date_creation: 'Date/Heure',
     remise: 'Remise (F)',
+    remise_facture: 'Remise Facture (F)',
     prix_vente: 'Prix Vente (F)',
     montant: 'Montant (F)',
     code: 'ID',
@@ -168,7 +169,7 @@ export const isPercentageColumn = (col: string): boolean => {
     return c.includes('pct') || c.includes('taux') || c.includes('ratio');
 };
 
-export const formatValue = (key: string, value: unknown, t?: TFunction): string => {
+export const formatValue = (key: string, value: unknown, t?: TFunction, locale?: string): string => {
     if (value === null || value === undefined) return '-';
 
     if (key === 'Mois' && t) {
@@ -212,9 +213,9 @@ export const formatValue = (key: string, value: unknown, t?: TFunction): string 
         const date = new Date(value);
         if (!isNaN(date.getTime())) {
             if (key === 'date_creation' || key === 'created_at') {
-                return formatDateTime(date);
+                return formatDateTime(date, locale);
             }
-            return formatDate(date);
+            return formatDate(date, locale);
         }
     }
 

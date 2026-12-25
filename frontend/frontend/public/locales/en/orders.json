@@ -231,7 +231,7 @@
             "showing": "Showing {{count}} of {{total}} orders"
         },
         "clear_search": "Clear search",
-        "search_placeholder": "Search (invoice no., ID)…",
+        "search_placeholder": "Search (supplier, invoice no., ID)…",
         "select_order": "Select order #{{id}}"
     },
     "details": {

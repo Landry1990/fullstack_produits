@@ -105,6 +105,9 @@ class CommandeViewSet(
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
     filterset_fields = ['type', 'status', 'fournisseur']
     search_fields = ['id', 'fournisseur__name', 'numero_facture', 'fournisseur_nom']
+    # Tous les termes en __icontains : on cherche "cameroun" dans
+    # "LABOREX CAMEROUN", pas seulement le début du nom.
+    search_all_icontains = True
     ordering_fields = ['date', 'status']
     
     def get_serializer_class(self):

@@ -231,7 +231,7 @@
             "showing": "Affichage de {{count}} sur {{total}} commandes"
         },
         "clear_search": "Effacer la recherche",
-        "search_placeholder": "Rechercher (N° facture, ID)…",
+        "search_placeholder": "Rechercher (fournisseur, N° facture, ID)…",
         "select_order": "Sélectionner commande #{{id}}"
     },
     "details": {

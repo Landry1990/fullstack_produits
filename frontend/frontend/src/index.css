@@ -821,6 +821,16 @@ div[style*="overflow-y: auto"]::-webkit-scrollbar {
   border-color: var(--color-base-300) !important;
 }
 
+/* Inputs date natifs : color-scheme dark → icône calendrier claire
+   et popup du navigateur en thème sombre. */
+.theme-midnight input[type="date"],
+.theme-midnight input[type="month"],
+.theme-midnight input[type="datetime-local"],
+.theme-midnight input[type="time"],
+.theme-midnight input[type="week"] {
+  color-scheme: dark;
+}
+
 .theme-midnight input::placeholder,
 .theme-midnight textarea::placeholder {
   color: color-mix(in srgb, var(--color-base-content), transparent 60%) !important;
@@ -979,6 +989,93 @@ div[style*="overflow-y: auto"]::-webkit-scrollbar {
 .theme-midnight [data-radix-select-viewport] {
   background-color: var(--color-base-100) !important;
   color: var(--color-base-content) !important;
+}
+
+/* ── react-datepicker ──────────────────────────────────
+   La popup a role="dialog" → l'override [role=dialog] ci-dessus
+   lui applique déjà fond sombre + texte clair, mais la lib force du
+   texte #000 sur les jours/en-têtes et du blanc sur la liste Time :
+   calendrier illisible. On complète avec un vrai thème sombre. */
+.theme-midnight .react-datepicker {
+  border-color: var(--color-base-300) !important;
+}
+.theme-midnight .react-datepicker__header {
+  background-color: var(--color-base-200) !important;
+  border-bottom-color: var(--color-base-300) !important;
+}
+.theme-midnight .react-datepicker__current-month,
+.theme-midnight .react-datepicker__day-name,
+.theme-midnight .react-datepicker-time__header,
+.theme-midnight .react-datepicker-year-header {
+  color: var(--color-base-content) !important;
+}
+.theme-midnight .react-datepicker__day,
+.theme-midnight .react-datepicker__month-text,
+.theme-midnight .react-datepicker__quarter-text,
+.theme-midnight .react-datepicker__year-text,
+.theme-midnight .react-datepicker__time-list-item {
+  color: var(--color-base-content) !important;
+}
+.theme-midnight .react-datepicker__day--outside-month,
+.theme-midnight .react-datepicker__day--disabled,
+.theme-midnight .react-datepicker__time-list-item--disabled {
+  color: color-mix(in srgb, var(--color-base-content), transparent 60%) !important;
+}
+.theme-midnight .react-datepicker__day:hover:not(.react-datepicker__day--selected):not(.react-datepicker__day--disabled),
+.theme-midnight .react-datepicker__month-text:hover,
+.theme-midnight .react-datepicker__quarter-text:hover,
+.theme-midnight .react-datepicker__year-text:hover,
+.theme-midnight .react-datepicker__time-list-item:hover:not(.react-datepicker__time-list-item--disabled) {
+  background-color: var(--color-base-300) !important;
+}
+.theme-midnight .react-datepicker__day--today {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+}
+.theme-midnight .react-datepicker__day--selected,
+.theme-midnight .react-datepicker__day--keyboard-selected,
+.theme-midnight .react-datepicker__day--in-range,
+.theme-midnight .react-datepicker__month-text--selected,
+.theme-midnight .react-datepicker__month-text--keyboard-selected,
+.theme-midnight .react-datepicker__quarter-text--selected,
+.theme-midnight .react-datepicker__year-text--selected,
+.theme-midnight .react-datepicker__time-list-item--selected,
+.theme-midnight .react-datepicker__time-list-item--selected:hover {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+}
+.theme-midnight .react-datepicker__navigation-icon::before,
+.theme-midnight .react-datepicker__year-read-view--down-arrow,
+.theme-midnight .react-datepicker__month-read-view--down-arrow {
+  border-color: color-mix(in srgb, var(--color-base-content), transparent 40%) !important;
+}
+.theme-midnight .react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  border-color: var(--color-primary) !important;
+}
+.theme-midnight .react-datepicker__time-container {
+  border-left-color: var(--color-base-300) !important;
+}
+.theme-midnight .react-datepicker__time,
+.theme-midnight .react-datepicker__time-box {
+  background-color: var(--color-base-100) !important;
+}
+.theme-midnight .react-datepicker__month-dropdown,
+.theme-midnight .react-datepicker__year-dropdown {
+  background-color: var(--color-base-100) !important;
+  border-color: var(--color-base-300) !important;
+  color: var(--color-base-content) !important;
+}
+/* Flèche de la popper : suit la couleur de la zone qu'elle touche */
+.theme-midnight .react-datepicker-popper .react-datepicker__triangle {
+  stroke: var(--color-base-300) !important;
+}
+.theme-midnight .react-datepicker-popper[data-placement^=bottom] .react-datepicker__triangle {
+  fill: var(--color-base-200) !important;
+  color: var(--color-base-200) !important;
+}
+.theme-midnight .react-datepicker-popper[data-placement^=top] .react-datepicker__triangle {
+  fill: var(--color-base-100) !important;
+  color: var(--color-base-100) !important;
 }
 
 /* ── Hover states sur fonds clairs ──────────────────── */

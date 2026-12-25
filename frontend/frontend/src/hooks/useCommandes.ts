@@ -11,6 +11,7 @@ interface CommandesFilters {
     page_size?: number;
     type?: 'LOC' | 'DIR' | 'DIV';
     status?: string;
+    search?: string;
 }
 
 // ==================== QUERIES ====================
@@ -22,7 +23,8 @@ export const useCommandes = (filters: CommandesFilters) => {
             page: filters.page,
             page_size: filters.page_size || 20,
             type: filters.type,
-            status: filters.status
+            status: filters.status,
+            search: filters.search
         }),
         placeholderData: (previousData) => previousData,
         staleTime: 1000 * 60 * 2, // 2 min — évite un refetch à chaque navigation

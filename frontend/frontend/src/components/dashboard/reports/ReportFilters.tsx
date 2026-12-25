@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import DatePicker, { registerLocale } from 'react-datepicker';
-import { fr } from 'date-fns/locale';
-import 'react-datepicker/dist/react-datepicker.css';
+import { LocalizedDateInput } from '../../LocalizedDateInput';
 import type { QueryDefinition, Client, Supplier, User, Famille } from '../../../hooks/useCentreRapports';
 import { Search, User as UserIcon, Truck, Users, Tag, Save, History, Trash2, LayoutPanelTop, Filter, Plus, X } from 'lucide-react';
 import { Button } from '../../shadcn/button';
@@ -13,8 +11,6 @@ import { Select } from '../../shadcn/select';
 import { Checkbox } from '../../shadcn/checkbox';
 import { Badge } from '../../shadcn/badge';
 import { logger } from '../../../utils/logger'
-
-registerLocale('fr', fr);
 
 const INPUT_CLASS = 'w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 placeholder:text-slate-400 placeholder:font-normal focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition-colors';
 const LABEL_CLASS = 'text-[11px] font-semibold uppercase tracking-wider text-slate-500';
@@ -36,7 +32,6 @@ interface ReportFiltersProps {
     selectedQuery: QueryDefinition;
     params: Record<string, unknown>;
     onParamsChange: (params: Record<string, unknown>) => void;
-    safeDate: (dateStr: unknown) => Date | null;
     clientSearch: {
         query: string;
         filtered: Client[];
@@ -93,7 +88,6 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
     selectedQuery,
     params,
     onParamsChange,
-    safeDate,
     clientSearch,
     clientActions,
     supplierSearch,
@@ -233,58 +227,33 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
                     </label>
 
                         {param.type === 'month' && (
-                            <DatePicker
+                            <LocalizedDateInput
                                 id={`rp-${param.key}`}
-                                selected={safeDate(params[param.key] ? (params[param.key] as string) + '-01' : null)}
-                                onChange={(date: Date | null) => {
-                                    if (date) {
-                                        const formatted = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-                                        setParam(param.key, formatted);
-                                    }
-                                }}
-                                dateFormat="MM/yyyy"
-                                showMonthYearPicker
-                                locale="fr"
+                                name={param.key}
+                                type="month"
+                                value={(params[param.key] as string) || ''}
+                                onChange={e => setParam(param.key, e.target.value)}
                                 className={INPUT_CLASS}
                             />
                         )}
 
                         {param.type === 'date' && (
-                            <DatePicker
+                            <LocalizedDateInput
                                 id={`rp-${param.key}`}
-                                selected={safeDate(params[param.key])}
-                                onChange={(date: Date | null) => {
-                                    if (date) {
-                                        const formatted = date.toISOString().slice(0, 10);
-                                        setParam(param.key, formatted);
-                                    }
-                                }}
-                                dateFormat="dd/MM/yyyy"
-                                locale="fr"
+                                name={param.key}
+                                value={(params[param.key] as string) || ''}
+                                onChange={e => setParam(param.key, e.target.value)}
                                 className={INPUT_CLASS}
                             />
                         )}
 
                         {param.type === 'datetime' && (
-                            <DatePicker
+                            <LocalizedDateInput
                                 id={`rp-${param.key}`}
-                                selected={safeDate(params[param.key])}
-                                onChange={(date: Date | null) => {
-                                    if (date) {
-                                        const year = date.getFullYear();
-                                        const month = String(date.getMonth() + 1).padStart(2, '0');
-                                        const day = String(date.getDate()).padStart(2, '0');
-                                        const hours = String(date.getHours()).padStart(2, '0');
-                                        const minutes = String(date.getMinutes()).padStart(2, '0');
-                                        const formatted = `${year}-${month}-${day}T${hours}:${minutes}`;
-                                        setParam(param.key, formatted);
-                                    }
-                                }}
-                                showTimeSelect
-                                timeFormat="HH:mm"
-                                timeIntervals={15}
-                                dateFormat="dd/MM/yyyy HH:mm"
-                                locale="fr"
+                                name={param.key}
+                                type="datetime-local"
+                                value={(params[param.key] as string) || ''}
+                                onChange={e => setParam(param.key, e.target.value)}
                                 className={INPUT_CLASS}
                             />
                         )}

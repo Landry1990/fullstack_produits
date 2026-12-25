@@ -6,6 +6,7 @@ import { gooeyToast } from 'goey-toast';
 import { getApiErrorDetail } from '../utils/errorHandling';
 import { useDocumentLocale, usePharmacySettings } from './usePharmacySettings';
 import { exportToExcel, downloadBlob } from '../utils/excelExport';
+import { getDocumentLocale } from '../utils/documentLang';
 
 // Re-export types and constants from modular files
 export type { QueryDefinition, QueryParam, ParamType, PaginationData, Client, Supplier, User, Famille } from './reports/types';
@@ -18,7 +19,8 @@ import {
     formatColumnHeader, 
     isSummableColumn,
     isAverageColumn,
-    isPercentageColumn 
+    isPercentageColumn,
+    formatValue
 } from './reports/utils';
 import { logger } from '../utils/logger'
 import type { 
@@ -87,12 +89,6 @@ export function useCentreRapports() {
     const getTodayDate = useCallback(() => {
         return getCurrentDateTime().slice(0, 10);
     }, [getCurrentDateTime]);
-
-    const safeDate = useCallback((dateStr: unknown): Date | null => {
-        if (!dateStr || typeof dateStr !== 'string') return null;
-        const d = new Date(dateStr);
-        return isNaN(d.getTime()) ? null : d;
-    }, []);
 
     const extractPath = useCallback((url: string | null): string | null => {
         if (!url) return null;
@@ -428,6 +424,7 @@ export function useCentreRapports() {
             data.push(aggRow(docT('reports:supplier_lots.grand_total', { count: grand.count }), grand.totals));
             data.push(aggRow(docT('reports:supplier_lots.average'), grand.averages));
         } else if (Array.isArray(exportResults) && exportResults.length > 0) {
+            const docLocale = getDocumentLocale();
             const columns = Object.keys(exportResults[0]).filter(k => !k.startsWith('_') && k !== 'id').slice(0, 20);
             data = (exportResults as Record<string, unknown>[]).map(row => {
                 const obj: Record<string, string | number | boolean> = {};
@@ -440,12 +437,12 @@ export function useCentreRapports() {
                         obj[header] = (val as { name?: string }).name || JSON.stringify(val);
                     } else if (typeof val === 'number') {
                         obj[header] = Math.round(val);
+                    } else if (typeof val === 'string') {
+                        // Même formatage qu'à l'écran (dates ISO → lisibles,
+                        // mois/statuts traduits) avec la locale des documents.
+                        obj[header] = formatValue(col, val, docT, docLocale);
                     } else {
-                        if (col === 'Mois') {
-                            obj[header] = docT(`common:months.${val}`, { defaultValue: String(val) });
-                        } else {
-                            obj[header] = val as string | boolean;
-                        }
+                        obj[header] = val as boolean;
                     }
                 });
                 return obj;
@@ -580,8 +577,7 @@ export function useCentreRapports() {
                 save: savePreset,
                 delete: deletePreset,
                 apply: applyPreset
-            },
-            safeDate
+            }
         }
     };
 }

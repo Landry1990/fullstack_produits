@@ -1,7 +1,20 @@
 from django.db.models import Q
 
+# Lookups Django usuels. Si le dernier segment d'un champ (après __) n'est pas
+# un lookup, c'est une traversée de relation (ex: fournisseur__name) et il faut
+# ajouter le lookup de recherche — sinon le match devenait exact et la recherche
+# par nom partiel ne retournait jamais rien.
+KNOWN_LOOKUPS = {
+    'exact', 'iexact', 'contains', 'icontains', 'in',
+    'gt', 'gte', 'lt', 'lte', 'startswith', 'istartswith',
+    'endswith', 'iendswith', 'range', 'isnull',
+    'year', 'month', 'day', 'date', 'time',
+    'unaccent', 'trigram_similar', 'trigram_word_similar',
+    'regex', 'iregex', 'search',
+}
 
-def apply_multiterm_search(queryset, search_query, search_fields):
+
+def apply_multiterm_search(queryset, search_query, search_fields, force_icontains=False):
     """
     Applique une recherche multi-termes sur un queryset.
     
@@ -40,10 +53,16 @@ def apply_multiterm_search(queryset, search_query, search_fields):
         for field in search_fields:
             # Nettoyer les préfixes DRF (^=start, =exact, @search, $regex)
             clean_field = field.lstrip('^=@$')
-            
-            # Support pour les lookups personnalisés (ex: __startswith)
-            if '__' in clean_field:
-                 lookup = clean_field
+
+            # Un champ se termine déjà par un lookup explicite (ex: __istartswith)
+            # si son dernier segment est un lookup Django connu. Sinon (relation
+            # traversée ex: fournisseur__name, ou champ simple) on ajoute le
+            # lookup de recherche.
+            last_part = clean_field.rsplit('__', 1)[-1]
+            if '__' in clean_field and last_part in KNOWN_LOOKUPS:
+                lookup = clean_field
+            elif force_icontains:
+                lookup = f"{clean_field}__icontains"
             else:
                 # Premier terme d'une recherche commence par... (plus rapide avec index)
                 # Sauf si c'est déjà une recherche au milieu d'un mot
@@ -80,5 +99,10 @@ class MultiTermSearchMixin:
         search_fields = getattr(self, 'multi_term_search_fields', None)
         if not search_fields:
             search_fields = getattr(self, 'search_fields', [])
-            
-        return apply_multiterm_search(queryset, search, search_fields)
+
+        # search_all_icontains=True : tous les termes en __icontains (petites
+        # tables, recherche fournisseur où le début du nom n'est pas connu).
+        force_icontains = getattr(self, 'search_all_icontains', False)
+        return apply_multiterm_search(
+            queryset, search, search_fields, force_icontains=force_icontains
+        )

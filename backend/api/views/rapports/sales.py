@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from django.db.models import Count, DecimalField, Sum, Value
+from django.db.models import Count, DecimalField, OuterRef, Subquery, Sum, Value
 from django.db.models.functions import Coalesce, TruncMonth
 from django.http import HttpResponse
 from django.utils import timezone
@@ -494,6 +494,10 @@ class RapportSalesMixin:
         if len(df_str.strip()) > 10:
             date_fin += timedelta(minutes=1)
 
+        first_line_sq = FactureProduit.objects.filter(
+            facture_id=OuterRef('facture_id')
+        ).order_by('id').values('id')[:1]
+
         qs = FactureProduit.objects.select_related(
             'produit', 'facture', 'facture__created_by',
             'facture__validated_by', 'facture__remise_validated_by', 'facture__prix_validated_by', 'stock_lot'
@@ -502,12 +506,12 @@ class RapportSalesMixin:
             facture__date__gte=date_debut,
             facture__date__lt=date_fin,
             facture__is_active=True,
-        )
+        ).annotate(first_line_id=Subquery(first_line_sq))
 
         if vendeur_id:
             qs = qs.filter(facture__created_by_id=vendeur_id)
 
-        qs = qs.order_by('-facture__date')
+        qs = qs.order_by('-facture__date', 'facture__id', 'id')
 
         self._check_pagination_params(request)
         page = self.paginator.paginate_queryset(qs, request, view=self)
@@ -532,9 +536,18 @@ class RapportSalesMixin:
                 'date_peremption': date_peremption,
                 'quantite': item.quantity,
                 'numero_facture': item.facture.numero_facture or f'#{item.facture.id}',
-                'remise': float(item.discount or 0),
+                # Remise de ligne : discount est unitaire → total = discount * quantite
+                # (cohérent avec remise_lignes du rapport_remises).
+                'remise': float(item.discount or 0) * item.quantity,
+                # Remise globale de la facture : affichée une seule fois (première
+                # ligne de la facture) pour que la somme de la colonne reste juste.
+                'remise_facture': (
+                    float(item.facture.remise or 0)
+                    if item.id == item.first_line_id else None
+                ),
                 'prix_vente': float(item.selling_price or 0),
-                'montant': float(item.selling_price or 0) * item.quantity,
+                # Montant net de ligne (prix de vente - remise unitaire), comme ttc_ligne.
+                'montant': (float(item.selling_price or 0) - float(item.discount or 0)) * item.quantity,
                 'date_creation': item.facture.date.isoformat() if item.facture.date else None,
                 'validated_by': (
                     item.facture.validated_by.get_full_name() or item.facture.validated_by.username

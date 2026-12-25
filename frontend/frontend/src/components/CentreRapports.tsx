@@ -202,7 +202,6 @@ export default function CentreRapports() {
                                             selectedQuery={selectedQuery}
                                             params={params}
                                             onParamsChange={actions.setParams}
-                                            safeDate={actions.safeDate}
                                             clientSearch={{
                                                 query: clientSearch,
                                                 filtered: filteredClients,

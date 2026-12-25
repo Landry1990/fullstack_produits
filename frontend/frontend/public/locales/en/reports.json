@@ -394,6 +394,7 @@
         "remise_fidelite": "Loyalty",
         "total_remise": "Total Disc.",
         "remise": "Discount (F)",
+        "remise_facture": "Invoice Discount (F)",
         "ratio_remise_pct": "% / Revenue",
         "ratio_pct": "%",
         "numero": "Invoice",

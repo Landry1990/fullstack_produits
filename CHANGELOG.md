@@ -2,6 +2,73 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Fix : recherche par fournisseur dans Commandes
+
+Le champ recherche de `/app/commandes/locales` ne trouvait jamais les
+fournisseurs : le filtre était 100 % local (page courante uniquement) et ne
+testait que `numero_facture`/`id`, pas le nom du fournisseur.
+
+- **`search_mixins.apply_multiterm_search`** : `fournisseur__name` était pris
+  pour un lookup explicite → filtre `name=<terme>` exact, aucun résultat pour
+  un nom partiel. On distingue désormais lookup Django connu vs traversée de
+  relation (`KNOWN_LOOKUPS`) et on ajoute `__istartswith`/`__icontains` comme
+  prévu. Corrige la recherche de tous les viewsets qui traversent une relation
+  (stock_lots, factures, paiements, avoirs, ruptures…).
+- **`search_all_icontains`** (nouveau flag, activé sur `CommandeViewSet`) :
+  tous les termes en `__icontains` — « cameroun » trouve « LABOREX CAMEROUN ».
+- **`useCommandes`/`useCommandesState`** : `searchQuery` (debounce 350 ms)
+  envoyé au backend via `?search=`, reset page 1 à chaque nouvelle recherche ;
+  filtre local étendu au nom du fournisseur (`fournisseurNameMap` +
+  `fournisseur_nom`).
+- Placeholder fr/en mis à jour (« fournisseur, N° facture, ID »).
+
+Vérif : `?search=labo` → 27, `ubipharm` → 18, `cameroun` → 45, `FAC` → 2.
+`tsc` + `eslint` propres.
+
+## 2026-12-25 — Filtres de dates : picker natif + calendrier react-datepicker sombre
+
+Le calendrier des filtres de rapports était illisible en mode nuit : la popup
+react-datepicker a `role="dialog"` → elle se prenait l'override sombre des
+modales shadcn (fond #0f172a + texte clair) pendant que la lib gardait du
+texte #000 → jours invisibles, liste « Time » blanche sur blanc.
+
+- **`ReportFilters` : react-datepicker → inputs natifs** (`LocalizedDateInput`
+  étendu à `date`/`month`/`datetime-local`), même picker que `SalesFilters`
+  (popup OS sombre, week-ends rouges). Format des params inchangé
+  (`YYYY-MM-DD`, `YYYY-MM`, `YYYY-MM-DDTHH:mm`). Bonus : l'ancien code passait
+  par `toISOString()` (décalage UTC possible d'un jour) — réglé de fait.
+  `safeDate` retiré du hook (inutilisé).
+- **`index.css` : thème sombre react-datepicker complet** (jours, en-tête,
+  hover, sélection primaire, navigation, colonne time, dropdowns mois/année,
+  triangle) — corrige les pickers restants : JournalCaisse, Clotures.
+- **`color-scheme: dark`** sur les inputs `date`/`month`/`datetime-local`/
+  `time`/`week` en `.theme-midnight` (icône calendrier claire).
+
+Vérif : `tsc` + `eslint` propres, build OK, calendrier visible en navigateur.
+
+## 2026-12-25 — Fix : rapport « Ventes par Opérateur (Lots) » (dates Excel + remises)
+
+Deux problèmes remontés sur l'export Excel du centre de rapports :
+
+- **Colonne « Date/Heure » brute** : l'export Excel recopiait les chaînes ISO
+  (`2026-12-17T21:29:28.018463`) sans formatage. Les valeurs texte passent
+  désormais par `formatValue` avec la locale documentaire (dates lisibles,
+  mois/statuts traduits) — bénéficie à tous les rapports tabulaires
+  (`useCentreRapports.ts`, `formatValue` accepte un param `locale`).
+- **« Remise (F) » à 0 alors qu'une remise était autorisée** : la colonne
+  lisait `FactureProduit.discount` (remise ligne unitaire) alors que les
+  remises sont le plus souvent globales (`Facture.remise`). `remise` affiche
+  désormais le total ligne (`discount × quantité`, cohérent avec
+  `remise_lignes` du rapport remises) et nouvelle colonne
+  **`remise_facture`** = remise globale de la facture, affichée une seule
+  fois par facture (sous-requête min(id), juste aussi à travers la
+  pagination) pour que la somme reste correcte. `montant` devient le net
+  `(prix_vente − discount) × quantité`, comme `ttc_ligne`.
+  Labels `column_labels.remise_facture` fr/en.
+
+Vérif : 12/12 tests rapports OK, endpoint testé en shell (FAC-026187 →
+`remise_facture: 5.0`), `tsc` + `eslint` propres, locales JSON valides.
+
 ## 2026-12-22 — Revue de code + correctifs (caisse tactile, échéances, périmes)
 
 Revue complète des changements non commités (2 sous-agents) puis corrections :

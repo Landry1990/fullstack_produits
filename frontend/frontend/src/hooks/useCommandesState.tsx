@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useCallback } from 'react';
+import { useDebounce } from 'use-debounce';
 import { gooeyToast } from 'goey-toast';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -64,6 +65,14 @@ export function useCommandesState(forcedType?: 'LOC' | 'DIR' | 'DIV') {
   const setPage = useCommandesStore((s) => s.setPage);
   const filterStatus = useCommandesStore((s) => s.filterStatus);
   const setFilterStatus = useCommandesStore((s) => s.setFilterStatus);
+  const searchQuery = useCommandesStore((s) => s.searchQuery);
+  const setSearchQuery = useCommandesStore((s) => s.setSearchQuery);
+  const [debouncedSearch] = useDebounce(searchQuery, 350);
+
+  // Toute nouvelle recherche repart de la page 1
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, setPage]);
 
   const produitsEndpoint = 'produits/for_import/';
   const commandesEndpoint = 'commandes/';
@@ -75,7 +84,7 @@ export function useCommandesState(forcedType?: 'LOC' | 'DIR' | 'DIV') {
     isLoading: loading, 
     error: loadError,
     refetch: _refetchCommandes 
-  } = useCommandes({ page, type: activeTab, status: filterStatus, page_size: 20 });
+  } = useCommandes({ page, type: activeTab, status: filterStatus, search: debouncedSearch.trim() || undefined, page_size: 20 });
 
   const { data: fournisseurs = [] } = useCommandeFournisseurs();
   const { data: rayons = [] } = useCommandeRayons();
@@ -199,8 +208,6 @@ export function useCommandesState(forcedType?: 'LOC' | 'DIR' | 'DIV') {
   const setSortKey = useCommandesStore((s) => s.setSortKey);
   const sortOrder = useCommandesStore((s) => s.sortOrder);
   const setSortOrder = useCommandesStore((s) => s.setSortOrder);
-  const searchQuery = useCommandesStore((s) => s.searchQuery);
-  const setSearchQuery = useCommandesStore((s) => s.setSearchQuery);
   const showPrintLabelsModal = useCommandesStore((s) => s.showPrintLabelsModal);
   const setShowPrintLabelsModal = useCommandesStore((s) => s.setShowPrintLabelsModal);
 
@@ -419,13 +426,14 @@ export function useCommandesState(forcedType?: 'LOC' | 'DIR' | 'DIV') {
     let filtered = commandes;
     if (filterStatus !== 'ALL') filtered = filtered.filter(c => c.status === filterStatus);
 
-    // Recherche par numero_facture ou ID
+    // Recherche par numero_facture, ID ou nom de fournisseur
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
       filtered = filtered.filter(c => {
         const numFact = (c.numero_facture || '').toLowerCase();
         const idStr = String(c.id);
-        return numFact.includes(q) || idStr.includes(q);
+        const fournisseurName = (fournisseurNameMap.get(c.fournisseur) || c.fournisseur_nom || '').toLowerCase();
+        return numFact.includes(q) || idStr.includes(q) || fournisseurName.includes(q);
       });
     }
 
