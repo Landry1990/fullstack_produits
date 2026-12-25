@@ -2,6 +2,23 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Cache : libération du verrou anti-stampede en cas d'exception
+
+- **`CacheGuard.__del__`** (cache_utils) : filet de sécurité qui libère le
+  verrou quand le guard est garbage-collecté sans `publish()`. Couvre le cas
+  où une exception est levée entre `get_or_wait` et `publish` dans les appels
+  manuels (`commandes.list`, dashboard `stats`, `stats_heavy`,
+  `manager_stats`, `hourly_traffic`, `revenue_chart`). Avant : verrou retenu
+  jusqu'à `lock_ttl` (30s) → +3s de latence (`wait_timeout`) pour chaque
+  requête sur la clé — répétable avec un paramètre invalide (ex.
+  `fournisseur` non parsable dans `commandes.list`). `release()` reste
+  idempotent et token-guarded ; no-op après `publish()`.
+- Rappel périmètre : le commit `4953d75c` ("modale de clôture de caisse")
+  embarquait aussi les étapes 2–3 du refactor cache ci-dessous — son message
+  ne le mentionnait pas.
+
+Fichier : `cache_utils.py`.
+
 ## 2026-12-26 — Cache : nettoyage du code mort (étape 3)
 
 Suppression de ~330 lignes de code mort/no-op autour du cache (vérifiées par

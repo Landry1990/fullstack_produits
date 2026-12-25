@@ -42,6 +42,17 @@ class CacheGuard:
         cache.set(self.key, data, ttl or self.ttl)
         self.release()
 
+    def __del__(self):
+        # Filet de sécurité : si l'appelant lève une exception entre
+        # l'acquisition du verrou et publish() (ou oublie publish()), le
+        # verrou est libéré quand le guard est garbage-collecté — en CPython
+        # dès la libération de la frame après remontée de l'exception.
+        # Sans effet après publish() (release est idempotent et token-guarded).
+        try:
+            self.release()
+        except Exception:
+            pass
+
     def release(self):
         """Libère le verrou s'il est détenu (token-guarded : on ne libère pas
         un verrou ré-acquis par un autre worker après expiration)."""
