@@ -179,7 +179,7 @@ export default function JournalCaisseTable({ state }: Props) {
                             <span className={cn("inline-flex items-center rounded-md font-bold text-caption gap-1 py-1 px-2 w-fit", mouv.type === 'ENTREE' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white')}>
                               {mouv.type === 'ENTREE' ? t('filter_caps.entry') : t('filter_caps.exit')}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-caption text-slate-500 font-medium">
+                            <span className="inline-flex items-center gap-1 text-caption text-slate-500 font-medium whitespace-nowrap">
                               {getModeIcon(mouv.mode_paiement || 'especes')}
                               {getPaymentModeLabel(mouv.mode_paiement || 'especes', t, settings?.custom_payment_modes)}
                             </span>
@@ -279,7 +279,7 @@ export default function JournalCaisseTable({ state }: Props) {
                               (transaction.reference && transaction.reference.includes('[RECOUV]'));
                             return (
                               <div className="flex flex-col">
-                                <span className={cn("inline-flex items-center rounded-md font-bold text-caption gap-1.5 py-1 px-2", isRecouvrement ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')}>
+                                <span className={cn("inline-flex items-center rounded-md font-bold text-caption gap-1.5 py-1 px-2 whitespace-nowrap w-fit", isRecouvrement ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')}>
                                   {isRecouvrement ? <Banknote className="size-3.5" /> : getModeIcon(transaction.mode_paiement)} {isRecouvrement ? t('common:payment_modes.recouvrement_caps') || 'RECOUVREMENT' : getPaymentModeLabel(transaction.mode_paiement, t, settings?.custom_payment_modes).toUpperCase()}
                                 </span>
                                 {transaction.reference && (

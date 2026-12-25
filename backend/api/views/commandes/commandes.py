@@ -195,6 +195,10 @@ class CommandeViewSet(
 
     def perform_create(self, serializer):
         commande = serializer.save()
+        # Invalider le cache liste : sans ça, une commande créée restait
+        # invisible dans la liste jusqu'au TTL (120s) — update/destroy le
+        # faisaient déjà, pas create.
+        self._invalidate_cache()
         log_audit(
             user=self.request.user,
             action=AuditLog.Action.CREATE,

@@ -378,6 +378,10 @@ class DashboardManagerStatsTestCase(APITestCase):
     """Test suite pour l'endpoint /api/dashboard/manager_stats/."""
 
     def setUp(self):
+        # Les stats manager sont cachées sous une clé globale partagée (user_id=0) :
+        # il faut purger le cache pour isoler chaque test.
+        from django.core.cache import cache
+        cache.clear()
         self.user = TestDataFactory.create_user(username='manager')
         # Ensure profile exists and has correct role
         from ..models import Profile
@@ -509,6 +513,10 @@ class DashboardRevenueChartTestCase(APITestCase):
     """Test suite pour l'endpoint /api/dashboard/revenue_chart/."""
 
     def setUp(self):
+        # Le graphique CA est caché sous une clé globale partagée (user_id=0) :
+        # il faut purger le cache pour isoler chaque test.
+        from django.core.cache import cache
+        cache.clear()
         self.user = TestDataFactory.create_superuser()
         self.client.force_authenticate(user=self.user)
         self.url = reverse('dashboard-revenue-chart')

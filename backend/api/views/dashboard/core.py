@@ -250,11 +250,10 @@ class DashboardCoreMixin(viewsets.ViewSet):
         Cache: 5 minutes (ces données changent peu).
         """
         today = timezone.localtime(timezone.now()).date()
-        user_id = request.user.id if request.user.is_authenticated else 0
-        
-        # Cache: 5 min pour les stats lourdes
+
+        # Cache: 5 min pour les stats lourdes (données globales — clé partagée entre utilisateurs)
         guard = DashboardCache.get_or_wait(
-            DashboardCache.PREFIX_HEAVY, DashboardCache.HEAVY_STATS_TTL, user_id,
+            DashboardCache.PREFIX_HEAVY, DashboardCache.HEAVY_STATS_TTL, 0,
         )
         if guard.hit:
             return Response(guard.data)
@@ -321,11 +320,10 @@ class DashboardCoreMixin(viewsets.ViewSet):
         if role in ['VENDEUR', 'CAISSIER'] and not request.user.is_superuser:
             return Response({"error": "Accès non autorisé"}, status=status.HTTP_403_FORBIDDEN)
 
-        # Cache: 60s pour les stats manager (KPIs changent peu dans la minute)
-        user_id = request.user.id if request.user.is_authenticated else 0
+        # Cache: 60s pour les stats manager (données globales — clé partagée entre utilisateurs)
         guard = DashboardCache.get_or_wait(
             DashboardCache.PREFIX_MANAGER_STATS, DashboardCache.ALERTS_TTL,
-            user_id,
+            0,
         )
         if guard.hit:
             return Response(guard.data)
@@ -682,11 +680,10 @@ class DashboardCoreMixin(viewsets.ViewSet):
 
         from ...models import PharmacySettings
 
-        # Cache: 5 min pour le trafic horaire
-        user_id = request.user.id if request.user.is_authenticated else 0
+        # Cache: 5 min pour le trafic horaire (données globales — clé partagée)
         guard = DashboardCache.get_or_wait(
             DashboardCache.PREFIX_HOURLY_TRAFFIC, DashboardCache.CHARTS_TTL,
-            user_id,
+            0,
         )
         if guard.hit:
             return Response(guard.data)
@@ -752,11 +749,10 @@ class DashboardCoreMixin(viewsets.ViewSet):
     @action(detail=False, methods=['get'])
     def revenue_chart(self, request):
         """Returns daily revenue for the last 7 days in format expected by frontend."""
-        # Cache: 5 min pour le graphique de CA
-        user_id = request.user.id if request.user.is_authenticated else 0
+        # Cache: 5 min pour le graphique de CA (données globales — clé partagée)
         guard = DashboardCache.get_or_wait(
             DashboardCache.PREFIX_REVENUE_CHART, DashboardCache.CHART_FAST_TTL,
-            user_id, period='7d',
+            0, period='7d',
         )
         if guard.hit:
             return Response(guard.data)

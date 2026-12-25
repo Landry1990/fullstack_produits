@@ -2,6 +2,106 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Cache : nettoyage du code mort (étape 3)
+
+Suppression de ~330 lignes de code mort/no-op autour du cache (vérifiées par
+grep sur tout `backend/` — aucun appelant, aucun test) :
+
+- **`SearchCache`** : `get/set_search_results`, `get/set_product_list`,
+  `get/set_product_detail`, `invalidate_product`, `get_cache_stats`,
+  `DEFAULT_TTL`, `PREFIX_PRODUCT_DETAIL`. La clé `prod_detail:*` n'était
+  jamais écrite → `invalidate_product` était un no-op appelé par les signaux
+  `StockLot`/`CommandeProduit`/`FactureProduit` (1 DEL Redis inutile par save)
+  → signaux supprimés de `cache_signals.py`, appels retirés des
+  `perform_update`/`perform_destroy` du `CachedSearchMixin` (le flush global
+  `invalidate_all_products` + le debounce font déjà le travail).
+- **`CacheInvalidator`** (cache_utils) : classe entière supprimée —
+  `invalidate_on_product_change` jamais connecté, `invalidate_on_stock_change`
+  no-op.
+- **`ClientDebtCache`** : `get/set_client_debt`, `get/set_unpaid_invoices_count`,
+  `invalidate_all_clients`, `INVOICE_LIST_TTL` et les préfixes
+  `UNPAID_COUNT`/`INVOICES` (clés jamais écrites) supprimés ;
+  `invalidate_client` réduit à la seule clé réellement écrite.
+- **`DashboardCache`** : les 18 helpers `get_*/set_*` (remplacés par
+  `get_or_wait` dans les vues), `invalidate_user`, `invalidate_all`,
+  `invalidate_on_stock_change` (purgeait des préfixes jamais écrits), le
+  décorateur `cache_dashboard_stats`, les préfixes `LOW_STOCK`/`EXPIRING`/
+  `PROMIS`/`ALERTS`, `STATS_TTL`. Bonus : `invalidate_on_sale` purge aussi
+  `PREFIX_MANAGER_STATS` (les KPIs manager bougent à chaque vente).
+- **`CacheMonitor`** (cache_signals) : supprimé, jamais instancié.
+
+Fichiers : `cache_utils.py`, `dashboard_cache.py`, `cache_signals.py`,
+`cache_invalidation.py`, `cache_mixins.py`. Vérif : `manage.py check` propre,
+32 tests dashboard + stock_levels OK, smoke imports/invalidations en shell.
+
+## 2026-12-26 — Cache : clés dashboard partagées + staleTime produits (étape 2)
+
+- **Clés `DashboardCache` recléées en global (user_id=0)** pour les 4 endpoints
+  aux données strictement globales : `heavy_stats` (marge + stock dormant),
+  `manager_stats` (KPIs/objectifs/alertes), `hourly_traffic`, `revenue_chart`.
+  Avant : N utilisateurs = N entrées Redis identiques + N calculs (5–60s de
+  TTL). Après : 1 seule entrée et 1 seul calcul partagés. `stats` garde sa clé
+  par utilisateur — sa payload contient `user_ca_today`/`user_sales_today`
+  (CA personnel du jour), recléer par rôle aurait fait fuiter les chiffres d'un
+  utilisateur vers les autres. Invalidation inchangée (purge par préfixe
+  `PREFIX:*` qui couvre déjà `:0:`).
+- **`staleTime` des queries produits 0 → 30s** (`useProduits`, `useProduit`) :
+  React Query refetchait à chaque montage/navigation alors que le WebSocket
+  `ws/stock/` patche déjà le cache et l'invalide (debounce 500ms), et que les
+  listes backend sont déjà cachées 60s — 30s reste donc plus frais que le
+  backend. `refetchOnWindowFocus` conservé.
+- **Tests** : `cache.clear()` ajouté aux `setUp` de
+  `DashboardManagerStatsTestCase` et `DashboardRevenueChartTestCase` — la clé
+  partagée rendait visible le cache entre tests (et avec le Redis de dev).
+
+Fichiers : `views/dashboard/core.py`, `tests/test_dashboard.py`,
+`hooks/useProduits.ts`. Vérif : 28 tests dashboard OK, clé Redis
+`dashboard_revenue:0:*` confirmée partagée, tsc + eslint propres.
+
+## 2026-12-26 — Cache : 3 correctifs de cohérence (étape 1)
+
+Analyse du système de cache (le WebSocket `ws/stock/` reste la source de
+vérité temps réel — non touché) :
+
+- **`CommandeViewSet.perform_create` n'invalidait pas `commandes_list:*`** :
+  une commande créée restait invisible dans la liste jusqu'au TTL (120s).
+  Ajout de `self._invalidate_cache()` (update/destroy/clôture le faisaient
+  déjà).
+- **Flush produits en rafale → debounced** : `post_save(Produit)` déclenchait
+  `invalidate_all_products` (≈6 SCAN Redis) à chaque ligne vendue
+  (`produit.save(update_fields=['stock'])` par ligne → ~30 flushs par vente
+  de 30 lignes). `invalidate_produit_cache()` pose désormais un flag
+  `cache.add` (3s) et n'exécute qu'un flush via `transaction.on_commit`.
+- **`factures_list` non invalidée sur paiement** : le signal `Caisse`
+  n'invaliait que la dette client → `montant_regle` pouvait rester périmé 60s
+  pour les règlements partiels/recouvrements. Ajout de
+  `cache.delete_pattern('factures_list:*')`.
+
+Fichiers : `views/commandes/commandes.py`, `cache_invalidation.py`,
+`cache_signals.py`. Vérif : flush debounced testé en shell, POST commande →
+clé `commandes_list` purgée, 15 tests commandes OK.
+
+## 2026-12-26 — UX : modal « Clôture de Caisse » allégé
+
+Le modal était trop touffu (6 cartes empilées + 2 rangées de boutons pour une
+seule tâche : saisir le montant compté). Version légère, structure conservée :
+
+- **Cartes « Répartition » + « Ventes par mode » fusionnées** en une seule
+  carte : lignes pharmacie/divers, total des ventes proéminent, et le détail
+  par mode de paiement (Espèces/MTN/Orange) **replié par défaut** derrière un
+  chevron « Ventes par mode ».
+- **Formulaire « Ajouter un mouvement » sur une seule ligne** (type, motif,
+  montant, bouton +) au lieu de deux.
+- **Footer sur une ligne** : Confirmer (flex-1) + ticket (icône) + Annuler ;
+  bannière d'état amincie.
+- Espacement vertical resserré (`space-y-2`).
+
+Fichier : `src/components/caisse/JournalCaisseClosingModal.tsx`.
+Vérif : `tsc` + `eslint` propres, rendu contrôlé en navigateur (repli OK).
+
++ `JournalCaisseTable.tsx` : `whitespace-nowrap` sur les badges de mode de
+  paiement (colonne MODE) — « MTN MOBILE MONEY » ne passe plus sur 2 lignes.
+
 ## 2026-12-26 — Fix : recherche par fournisseur dans Commandes
 
 Le champ recherche de `/app/commandes/locales` ne trouvait jamais les

@@ -13,7 +13,7 @@ export const useProduits = (filters: ProduitFilters) => {
         queryKey: ['produits', filters],
         queryFn: () => produitService.getAll(filters),
         placeholderData: (previousData: ProduitsResponse | undefined) => previousData,
-        staleTime: 0, // Stock temps réel — toujours refetch
+        staleTime: 1000 * 30, // 30s — le WS stock pousse les mises à jour et invalide
         refetchOnWindowFocus: true, // Refetch au retour sur l'onglet (stock critique)
     });
 };
@@ -26,7 +26,7 @@ export const useProduit = (id: number | null) => {
             return produitService.getById(id);
         },
         enabled: !!id,
-        staleTime: 0, // Stock temps réel — toujours refetch au montage
+        staleTime: 1000 * 30, // 30s — le WS stock pousse les mises à jour et invalide
         gcTime: 1000 * 60 * 5,
     });
 };

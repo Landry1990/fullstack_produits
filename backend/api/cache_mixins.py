@@ -107,25 +107,15 @@ class CachedSearchMixin:
         """
         super().perform_update(serializer)
         instance = serializer.instance
-        
-        # Invalider le cache de ce produit spécifique
-        if hasattr(instance, 'id'):
-            SearchCache.invalidate_product(instance.id)
-        # Invalider les caches de liste (utilise invalidate_all_products pour gérer le fallback LocMemCache)
         SearchCache.invalidate_all_products()
         self._invalidate_filter_cache()
         return instance
-    
+
     def perform_destroy(self, instance):
         """
         Override pour invalider le cache après suppression.
         """
-        product_id = instance.id if hasattr(instance, 'id') else None
         super().perform_destroy(instance)
-        
-        # Invalider le cache
-        if product_id:
-            SearchCache.invalidate_product(product_id)
         SearchCache.invalidate_all_products()
         self._invalidate_filter_cache()
     
