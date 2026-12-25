@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import api from '../services/api';
 
 export interface PilotageOrderItem {
@@ -56,36 +56,25 @@ export interface StockPilotageData {
 }
 
 export const useStockPilotage = (periode = 30) => {
-    const [data, setData] = useState<StockPilotageData | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-    const controllerRef = useRef<AbortController | null>(null);
-
-    const fetchPilotage = useCallback(async () => {
-        controllerRef.current?.abort();
-        const controller = new AbortController();
-        controllerRef.current = controller;
-
-        setLoading(true);
-        setError(null);
-        try {
-            const response = await api.get('statistiques/stock_pilotage/', {
+    // Fraîcheur garantie par l'invalidation sur `stock_update` WebSocket
+    // (INVALIDATED_KEYS dans useStockRealtime) : après une entrée/sortie de
+    // stock le plan est recalculé — pas besoin de refetch agressif.
+    const query = useQuery<StockPilotageData>({
+        queryKey: ['stock-pilotage', periode],
+        queryFn: async ({ signal }) => {
+            const response = await api.get<StockPilotageData>('statistiques/stock_pilotage/', {
                 params: { periode },
-                signal: controller.signal,
+                signal,
             });
-            setData(response.data);
-        } catch (err) {
-            if (err instanceof Error && err.name === 'AbortError') return;
-            setError(err instanceof Error ? err.message : 'Error fetching stock pilotage data');
-        } finally {
-            setLoading(false);
-        }
-    }, [periode]);
+            return response.data;
+        },
+        staleTime: 60_000,
+    });
 
-    useEffect(() => {
-        fetchPilotage();
-        return () => controllerRef.current?.abort();
-    }, [fetchPilotage]);
-
-    return { data, loading, error, refresh: fetchPilotage };
+    return {
+        data: query.data ?? null,
+        loading: query.isPending,
+        error: query.error instanceof Error ? query.error.message : null,
+        refresh: () => { void query.refetch(); },
+    };
 };

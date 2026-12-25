@@ -631,6 +631,46 @@ class StockPilotageTestCase(APITestCase):
             response.data['summary']['commander_count'], len(response.data['commander'])
         )
 
+    def test_stock_movement_flushes_pilotage_and_suggestions_cache(self):
+        """Un mouvement de stock purge le plan et les suggestions cachés —
+        sinon un produit déjà réceptionné reste suggéré → double commande."""
+        from unittest.mock import patch
+        from django.core.cache import cache
+        from ..models import MouvementStock
+
+        produit = TestDataFactory.create_produit(name='P Mouvement Pilotage')
+        # Vide le flag de debounce posé par le post_save Produit ci-dessus.
+        cache.clear()
+
+        # delete_pattern n'existe que sur Redis — on vérifie l'appel, pas la
+        # suppression (LocMem en tests).
+        with patch('api.cache_invalidation.cache.delete_pattern', create=True) as mock_delete:
+            with self.captureOnCommitCallbacks(execute=True):
+                MouvementStock.objects.create(
+                    produit=produit,
+                    type_mouvement=MouvementStock.TypeMouvement.ENTREE,
+                    quantite=5,
+                    stock_apres=5,
+                )
+
+        patterns = [c.args[0] for c in mock_delete.call_args_list]
+        self.assertIn('stock_pilotage_v2:*', patterns)
+        self.assertIn('suggestions:*', patterns)
+
+    def test_commande_save_flushes_commandes_list_cache(self):
+        """La clôture/annulation passe par une action custom qui bypass
+        perform_update — le cache liste doit quand même être purgé."""
+        from unittest.mock import patch
+
+        commande = TestDataFactory.create_commande()
+
+        with patch('api.cache_invalidation.cache.delete_pattern', create=True) as mock_delete:
+            with self.captureOnCommitCallbacks(execute=True):
+                commande.save()
+
+        patterns = [c.args[0] for c in mock_delete.call_args_list]
+        self.assertIn('commandes_list:*', patterns)
+
 
 class StockHealthEmptyBaseTestCase(APITestCase):
     """Base vide (fraîche installation) : le score ne doit pas offrir de points."""

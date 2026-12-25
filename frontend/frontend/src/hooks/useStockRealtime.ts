@@ -30,6 +30,7 @@ const INVALIDATED_KEYS: readonly (readonly string[])[] = [
   ['facturation', 'packs'],      // la dispo d'un pack dépend du stock de ses composants
   ['produit-lots'],              // quantity_remaining des lots change avec le stock
   ['produit-substituts'],        // les substituts affichent le stock
+  ['stock-pilotage'],            // plan de commande expert : calculé depuis le stock
 ]
 
 /**

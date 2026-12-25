@@ -2,6 +2,36 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Plan de commande expert : états stock frais après mouvement
+
+Bug remonté : après une entrée de stock, le plan de commande expert restait
+périmé jusqu'à 5 min (TTL) — un produit déjà réceptionné continuait d'être
+suggéré → risque de double commande.
+
+- **Backend** (`cache_invalidation.py`) : le flush produit débouncé
+  (post-commit) purge désormais aussi `stock_pilotage_v2:*` (plan expert) et
+  `suggestions:*` (moteur de suggestions — même bug potentiel), et rafraîchit
+  les stats dashboard (`invalidate_on_sale` — la valorisation stock bouge à
+  chaque mouvement). Nouveau receiver `MouvementStock` post_save/post_delete
+  → filet de sécurité couvrant les écritures stock via `.update()` qui
+  n'émettent pas de `post_save` Produit (réceptions, ventes, ajustements,
+  avoirs, transferts, transformations, inventaires). `commandes_list:*` purgé
+  à chaque save/delete de `Commande` (la clôture/annulation passe par des
+  actions custom qui bypassent `perform_update` du `SimpleListCacheMixin` →
+  statut périmé 120 s dans la liste).
+- **Frontend** : `useStockPilotage` converti en React Query
+  (`['stock-pilotage']`, staleTime 60 s) et ajouté à `INVALIDATED_KEYS` de
+  `useStockRealtime` → refetch auto du panneau à chaque broadcast
+  `stock_update` (déjà émis par réceptions, ajustements, inventaires).
+  `loading` = `isPending` → pas de skeleton pendant les refetches en fond.
+- **Tests** : 2 nouveaux dans `test_dashboard` (purge `stock_pilotage_v2:*` +
+  `suggestions:*` sur `MouvementStock`, purge `commandes_list:*` sur save
+  `Commande` — vérifiés via mock `delete_pattern` car LocMem en tests).
+
+Fichiers : `cache_invalidation.py`, `tests/test_dashboard.py`,
+`hooks/useStockPilotage.ts`, `hooks/useStockRealtime.ts`.
+Vérif : 28 tests dashboard + 42 tests mouvements/stock OK, tsc + eslint propres.
+
 ## 2026-12-26 — Cache : libération du verrou anti-stampede en cas d'exception
 
 - **`CacheGuard.__del__`** (cache_utils) : filet de sécurité qui libère le

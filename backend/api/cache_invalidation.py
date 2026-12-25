@@ -18,7 +18,9 @@ from django.dispatch import receiver
 
 from .cache_utils import SearchCache
 from .dashboard_cache import DashboardCache
-from .models import Commande, Facture, Produit, StockAdjustment
+from .models import (
+    Commande, Facture, MouvementStock, Produit, StockAdjustment,
+)
 
 logger = logging.getLogger('api.cache')
 
@@ -29,11 +31,31 @@ logger = logging.getLogger('api.cache')
 _INVALIDATE_PRODUCTS_FLAG = 'cache:debounce_invalidate_products'
 _INVALIDATE_PRODUCTS_FLAG_TTL = 3  # secondes
 
+# Caches dérivés du stock purgés en même temps que les listes/recherches
+# produits : sans ça, le plan de commande expert et les suggestions restent
+# périmés jusqu'au TTL (5 min) après une entrée/sortie de stock — un produit
+# déjà réceptionné continue d'être suggéré → risque de double commande.
+_STOCK_DERIVED_PATTERNS = (
+    'stock_pilotage_v2:*',
+    'suggestions:*',
+)
+
+
+def _delete_pattern(pattern):
+    """delete_pattern n'existe que sur les backends type Redis (no-op ailleurs)."""
+    try:
+        cache.delete_pattern(pattern)
+    except AttributeError:
+        pass
+
 
 def _flush_produit_cache():
     try:
         SearchCache.invalidate_all_products()
-        logger.info("Product cache (lists and searches) invalidated successfully")
+        for pattern in _STOCK_DERIVED_PATTERNS:
+            _delete_pattern(pattern)
+        DashboardCache.invalidate_on_sale()
+        logger.info("Product and stock-derived caches invalidated successfully")
     except Exception as e:
         logger.error(f"Failed to invalidate product cache: {e}")
 
@@ -49,15 +71,34 @@ def invalidate_produit_cache():
 
 
 @receiver(post_save, sender=Commande)
-def invalidate_cache_on_commande_save(sender, instance, created, **kwargs):
+@receiver(post_delete, sender=Commande)
+def invalidate_cache_on_commande_save(sender, instance, **kwargs):
     """
-    Invalidate product cache when an order is closed (stock entry).
-    
-    Only triggers on status change to CLOTUREE to avoid unnecessary invalidations.
+    Invalidate the cached order list on any order change, and the product
+    cache when an order is closed (stock entry).
+
+    'commandes_list' (SimpleListCacheMixin, TTL 120s) n'est vidé que via
+    perform_* — les actions custom (cloturer, annuler la réception) et les
+    suppressions hors viewset bypassent le mixin → statut périmé à l'écran.
     """
-    if instance.status == Commande.Status.CLOTUREE:
+    transaction.on_commit(lambda: _delete_pattern('commandes_list:*'))
+    if getattr(instance, 'status', None) == Commande.Status.CLOTUREE:
         invalidate_produit_cache()
         logger.debug(f"Cache invalidated after order {instance.id} closure")
+
+
+@receiver(post_save, sender=MouvementStock)
+@receiver(post_delete, sender=MouvementStock)
+def invalidate_cache_on_mouvement(sender, instance, **kwargs):
+    """
+    Invalidate stock-derived caches on any stock movement.
+
+    Filet de sécurité : couvre les chemins qui mettent Produit.stock à jour
+    via .update() (sans post_save Produit) — réceptions, ventes, ajustements,
+    avoirs, transferts, transformations, inventaires. Débouncé via
+    invalidate_produit_cache (≈1 flush / 3s, exécuté post-commit).
+    """
+    invalidate_produit_cache()
 
 
 @receiver(post_save, sender=Facture)
