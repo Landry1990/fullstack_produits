@@ -379,7 +379,7 @@ class InventaireListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Inventaire  # Need to import Inventaire
         fields = [
-            'id', 'date', 'description', 'status', 'inventory_type', 'created_by_name',
+            'id', 'date', 'description', 'status', 'inventory_type', 'created_by_name', 'blind_counting',
             'total_valeur_theorique', 'total_valeur_physique', 'total_ecart_valeur'
         ]
 

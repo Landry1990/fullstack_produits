@@ -3,6 +3,7 @@ import { Vibration, Keyboard, TextInput } from 'react-native';
 import { createAudioPlayer } from 'expo-audio';
 import { useTranslation } from 'react-i18next';
 import { showAlert } from '../../utils/alert';
+import { initialCountQuantity } from '../../utils/countingMode';
 import type { Inventaire, LigneInventaire, Produit } from '../../services/inventaire';
 import { inventaireService, produitService } from '../../services/inventaire';
 import { localStorageService } from '../../services/localStorage';
@@ -335,12 +336,12 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
           setScopeWarning(product.name);
         }
 
-        if (continuousScanMode && !product.use_lot_management) {
+        if (!inventaire.blind_counting && continuousScanMode && !product.use_lot_management) {
           await handleContinuousSave(product);
           return;
         }
 
-        if (rapidCountMode && !product.use_lot_management) {
+        if (!inventaire.blind_counting && rapidCountMode && !product.use_lot_management) {
           await preloadReadyRef.current;
           await saveOffline(
             { id: product.id, name: product.name, cip1: product.cip1 || product.cip2 || product.cip3 || product.cip4 || undefined },
@@ -379,7 +380,9 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
               : inventaire.inventory_type === 'GLOBAL'
                 ? lot.quantity_remaining + (lot.quantity_reserved || 0)
                 : lot.quantity_remaining;
-            initialQuantities[String(lot.id)] = hasUncountedLignes ? '' : String(theoretical);
+            initialQuantities[String(lot.id)] = initialCountQuantity({
+              blindCounting: inventaire.blind_counting, theoretical, leaveBlank: hasUncountedLignes,
+            });
           });
           setLotQuantities(initialQuantities);
         } else {
@@ -390,7 +393,10 @@ export function useScannerController(inventaire: Inventaire, onBack: () => void)
           setNewLotExpiration('');
         }
         setScannedProduct(selectedProduct);
-        setQuantity(rapidCountMode ? '1' : product.use_lot_management ? '' : String(product.stock));
+        setQuantity(initialCountQuantity({
+          blindCounting: inventaire.blind_counting, theoretical: product.stock,
+          leaveBlank: !!product.use_lot_management && !rapidCountMode, rapid: rapidCountMode,
+        }));
         setScanInput('');
         await playSound('success');
         Vibration.vibrate(50);

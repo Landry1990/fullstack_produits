@@ -2,13 +2,21 @@
 System Administration ViewSet.
 Superadmin-only: Docker health, backup management.
 """
+import logging
 import os
+import threading
 import time
 import subprocess
 from datetime import datetime
+from io import StringIO
 from pathlib import Path
 
 from django.conf import settings
+from django.core.cache import cache
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db import connection
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAdminUser
@@ -17,6 +25,8 @@ from rest_framework.viewsets import ViewSet
 
 from ..audit_helpers import log_audit
 from ..models import AuditLog
+
+logger = logging.getLogger(__name__)
 
 
 # Racines autorisées pour l'explorateur de chemins de sauvegarde
@@ -1032,7 +1042,6 @@ class SystemAdminViewSet(ViewSet):
         from datetime import timedelta
 
         from django.db.models import Max
-        from django.utils import timezone
 
         from ..models import OrderSchedule, PharmacySettings
 
@@ -1153,7 +1162,9 @@ class SystemAdminViewSet(ViewSet):
             'next_run': None,
             'status': report_status,
             'detail': '',
-            'can_run': True,
+            # send_monthly_report sort en WARNING si désactivé ou sans canal :
+            # lancer un envoi voué à l'échec afficherait un faux « succès ».
+            'can_run': ps.monthly_report_enabled and has_channel,
         })
 
         # ── 5. Rétention des données (quotidienne si activée) ─────────────
@@ -1217,25 +1228,115 @@ class SystemAdminViewSet(ViewSet):
         late_count = sum(1 for t in tasks if t['status'] in ('late', 'never', 'misconfigured'))
         return Response({'tasks': tasks, 'late_count': late_count})
 
-    # Commandes lançables depuis le panneau des tâches (synchrones).
+    # Commandes lançables depuis le panneau des tâches.
     # stock_levels passe par l'endpoint dédié maintenance/stock_levels_recalc/
     # (job en arrière-plan avec progression) et retention reste manuelle
     # (destructif — Maintenance > Nettoyage).
+    # - async_=True : commande lourde (pg_dump, pg_basebackup) — thread de
+    #   fond + polling via scheduled_task_status. En synchrone, un backup
+    #   dépassant le proxy_read_timeout nginx (300 s) renverrait un 504
+    #   pendant que le dump continue en silence.
+    # - async_=False : commande bornée → exécutée dans la requête.
+    # marker : chaîne attendue dans stdout confirmant le succès
+    # (None = un envoi partiel n'est pas un crash).
     RUNNABLE_TASKS = {
-        'backup': (('backup_database',), 'Backup lancé depuis le panneau des tâches'),
-        'base_backup': (('base_backup',), 'Base backup PITR lancé depuis le panneau des tâches'),
-        'monthly_report': (('send_monthly_report', '--force'), 'Rapport mensuel forcé depuis le panneau des tâches'),
-        'order_schedules': (('run_order_schedules',), 'Vérification des commandes planifiées lancée'),
+        'backup': {
+            'cmd': ('backup_database',),
+            'audit': 'Backup lancé depuis le panneau des tâches',
+            'async': True, 'marker': 'Backup created',
+        },
+        'base_backup': {
+            'cmd': ('base_backup',),
+            'audit': 'Base backup PITR lancé depuis le panneau des tâches',
+            'async': True, 'marker': '[OK]',
+        },
+        'monthly_report': {
+            'cmd': ('send_monthly_report', '--force'),
+            'audit': 'Rapport mensuel forcé depuis le panneau des tâches',
+            'async': False, 'marker': None,
+        },
+        'order_schedules': {
+            'cmd': ('run_order_schedules',),
+            'audit': 'Vérification des commandes planifiées lancée',
+            'async': False, 'marker': None,
+        },
     }
+
+    # Verrou anti double-lancement par tâche (cache.add atomique, posé par la
+    # vue) — expire seul si le process meurt en plein job. Les commandes
+    # elles-mêmes n'ont aucun verrou : sans ça, un run manuel pouvait croiser
+    # la sauvegarde planifiée ou un double-clic lançait deux pg_dump.
+    TASK_LOCK_TTL_SYNC = 600    # commandes bornées (SMTP, planifications)
+    TASK_LOCK_TTL_ASYNC = 7200  # backups : pas de callback de progression
+    TASK_JOB_TTL = 7200
+
+    @staticmethod
+    def _task_lock_key(task_id):
+        return f'systemadmin_task_lock_{task_id}'
+
+    @staticmethod
+    def _task_job_key(task_id):
+        return f'systemadmin_task_job_{task_id}'
+
+    def _run_scheduled_task_thread(self, task_id, cmd_args, marker):
+        """Exécute la commande en arrière-plan ; état publié dans le cache."""
+        job_key = self._task_job_key(task_id)
+        lock_key = self._task_lock_key(task_id)
+        # L'état 'running' est posé par la vue avant le démarrage du thread :
+        # un poll ne peut jamais tomber sur 'idle' entre le 202 et le lancement.
+        out = StringIO()
+        err = StringIO()
+        try:
+            call_command(*cmd_args, stdout=out, stderr=err)
+            output = out.getvalue()
+            error_output = err.getvalue()
+            ok = marker is None or marker in output
+            if not ok:
+                error_output = error_output or 'Aucune confirmation de succès.'
+            cache.set(job_key, {
+                'status': 'done' if ok else 'error',
+                'output': output[-2000:], 'error': error_output[-500:],
+                'started_at': (cache.get(job_key) or {}).get('started_at'),
+                'finished_at': timezone.now().isoformat(),
+            }, timeout=self.TASK_JOB_TTL)
+        except Exception as e:
+            logger.error(f"[ScheduledTask] Erreur {task_id}: {e}", exc_info=True)
+            cache.set(job_key, {
+                'status': 'error',
+                'output': out.getvalue()[-2000:], 'error': str(e),
+                'finished_at': timezone.now().isoformat(),
+            }, timeout=self.TASK_JOB_TTL)
+        finally:
+            cache.delete(lock_key)
+            connection.close()
+
+    @action(detail=False, methods=['get'])
+    def scheduled_task_status(self, request):
+        """État d'exécution d'une tâche (polling après run_scheduled_task)."""
+        task_id = request.query_params.get('task')
+        if task_id not in self.RUNNABLE_TASKS:
+            return Response(
+                {'detail': 'Tâche inconnue.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        state = cache.get(self._task_job_key(task_id))
+        if not state:
+            return Response({'status': 'idle'})
+        # Job marqué en cours mais verrou expiré → process mort en plein run
+        if state.get('status') == 'running' and \
+                cache.get(self._task_lock_key(task_id)) is None:
+            state['status'] = 'error'
+            state['error'] = 'Tâche interrompue (redémarrage du serveur ?)'
+            cache.set(self._task_job_key(task_id), state, timeout=self.TASK_JOB_TTL)
+        return Response(state)
 
     @action(detail=False, methods=['post'])
     def run_scheduled_task(self, request):
-        """Exécute immédiatement une tâche automatique."""
-        from io import StringIO
+        """Exécute immédiatement une tâche automatique.
 
-        from django.core.management import call_command
-        from django.core.management.base import CommandError
-
+        Tâches ``async`` → 202 + thread de fond (poll
+        ``scheduled_task_status``) ; les autres → réponse synchrone.
+        """
         task_id = request.data.get('task')
         entry = self.RUNNABLE_TASKS.get(task_id)
         if not entry:
@@ -1243,29 +1344,52 @@ class SystemAdminViewSet(ViewSet):
                 {'detail': 'Tâche inconnue ou non lançable manuellement.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        cmd_args, audit_desc = entry
+
+        lock_ttl = (
+            self.TASK_LOCK_TTL_ASYNC if entry['async'] else self.TASK_LOCK_TTL_SYNC
+        )
+        if not cache.add(
+            self._task_lock_key(task_id), timezone.now().isoformat(), timeout=lock_ttl,
+        ):
+            return Response(
+                {'detail': 'Cette tâche est déjà en cours d\'exécution.'},
+                status=status.HTTP_409_CONFLICT,
+            )
+
+        log_audit(
+            user=request.user,
+            action=AuditLog.Action.OTHER,
+            model_name='SystemAdmin',
+            object_id=0,
+            description=entry['audit'],
+            request=request,
+        )
+
+        if entry['async']:
+            # Poser l'état AVANT le thread : sinon un poll arrivant avant le
+            # premier cache.set du thread lirait 'idle' → faux échec côté front.
+            cache.set(self._task_job_key(task_id), {
+                'status': 'running', 'output': '', 'error': '',
+                'started_at': timezone.now().isoformat(), 'finished_at': None,
+            }, timeout=self.TASK_JOB_TTL)
+            t = threading.Thread(
+                target=self._run_scheduled_task_thread,
+                args=(task_id, entry['cmd'], entry['marker']),
+                daemon=True,
+            )
+            t.start()
+            return Response({
+                'started': True,
+                'poll_url': f'/api/system-admin/scheduled_task_status/?task={task_id}',
+            }, status=status.HTTP_202_ACCEPTED)
 
         out = StringIO()
         err = StringIO()
         try:
-            log_audit(
-                user=request.user,
-                action=AuditLog.Action.OTHER,
-                model_name='SystemAdmin',
-                object_id=0,
-                description=audit_desc,
-                request=request,
-            )
-            call_command(*cmd_args, stdout=out, stderr=err)
+            call_command(*entry['cmd'], stdout=out, stderr=err)
             output = out.getvalue()
             error_output = err.getvalue()
-            success_markers = {
-                'backup': 'Backup created',
-                'base_backup': '[OK]',
-                'monthly_report': None,  # un envoi partiel n'est pas un crash
-                'order_schedules': None,
-            }
-            marker = success_markers[task_id]
+            marker = entry['marker']
             if marker and marker not in output:
                 return Response({
                     'success': False,
@@ -1289,6 +1413,8 @@ class SystemAdminViewSet(ViewSet):
                 'output': out.getvalue()[-2000:],
                 'error': str(e),
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        finally:
+            cache.delete(self._task_lock_key(task_id))
 
     # ── Diagnostics de la configuration ────────────────────────────────────
 
@@ -1300,9 +1426,6 @@ class SystemAdminViewSet(ViewSet):
         Statuts : ok | warning | error | info
         """
         import shutil
-
-        from django.core.cache import cache
-        from django.db import connection
 
         from ..models import PharmacySettings
 

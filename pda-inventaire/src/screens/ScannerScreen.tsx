@@ -92,6 +92,12 @@ export default function ScannerScreen({ inventaire, onBack }: ScannerScreenProps
         onPressProgress={() => setRestantsOpen(true)}
       />
 
+      {inventaire.blind_counting && (
+        <View style={styles.modesIndicator}>
+          <Text style={styles.modeIndicatorText}>{t('home.blind_counting')}</Text>
+        </View>
+      )}
+
       {scopeWarning && (
         <View style={styles.scopeWarningBanner}>
           <Text style={styles.scopeWarningText}>
@@ -125,6 +131,7 @@ export default function ScannerScreen({ inventaire, onBack }: ScannerScreenProps
         <ProductCard
           product={scannedProduct}
           inventoryType={inventaire.inventory_type}
+          blindCounting={inventaire.blind_counting}
           quantity={quantity}
           setQuantity={setQuantity}
           lotQuantities={lotQuantities}
@@ -148,12 +155,12 @@ export default function ScannerScreen({ inventaire, onBack }: ScannerScreenProps
         />
       )}
 
-      <ScanModeToggles
+      {!inventaire.blind_counting && <ScanModeToggles
         continuousScanMode={continuousScanMode}
         rapidCountMode={rapidCountMode}
         onToggleContinuous={toggleContinuousMode}
         onToggleRapid={toggleRapidMode}
-      />
+      />}
 
       {editingLine && (
         <EditLineModal
@@ -176,6 +183,7 @@ export default function ScannerScreen({ inventaire, onBack }: ScannerScreenProps
       <RestantsSheet
         visible={restantsOpen}
         lignes={uncountedLignes}
+        blindCounting={inventaire.blind_counting}
         isOnline={isOnline}
         zeroing={zeroing}
         onClose={() => setRestantsOpen(false)}

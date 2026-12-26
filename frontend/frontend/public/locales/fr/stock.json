@@ -568,6 +568,8 @@
         "subtitle": "Gérez et validez vos inventaires de stock",
         "create_btn": "+ Nouvel Inventaire",
         "create": {
+            "blind_counting": "Comptage à l'aveugle sur PDA",
+            "blind_counting_hint": "Les PDA affichent les lots et dates sans stocks théoriques ni écarts. Mode fixé à la création.",
             "title": "Nouvel Inventaire",
             "action_title": "Action à effectuer",
             "action_partial": "Contrôle partiel",

@@ -46,6 +46,53 @@ class InventaireBulkLignesTest(TestCase):
         ]
         self.url = reverse('inventaire-bulk-lignes', args=[self.inventaire.id])
 
+    def test_blind_counting_default_is_standard(self):
+        response = self.client.get(reverse('inventaire-detail', args=[self.inventaire.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertIs(response.data.get('blind_counting'), False)
+
+    def test_blind_counting_creation_and_list(self):
+        response = self.client.post(
+            reverse('inventaire-list') + '?inventory_client=pda-v1',
+            {'description': 'Comptage aveugle', 'blind_counting': True}, format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        self.assertIs(response.data.get('blind_counting'), True)
+        inv_id = response.data['id']
+        response = self.client.get(reverse('inventaire-list') + '?inventory_client=pda-v1')
+        rows = response.data.get('results', response.data)
+        self.assertTrue(next(row for row in rows if row['id'] == inv_id)['blind_counting'])
+        response = self.client.get(reverse('inventaire-list'))
+        self.assertNotIn(inv_id, [row['id'] for row in response.data['results']])
+        response = self.client.get(reverse('inventaire-detail', args=[inv_id]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_counting_mode_is_immutable(self):
+        response = self.client.patch(
+            reverse('inventaire-detail', args=[self.inventaire.id]) + '?inventory_client=web-v1',
+            {'blind_counting': True}, format='json',
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('blind_counting', response.data)
+
+    def test_blind_counting_preserves_server_theoretical(self):
+        self.inventaire.blind_counting = True
+        self.inventaire.save(update_fields=['blind_counting'])
+        response = self.client.post(
+            self.url + '?inventory_client=pda-v1',
+            {'lignes': [{'produit': self.produits[0].id, 'quantite_physique': 3}]},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        ligne = self.inventaire.lignes.get()
+        self.assertEqual(ligne.stock_theorique, 10)
+        self.assertEqual(ligne.quantite_physique, 3)
+        self.assertEqual(ligne.ecart, -7)
+
+    def test_legacy_client_cannot_create_blind_inventory(self):
+        response = self.client.post(reverse('inventaire-list'), {'blind_counting': True}, format='json')
+        self.assertEqual(response.status_code, 400)
+
     def test_bulk_returns_created_lignes(self):
         """La réponse du bulk contient les lignes sérialisées (pas de refetch client)."""
         payload = {'lignes': [

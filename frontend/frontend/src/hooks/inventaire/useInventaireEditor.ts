@@ -168,6 +168,7 @@ export const useInventaireEditor = (
     const handleCreateWithOptions = async (options: {
         action: 'VERIFY' | 'ENTRY';
         stockType: 'GLOBAL' | 'RAYON' | 'RESERVE';
+        blindCounting?: boolean;
         rayonId?: number;
         groupeId?: number;
         formeId?: number;
@@ -184,7 +185,8 @@ export const useInventaireEditor = (
                 date: new Date().toISOString().split('T')[0],
                 description: t('inventaire.detail.placeholder_desc'),
                 status: 'EN_COURS',
-                inventory_type: options.stockType
+                inventory_type: options.stockType,
+                blind_counting: options.blindCounting ?? false
             });
             const newInv = response.data;
             setActiveInventaire(newInv);

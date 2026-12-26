@@ -21,6 +21,7 @@ import type { LigneInventaire } from '../../services/inventaire';
 
 interface RestantsSheetProps {
   visible: boolean;
+  blindCounting?: boolean;
   lignes: LigneInventaire[];
   isOnline: boolean;
   zeroing: boolean;
@@ -30,6 +31,7 @@ interface RestantsSheetProps {
 
 export default function RestantsSheet({
   visible,
+  blindCounting = false,
   lignes,
   isOnline,
   zeroing,
@@ -61,9 +63,9 @@ export default function RestantsSheet({
                       <Text style={styles.rowLot}>{item.lot_numero}</Text>
                     ) : null}
                   </View>
-                  <Text style={styles.rowTheo}>
+                  {!blindCounting && <Text style={styles.rowTheo}>
                     {t('scanner.restants_theo', { qty: item.stock_theorique ?? 0 })}
-                  </Text>
+                  </Text>}
                 </View>
               )}
             />

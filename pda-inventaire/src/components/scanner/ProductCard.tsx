@@ -24,6 +24,7 @@ const normalizeExpiryMMYY = (value: string) => {
 interface ProductCardProps {
   product: Produit;
   inventoryType?: 'GLOBAL' | 'RAYON' | 'RESERVE';
+  blindCounting?: boolean;
   quantity: string;
   setQuantity: (value: string) => void;
   lotQuantities: { [key: string]: string };
@@ -40,6 +41,7 @@ interface ProductCardProps {
 export default function ProductCard({
   product,
   inventoryType = 'RAYON',
+  blindCounting = false,
   quantity,
   setQuantity,
   lotQuantities,
@@ -84,7 +86,7 @@ export default function ProductCard({
         <View style={styles.lotInfo}>
           <Text style={styles.lotValue}>{item.lot || t('scanner.product_fallback', { id: item.id })}</Text>
           <Text style={styles.lotMeta}>{t('scanner.lot_expiry', { date: item.date_expiration || t('product.not_set') })}</Text>
-          <Text style={styles.lotTheoretical}>{t('scanner.theoretical_stock')} : {theoretical}</Text>
+          {!blindCounting && <Text style={styles.lotTheoretical}>{t('scanner.theoretical_stock')} : {theoretical}</Text>}
         </View>
         <View style={styles.quantityBlock}>
           <Text style={styles.quantityLabel}>{t('scanner.counted_stock')}</Text>
@@ -99,9 +101,9 @@ export default function ProductCard({
             selectTextOnFocus
             showSoftInputOnFocus
           />
-          <Text style={[styles.difference, difference === null ? styles.neutral : difference === 0 ? styles.neutral : difference > 0 ? styles.positive : styles.negative]}>
+          {!blindCounting && <Text style={[styles.difference, difference === null ? styles.neutral : difference === 0 ? styles.neutral : difference > 0 ? styles.positive : styles.negative]}>
             {difference === null ? '—' : `${t('home.gap_label')} ${difference > 0 ? '+' : ''}${difference}`}
-          </Text>
+          </Text>}
         </View>
       </View>
     );
@@ -140,10 +142,10 @@ export default function ProductCard({
     </View>
   ) : (
     <View style={styles.singleCountSection}>
-      <View>
+      {!blindCounting && <View>
         <Text style={styles.quantityLabel}>{t('scanner.theoretical_stock')}</Text>
         <Text style={styles.singleTheoretical}>{product.stock}</Text>
-      </View>
+      </View>}
       <View style={styles.singleQuantityBlock}>
         <Text style={styles.quantityLabel}>{t('scanner.counted_stock')}</Text>
         <TextInput
@@ -154,9 +156,9 @@ export default function ProductCard({
           selectTextOnFocus
           autoFocus
         />
-        <Text style={[styles.difference, Number(quantity || 0) - product.stock === 0 ? styles.neutral : Number(quantity || 0) - product.stock > 0 ? styles.positive : styles.negative]}>
+        {!blindCounting && <Text style={[styles.difference, Number(quantity || 0) - product.stock === 0 ? styles.neutral : Number(quantity || 0) - product.stock > 0 ? styles.positive : styles.negative]}>
           {t('home.gap_label')} {Number(quantity || 0) - product.stock > 0 ? '+' : ''}{Number(quantity || 0) - product.stock}
-        </Text>
+        </Text>}
       </View>
     </View>
   );
@@ -173,10 +175,10 @@ export default function ProductCard({
               <Text style={styles.title} numberOfLines={2}>{product.name}</Text>
               <Text style={styles.subtitle}>{t('product.cip', { code: product.cip1 || product.cip2 || product.cip3 || product.cip4 || t('product.not_set') })}</Text>
             </View>
-            <View style={styles.stockBadge}>
+            {!blindCounting && <View style={styles.stockBadge}>
               <Text style={styles.stockBadgeLabel}>{t('scanner.global_stock')}</Text>
               <Text style={styles.stockBadgeValue}>{product.stock}</Text>
-            </View>
+            </View>}
           </View>
 
           <Text style={styles.instructions}>

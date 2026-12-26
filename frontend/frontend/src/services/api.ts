@@ -34,6 +34,7 @@ const RETRY_DELAY_MS = 1000;
 const api = axios.create({
     baseURL: API_BASE_URL,
     timeout: TIMEOUT_MS,
+    params: { inventory_client: 'web-v1' },
 });
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

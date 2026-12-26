@@ -78,6 +78,8 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = super().get_queryset().filter(is_active=True)
+        if self.request.query_params.get('inventory_client') not in ('pda-v1', 'web-v1'):
+            queryset = queryset.filter(blind_counting=False)
 
         if self.action in ['retrieve', 'update', 'partial_update']:
             # InventaireSerializer itère obj.lignes + ligne.produit/stock_lot
@@ -808,6 +810,12 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
     filter_backends = (DjangoFilterBackend,)
     filterset_fields = ['inventaire']
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if self.request.query_params.get('inventory_client') not in ('pda-v1', 'web-v1'):
+            queryset = queryset.filter(inventaire__blind_counting=False)
+        return queryset
+
     def get_serializer_class(self):
         # En mise à jour, seule la quantité physique comptée est modifiable
         if self.action in ('update', 'partial_update'):
@@ -832,6 +840,11 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
         if parent_id is not None:
             try:
                 _parent, reject = lock_inventaire_for_write(parent_id)
+                if _parent and _parent.blind_counting and request.query_params.get('inventory_client') not in ('pda-v1', 'web-v1'):
+                    return Response(
+                        {'detail': "Mettez à jour l'application pour cet inventaire à l'aveugle."},
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
             except Inventaire.DoesNotExist:
                 reject = None  # le serializer produira l'erreur FK appropriée
             if reject:

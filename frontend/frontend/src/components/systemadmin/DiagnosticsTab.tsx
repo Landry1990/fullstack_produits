@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   RefreshCw, Play, CheckCircle2, XCircle, AlertTriangle, Info, Clock,
   CalendarClock, Printer, Tag, Archive,
@@ -135,14 +135,52 @@ export function DiagnosticsTab({ t, i18n, onLateCount }: DiagnosticsTabProps) {
     checkHardware();
   }, [fetchTasks, fetchDiagnostics, checkHardware]);
 
+  // Polling des tâches lourdes lancées en arrière-plan (backup, base_backup)
+  const pollTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (pollTimer.current) window.clearTimeout(pollTimer.current);
+  }, []);
+
+  const pollTask = useCallback((taskId: string) => {
+    const tick = async () => {
+      try {
+        const res = await api.get('/system-admin/scheduled_task_status/', {
+          params: { task: taskId },
+        });
+        if (res.data?.status === 'running') {
+          pollTimer.current = window.setTimeout(tick, 2500);
+          return;
+        }
+        if (res.data?.status === 'done') {
+          gooeyToast.success(t('diagnostics.task_done'));
+        } else {
+          gooeyToast.error(res.data?.error || t('diagnostics.task_failed'));
+        }
+      } catch {
+        gooeyToast.error(t('diagnostics.task_failed'));
+      }
+      setRunningTask(null);
+      fetchTasks();
+    };
+    pollTimer.current = window.setTimeout(tick, 1500);
+  }, [t, fetchTasks]);
+
   const runTask = async (task: ScheduledTask) => {
     setRunningTask(task.id);
     try {
       if (task.id === 'stock_levels') {
-        await api.post('maintenance/stock_levels_recalc/');
+        await api.post('/maintenance/stock_levels_recalc/');
         gooeyToast.success(t('diagnostics.task_started'));
       } else {
         const res = await api.post('/system-admin/run_scheduled_task/', { task: task.id });
+        if (res.status === 202) {
+          // Tâche lourde démarrée en fond : le polling libère runningTask
+          // et rafraîchit la liste à la fin du run.
+          gooeyToast.success(t('diagnostics.task_started'));
+          pollTask(task.id);
+          return;
+        }
         if (res.data.success) {
           gooeyToast.success(t('diagnostics.task_done'));
         } else {
@@ -156,10 +194,9 @@ export function DiagnosticsTab({ t, i18n, onLateCount }: DiagnosticsTabProps) {
           ? t('diagnostics.task_already_running')
           : getApiErrorDetail(e, t('diagnostics.task_failed'))
       );
-    } finally {
-      setRunningTask(null);
-      fetchTasks();
     }
+    setRunningTask(null);
+    fetchTasks();
   };
 
   const runHardwareTest = async (kind: 'ticket' | 'label' | 'drawer') => {

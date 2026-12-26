@@ -40,6 +40,8 @@ export default {
     server_change_msg: '{{count}} ligne(s) non synchronisée(s) de l\'ancien serveur seront supprimées. Continuer ?',
   },
   home: {
+    blind_counting: "Comptage à l'aveugle",
+    blind_counting_hint: "Lots et dates visibles, sans stocks théoriques ni écarts. Mode fixé à la création.",
     greeting: 'Bonjour,',
     user_fallback: 'Utilisateur',
     logout_title: 'Déconnexion',

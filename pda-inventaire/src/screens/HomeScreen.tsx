@@ -9,6 +9,7 @@ import {
   RefreshControl,
   TextInput,
   Modal,
+  Switch,
 } from 'react-native';
 import { showAlert } from '../utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,6 +44,7 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
   // Modal création inventaire
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newName, setNewName] = useState('');
+  const [blindCounting, setBlindCounting] = useState(false);
   const [creating, setCreating] = useState(false);
 
   // Périmètre de l'inventaire (Tout / Rayon / Forme) + listes de choix
@@ -185,7 +187,7 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
     try {
       // Inventaire filtré → on compte le stock rayon (présent physique).
       const inventoryType = scopeKind === 'TOUT' ? undefined : 'RAYON';
-      const newInv = await inventaireService.createInventaire(newName.trim() || undefined, { inventoryType });
+      const newInv = await inventaireService.createInventaire(newName.trim() || undefined, { inventoryType, blindCounting });
 
       if (scopeKind !== 'TOUT' && selectedOption) {
         const scope: InventaireScope = {
@@ -228,6 +230,7 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
   // Champ nom vide : le backend génère la référence INV-YYYYMM-XXXX
   const openCreateModal = () => {
     setNewName('');
+    setBlindCounting(false);
     setScopeKind('TOUT');
     setScopeOptions([]);
     setSelectedScopeId(null);
@@ -281,6 +284,11 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
         {item.description?.trim() && item.description.trim() !== title && (
           <Text style={styles.cardDescription} numberOfLines={1}>{item.description.trim()}</Text>
         )}
+        {item.blind_counting && (
+          <View style={styles.scopeBadge}>
+            <Text style={styles.scopeBadgeText}>{t('home.blind_counting')}</Text>
+          </View>
+        )}
         {scopeMap[item.id] && (
           <View style={styles.scopeBadge}>
             <Text style={styles.scopeBadgeText} numberOfLines={1}>
@@ -299,9 +307,9 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
           </View>
           <View style={styles.metricRight}>
             <Text style={styles.metricLabel}>{t('common.lines_count', { count: lignesCount })}</Text>
-            <Text style={[styles.ecartValue, ecart === 0 ? styles.ecartNeutral : ecart > 0 ? styles.ecartPositive : styles.ecartNegative]}>
+            {!item.blind_counting && <Text style={[styles.ecartValue, ecart === 0 ? styles.ecartNeutral : ecart > 0 ? styles.ecartPositive : styles.ecartNegative]}>
               {t('home.gap_label')} {ecart > 0 ? '+' : ''}{ecart}
-            </Text>
+            </Text>}
           </View>
         </View>
       </TouchableOpacity>
@@ -478,6 +486,14 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
                 )}
               </View>
             )}
+
+            <View style={styles.scopeRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.scopeLabel}>{t('home.blind_counting')}</Text>
+                <Text style={styles.loadingText}>{t('home.blind_counting_hint')}</Text>
+              </View>
+              <Switch value={blindCounting} onValueChange={setBlindCounting} accessibilityLabel={t('home.blind_counting')} />
+            </View>
 
             <View style={styles.modalActions}>
               <TouchableOpacity

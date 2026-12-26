@@ -55,6 +55,13 @@ export default function SettingsSearch({ onNavigate }: SettingsSearchProps) {
       <input
         ref={inputRef}
         type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={showDropdown}
+        aria-controls="settings-search-results"
+        aria-activedescendant={
+          showDropdown && results.length ? `settings-search-option-${activeIndex}` : undefined
+        }
         value={query}
         onChange={(e) => {
           setQuery(e.target.value)
@@ -73,11 +80,14 @@ export default function SettingsSearch({ onNavigate }: SettingsSearchProps) {
           {results.length === 0 ? (
             <p className="px-4 py-3 text-sm text-slate-400">{t('search.no_results')}</p>
           ) : (
-            <ul className="max-h-80 overflow-auto py-1">
+            <ul id="settings-search-results" role="listbox" className="max-h-80 overflow-auto py-1">
               {results.map((entry, i) => (
-                <li key={entry.field}>
+                <li key={entry.field} role="presentation">
                   <button
                     type="button"
+                    role="option"
+                    id={`settings-search-option-${i}`}
+                    aria-selected={i === activeIndex}
                     onMouseDown={(e) => {
                       e.preventDefault()
                       pick(entry)

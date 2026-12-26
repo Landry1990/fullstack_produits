@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useAuthStore } from '../stores/useAuthStore';
 
-const api = axios.create({ timeout: 10000 });
+const api = axios.create({ timeout: 10000, params: { inventory_client: 'pda-v1' } });
 
 api.interceptors.request.use((config) => {
   const { serverUrl, token } = useAuthStore.getState();

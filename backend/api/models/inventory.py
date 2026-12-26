@@ -30,6 +30,7 @@ class Inventaire(models.Model):
         default=TypeStock.GLOBAL,
         help_text="Type de stock inventorié"
     )
+    blind_counting = models.BooleanField(default=False)
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     validated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='validated_inventaires')
     created_at = models.DateTimeField(auto_now_add=True)

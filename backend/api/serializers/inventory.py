@@ -116,6 +116,18 @@ class InventaireSerializer(serializers.ModelSerializer):
             'validated_by', 'version', 'created_by', 'deleted_by', 'deleted_at'
         ]
 
+    def validate_blind_counting(self, value):
+        if self.instance and value != self.instance.blind_counting:
+            raise serializers.ValidationError(
+                "Le mode de comptage est fixé à la création de l'inventaire."
+            )
+        request = self.context.get('request')
+        if value and (not request or request.query_params.get('inventory_client') not in ('pda-v1', 'web-v1')):
+            raise serializers.ValidationError(
+                "Mettez à jour l'application pour utiliser le comptage à l'aveugle."
+            )
+        return value
+
     def get_total_valeur_theorique(self, obj):
         return sum(
             (ligne.stock_theorique * (ligne.produit.pmp or ligne.produit.cost_price or 0))

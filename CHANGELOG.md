@@ -2,6 +2,70 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Inventaire PDA : comptage à l’aveugle par inventaire
+
+- Ajout de `Inventaire.blind_counting` (défaut `False`) et migration additive
+  `0316_inventaire_blind_counting` : les inventaires existants restent standard.
+  Le mode est fixé dès la création pour éviter les changements pendant un
+  comptage hors ligne ; rejet explicite de sa modification par l’API.
+- Option à la création sur PDA et Web, traductions fr/en. Le mode est renvoyé
+  dans la liste et le détail puis porté par l’inventaire sélectionné sur le PDA.
+  Badge de comptage à l’aveugle sur l’accueil et dans le scanner.
+- Après scan : lots et dates conservés, stocks théoriques/globaux et écarts
+  masqués ; quantités initialement vides, jamais préremplies avec le théorique.
+  Les raccourcis de scan continu/rapide sont désactivés dans ce mode afin que
+  la modale s’ouvre systématiquement. Masquage aussi dans les restants à compter.
+- Les clients annoncent `inventory_client=pda-v1|web-v1`. Les anciens clients
+  ne voient pas les inventaires aveugles et ne peuvent pas les créer/ouvrir.
+  Le théorique et les écarts restent calculés côté serveur pour le rapprochement
+  Web. Ce mode est une aide au comptage, pas une restriction d’accès : le
+  catalogue hors ligne conserve ses stocks et les droits produits ne changent pas.
+- Fichiers : modèle/serializers inventaire, `serializers_optimized.py`,
+  `views/stocks/inventaire_main.py`, migration 0316, tests inventaire ;
+  formulaire de création Web, hook éditeur, clients API et locales stock ;
+  services PDA, HomeScreen, ScannerScreen, ProductCard, RestantsSheet,
+  contrôleur de scan, utilitaire `countingMode.ts` et locales PDA.
+- Vérifications : 44 tests backend ciblés inventaire OK ; suite frontend
+  651 tests OK (7 ignorés), dont 6 tests des quantités initiales PDA ;
+  typecheck Web/PDA, ESLint ciblé et export Expo Web OK.
+  Test sur appareil Android physique restant à effectuer.
+
+## 2026-12-26 — Tâches planifiées : exécution asynchrone + verrou anti-concurrence
+
+Correctifs issus de la revue du commit `becadaf6` :
+
+- **Backups en tâche de fond** — `POST system-admin/run_scheduled_task`
+  exécutait `backup_database` (pg_dump) et `base_backup` (pg_basebackup)
+  **synchronement** dans la requête : un dump dépassant le
+  `proxy_read_timeout` nginx (300 s) renvoyait un 504 pendant que le backup
+  continuait en silence. Les deux tâches partent désormais dans un
+  `threading.Thread` (pattern `stock_levels_recalc`) : réponse **202** +
+  `poll_url`, état publié en cache et exposé via le nouvel endpoint
+  **`GET system-admin/scheduled_task_status/?task=<id>`** (états
+  `idle|running|done|error` ; « running » sans verrou vivant → `error`,
+  process mort détecté). `monthly_report` et `order_schedules` restent
+  synchrones (commandes bornées). `RUNNABLE_TASKS` restructuré :
+  `{cmd, audit, async, marker}`.
+- **Verrou Redis par tâche** (`systemadmin_task_lock_<id>`, `cache.add`
+  atomique, TTL 10 min sync / 2 h async, libéré en `finally` + expire seul
+  si le process meurt) : double-clic, double admin ou chevauchement avec la
+  sauvegarde planifiée → **409** au lieu de deux `pg_dump` concurrents.
+- **`monthly_report.can_run`** = `enabled and has_channel` : le bouton
+  « Exécuter » disparaît quand le rapport est désactivé ou sans canal —
+  `send_monthly_report` sortait en WARNING (exit 0) → faux « succès ».
+- **Front** : `DiagnosticsTab` poll `scheduled_task_status` (2,5 s) sur
+  réponse 202, toast à la fin, timer nettoyé au démontage ; slash manquant
+  corrigé sur `maintenance/stock_levels_recalc/` ; attributs ARIA
+  combobox/listbox ajoutés au dropdown `SettingsSearch`.
+
+Fichiers : `views/system_admin.py`, `tests/test_system_admin_exploitation.py`
+(11 tests réécrits/ajoutés, `cache.clear()` au setUp — verrous persistants
+entre tests), `systemadmin/DiagnosticsTab.tsx`, `settings/SettingsSearch.tsx`.
+Vérif : 54 tests `test_system_admin_exploitation` OK, tsc + eslint propres.
+Revue : l'état `running` du job est désormais posé par la vue **avant**
+`t.start()` — un poll arrivant avant le premier `cache.set` du thread
+lisait `idle` → faux échec côté front.
+
 ## 2026-12-26 — Recherche de paramètres dans le formulaire Pharmacie
 
 ~70 champs répartis sur 8 onglets → impossible de retrouver un réglage sans

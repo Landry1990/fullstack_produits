@@ -40,6 +40,8 @@ export default {
     server_change_msg: '{{count}} unsynced line(s) from the previous server will be deleted. Continue?',
   },
   home: {
+    blind_counting: 'Blind counting',
+    blind_counting_hint: 'Show lots and expiry dates without expected stock or differences. Mode fixed at creation.',
     greeting: 'Hello,',
     user_fallback: 'User',
     logout_title: 'Log out',

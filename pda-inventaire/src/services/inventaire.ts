@@ -34,6 +34,7 @@ export interface Inventaire {
     updated_at?: string;
     status: 'EN_COURS' | 'VALIDEE';
     inventory_type?: 'GLOBAL' | 'RAYON' | 'RESERVE';
+    blind_counting?: boolean;
     created_by: number;
     created_by_name?: string;
     lignes_count?: number;
@@ -103,11 +104,12 @@ class InventaireService {
      */
     async createInventaire(
         description?: string,
-        opts?: { inventoryType?: Inventaire['inventory_type'] }
+        opts?: { inventoryType?: Inventaire['inventory_type']; blindCounting?: boolean }
     ): Promise<Inventaire> {
         const payload: Record<string, unknown> = {};
         if (description?.trim()) payload.description = description.trim();
         if (opts?.inventoryType) payload.inventory_type = opts.inventoryType;
+        if (opts?.blindCounting) payload.blind_counting = true;
         const response = await api.post<Inventaire>('/inventaires/', payload);
         return response.data;
     }

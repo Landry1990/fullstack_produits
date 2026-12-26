@@ -96,6 +96,8 @@
         "subtitle": "Manage and validate your stock inventories",
         "create_btn": "+ New Inventory",
         "create": {
+            "blind_counting": "Blind counting on PDA",
+            "blind_counting_hint": "PDAs show lots and expiry dates without expected stock or differences. Mode fixed at creation.",
             "title": "New Inventory",
             "action_title": "Action to perform",
             "action_partial": "Partial check",

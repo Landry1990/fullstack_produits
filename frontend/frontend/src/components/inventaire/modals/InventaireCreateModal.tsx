@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Checkbox } from '../../shadcn/checkbox';
 import { useTranslation } from 'react-i18next';
 import { useRayons, useFormes, useGroupes } from '../../../hooks/useProduits';
 import { CheckCircle2, ClipboardIcon, Settings2, Warehouse, Store, Archive, Loader2, ArrowLeft, ArrowRight } from 'lucide-react';
@@ -9,6 +10,7 @@ interface InventaireCreateModalProps {
     onConfirm: (options: {
         action: 'VERIFY' | 'ENTRY';
         stockType: 'GLOBAL' | 'RAYON' | 'RESERVE';
+        blindCounting?: boolean;
         rayonId?: number;
         groupeId?: number;
         formeId?: number;
@@ -26,6 +28,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
     const [action, setAction] = useState<'VERIFY' | 'ENTRY'>('VERIFY');
     const [stockType, setStockType] = useState<'GLOBAL' | 'RAYON' | 'RESERVE'>('RAYON');
     const [step, setStep] = useState<1 | 2>(1);
+    const [blindCounting, setBlindCounting] = useState(false);
     
     // Filters for "Vérifier"
     const [rayonId, setRayonId] = useState<number | undefined>(undefined);
@@ -57,6 +60,7 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
         onConfirm({
             action,
             stockType,
+            blindCounting,
             rayonId: action === 'VERIFY' ? rayonId : undefined,
             groupeId: action === 'VERIFY' ? groupeId : undefined,
             formeId: action === 'VERIFY' ? formeId : undefined,
@@ -159,6 +163,14 @@ const InventaireCreateModal: React.FC<InventaireCreateModalProps> = ({
                                     </label>
                                 </div>
                             </div>
+
+                            <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 cursor-pointer">
+                                <Checkbox checked={blindCounting} onCheckedChange={value => setBlindCounting(value === true)} />
+                                <span>
+                                    <span className="block text-sm font-semibold">{t('inventaire.create.blind_counting')}</span>
+                                    <span className="block text-sm text-slate-600">{t('inventaire.create.blind_counting_hint')}</span>
+                                </span>
+                            </label>
 
                             {/* Category Selection (Only for VERIFY) */}
                             {action === 'VERIFY' && (
