@@ -8,7 +8,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
   return (
     <>
       {/* Section: WhatsApp */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="notifications:whatsapp">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 flex items-center justify-between bg-brand-whatsapp/5">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -90,7 +90,7 @@ export function NotificationsTab({ formData, handleChange, t, testingWhatsapp, t
       </div>
 
       {/* Section: Telegram */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="notifications:telegram">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 flex items-center justify-between bg-brand-telegram/5">
             <h2 className="font-bold text-xl flex items-center gap-3">

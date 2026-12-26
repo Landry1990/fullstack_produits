@@ -309,5 +309,9 @@
         "info_simplifie": "Simplified: 5% deposit (+10% CAC = 5.5%) · 3-5% prepayment",
         "info_marge": "Administered margin: 14% on gross margin (pharmacy)",
         "info_common": "Common law: on total revenue (2.2% or 5.5% depending on regime)"
+    },
+    "search": {
+        "placeholder": "Search settings…",
+        "no_results": "No setting found"
     }
 }

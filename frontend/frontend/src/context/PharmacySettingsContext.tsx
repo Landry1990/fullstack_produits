@@ -165,6 +165,12 @@ const DEFAULT_SETTINGS: PharmacySettings = {
   retention_mouvement_stock_days: 1095,
 };
 
+interface SettingsWarning {
+  code: string;
+  message: string;
+  params?: Record<string, string>;
+}
+
 interface PharmacySettingsContextType {
   settings: PharmacySettings;
   loading: boolean;
@@ -206,10 +212,19 @@ export const PharmacySettingsProvider = ({ children }: { children: ReactNode }) 
     try {
       // pharmacist_name est dérivé de la licence : on ne le renvoie pas à l'API
       const { pharmacist_name: _ignored, ...payload } = updates;
-      const { data } = await api.put<PharmacySettings>('pharmacy-settings/', payload);
-      setSettings(data);
+      const { data } = await api.put<PharmacySettings & { warnings?: SettingsWarning[] }>('pharmacy-settings/', payload);
+      const { warnings, ...saved } = data;
+      setSettings(saved);
       gooeyToast.success(t('messages.settings_saved'));
-      return data;
+      // Alertes de cohérence non bloquantes remontées par le backend
+      // (ex. canal activé sans token) — message serveur en fallback i18n.
+      warnings?.forEach((w) => {
+        gooeyToast.warning(
+          t(`warnings.${w.code}`, { ...w.params, defaultValue: w.message }),
+          { duration: 10000 }
+        );
+      });
+      return saved;
     } catch (err) {
       logger.error('Error updating pharmacy settings:', err);
       gooeyToast.error(t('messages.settings_save_error'));

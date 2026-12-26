@@ -4,7 +4,8 @@
   "tabs": {
     "health": "Server Health",
     "backups": "Backups",
-    "cash": "Cash Registers"
+    "cash": "Cash Registers",
+    "diagnostic": "Diagnostics"
   },
   "backup": {
     "browse": {
@@ -239,5 +240,57 @@
   "licence": {
     "copy_id": "Copy ID",
     "dismiss_alert": "Dismiss this alert"
+  },
+  "diagnostics": {
+    "tasks_title": "Automated tasks",
+    "checks_title": "System checks",
+    "alert_banner": "{{tasks}} task(s) late or never run, {{errors}} configuration error(s) detected.",
+    "last_run": "Last run:",
+    "next_run": "Next:",
+    "run_now": "Run now",
+    "running": "Running…",
+    "task_started": "Task started in the background",
+    "task_done": "Task completed successfully",
+    "task_failed": "Task failed",
+    "task_already_running": "This task is already running",
+    "status": {
+      "ok": "Up to date",
+      "pending": "Scheduled",
+      "late": "Late",
+      "never": "Never run",
+      "disabled": "Disabled",
+      "misconfigured": "Misconfigured",
+      "info": "Active"
+    },
+    "tasks": {
+      "backup": "Database backup",
+      "base_backup": "PITR base backup (replication)",
+      "stock_levels": "Stock thresholds recalculation (min/max)",
+      "monthly_report": "Automatic monthly report",
+      "retention": "Old data purge (retention)",
+      "order_schedules": "Scheduled supplier orders",
+      "auto_update": "Automatic system update"
+    },
+    "hw": {
+      "title": "Printing devices",
+      "this_machine": "Checked on this workstation",
+      "qz_connected": "QZ Tray connected",
+      "qz_unreachable": "QZ Tray unreachable",
+      "printers_found": "{{count}} printer(s) detected",
+      "ticket_auto": "Ticket printer: automatic (default printer)",
+      "ticket_found": "Ticket printer detected",
+      "ticket_missing": "Configured ticket printer not found",
+      "label_not_set": "Label printer not configured",
+      "label_found": "Label printer detected",
+      "label_missing": "Configured label printer not found",
+      "drawer_enabled": "Cash drawer opening enabled",
+      "drawer_disabled": "Cash drawer opening disabled",
+      "test_ticket": "Test ticket",
+      "test_label": "Test label",
+      "test_drawer": "Test drawer",
+      "sending": "Sending…",
+      "test_sent": "Test sent to printer",
+      "test_failed": "Print test failed"
+    }
   }
 }

@@ -27,6 +27,18 @@
         "logo_removed": "Logo removed",
         "logo_remove_error": "Error removing logo"
     },
+    "warnings": {
+        "report_no_channel": "Monthly report enabled with no delivery channel — it will never be sent",
+        "smtp_missing": "SMTP not configured: report emails will not be sent",
+        "report_whatsapp_disabled": "Monthly report: WhatsApp delivery checked but WhatsApp is disabled",
+        "report_whatsapp_no_number": "WhatsApp monthly report: pharmacist number missing",
+        "report_telegram_disabled": "Monthly report: Telegram delivery checked but Telegram is disabled",
+        "telegram_incomplete": "Telegram enabled but incomplete — bot token or Chat ID missing",
+        "whatsapp_incomplete": "WhatsApp enabled but incomplete — Access Token or Phone Number ID missing",
+        "cloud_backup_incomplete": "Cloud backup enabled but incomplete ({{missing}})",
+        "backup_dest_unreachable": "{{label}} configured but unreachable: {{path}}",
+        "retention_zero": "Backup retention set to 0 — the default (30) will be applied"
+    },
     "shortcuts": {
         "navigate": "Navigate",
         "home_end": "Home / End",

@@ -4,7 +4,7 @@ import { staggerContainer, fadeInUp } from '../lib/motion';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import { gooeyToast } from 'goey-toast';
-import { Server, HardDrive, DownloadCloud, Store } from 'lucide-react';
+import { Server, HardDrive, DownloadCloud, Store, Activity } from 'lucide-react';
 import CashForceClosePanel from './caisse/CashForceClosePanel';
 import type {
   TabId, SystemStatus, BackupListData, WalStatus, BackupSettings, UpdateStatus,
@@ -13,6 +13,7 @@ import { RestoreOverlay } from './systemadmin/RestoreOverlay';
 import { SystemHealthTab } from './systemadmin/SystemHealthTab';
 import { BackupsTab } from './systemadmin/BackupsTab';
 import { UpdateTab } from './systemadmin/UpdateTab';
+import { DiagnosticsTab } from './systemadmin/DiagnosticsTab';
 
 export default function SystemAdmin() {
   const { t, i18n } = useTranslation('system_admin');
@@ -65,6 +66,9 @@ export default function SystemAdmin() {
   const [savingSchedule, setSavingSchedule] = useState(false);
   const [scheduleMessage, setScheduleMessage] = useState<string | null>(null);
   const [scheduleError, setScheduleError] = useState<string | null>(null);
+
+  // Tâches planifiées en retard (badge onglet Diagnostic)
+  const [lateTasksCount, setLateTasksCount] = useState(0);
 
   const fetchStatus = useCallback(async () => {
     setLoadingStatus(true);
@@ -131,6 +135,13 @@ export default function SystemAdmin() {
   }, []);
 
   useEffect(() => { fetchStatus(); }, [fetchStatus]);
+
+  // Pré-charge le nombre de tâches en retard pour le badge de l'onglet Diagnostic
+  useEffect(() => {
+    api.get('/system-admin/scheduled_tasks/')
+      .then(res => setLateTasksCount(res.data.late_count || 0))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (activeTab === 'sauvegardes') {
@@ -435,11 +446,12 @@ export default function SystemAdmin() {
     }
   };
 
-  const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
+  const tabs: { id: TabId; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'sante', label: t('tabs.health'), icon: <Server className="w-4 h-4" /> },
     { id: 'sauvegardes', label: t('tabs.backups'), icon: <HardDrive className="w-4 h-4" /> },
     { id: 'mise_a_jour', label: t('tabs.update'), icon: <DownloadCloud className="w-4 h-4" /> },
     { id: 'caisse', label: t('tabs.cash'), icon: <Store className="w-4 h-4" /> },
+    { id: 'diagnostic', label: t('tabs.diagnostic'), icon: <Activity className="w-4 h-4" />, badge: lateTasksCount },
   ];
 
   return (
@@ -484,6 +496,11 @@ export default function SystemAdmin() {
             >
               {tab.icon}
               {tab.label}
+              {!!tab.badge && (
+                <span className="ml-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                  {tab.badge}
+                </span>
+              )}
             </button>
           ))}
         </m.div>
@@ -545,6 +562,11 @@ export default function SystemAdmin() {
             t={t}
             i18n={i18n}
           />
+        )}
+
+        {/* ── ONGLET DIAGNOSTIC ── */}
+        {activeTab === 'diagnostic' && (
+          <DiagnosticsTab t={t} i18n={i18n} onLateCount={setLateTasksCount} />
         )}
 
         {/* ── ONGLET FERMETURE DE CAISSE ── */}

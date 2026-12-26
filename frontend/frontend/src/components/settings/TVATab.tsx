@@ -4,7 +4,7 @@ import type { TVATabProps } from './types'
 
 export function TVATab({ t, tvaList, loadingTVA, deleteTVA, newTvaRate, setNewTvaRate, newTvaLabel, setNewTvaLabel, addingTva, handleAddTva }: TVATabProps) {
   return (
-    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="tva:tva">
       <div className="p-0">
         <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
           <h2 className="font-bold text-xl flex items-center gap-3">

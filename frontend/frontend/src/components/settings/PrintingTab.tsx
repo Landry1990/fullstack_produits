@@ -113,7 +113,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
   return (
     <>
       {/* Section: Messages Ticket */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="printing:ticket">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -203,7 +203,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
 
       {/* Section: Format & Multi-Caisse */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
+        <div className="bg-white shadow-xl border border-slate-200 rounded-2xl" data-settings-section="printing:printing_format">
           <div className="p-6 p-8">
             <h3 className="font-bold text-lg flex items-center gap-3 mb-6">
               <Printer className="size-6 text-indigo-600" />
@@ -238,7 +238,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
           </div>
         </div>
 
-        <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
+        <div className="bg-white shadow-xl border border-slate-200 rounded-2xl" data-settings-section="printing:multi_pos">
           <div className="p-6 p-8">
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-bold text-lg flex items-center gap-3">
@@ -309,7 +309,7 @@ export function PrintingTab({ formData, handleChange, t, invSettings, updateInvS
       </div>
 
       {/* Section: Imprimante ESC/POS (QZ Tray) */}
-      <div className="bg-white shadow-xl border border-slate-200 rounded-2xl">
+      <div className="bg-white shadow-xl border border-slate-200 rounded-2xl" data-settings-section="printing:qz_tray">
         <div className="p-6 p-8">
           <h3 className="font-bold text-lg flex items-center gap-3 mb-6">
             <Printer className="size-6 text-indigo-600" />

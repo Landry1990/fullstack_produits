@@ -9,7 +9,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
   return (
     <>
       {/* Section: Identité */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="general:identity">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -119,7 +119,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       </div>
 
       {/* Section: Coordonnées */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="general:contact">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -227,7 +227,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       </div>
 
       {/* Section: Devise */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="general:currency">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -252,7 +252,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       </div>
 
       {/* Section: Caisse */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="general:cash_register">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -282,7 +282,7 @@ export function GeneralTab({ formData, handleChange, t, logo, logoInputRef, hand
       </div>
 
       {/* Section: Modes de paiement */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="general:payment_modes">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">

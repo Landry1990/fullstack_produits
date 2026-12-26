@@ -1005,3 +1005,430 @@ class SystemAdminViewSet(ViewSet):
                 {'detail': f'Impossible de lire le répertoire: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+
+    # ── Tâches automatiques ────────────────────────────────────────────────
+
+    def _latest_backup_file(self):
+        """Retourne le fichier de backup le plus récent ou None."""
+        backup_dir = _get_backup_dir()
+        if not backup_dir.exists():
+            return None
+        backups = [
+            f for f in backup_dir.iterdir()
+            if f.is_file() and f.name.startswith('backup-')
+            and (f.name.endswith('.sql') or f.name.endswith('.sql.gz'))
+        ]
+        if not backups:
+            return None
+        return max(backups, key=lambda p: p.stat().st_mtime)
+
+    @action(detail=False, methods=['get'])
+    def scheduled_tasks(self, request):
+        """État des tâches automatiques : dernière exécution, statut, prochaine.
+
+        Statuts possibles par tâche :
+        ok | pending | late | never | disabled | misconfigured | info
+        """
+        from datetime import timedelta
+
+        from django.db.models import Max
+        from django.utils import timezone
+
+        from ..models import OrderSchedule, PharmacySettings
+
+        now = timezone.localtime()
+        ps, _ = PharmacySettings.objects.get_or_create(pk=1)
+        tasks = []
+
+        def _aware(mtime):
+            return timezone.make_aware(datetime.fromtimestamp(mtime))
+
+        # ── 1. Sauvegarde de la base ──────────────────────────────────────
+        interval = ps.backup_interval_minutes or 1440
+        latest = self._latest_backup_file()
+        last_run = _aware(latest.stat().st_mtime) if latest else None
+        # backup_time peut être une chaîne brute (défaut non normalisé en
+        # mémoire après get_or_create) — accepter time ET "HH:MM[:SS]".
+        backup_time = ps.backup_time
+        if hasattr(backup_time, 'hour'):
+            bh, bm = backup_time.hour, backup_time.minute
+        else:
+            bh, bm = (int(x) for x in str(backup_time).split(':')[:2])
+        schedule_txt = (
+            f"Tous les jours à {bh:02d}:{bm:02d}"
+            if interval >= 1440 else f"Toutes les {interval} min"
+        )
+        if not ps.backup_enabled:
+            backup_status = 'disabled'
+        elif last_run is None:
+            backup_status = 'never'
+        else:
+            age_min = (now - last_run).total_seconds() / 60
+            # Tolérance : intervalle + 50 % + 1 h (fenêtre horaire + boucle 5 min)
+            backup_status = 'late' if age_min > interval * 1.5 + 60 else 'ok'
+        next_run = None
+        if ps.backup_enabled:
+            if interval >= 1440:
+                scheduled = now.replace(
+                    hour=bh, minute=bm,
+                    second=0, microsecond=0,
+                )
+                next_run = scheduled if scheduled > now else scheduled + timedelta(days=1)
+            elif last_run:
+                next_run = last_run + timedelta(minutes=interval)
+            else:
+                next_run = now
+        tasks.append({
+            'id': 'backup', 'enabled': ps.backup_enabled,
+            'schedule': schedule_txt,
+            'last_run': last_run.isoformat() if last_run else None,
+            'next_run': next_run.isoformat() if next_run else None,
+            'status': backup_status,
+            'detail': f"{latest.name} ({latest.stat().st_size / (1024 * 1024):.1f} Mo)" if latest else '',
+            'can_run': True,
+        })
+
+        # ── 2. Base backup PITR (toutes les 6 h via backup_scheduler) ─────
+        base_dir = _get_backup_dir() / 'base'
+        base_last = None
+        if base_dir.exists():
+            bases = [d for d in base_dir.iterdir() if d.is_dir() and d.name.startswith('base-')]
+            if bases:
+                base_last = _aware(max(bases, key=lambda p: p.stat().st_mtime).stat().st_mtime)
+        if base_last is None:
+            base_status = 'never'
+        else:
+            base_status = 'late' if (now - base_last) > timedelta(hours=12) else 'ok'
+        tasks.append({
+            'id': 'base_backup', 'enabled': True,
+            'schedule': 'Toutes les 6 h',
+            'last_run': base_last.isoformat() if base_last else None,
+            'next_run': (base_last + timedelta(hours=6)).isoformat() if base_last else now.isoformat(),
+            'status': base_status,
+            'detail': '',
+            'can_run': True,
+        })
+
+        # ── 3. Recalcul mensuel des seuils de stock ───────────────────────
+        last_levels = ps.last_stock_analytics_run
+        if last_levels is None:
+            levels_status = 'never'
+        else:
+            levels_status = 'late' if (now - last_levels) > timedelta(days=45) else 'ok'
+        tasks.append({
+            'id': 'stock_levels', 'enabled': True,
+            'schedule': 'Une fois par mois (rattrapage auto)',
+            'last_run': last_levels.isoformat() if last_levels else None,
+            'next_run': None,
+            'status': levels_status,
+            'detail': '',
+            'can_run': True,
+        })
+
+        # ── 4. Rapport mensuel automatique ────────────────────────────────
+        has_channel = (
+            bool((ps.report_recipients_email or '').strip())
+            or ps.report_send_whatsapp
+            or ps.report_send_telegram
+        )
+        sent = ps.last_monthly_report_sent
+        sent_this_month = sent and (sent.year, sent.month) == (now.year, now.month)
+        if not ps.monthly_report_enabled:
+            report_status = 'disabled'
+        elif not has_channel:
+            report_status = 'misconfigured'
+        elif sent_this_month:
+            report_status = 'ok'
+        elif now.day < ps.monthly_report_day:
+            report_status = 'pending'
+        elif now.day > ps.monthly_report_day + 1:
+            # Le scheduler retente chaque jour — toujours rien au bout de 24 h = problème
+            report_status = 'late'
+        else:
+            report_status = 'pending'
+        tasks.append({
+            'id': 'monthly_report', 'enabled': ps.monthly_report_enabled,
+            'schedule': f"Le {ps.monthly_report_day} de chaque mois",
+            'last_run': sent.isoformat() if sent else None,
+            'next_run': None,
+            'status': report_status,
+            'detail': '',
+            'can_run': True,
+        })
+
+        # ── 5. Rétention des données (quotidienne si activée) ─────────────
+        last_ret = ps.last_retention_run
+        if not ps.retention_enabled:
+            ret_status = 'disabled'
+        elif last_ret is None:
+            ret_status = 'never'
+        else:
+            ret_status = 'late' if (now - last_ret) > timedelta(hours=36) else 'ok'
+        tasks.append({
+            'id': 'retention', 'enabled': ps.retention_enabled,
+            'schedule': 'Quotidienne',
+            'last_run': last_ret.isoformat() if last_ret else None,
+            'next_run': None,
+            'status': ret_status,
+            'detail': '',
+            'can_run': False,  # destructif — déclencheur manuel dans Maintenance
+        })
+
+        # ── 6. Commandes automatiques planifiées ──────────────────────────
+        active_schedules = OrderSchedule.objects.filter(is_active=True)
+        sched_count = active_schedules.count()
+        last_order_run = active_schedules.aggregate(m=Max('last_run'))['m']
+        tasks.append({
+            'id': 'order_schedules', 'enabled': sched_count > 0,
+            'schedule': f'{sched_count} planification(s) active(s) — vérification toutes les 10 min',
+            'last_run': last_order_run.isoformat() if last_order_run else None,
+            'next_run': None,
+            'status': 'ok' if sched_count > 0 else 'disabled',
+            'detail': '',
+            'can_run': sched_count > 0,
+        })
+
+        # ── 7. Mise à jour automatique (timer systemd sur l'hôte) ─────────
+        app_dir = os.environ.get('APP_DIR', '/opt/zenith-pharma')
+        conf_file = os.path.join(app_dir, 'update-time.conf')
+        update_time = '02:00'
+        auto_update_enabled = True
+        if os.path.exists(conf_file):
+            try:
+                with open(conf_file, 'r') as f:
+                    content = f.read().strip()
+                import re
+                if content.startswith('DISABLED'):
+                    auto_update_enabled = False
+                elif re.match(r'^([01][0-9]|2[0-3]):[0-5][0-9]$', content):
+                    update_time = content
+            except Exception:
+                pass
+        tasks.append({
+            'id': 'auto_update', 'enabled': auto_update_enabled,
+            'schedule': f"Tous les jours à {update_time}" if auto_update_enabled else 'Désactivée',
+            'last_run': None,
+            'next_run': None,
+            'status': 'info' if auto_update_enabled else 'disabled',
+            'detail': '',
+            'can_run': False,  # bouton dédié dans l'onglet Mise à jour
+        })
+
+        late_count = sum(1 for t in tasks if t['status'] in ('late', 'never', 'misconfigured'))
+        return Response({'tasks': tasks, 'late_count': late_count})
+
+    # Commandes lançables depuis le panneau des tâches (synchrones).
+    # stock_levels passe par l'endpoint dédié maintenance/stock_levels_recalc/
+    # (job en arrière-plan avec progression) et retention reste manuelle
+    # (destructif — Maintenance > Nettoyage).
+    RUNNABLE_TASKS = {
+        'backup': (('backup_database',), 'Backup lancé depuis le panneau des tâches'),
+        'base_backup': (('base_backup',), 'Base backup PITR lancé depuis le panneau des tâches'),
+        'monthly_report': (('send_monthly_report', '--force'), 'Rapport mensuel forcé depuis le panneau des tâches'),
+        'order_schedules': (('run_order_schedules',), 'Vérification des commandes planifiées lancée'),
+    }
+
+    @action(detail=False, methods=['post'])
+    def run_scheduled_task(self, request):
+        """Exécute immédiatement une tâche automatique."""
+        from io import StringIO
+
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+
+        task_id = request.data.get('task')
+        entry = self.RUNNABLE_TASKS.get(task_id)
+        if not entry:
+            return Response(
+                {'detail': 'Tâche inconnue ou non lançable manuellement.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        cmd_args, audit_desc = entry
+
+        out = StringIO()
+        err = StringIO()
+        try:
+            log_audit(
+                user=request.user,
+                action=AuditLog.Action.OTHER,
+                model_name='SystemAdmin',
+                object_id=0,
+                description=audit_desc,
+                request=request,
+            )
+            call_command(*cmd_args, stdout=out, stderr=err)
+            output = out.getvalue()
+            error_output = err.getvalue()
+            success_markers = {
+                'backup': 'Backup created',
+                'base_backup': '[OK]',
+                'monthly_report': None,  # un envoi partiel n'est pas un crash
+                'order_schedules': None,
+            }
+            marker = success_markers[task_id]
+            if marker and marker not in output:
+                return Response({
+                    'success': False,
+                    'output': output[-2000:],
+                    'error': (error_output or 'Aucune confirmation de succès.')[-500:],
+                }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+            return Response({
+                'success': True,
+                'output': output[-2000:],
+                'error': error_output[-500:],
+            })
+        except CommandError as e:
+            return Response({
+                'success': False,
+                'output': out.getvalue()[-2000:],
+                'error': str(e),
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        except Exception as e:
+            return Response({
+                'success': False,
+                'output': out.getvalue()[-2000:],
+                'error': str(e),
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    # ── Diagnostics de la configuration ────────────────────────────────────
+
+    @action(detail=False, methods=['get'])
+    def diagnostics(self, request):
+        """Vérifications de la configuration système.
+
+        Chaque check : {id, category, status, message, detail}
+        Statuts : ok | warning | error | info
+        """
+        import shutil
+
+        from django.core.cache import cache
+        from django.db import connection
+
+        from ..models import PharmacySettings
+
+        checks = []
+        ps, _ = PharmacySettings.objects.get_or_create(pk=1)
+
+        def add(check_id, category, check_status, message, detail=''):
+            checks.append({
+                'id': check_id, 'category': category,
+                'status': check_status, 'message': message, 'detail': detail,
+            })
+
+        # ── Base de données ──────────────────────────────────────────────
+        try:
+            t0 = time.time()
+            with connection.cursor() as cursor:
+                cursor.execute('SELECT 1')
+                cursor.fetchone()
+            add('database', 'system', 'ok',
+                'Base de données PostgreSQL accessible',
+                f"{(time.time() - t0) * 1000:.0f} ms")
+        except Exception as e:
+            add('database', 'system', 'error',
+                'Base de données inaccessible', str(e)[:200])
+
+        # ── Cache / Redis ────────────────────────────────────────────────
+        try:
+            cache.set('_diag_ping', 'pong', timeout=10)
+            if cache.get('_diag_ping') == 'pong':
+                add('redis', 'system', 'ok', 'Cache Redis opérationnel')
+            else:
+                add('redis', 'system', 'error', 'Cache : lecture impossible après écriture')
+            cache.delete('_diag_ping')
+        except Exception as e:
+            add('redis', 'system', 'error', 'Cache Redis injoignable', str(e)[:200])
+
+        # ── Espace disque ────────────────────────────────────────────────
+        try:
+            usage = shutil.disk_usage(str(Path(settings.BASE_DIR).parent))
+            free_gb = usage.free / (1024 ** 3)
+            free_pct = usage.free / usage.total * 100
+            if free_pct < 5 or free_gb < 1:
+                disk_status = 'error'
+            elif free_pct < 15 or free_gb < 5:
+                disk_status = 'warning'
+            else:
+                disk_status = 'ok'
+            add('disk', 'system', disk_status,
+                f"Espace disque libre : {free_gb:.1f} Go ({free_pct:.0f} %)",
+                'Seuils : alerte < 15 % ou < 5 Go, critique < 5 % ou < 1 Go')
+        except Exception as e:
+            add('disk', 'system', 'warning', 'Espace disque non mesurable', str(e)[:200])
+
+        # ── Licence ──────────────────────────────────────────────────────
+        try:
+            from api.utils_licence import valider_licence_systeme
+            is_valid, message, _payload = valider_licence_systeme()
+            add('licence', 'system', 'ok' if is_valid else 'error',
+                'Licence valide' if is_valid else 'Licence invalide', message or '')
+        except Exception as e:
+            add('licence', 'system', 'warning', 'Statut licence non vérifiable', str(e)[:200])
+
+        # ── Dossier de sauvegarde ────────────────────────────────────────
+        backup_dir = _get_backup_dir()
+        if not backup_dir.exists():
+            add('backup_dir', 'backups', 'error',
+                'Dossier de sauvegarde inexistant', str(backup_dir))
+        elif not os.access(backup_dir, os.W_OK):
+            add('backup_dir', 'backups', 'error',
+                'Dossier de sauvegarde non accessible en écriture', str(backup_dir))
+        else:
+            add('backup_dir', 'backups', 'ok',
+                'Dossier de sauvegarde accessible', str(backup_dir))
+
+        # ── Alertes de cohérence (source unique : settings_validation) ────
+        # Émises telles quelles ; les zones saines reçoivent un check « ok ».
+        from ..services.settings_validation import validate_pharmacy_settings
+
+        config_warnings = validate_pharmacy_settings(ps)
+        warned_check_ids = set()
+        for w in config_warnings:
+            warned_check_ids.add(w['check_id'])
+            add(w['check_id'], w['category'], w['severity'], w['message'], w['detail'])
+
+        # Destinations externes configurées et joignables (les injoignables
+        # sont déjà remontées en warning ci-dessus).
+        for check_id, label, raw_path in (
+            ('backup_dir_secondary', 'Sauvegarde secondaire', ps.secondary_backup_path),
+            ('backup_dir_ext1', 'Destination externe 1', ps.external_backup_path_1),
+            ('backup_dir_ext2', 'Destination externe 2', ps.external_backup_path_2),
+            ('backup_dir_ext3', 'Destination externe 3', ps.external_backup_path_3),
+            ('backup_dir_gdrive', 'Dossier Google Drive', ps.google_drive_backup_path),
+        ):
+            raw_path = (raw_path or '').strip()
+            if not raw_path or check_id in warned_check_ids:
+                continue
+            p = Path(raw_path)
+            if not os.access(p, os.W_OK):
+                add(check_id, 'backups', 'warning',
+                    f'{label} non accessible en écriture', raw_path)
+            else:
+                add(check_id, 'backups', 'ok', f'{label} accessible', raw_path)
+
+        if ps.cloud_backup_enabled and 'cloud_backup' not in warned_check_ids:
+            add('cloud_backup', 'backups', 'ok',
+                'Sauvegarde cloud configurée',
+                'La connectivité réelle est vérifiée à chaque backup')
+
+        if ps.monthly_report_enabled:
+            if 'monthly_report_channel' not in warned_check_ids:
+                add('monthly_report_channel', 'notifications', 'ok',
+                    'Rapport mensuel : canal d\'envoi configuré')
+            if (ps.report_recipients_email or '').strip() and 'smtp' not in warned_check_ids:
+                add('smtp', 'notifications', 'ok',
+                    'Serveur SMTP configuré', settings.EMAIL_HOST)
+
+        if ps.telegram_enabled and 'telegram' not in warned_check_ids:
+            add('telegram', 'notifications', 'ok',
+                'Bot Telegram configuré',
+                'Bouton « Tester » disponible dans Paramètres > Notifications')
+
+        if ps.whatsapp_enabled and 'whatsapp' not in warned_check_ids:
+            add('whatsapp', 'notifications', 'ok',
+                'WhatsApp Business configuré',
+                'Bouton « Tester » disponible dans Paramètres > Notifications')
+
+        errors = sum(1 for c in checks if c['status'] == 'error')
+        warnings = sum(1 for c in checks if c['status'] == 'warning')
+        return Response({'checks': checks, 'errors': errors, 'warnings': warnings})

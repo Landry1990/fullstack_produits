@@ -203,6 +203,126 @@ class PharmacySettingsViewTest(SettingsBase):
             PharmacySettings.objects.get(pk=1).pharmacy_name, 'Ancien Nom')
 
 
+# ── Validation de cohérence (avertissements à l'enregistrement) ──────────────
+
+class ValidatePharmacySettingsTest(TestCase):
+    """api.services.settings_validation.validate_pharmacy_settings —
+    alertes non bloquantes réutilisées par PUT et le diagnostic système."""
+
+    def setUp(self):
+        self.ps = PharmacySettings()
+
+    def codes(self):
+        from ..services.settings_validation import validate_pharmacy_settings
+        return [w['code'] for w in validate_pharmacy_settings(self.ps)]
+
+    def test_config_par_defaut_rapport_sans_canal(self):
+        """monthly_report_enabled=True par défaut sans destinataire : le
+        défaut usine produit exactement la config cassée historique → alerte."""
+        self.assertIn('report_no_channel', self.codes())
+
+    def test_config_saine_sans_alerte(self):
+        self.ps.monthly_report_enabled = False
+        self.assertEqual(self.codes(), [])
+
+    def test_telegram_active_sans_token(self):
+        self.ps.telegram_enabled = True
+        self.assertIn('telegram_incomplete', self.codes())
+
+    def test_whatsapp_active_sans_phone_id(self):
+        self.ps.whatsapp_enabled = True
+        self.ps.whatsapp_access_token = 'tok'
+        self.assertIn('whatsapp_incomplete', self.codes())
+
+    def test_rapport_sans_canal(self):
+        self.ps.monthly_report_enabled = True
+        self.assertIn('report_no_channel', self.codes())
+
+    def test_rapport_email_sans_smtp(self):
+        self.ps.monthly_report_enabled = True
+        self.ps.report_recipients_email = 'a@b.c'
+        with self.settings(EMAIL_HOST_USER=''):
+            self.assertIn('smtp_missing', self.codes())
+        with self.settings(EMAIL_HOST_USER='user'):
+            self.assertNotIn('smtp_missing', self.codes())
+
+    def test_rapport_canal_coche_mais_desactive(self):
+        self.ps.monthly_report_enabled = True
+        self.ps.report_send_whatsapp = True
+        self.ps.report_send_telegram = True
+        codes = self.codes()
+        self.assertIn('report_whatsapp_disabled', codes)
+        self.assertIn('report_telegram_disabled', codes)
+        # un canal « coché » compte comme canal → pas de report_no_channel
+        self.assertNotIn('report_no_channel', codes)
+
+    def test_rapport_whatsapp_sans_numero_pharmacien(self):
+        self.ps.monthly_report_enabled = True
+        self.ps.report_send_whatsapp = True
+        self.ps.whatsapp_enabled = True
+        self.ps.whatsapp_access_token = 'tok'
+        self.ps.whatsapp_phone_id = 'pid'
+        self.assertIn('report_whatsapp_no_number', self.codes())
+
+    def test_cloud_backup_incomplet(self):
+        from ..services.settings_validation import validate_pharmacy_settings
+        self.ps.cloud_backup_enabled = True
+        warnings = validate_pharmacy_settings(self.ps)
+        w = next(x for x in warnings if x['code'] == 'cloud_backup_incomplete')
+        self.assertIn('endpoint', w['params']['missing'])
+        self.assertIn('bucket', w['params']['missing'])
+
+    def test_destination_backup_injoignable(self):
+        self.ps.external_backup_path_1 = '/chemin/inexistant-xyz'
+        self.assertIn('backup_dest_unreachable', self.codes())
+        self.ps.external_backup_path_1 = '/tmp'
+        self.assertNotIn('backup_dest_unreachable', self.codes())
+
+    def test_retention_zero(self):
+        self.ps.backup_enabled = True
+        self.ps.backup_retention_count = 0
+        self.assertIn('retention_zero', self.codes())
+
+
+class PharmacySettingsWarningsTest(SettingsBase):
+    """PUT /api/pharmacy-settings/ → data['warnings'] non bloquants."""
+
+    URL = 'pharmacy-settings'
+
+    @patch(LICENCE, return_value=NO_LICENCE)
+    def test_put_config_saine_warnings_vides(self, _m):
+        resp = self.api.put(reverse(self.URL), {
+            'city': 'Yaoundé', 'monthly_report_enabled': False,
+        }, format='json')
+        self.assertEqual(resp.status_code, 200, resp.data)
+        self.assertEqual(resp.data['warnings'], [])
+
+    @patch(LICENCE, return_value=NO_LICENCE)
+    def test_put_telegram_incomplet_avertit_mais_sauvegarde(self, _m):
+        resp = self.api.put(reverse(self.URL), {
+            'telegram_enabled': True,
+            'telegram_bot_token': '',
+            'telegram_chat_id': '',
+        }, format='json')
+        self.assertEqual(resp.status_code, 200, resp.data)
+        codes = [w['code'] for w in resp.data['warnings']]
+        self.assertIn('telegram_incomplete', codes)
+        # non bloquant : la valeur est bien enregistrée
+        self.assertTrue(PharmacySettings.objects.get(pk=1).telegram_enabled)
+
+    @patch(LICENCE, return_value=NO_LICENCE)
+    def test_put_rapport_sans_canal_avertit(self, _m):
+        resp = self.api.put(reverse(self.URL), {
+            'monthly_report_enabled': True,
+            'report_recipients_email': '',
+            'report_send_whatsapp': False,
+            'report_send_telegram': False,
+        }, format='json')
+        self.assertEqual(resp.status_code, 200, resp.data)
+        codes = [w['code'] for w in resp.data['warnings']]
+        self.assertIn('report_no_channel', codes)
+
+
 # ── InvoiceConfigurationView ──────────────────────────────────────────────────
 
 class InvoiceConfigurationViewTest(SettingsBase):

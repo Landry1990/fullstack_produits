@@ -4,7 +4,8 @@
   "tabs": {
     "health": "Santé Serveur",
     "backups": "Sauvegardes",
-    "cash": "Caisses"
+    "cash": "Caisses",
+    "diagnostic": "Diagnostic"
   },
   "backup": {
     "browse": {
@@ -239,5 +240,57 @@
   "licence": {
     "copy_id": "Copier l'ID",
     "dismiss_alert": "Ignorer cette alerte"
+  },
+  "diagnostics": {
+    "tasks_title": "Tâches automatiques",
+    "checks_title": "Vérifications système",
+    "alert_banner": "{{tasks}} tâche(s) en retard ou jamais exécutée(s), {{errors}} erreur(s) de configuration détectée(s).",
+    "last_run": "Dernière exécution :",
+    "next_run": "Prochaine :",
+    "run_now": "Exécuter",
+    "running": "En cours…",
+    "task_started": "Tâche démarrée en arrière-plan",
+    "task_done": "Tâche terminée avec succès",
+    "task_failed": "Échec de la tâche",
+    "task_already_running": "Cette tâche est déjà en cours d'exécution",
+    "status": {
+      "ok": "À jour",
+      "pending": "Programmée",
+      "late": "En retard",
+      "never": "Jamais exécutée",
+      "disabled": "Désactivée",
+      "misconfigured": "Mal configurée",
+      "info": "Active"
+    },
+    "tasks": {
+      "backup": "Sauvegarde de la base de données",
+      "base_backup": "Backup de base PITR (réplication)",
+      "stock_levels": "Recalcul des seuils de stock (min/max)",
+      "monthly_report": "Rapport mensuel automatique",
+      "retention": "Purge des données anciennes (rétention)",
+      "order_schedules": "Commandes fournisseurs planifiées",
+      "auto_update": "Mise à jour automatique du système"
+    },
+    "hw": {
+      "title": "Périphériques d'impression",
+      "this_machine": "Vérifiés sur ce poste",
+      "qz_connected": "QZ Tray connecté",
+      "qz_unreachable": "QZ Tray injoignable",
+      "printers_found": "{{count}} imprimante(s) détectée(s)",
+      "ticket_auto": "Imprimante tickets : automatique (imprimante par défaut)",
+      "ticket_found": "Imprimante tickets détectée",
+      "ticket_missing": "Imprimante tickets configurée introuvable",
+      "label_not_set": "Imprimante étiquettes non configurée",
+      "label_found": "Imprimante étiquettes détectée",
+      "label_missing": "Imprimante étiquettes configurée introuvable",
+      "drawer_enabled": "Ouverture du tiroir-caisse activée",
+      "drawer_disabled": "Ouverture du tiroir-caisse désactivée",
+      "test_ticket": "Ticket test",
+      "test_label": "Étiquette test",
+      "test_drawer": "Tiroir test",
+      "sending": "Envoi…",
+      "test_sent": "Test envoyé à l'imprimante",
+      "test_failed": "Échec du test d'impression"
+    }
   }
 }

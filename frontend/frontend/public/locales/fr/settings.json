@@ -27,6 +27,18 @@
         "logo_removed": "Logo supprimé",
         "logo_remove_error": "Erreur lors de la suppression du logo"
     },
+    "warnings": {
+        "report_no_channel": "Rapport mensuel activé sans aucun canal d'envoi — il ne sera jamais envoyé",
+        "smtp_missing": "SMTP non configuré : les emails du rapport ne partiront pas",
+        "report_whatsapp_disabled": "Rapport mensuel : envoi WhatsApp coché mais WhatsApp désactivé",
+        "report_whatsapp_no_number": "Rapport mensuel WhatsApp : numéro du pharmacien manquant",
+        "report_telegram_disabled": "Rapport mensuel : envoi Telegram coché mais Telegram désactivé",
+        "telegram_incomplete": "Telegram activé mais incomplet — token du bot ou Chat ID manquant",
+        "whatsapp_incomplete": "WhatsApp activé mais incomplet — Access Token ou Phone Number ID manquant",
+        "cloud_backup_incomplete": "Sauvegarde cloud activée mais incomplète ({{missing}})",
+        "backup_dest_unreachable": "{{label}} configurée mais injoignable : {{path}}",
+        "retention_zero": "Rétention des sauvegardes à 0 — la valeur par défaut (30) sera appliquée"
+    },
     "shortcuts": {
         "navigate": "Naviguer",
         "home_end": "Début / Fin",

@@ -21,7 +21,7 @@ export function ReportsTab({ formData, handleChange, t }: SettingsTabProps) {
   return (
     <>
       {/* Section: Activation et Configuration Générale */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="reports:monthly_report">
         <div className="p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
             <div className="p-3 bg-indigo-50 rounded-xl">
@@ -120,7 +120,7 @@ export function ReportsTab({ formData, handleChange, t }: SettingsTabProps) {
       </div>
 
       {/* Section: Éléments du Rapport */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="reports:report_items">
         <div className="p-6 space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
             <div className="p-3 bg-emerald-50 rounded-xl">

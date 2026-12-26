@@ -24,8 +24,9 @@ export default function HeaderClock({ className = '' }: { className?: string }) 
       className={`whitespace-nowrap font-mono text-xs sm:text-sm font-medium tabular-nums ${className}`}
       title={formatDateTime(now)}
     >
-      {/* Date masquée sur petits écrans : chevauchait l'omnisearch */}
-      <span className="hidden md:inline">{formatDate(now)} · </span>
+      {/* Date masquée sous lg : la colonne droite (badge licence + user)
+          débordait sur l'omnisearch en tablette (768–1024 px) */}
+      <span className="hidden lg:inline">{formatDate(now)} · </span>
       {formatTime(now)}
     </span>
   );

@@ -5,7 +5,7 @@ import type { FiscalTabProps } from './types'
 
 export function FiscalTab({ formData, handleChange, t, isMargeAdministree, isReel }: FiscalTabProps) {
   return (
-    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="fiscal:fiscal">
       <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
         <h2 className="font-bold text-xl flex items-center gap-3">
           <div className="p-2 bg-indigo-100 rounded-lg">

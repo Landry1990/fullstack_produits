@@ -1,4 +1,4 @@
-export type TabId = 'sante' | 'sauvegardes' | 'mise_a_jour' | 'caisse';
+export type TabId = 'sante' | 'sauvegardes' | 'mise_a_jour' | 'caisse' | 'diagnostic';
 
 export interface DockerContainer {
   name: string;
@@ -87,4 +87,61 @@ export const backupStatusColor = (status: string) => {
   if (status === 'ok') return 'text-emerald-600 bg-emerald-50';
   if (status === 'warning') return 'text-amber-600 bg-amber-50';
   return 'text-red-600 bg-red-50';
+};
+
+// ── Onglet Diagnostic ────────────────────────────────────────────────────
+
+export type ScheduledTaskStatus =
+  | 'ok' | 'pending' | 'late' | 'never' | 'disabled' | 'misconfigured' | 'info';
+
+export interface ScheduledTask {
+  id: string;
+  enabled: boolean;
+  schedule: string;
+  last_run: string | null;
+  next_run: string | null;
+  status: ScheduledTaskStatus;
+  detail: string;
+  can_run: boolean;
+}
+
+export interface ScheduledTasksData {
+  tasks: ScheduledTask[];
+  late_count: number;
+}
+
+export type DiagnosticCheckStatus = 'ok' | 'warning' | 'error' | 'info';
+
+export interface DiagnosticCheck {
+  id: string;
+  category: string;
+  status: DiagnosticCheckStatus;
+  message: string;
+  detail: string;
+}
+
+export interface DiagnosticsData {
+  checks: DiagnosticCheck[];
+  errors: number;
+  warnings: number;
+}
+
+export const taskStatusColor = (status: ScheduledTaskStatus) => {
+  switch (status) {
+    case 'ok': return 'text-emerald-600 bg-emerald-50';
+    case 'pending':
+    case 'info': return 'text-sky-600 bg-sky-50';
+    case 'never': return 'text-amber-600 bg-amber-50';
+    case 'disabled': return 'text-gray-500 bg-gray-100';
+    default: return 'text-red-600 bg-red-50'; // late, misconfigured
+  }
+};
+
+export const checkStatusColor = (status: DiagnosticCheckStatus) => {
+  switch (status) {
+    case 'ok': return 'text-emerald-600 bg-emerald-50';
+    case 'warning': return 'text-amber-600 bg-amber-50';
+    case 'error': return 'text-red-600 bg-red-50';
+    default: return 'text-sky-600 bg-sky-50';
+  }
 };

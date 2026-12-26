@@ -23,6 +23,8 @@ import { Button } from '../shadcn/button'
 import { Skeleton } from '../shadcn/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../shadcn/tabs'
 import type { TabId } from './types'
+import SettingsSearch from './SettingsSearch'
+import type { SettingSearchEntry } from './searchIndex'
 import { GeneralTab } from './GeneralTab'
 import { PrintingTab } from './PrintingTab'
 import { StocksTab } from './StocksTab'
@@ -49,6 +51,7 @@ export default function PharmacySettingsForm() {
   const [activeTab, setActiveTab] = useState<TabId>('general')
   const [uploadingLogo, setUploadingLogo] = useState(false)
   const [removingLogo, setRemovingLogo] = useState(false)
+  const [flashTarget, setFlashTarget] = useState<{ anchor: string; n: number } | null>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -56,6 +59,47 @@ export default function PharmacySettingsForm() {
       setFormData(settings)
     }
   }, [settings])
+
+  // Recherche de paramètre : bascule l'onglet, scrolle la section visée
+  // et la fait flasher (classes Tailwind — littéraux compilés ci-dessous).
+  const FLASH_CLASSES = ['ring-4', 'ring-emerald-400/60', 'shadow-xl', 'transition-shadow', 'duration-300']
+
+  const handleSearchNavigate = (entry: SettingSearchEntry) => {
+    setActiveTab(entry.tab)
+    setFlashTarget({ anchor: `${entry.tab}:${entry.section}`, n: Date.now() })
+  }
+
+  useEffect(() => {
+    if (!flashTarget) return
+    // Scroll manuel du SEUL conteneur interne : scrollIntoView agirait sur
+    // chaque ancêtre scrollable et pousserait l'en-tête (titre + champ de
+    // recherche) hors de l'écran.
+    const scrollToAnchor = () => {
+      const el = document.querySelector(`[data-settings-section="${flashTarget.anchor}"]`)
+      const scroller = document.querySelector('[data-settings-scroll]')
+      if (!el || !scroller) return
+      const delta = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12
+      if (Math.abs(delta) > 4) {
+        scroller.scrollTo({ top: scroller.scrollTop + delta, behavior: 'smooth' })
+      }
+    }
+    const timers = [
+      // Laisser le nouvel onglet se monter avant de chercher l'ancre.
+      window.setTimeout(() => {
+        scrollToAnchor()
+        const el = document.querySelector(`[data-settings-section="${flashTarget.anchor}"]`)
+        if (el) {
+          el.classList.add(...FLASH_CLASSES)
+          window.setTimeout(() => el.classList.remove(...FLASH_CLASSES), 2200)
+        }
+      }, 80),
+      // Passe de correction : les animations de montage (zoom-in des cartes)
+      // décalent la section après la 1re mesure — on recale une fois stabilisé.
+      window.setTimeout(scrollToAnchor, 800),
+    ]
+    return () => timers.forEach(window.clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flashTarget])
 
   const handleChange = (field: keyof PharmacySettings, value: unknown) => {
     setFormData(prev => ({ ...prev, [field]: value }))
@@ -222,12 +266,13 @@ export default function PharmacySettingsForm() {
         <div className="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 shrink-0">
           <Settings className="size-6" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="text-xl font-normal text-slate-900 tracking-tight truncate">
             {t('pharmacy_settings:title')}
           </h1>
           <p className="text-sm text-slate-500">{t('subtitle')}</p>
         </div>
+        <SettingsSearch onNavigate={handleSearchNavigate} />
       </m.div>
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)} className="flex-1 flex flex-col min-h-0">
@@ -241,7 +286,7 @@ export default function PharmacySettingsForm() {
         </TabsList>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-auto bg-muted/30">
+        <div className="flex-1 overflow-auto bg-muted/30" data-settings-scroll>
           <div className="max-w-4xl mx-auto p-6 pb-32">
             <form onSubmit={handleSubmit} className="space-y-8">
             

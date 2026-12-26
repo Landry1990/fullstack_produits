@@ -157,7 +157,7 @@ export default function PosteVenteSettingsSection() {
   const nbCaissesActives = caisses.filter((c) => c.actif !== false).length
 
   return (
-    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+    <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="postes_vente:postes_vente">
       <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
         <h2 className="font-bold text-xl flex items-center gap-3">
           <div className="p-2 bg-emerald-50 rounded-lg">

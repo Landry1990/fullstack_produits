@@ -2,6 +2,111 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-26 — Recherche de paramètres dans le formulaire Pharmacie
+
+~70 champs répartis sur 8 onglets → impossible de retrouver un réglage sans
+connaître son onglet. Champ de recherche ajouté dans l'en-tête du
+formulaire Paramètres :
+
+- **`settings/searchIndex.ts`** — registre de 69 entrées `{field, tab,
+  section, labelKey, sectionKey}` couvrant PharmacySettings +
+  InvoiceSettings ; aucune clé i18n créée pour les libellés (réutilisation
+  des `labels.*`, `sections.*`, `report_items.*` existants — 90 clés
+  vérifiées présentes fr + en). `filterSettingsEntries()` : recherche sur
+  libellé traduit + clé technique + titre de section, insensible casse et
+  accents, ≥ 2 caractères.
+- **`SettingsSearch.tsx`** — input avec dropdown : résultats groupés
+  (libellé + `Onglet · Section` + clé technique en `code`), navigation
+  clavier (flèches/Entrée/Échap), fermeture au blur.
+- **Navigation** : clic → bascule l'onglet, `scrollIntoView` sur l'ancre
+  `data-settings-section="<tab>:<section>"` posée sur chaque carte de
+  section (18 ancres dans les 8 fichiers de tabs) + flash `ring-emerald`
+  2,2 s.
+
+Fichiers : `settings/{searchIndex.ts,SettingsSearch.tsx,searchIndex.test.ts}`
+(nouveaux), `PharmacySettingsForm.tsx`, `*Tab.tsx` (ancres),
+`locales/{fr,en}/pharmacy_settings.json` (`search.*`).
+Vérif : 6 tests vitest OK, tsc + eslint propres.
+
+**Correctifs post-test** :
+- `scrollIntoView({block:'center'})` scrollait **tous** les ancêtres
+  scrollables → l'en-tête de page sortait de l'écran après navigation.
+  Remplacé par un `scrollTo` ciblé sur le conteneur interne
+  (`data-settings-scroll`) + passe de correction à 800 ms (les animations
+  de montage décalent la cible après la 1re mesure).
+- `HeaderClock` : la date n'était masquée que sous `md` — en tablette
+  (768–1024 px) la colonne droite (date + badge licence + user) débordait
+  sur l'omnisearch → masquage étendu à `lg`.
+
+## 2026-12-26 — Avertissements de cohérence à l'enregistrement des paramètres
+
+Suite de l'onglet Diagnostic : les configs « activées mais incomplètes »
+sont maintenant signalées **au moment de la sauvegarde**, pas seulement
+dans le panneau diagnostic.
+
+- **Helper partagé** `services/settings_validation.py` —
+  `validate_pharmacy_settings(ps)` : source unique des règles de cohérence
+  (rapport sans canal, SMTP vide, canal rapport coché mais désactivé,
+  WhatsApp rapport sans numéro pharmacien, Telegram/WhatsApp incomplets,
+  cloud S3 incomplet, destinations backup injoignables, rétention à 0 qui
+  retombait silencieusement sur 30). Chaque alerte : `{code, check_id,
+  category, severity, message, params}`.
+- **PUT `/api/pharmacy-settings/`** retourne `warnings: [{code, message,
+  params}]` — non bloquant : la sauvegarde réussit, le front affiche un
+  toast warning par alerte (10 s), traduit via `settings:warnings.<code>`
+  avec le message serveur en fallback.
+- **Diagnostic refactorisé** : les checks Telegram/WhatsApp/SMTP/rapport/
+  cloud/destinations consomment le helper (une seule source de vérité,
+  plus de risque de dérive entre les deux listes) ; les zones saines
+  gardent leur check « ok ».
+- **Constat** : `monthly_report_enabled=True` par défaut sans destinataire
+  → une install neuve déclenche `report_no_channel` — c'est exactement la
+  config cassée historique, désormais visible dès le premier
+  enregistrement.
+
+Fichiers : `services/settings_validation.py` (nouveau),
+`views/settings.py`, `views/system_admin.py`,
+`context/PharmacySettingsContext.tsx`, `locales/{fr,en}/settings.json`,
+`tests/test_settings.py` (14 nouveaux tests).
+Vérif : 148 tests settings+system_admin OK, tsc + eslint propres.
+
+## 2026-12-26 — Onglet « Diagnostic » : tâches automatiques + vérifications config
+
+Objectif : fini les configurations silencieusement cassées (rapport mensuel
+jamais envoyé, backup en faux succès, planification MAJ en échec — bugs
+récurrents du changelog). Nouvel onglet **Diagnostic** dans Administration
+Système (`/app/systeme`, admins) :
+
+- **Panneau « Tâches automatiques »** (`GET/POST /api/system-admin/
+  scheduled_tasks/` + `run_scheduled_task/`) : 7 tâches suivies — backup DB,
+  base backup PITR, recalcul seuils min/max, rapport mensuel, rétention,
+  commandes planifiées, MAJ auto. Chacune affiche planification, dernière
+  exécution, prochaine et un statut (`ok` / `pending` / `late` / `never` /
+  `disabled` / `misconfigured` / `info`). Rapport activé sans canal
+  d'envoi → `misconfigured` (le bug « email jamais envoyé » serait visible
+  immédiatement). Bouton « Exécuter » : backup, base backup, rapport
+  (force), commandes planifiées — synchrones via `call_command` ; seuils
+  via l'endpoint async existant `maintenance/stock_levels_recalc/` ;
+  rétention et MAJ en lecture seule (destructif / onglet dédié).
+  `late_count` remonté en badge rouge sur l'onglet.
+- **Vérifications système** (`GET /api/system-admin/diagnostics/`) : DB
+  (SELECT 1 + latence), Redis (roundtrip cache), disque (seuils 15 %/5 Go),
+  licence, dossier backup accessible, destinations externes configurées
+  (warning si injoignable), cloud S3 (error si activé incomplet), canal
+  rapport mensuel, **SMTP manquant quand un destinataire email est
+  renseigné** (error — cause exacte du bug historique), Telegram/WhatsApp
+  activés mais incomplets.
+- **Périphériques (ce poste)** : QZ Tray connecté, imprimante
+  tickets/étiquettes configurée et détectée, tiroir activé — boutons
+  test ticket/étiquette/tiroir réutilisant `qzPrinter.ts`.
+- **Fix** : `backup_time` peut être une `str` (défaut non normalisé après
+  `get_or_create`) — accepté time ET "HH:MM[:SS]".
+
+Fichiers : `views/system_admin.py`, `tests/test_system_admin_exploitation.py`,
+`systemadmin/{DiagnosticsTab,types}.ts(x)`, `SystemAdmin.tsx`,
+`locales/{fr,en}/system_admin.json`.
+Vérif : 46 tests system_admin OK (12 nouveaux), tsc + eslint propres.
+
 ## 2026-12-26 — Plan de commande expert : états stock frais après mouvement
 
 Bug remonté : après une entrée de stock, le plan de commande expert restait

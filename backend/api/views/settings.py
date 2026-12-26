@@ -228,6 +228,13 @@ class PharmacySettingsView(APIView):
             )
             data = serializer.data
             data['server_time'] = timezone.now().isoformat()
+            # Alertes de cohérence non bloquantes (config « activée » mais
+            # incomplète) — affichées en toasts d'avertissement côté front.
+            from ..services.settings_validation import validate_pharmacy_settings
+            data['warnings'] = [
+                {k: w[k] for k in ('code', 'message', 'params')}
+                for w in validate_pharmacy_settings(settings)
+            ]
             return Response(data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 

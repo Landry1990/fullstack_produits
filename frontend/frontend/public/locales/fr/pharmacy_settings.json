@@ -309,5 +309,9 @@
         "info_simplifie": "Simplifié : Accompte 5% (+10% CAC = 5,5%) · Précompte 3-5%",
         "info_marge": "Marge administrée : 14% sur la marge brute (pharmacie)",
         "info_common": "Droit commun : sur CA global (2,2% ou 5,5% selon régime)"
+    },
+    "search": {
+        "placeholder": "Rechercher un paramètre…",
+        "no_results": "Aucun paramètre trouvé"
     }
 }

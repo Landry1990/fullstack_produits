@@ -7,7 +7,7 @@ import type { SettingsTabProps } from './types'
 export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
   return (
     <>
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="stocks:alerts_system">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -111,7 +111,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
       </div>
 
       {/* Section: Paramètres Caisse (Sécurité) */}
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="stocks:cash_security">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
@@ -142,7 +142,7 @@ export function StocksTab({ formData, handleChange, t }: SettingsTabProps) {
         </div>
       </div>
 
-      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl">
+      <div className="bg-white shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden rounded-2xl" data-settings-section="stocks:orders">
         <div className="p-0">
           <div className="px-8 py-5 border-b border-slate-200 bg-slate-50/50">
             <h2 className="font-bold text-xl flex items-center gap-3">
