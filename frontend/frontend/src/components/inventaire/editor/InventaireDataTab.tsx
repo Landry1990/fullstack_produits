@@ -1,9 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trash2, PackageX, ArrowUp, ArrowDown, AlertTriangle, Eraser } from 'lucide-react';
+import { Trash2, PackageX, ArrowUp, ArrowDown, AlertTriangle, Eraser, FileSpreadsheet } from 'lucide-react';
+import { gooeyToast } from 'goey-toast';
+import { useDocumentLocale, usePharmacySettings } from '../../../hooks/usePharmacySettings';
+import { exportToExcel } from '../../../utils/excelExport';
+import { formatDate } from '../../../utils/dateUtils';
+import { Button } from '../../shadcn/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../../shadcn/dialog';
 import { formatCurrency, normalizeNumberInput } from '../../../utils/formatters';
 import type { LigneInventaire } from '../../../types';
-import { getProduitName, isPurgeableZeroEcart } from '../../../types/inventory';
+import { getProduitName, getProduitObject, isPurgeableZeroEcart } from '../../../types/inventory';
 import { EmptyState } from '../../ui/EmptyState';
 import { InventaireLineRow } from './InventaireLineRow';
 
@@ -43,12 +49,17 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
     onQtyEnter
 }) => {
     const { t } = useTranslation(['stock', 'common']);
+    const { lang: docLang, locale: docLocale } = useDocumentLocale();
+    const { t: docT } = useTranslation(['stock', 'common'], { lng: docLang });
+    const { settings } = usePharmacySettings();
 
     const [sortBy, setSortBy] = useState<'nom' | 'chronologie' | 'ecart' | 'prix'>('chronologie');
     const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
+    const [exportScope, setExportScope] = useState<'gaps' | 'selection' | null>(null);
 
     React.useEffect(() => {
         const handler = (e: KeyboardEvent) => {
+            if (exportScope !== null) return;
             // F3 or "/" focuses the search input (when not already in an input)
             if (e.key === 'F3' || (e.key === '/' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement))) {
                 e.preventDefault();
@@ -75,7 +86,7 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
         };
         window.addEventListener('keydown', handler);
         return () => window.removeEventListener('keydown', handler);
-    }, [selectedLines, isReadOnly, handleDeleteLine, onQtyEnter]);
+    }, [selectedLines, isReadOnly, handleDeleteLine, onQtyEnter, exportScope]);
 
     // Sorting lines (show every line in the inventory, no ecart filtering)
     const sortedLines = useMemo(() => {
@@ -109,6 +120,47 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
             return sortOrder === 'asc' ? comparison : -comparison;
         });
     }, [lignes, sortBy, sortOrder]);
+
+    const gapLines = useMemo(() => sortedLines.filter(l =>
+        (l.quantite_physique || 0) - (l.stock_theorique || 0) !== 0
+    ), [sortedLines]);
+
+    const handleExportRecount = (groupBy: 'rayon' | 'forme') => {
+        if (!exportScope) return;
+        const exportLines = exportScope === 'gaps' ? gapLines.slice() : sortedLines.filter(l => selectedLines.has(l.id));
+        if (exportLines.length === 0) return;
+        try {
+            const groupName = (l: LigneInventaire) => ((groupBy === 'rayon'
+                ? l.produit_rayon || getProduitObject(l.produit)?.rayon_name
+                : l.produit_forme || getProduitObject(l.produit)?.forme_name
+            ) ?? '').trim();
+            exportLines.sort((a, b) => groupName(a).localeCompare(groupName(b), docLocale)
+                || (a.produit_nom || getProduitName(a.produit)).localeCompare(b.produit_nom || getProduitName(b.produit), docLocale));
+            const data = exportLines.map(l => ({
+                [docT('inventaire.detail.col_product')]: l.produit_nom || getProduitName(l.produit),
+                [docT('inventaire.detail.col_cip')]: l.produit_cip ?? '',
+                [docT('inventaire.detail.col_lot')]: l.lot_numero ?? '',
+                [docT('inventaire.detail.col_expiration')]: l.lot_expiration ? formatDate(l.lot_expiration, docLocale) : '',
+                [docT(groupBy === 'rayon' ? 'inventaire.detail.col_rayon' : 'inventaire.detail.recount.forme')]: groupName(l),
+                [docT('inventaire.detail.recount.theoretical')]: Number(l.stock_theorique ?? 0),
+                [docT('inventaire.detail.recount.counted')]: Number(l.quantite_physique ?? 0),
+                [docT('inventaire.detail.col_gap')]: Number(l.quantite_physique ?? 0) - Number(l.stock_theorique ?? 0),
+                [docT('inventaire.detail.recount.recounted')]: '',
+                [docT('inventaire.detail.recount.observation')]: '',
+            }));
+            const id = exportLines[0].inventaire;
+            exportToExcel(data, settings, {
+                filename: `Inventaire_${id}_Recomptage_${exportScope}_${groupBy}.xlsx`,
+                sheetName: docT('inventaire.detail.recount.sheet'),
+                title: `${docT('inventaire.detail.recount.title', { id, scope: docT(`inventaire.detail.recount.${exportScope}`) })} — ${docT(`inventaire.detail.group_${groupBy}`)}`,
+                columnWidths: [40, 14, 14, 12, 20, 9, 9, 8, 11, 24],
+                wrapHeaders: true,
+            });
+            setExportScope(null);
+        } catch {
+            gooeyToast.error(t('inventaire.detail.export_error'));
+        }
+    };
 
     const totalEcartValeur = useMemo(() => {
         return sortedLines.reduce((acc, l) => {
@@ -178,6 +230,27 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
 
     return (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden animate-in fade-in duration-300 flex flex-col flex-1 min-h-0">
+            <Dialog open={exportScope !== null} onOpenChange={open => { if (!open) setExportScope(null); }}>
+                <DialogContent size="sm">
+                    <DialogHeader>
+                        <DialogTitle>{t('inventaire.detail.recount.group_title')}</DialogTitle>
+                        <DialogDescription>{t('inventaire.detail.recount.group_description')}</DialogDescription>
+                    </DialogHeader>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <Button type="button" onClick={() => handleExportRecount('rayon')}>
+                            {t('inventaire.detail.group_rayon')}
+                        </Button>
+                        <Button type="button" onClick={() => handleExportRecount('forme')}>
+                            {t('inventaire.detail.group_forme')}
+                        </Button>
+                    </div>
+                    <DialogFooter>
+                        <Button type="button" variant="outline" onClick={() => setExportScope(null)}>
+                            {t('common:cancel')}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
             {/* Action Bar for Selection */}
             {selectedLines.size > 0 && !isReadOnly && (
                 <div className="bg-amber-50 p-4 border-b border-amber-200 flex items-center justify-between sticky top-0 z-10 backdrop-blur-md">
@@ -185,15 +258,21 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
                         <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700">{selectedLines.size}</span>
                         <span className="text-sm font-medium text-amber-800">{t('inventaire.detail.selected')}</span>
                     </div>
-                    <button
-                        type="button"
-                        className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-sm font-bold bg-red-500 text-white gap-2 hover:bg-red-600 transition-colors disabled:opacity-60"
-                        onClick={handleBulkDelete}
-                        disabled={saving}
-                    >
-                        <Trash2 className="h-4 w-4" />
-                        {t('inventaire.detail.delete_selected')}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Button type="button" variant="outline" size="sm" onClick={() => setExportScope('selection')}>
+                            <FileSpreadsheet className="size-4" />
+                            {t('inventaire.detail.recount.export_selection')}
+                        </Button>
+                        <button
+                            type="button"
+                            className="inline-flex items-center justify-center h-8 px-3 rounded-lg text-sm font-bold bg-red-500 text-white gap-2 hover:bg-red-600 transition-colors disabled:opacity-60"
+                            onClick={handleBulkDelete}
+                            disabled={saving}
+                        >
+                            <Trash2 className="h-4 w-4" />
+                            {t('inventaire.detail.delete_selected')}
+                        </button>
+                    </div>
                 </div>
             )}
 
@@ -208,8 +287,18 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
             )}
 
             {/* Sort Controls + purge écarts nuls */}
-            <div className="px-4 py-2 border-b border-slate-100 bg-slate-50/30 flex justify-between items-center gap-2">
-                <div>
+            <div className="px-4 py-2 border-b border-slate-100 bg-slate-50/30 flex flex-wrap justify-between items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setExportScope('gaps')}
+                        disabled={gapLines.length === 0}
+                    >
+                        <FileSpreadsheet className="size-4" />
+                        {t('inventaire.detail.recount.export_gaps')}
+                    </Button>
                     {!isReadOnly && handleDeleteZeroEcart && (
                         <button
                             type="button"

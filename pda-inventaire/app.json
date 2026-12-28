@@ -29,7 +29,8 @@
     "plugins": [
       "expo-secure-store",
       "expo-status-bar",
-      "expo-audio"
+      "expo-audio",
+      "expo-localization"
     ]
   }
 }

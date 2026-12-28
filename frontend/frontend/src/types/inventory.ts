@@ -7,6 +7,7 @@ export interface LigneInventaire {
     produit_nom: string
     produit_cip?: string
     produit_rayon?: string
+    produit_forme?: string | null
     produit_description?: string
     produit_cost_price?: string
     produit_pmp?: string

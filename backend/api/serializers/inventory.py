@@ -21,6 +21,7 @@ class LigneInventaireSerializer(serializers.ModelSerializer):
     produit_nom = serializers.SerializerMethodField()
     produit_cip = serializers.CharField(source='produit.cip1', read_only=True)
     produit_rayon = serializers.CharField(source='produit.rayon.name', read_only=True)
+    produit_forme = serializers.CharField(source='produit.forme.nom', read_only=True, allow_null=True)
     produit_description = serializers.CharField(source='produit.description', read_only=True)
     produit_cost_price = serializers.DecimalField(source='produit.cost_price', max_digits=10, decimal_places=2, read_only=True)
     produit_pmp = serializers.DecimalField(source='produit.pmp', max_digits=10, decimal_places=2, read_only=True)

@@ -104,10 +104,11 @@ class LocalStorageService {
     /**
      * Supprimer les lignes synchronisées
      */
-    async clearSyncedLignes(): Promise<void> {
+    async clearSyncedLignes(): Promise<number> {
         const lignes = await this.getOfflineLignes();
         const unsyncedOnly = lignes.filter(l => !l.synced);
         await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(unsyncedOnly));
+        return lignes.length - unsyncedOnly.length;
     }
 
     /**

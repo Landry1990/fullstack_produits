@@ -89,7 +89,7 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
                 Prefetch(
                     'lignes',
                     queryset=LigneInventaire.objects.select_related(
-                        'produit', 'produit__rayon', 'stock_lot'
+                        'produit', 'produit__rayon', 'produit__forme', 'stock_lot'
                     ),
                 )
             )
@@ -313,7 +313,7 @@ class InventaireViewSet(MultiTermSearchMixin, viewsets.ModelViewSet):
         inventaire = self.get_object()
         
         if request.method == 'GET':
-            lignes_objs = inventaire.lignes.select_related('produit__rayon', 'stock_lot').all()
+            lignes_objs = inventaire.lignes.select_related('produit__rayon', 'produit__forme', 'stock_lot').all()
             # AUTO-REPAIR: Fix potentially missing ecarts or pmp_snapshots (refactoring casualty)
             # bulk_update pour éviter le N+1 (un save() par ligne)
             needs_repair = []
@@ -802,7 +802,7 @@ class LigneInventaireViewSet(viewsets.ModelViewSet):
     # produit/produit__rayon/stock_lot : lus par LigneInventaireSerializer
     # (produit_nom, produit_cip, produit_rayon, lot_*) — N+1 sans select_related.
     queryset = LigneInventaire.objects.select_related(
-        'produit', 'produit__rayon', 'stock_lot'
+        'produit', 'produit__rayon', 'produit__forme', 'stock_lot'
     ).order_by('id')
     serializer_class = LigneInventaireSerializer
     permission_classes = [IsAuthenticated]

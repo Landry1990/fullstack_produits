@@ -184,6 +184,18 @@ describe('excelExport utilities', () => {
             expect(ws.A1.v).toBe('Pharmacie '.repeat(20));
         });
 
+        it('supports explicit compact widths and wrapped table headers', () => {
+            exportToExcel([{ Produit: 'Test', 'Quantité recomptée': '' }], mockSettings, {
+                filename: 'recount.xlsx', title: 'Recomptage',
+                columnWidths: [40, 9], wrapHeaders: true,
+            });
+            const wb = vi.mocked(XLSX.writeFile).mock.calls[0][0];
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            expect(ws['!cols']).toEqual([{ wch: 40 }, { wch: 9 }]);
+            expect(ws.B8.s.alignment.wrapText).toBe(true);
+            expect(ws['!rows']?.[7].hpt).toBe(36);
+        });
+
         it('should handle empty data array', async () => {
             const XLSX = await import('xlsx-js-style');
 

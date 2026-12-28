@@ -2,6 +2,75 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-27 — PDA : bloc catalogue lisible sur petit écran
+
+- Correction de la compression du titre/compteur du catalogue : les boutons
+  à largeur non réductible prenaient toute la place dans la disposition en ligne.
+- Bloc désormais vertical : informations en pleine largeur, puis actions empilées
+  et étirées ; boutons d’au moins 44 points de haut et textes centrés.
+  Le bouton de nettoyage des scans profite aussi de cette hauteur tactile.
+- Fichier : `pda-inventaire/src/screens/HomeScreen.tsx` (styles uniquement).
+- Vérifications : export Expo Web OK et `git diff --check` OK.
+  Contrôle visuel sur le PDA physique restant à effectuer.
+
+## 2026-12-27 — Recomptage Excel : choix rayon/forme et colonnes compactes
+
+- Les exports des écarts et de la sélection ouvrent désormais un dialogue
+  shadcn/ui « Par Rayon » / « Par Forme », annulable sans téléchargement.
+  Un seul onglet est généré, trié par catégorie puis par nom ; la colonne de
+  catégorie reflète le choix, avec « Sans rayon »/« Sans forme » si absent.
+- Colonnes de quantités à largeurs fixes compactes (9/9/8/11 caractères),
+  en-têtes sur plusieurs lignes et hauteur adaptée. Options Excel facultatives,
+  sans changer la mise en page des autres exports.
+- Ajout de `produit_forme` en lecture seule au serializer des lignes et
+  préchargement `produit__forme` sur les trois chemins de lecture ; aucune migration.
+  Repli sur l’objet produit pour les lignes locales non encore synchronisées.
+- Raccourcis de suppression/saisie suspendus pendant le dialogue d’export.
+- Fichiers : `serializers/inventory.py`, `views/stocks/inventaire_main.py`,
+  `test_inventaire_bulk.py`, types inventaire, `InventaireDataTab{,.test}.tsx`,
+  `excelExport.ts` et ses tests, locales stock fr/en.
+- Vérifications : 665 tests Web OK (7 ignorés), 25 tests backend inventaire OK,
+  dont exposition de la forme et absence de N+1 ; ESLint ciblé et build Vite OK.
+  Typecheck global toujours bloqué par le setup de tests et les imports de types PDA.
+
+## 2026-12-27 — Inventaire Web : exports Excel de recomptage
+
+- Ajout dans le tableau de saisie de « Excel — Écarts » (tous les écarts
+  non nuls) et « Excel — Sélection » (lignes cochées, même à écart nul).
+- Export selon le tri courant, sur toute la liste y compris les lignes
+  virtualisées : produit, CIP, lot, péremption, rayon, théorique, quantité
+  comptée, écart recalculé et colonnes vides « Quantité recomptée »/« Observation ».
+- Réutilisation de l’export Excel existant avec en-tête pharmacie et numéro
+  d’inventaire ; langue du document indépendante de l’interface. Aucune écriture
+  serveur ni modification de stock. Export des écarts disponible en lecture seule.
+- Fichiers : `InventaireDataTab.tsx`, `InventaireDataTab.test.tsx`,
+  `public/locales/{fr,en}/stock.json`.
+- Vérifications : 660 tests OK (7 ignorés), dont 7 tests de recomptage
+  (contenu Excel réel, sélection, tri, absence d’écarts, lecture seule/langue,
+  erreur de téléchargement et virtualisation), ESLint ciblé et build Vite OK.
+  Typecheck global bloqué par `src/test/setup.ts` (`cancelAnimationFrame`) et
+  les imports de types PDA (`verbatimModuleSyntax`) exposés par le test de
+  nettoyage local ajouté plus haut dans cette session.
+- Déploiement frontend local via `pwsh -File ./deploy.ps1 -Target frontend` :
+  build/postbuild OK, rechargement nginx OK ; accueil HTTP 200, configuration nginx
+  valide et traductions de recomptage vérifiées via HTTP. Backend/DB/PDA non déployés.
+
+## 2026-12-27 — PDA : nettoyage local des scans envoyés
+
+- Ajout sur l’accueil de « Vider les scans déjà envoyés » avec confirmation :
+  nettoyage uniquement des lignes locales marquées synchronisées, sans appel
+  serveur, sans effacer le catalogue, les périmètres ou les scans en attente.
+- Retour du nombre de lignes nettoyées ; message explicatif si la synchronisation
+  les a déjà effacées automatiquement. Les inventaires du serveur restent visibles.
+- « Purger » renommé « Réinitialiser le cache » et confirmations de suppression
+  d’inventaire explicites sur leur effet PDA **et Web** ; traductions fr/en.
+- Fichiers : `pda-inventaire/src/screens/HomeScreen.tsx`, `services/localStorage.ts`,
+  `i18n/{fr,en}.ts`, test Web `pdaLocalCleanup.test.ts`.
+- Vérifications : 2 tests ciblés OK ; suite Web 653 tests OK (7 ignorés).
+  Typecheck PDA bloqué par les erreurs
+  `TextInputType`/refs et `null` dans `ProductCard`, `ScannerInput` et
+  `useScannerController` (fichiers non modifiés). Validation sur appareil restante.
+
 ## 2026-12-26 — Inventaire PDA : comptage à l’aveugle par inventaire
 
 - Ajout de `Inventaire.blind_counting` (défaut `False`) et migration additive

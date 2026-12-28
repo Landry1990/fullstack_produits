@@ -46,6 +46,45 @@ class InventaireBulkLignesTest(TestCase):
         ]
         self.url = reverse('inventaire-bulk-lignes', args=[self.inventaire.id])
 
+    def test_lines_expose_form_for_recount_grouping(self):
+        from api.models import Forme
+        forme = Forme.objects.create(nom='Comprimé recomptage')
+        produit = self.produits[0]
+        produit.forme = forme
+        produit.save(update_fields=['forme'])
+        self.client.post(self.url, {'lignes': [
+            {'produit': produit.id, 'quantite_physique': 3},
+        ]}, format='json')
+        for url in [
+            reverse('inventaire-lignes', args=[self.inventaire.id]),
+            reverse('inventaire-detail', args=[self.inventaire.id]),
+            reverse('ligneinventaire-list') + f'?inventaire={self.inventaire.id}',
+        ]:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            rows = response.data
+            if isinstance(rows, dict):
+                rows = rows.get('lignes', rows.get('results', []))
+            self.assertEqual(rows[0].get('produit_forme'), forme.nom)
+
+    def test_form_grouping_serialization_has_no_per_line_queries(self):
+        from api.models import Forme
+        from api.serializers import LigneInventaireSerializer
+        from api.views.stocks.inventaire_main import LigneInventaireViewSet
+        forme = Forme.objects.create(nom='Sirop recomptage')
+        for produit in self.produits:
+            produit.forme = forme
+            produit.save(update_fields=['forme'])
+            LigneInventaire.objects.create(
+                inventaire=self.inventaire, produit=produit,
+                stock_theorique=produit.stock, quantite_physique=0,
+            )
+        with self.assertNumQueries(2):
+            data = LigneInventaireSerializer(
+                LigneInventaireViewSet.queryset.filter(inventaire=self.inventaire), many=True,
+            ).data
+        self.assertTrue(all(row.get('produit_forme') == forme.nom for row in data))
+
     def test_blind_counting_default_is_standard(self):
         response = self.client.get(reverse('inventaire-detail', args=[self.inventaire.id]))
         self.assertEqual(response.status_code, 200)

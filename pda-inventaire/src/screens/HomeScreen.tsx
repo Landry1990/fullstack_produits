@@ -125,6 +125,20 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
     showAlert(t('home.purge_title'), t('home.purge_done'));
   };
 
+  const handleClearSentScans = async () => {
+    const ok = await confirmDialog(t, t('home.clear_sent'), t('home.clear_sent_confirm'));
+    if (!ok) return;
+
+    try {
+      const count = await localStorageService.clearSyncedLignes();
+      showAlert(t('home.clear_sent'), count > 0
+        ? t('home.clear_sent_done', { count })
+        : t('home.clear_sent_empty'));
+    } catch {
+      showAlert(t('common.error'), t('home.clear_sent_error'));
+    }
+  };
+
   const handleRefresh = () => {
     setRefreshing(true);
     loadData();
@@ -376,6 +390,14 @@ export default function HomeScreen({ onSelectInventaire, onLogout }: HomeScreenP
           </TouchableOpacity>
         </View>
       </View>
+
+      <TouchableOpacity
+        style={[styles.catalogBtn, { marginHorizontal: 16, marginBottom: 12 }]}
+        onPress={handleClearSentScans}
+        accessibilityRole="button"
+      >
+        <Text style={styles.catalogBtnText}>{t('home.clear_sent')}</Text>
+      </TouchableOpacity>
 
       {/* Content */}
       <View style={styles.tabContainer}>
@@ -848,9 +870,9 @@ const styles = StyleSheet.create({
     color: theme.primary,
   },
   catalogBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 12,
     backgroundColor: theme.bgElevated,
     marginHorizontal: 16,
     marginBottom: 16,
@@ -860,7 +882,7 @@ const styles = StyleSheet.create({
     borderColor: theme.border,
   },
   catalogInfo: {
-    flex: 1,
+    minWidth: 0,
   },
   catalogLabel: {
     color: theme.textMuted,
@@ -873,13 +895,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   catalogActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    flexShrink: 0,
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 8,
   },
   purgeBtn: {
     backgroundColor: theme.dangerWash,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingVertical: 8,
     paddingHorizontal: 18,
     borderRadius: 10,
@@ -889,9 +912,12 @@ const styles = StyleSheet.create({
     color: theme.danger,
     fontSize: 14,
     fontWeight: '700',
+    textAlign: 'center',
   },
   catalogBtn: {
     backgroundColor: theme.primary,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 10,
@@ -901,5 +927,6 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 14,
     fontWeight: '600',
+    textAlign: 'center',
   },
 });

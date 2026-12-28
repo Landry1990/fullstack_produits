@@ -29,6 +29,8 @@ interface ExcelExportOptions {
     filename: string;
     title?: string;
     printA4Portrait?: boolean;
+    columnWidths?: number[];
+    wrapHeaders?: boolean;
     /** La dernière ligne des données est une ligne de totaux : gras + fond bleu clair. */
     totalRow?: boolean;
     /** Nombre de lignes de fin à styler en totaux (gras + fond bleu clair). Prime sur totalRow. */
@@ -108,7 +110,7 @@ export function exportToExcel(
                 cell.s = {
                     font: { bold: true, color: { rgb: 'FFFFFFFF' } },
                     fill: { fgColor: { rgb: 'FF1F4E79' } },
-                    alignment: { horizontal: 'center', vertical: 'center' },
+                    alignment: { horizontal: 'center', vertical: 'center', ...(options.wrapHeaders ? { wrapText: true } : {}) },
                     border: tableBorder,
                 };
             } else {
@@ -137,6 +139,13 @@ export function exportToExcel(
     // les séparateurs de milliers soient comptés dans la largeur.
     if (data.length > 0) {
         fitExcelColumns(ws, dataStartRow);
+    }
+    if (options.columnWidths) {
+        ws['!cols'] = options.columnWidths.map(wch => ({ wch }));
+    }
+    if (options.wrapHeaders) {
+        ws['!rows'] = ws['!rows'] ?? [];
+        ws['!rows'][dataStartRow] = { hpt: 36 };
     }
     // Nom de la pharmacie en gras
     const nameCell = ws['A1'] as XLSX.CellObject | undefined;
