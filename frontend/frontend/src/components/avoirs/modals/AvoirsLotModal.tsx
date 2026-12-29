@@ -63,36 +63,36 @@ export const AvoirsLotModal: React.FC<LotModalProps> = ({
             : 'text-slate-700';
         return (
             <TableRow key={lot.id} className={dimmed ? 'opacity-60' : undefined}>
-                <TableCell>
-                    <span className="font-mono font-bold text-xs text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                <TableCell className="px-2">
+                    <span className="font-mono font-bold text-label text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
                         {lot.lot || 'N/A'}
                     </span>
-                    {dimmed && (
-                        <div className="text-caption text-amber-600 mt-1">
-                            {lot.fournisseur_nom || t('stock:avoirs.avoirs_lot_modal.unknown_supplier')}
-                        </div>
-                    )}
+                    <div className={`text-caption mt-1 ${dimmed ? 'text-amber-600' : 'text-slate-400'}`}>
+                        {lot.fournisseur_nom || (!dimmed && fournisseurName) || t('stock:avoirs.avoirs_lot_modal.unknown_supplier')}
+                    </div>
                 </TableCell>
-                <TableCell className={`text-center text-xs ${expiryClass}`}>
+                <TableCell className={`text-center px-2 text-label ${expiryClass}`}>
                     {formatExpiry(lot.date_expiration)}
                     {daysLeft !== null && daysLeft >= 0 && daysLeft < 30 && (
                         <div className="text-caption text-amber-400">{t('stock:avoirs.avoirs_lot_modal.days_left', { days: daysLeft })}</div>
                     )}
                 </TableCell>
-                <TableCell className="text-center">
-                    <span className="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                <TableCell className="text-center px-2">
+                    <span className="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5 rounded-full text-label font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
                         {lot.quantity_remaining}
                     </span>
                 </TableCell>
-                <TableCell className="text-right font-mono text-xs text-slate-700">
+                <TableCell className="text-right px-2 font-mono text-label text-slate-700">
                     {formatCurrency(Number(lot.price_cost) || 0)}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-right px-2">
                     <Button
                         type="button"
                         size="sm"
                         variant={dimmed ? 'outline' : 'default'}
-                        className="h-7 text-xs"
+                        className="h-7 text-label"
+                        disabled={dimmed}
+                        title={dimmed ? t('stock:avoirs.avoirs_lot_modal.other_suppliers_hint') : undefined}
                         onClick={() => onSelectLot(lot)}
                     >
                         {t('stock:avoirs.avoirs_lot_modal.choose')}
@@ -103,7 +103,7 @@ export const AvoirsLotModal: React.FC<LotModalProps> = ({
     };
     return (
         <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
-            <DialogContent className="max-w-lg max-h-[90vh] p-0 overflow-hidden flex flex-col" aria-describedby="lot-modal-desc">
+            <DialogContent className="max-w-xl max-h-[90vh] p-0 overflow-hidden flex flex-col" aria-describedby="lot-modal-desc">
                 <DialogHeader className="px-5 py-4 border-b border-slate-100 shrink-0">
                     <div className="flex items-center gap-3">
                         <div className="size-9 rounded-xl bg-indigo-50 flex items-center justify-center">
@@ -133,10 +133,10 @@ export const AvoirsLotModal: React.FC<LotModalProps> = ({
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="text-xs">{t('stock:avoirs.avoirs_lot_modal.col_lot')}</TableHead>
-                                        <TableHead className="text-center text-xs">{t('stock:avoirs.avoirs_lot_modal.col_expiry')}</TableHead>
-                                        <TableHead className="text-center text-xs">{t('stock:avoirs.avoirs_lot_modal.col_stock')}</TableHead>
-                                        <TableHead className="text-right text-xs">{t('stock:avoirs.avoirs_lot_modal.col_price')}</TableHead>
+                                        <TableHead className="px-2 text-sm">{t('stock:avoirs.avoirs_lot_modal.col_lot')}</TableHead>
+                                        <TableHead className="text-center px-2 text-sm">{t('stock:avoirs.avoirs_lot_modal.col_expiry')}</TableHead>
+                                        <TableHead className="text-center px-2 text-sm">{t('stock:avoirs.avoirs_lot_modal.col_stock')}</TableHead>
+                                        <TableHead className="text-right px-2 text-sm whitespace-nowrap">{t('stock:avoirs.avoirs_lot_modal.col_price')}</TableHead>
                                         <TableHead></TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -146,6 +146,7 @@ export const AvoirsLotModal: React.FC<LotModalProps> = ({
                                         <TableRow>
                                             <TableCell colSpan={5} className="bg-amber-50 text-caption font-bold text-amber-700 uppercase tracking-wider py-1.5">
                                                 {t('stock:avoirs.avoirs_lot_modal.other_suppliers')}
+                                                <span className="normal-case font-medium tracking-normal"> — {t('stock:avoirs.avoirs_lot_modal.other_suppliers_hint')}</span>
                                             </TableCell>
                                         </TableRow>
                                     )}

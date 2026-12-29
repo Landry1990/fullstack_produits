@@ -582,10 +582,10 @@ export default function CommandeList({
                     {commande.items_count || 0}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-right text-slate-500 text-xs py-2 px-3">
+                <TableCell className="text-right text-slate-500 text-label py-2 px-3">
                   {formatCurrency(Number(commande.total_ht || commande.total))}
                 </TableCell>
-                <TableCell className="text-right text-slate-500 text-xs py-2 px-3">
+                <TableCell className="text-right text-slate-500 text-label py-2 px-3">
                   {formatCurrency(Number(commande.total_tva || 0))}
                 </TableCell>
                 <TableCell className="font-semibold text-right text-emerald-600 py-2 px-3">

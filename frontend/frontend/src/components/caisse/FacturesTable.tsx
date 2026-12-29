@@ -276,7 +276,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                   <TableCell className={`${cellPad}`}>
                     <div className="truncate font-bold" title={facture.client_name || t('table.passerby_client')}>{facture.client_name || t('table.passerby_client')}</div>
                   </TableCell>
-                  <TableCell className={`${cellPad} text-xs hidden lg:table-cell text-slate-600`}>
+                  <TableCell className={`${cellPad} text-label hidden lg:table-cell text-slate-600`}>
                     <div className="font-medium">{new Date(facture.date).toLocaleDateString(dateLocale, {
                       day: '2-digit',
                       month: '2-digit',
@@ -287,7 +287,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       minute: '2-digit'
                     })}</div>
                   </TableCell>
-                  <TableCell className={`hidden ${cellPad} text-xs xl:table-cell`}>
+                  <TableCell className={`hidden ${cellPad} text-label xl:table-cell`}>
                     <button
                       type="button"
                       className="block w-full truncate text-left font-medium text-sky-600 hover:text-sky-700 hover:underline"
@@ -302,7 +302,7 @@ export const FacturesTable: React.FC<FacturesTableProps> = ({
                       {getProductsSummary(facture)}
                     </button>
                   </TableCell>
-                  <TableCell className={`hidden ${cellPad} text-xs md:table-cell`}>
+                  <TableCell className={`hidden ${cellPad} text-label md:table-cell`}>
                     <div className="truncate font-medium" title={facture.created_by_name || '-'}>{facture.created_by_name || '-'}</div>
                   </TableCell>
                   <TableCell className={`whitespace-nowrap ${cellPad} text-right font-mono text-lg font-bold text-slate-800`}>

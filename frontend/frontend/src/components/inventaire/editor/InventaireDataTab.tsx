@@ -346,7 +346,7 @@ export const InventaireDataTab: React.FC<InventaireDataTabProps> = ({
                 onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
             >
                <div className="min-w-[640px] md:min-w-[980px]">
-                    <div ref={headerRef} className={`grid ${!isReadOnly ? "grid-cols-[32px_1fr_70px_60px_60px_50px] md:grid-cols-[36px_minmax(160px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px_44px]" : "grid-cols-[1fr_70px_60px_60px_50px] md:grid-cols-[minmax(180px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px]"} gap-1 md:gap-2 p-2 px-2 md:px-4 border-b border-slate-100 bg-slate-50/50 text-caption md:text-xs font-bold uppercase tracking-wider text-slate-400`}>
+                    <div ref={headerRef} className={`grid ${!isReadOnly ? "grid-cols-[32px_1fr_70px_60px_60px_50px] md:grid-cols-[36px_minmax(160px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px_44px]" : "grid-cols-[1fr_70px_60px_60px_50px] md:grid-cols-[minmax(180px,1.4fr)_100px_90px_100px_minmax(90px,1fr)_85px_65px_65px_60px]"} gap-1 md:gap-2 p-2 px-2 md:px-4 border-b border-slate-100 bg-slate-50/50 text-caption md:text-sm font-bold uppercase tracking-wider text-slate-400`}>
                         {!isReadOnly && (
                             <div className="flex items-center justify-center">
                                 <input

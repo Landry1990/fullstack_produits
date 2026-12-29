@@ -122,7 +122,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                             {headers.map((h, i) => (
                                 <TableHead
                                     key={h}
-                                    className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                                    className={`px-3 py-2 whitespace-nowrap text-sm font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
                                         i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                                     }`}
                                 >
@@ -175,7 +175,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                         {headers.map((h, i) => (
                             <TableHead
                                 key={h}
-                                className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                                className={`px-3 py-2 whitespace-nowrap text-sm font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
                                     i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                                 }`}
                             >
@@ -219,10 +219,10 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
 
                                 {activeTab === 'unsold' ? (
                                     <>
-                                        <TableCell className="px-3 py-2 font-mono text-xs text-slate-600">
+                                        <TableCell className="px-3 py-2 font-mono text-label text-slate-600">
                                             {item.dernier_achat ? new Date(item.dernier_achat).toLocaleDateString(i18n.language) : '-'}
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 font-mono text-xs text-slate-600">
+                                        <TableCell className="px-3 py-2 font-mono text-label text-slate-600">
                                             {item.derniere_vente ? new Date(item.derniere_vente).toLocaleDateString(i18n.language) : (
                                                 <span className="text-red-600 font-semibold">{t('stock:analyse.messages.never_sold')}</span>
                                             )}
@@ -232,7 +232,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                                 {item.days_since_sale ?? '-'} {t('stock:analyse.day_short')}
                                             </Badge>
                                         </TableCell>
-                                        <TableCell className="px-3 py-2 text-right font-mono text-xs text-slate-600">
+                                        <TableCell className="px-3 py-2 text-right font-mono text-label text-slate-600">
                                             {formatCurrency(Math.round(item.cost_price))}
                                         </TableCell>
                                         <TableCell className="px-3 py-2 text-right font-semibold text-red-600 text-sm">
@@ -241,7 +241,7 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                     </>
                                 ) : activeTab === 'overstock' ? (
                                     <>
-                                        <TableCell className="px-3 py-2 text-center font-mono text-xs text-slate-700">
+                                        <TableCell className="px-3 py-2 text-center font-mono text-label text-slate-700">
                                             {Number(item.rotation || 0).toFixed(0)}
                                             <span className="text-caption text-slate-400 ml-1">/ {t('stock:analyse.per_month')}</span>
                                         </TableCell>
@@ -257,12 +257,12 @@ export const StockAnalysisTable: React.FC<StockAnalysisTableProps> = ({
                                     </>
                                 ) : (
                                     <>
-                                        <TableCell className="px-3 py-2 text-center font-mono text-xs text-slate-700">
+                                        <TableCell className="px-3 py-2 text-center font-mono text-label text-slate-700">
                                             {Math.ceil(item.rotation_moyenne || 0)}
                                             <span className="text-caption text-slate-400 ml-1">/ {t('stock:analyse.per_month')}</span>
                                         </TableCell>
                                         <TableCell className="px-3 py-2 text-center font-semibold text-sm">
-                                            <span className={`text-xs ${
+                                            <span className={`text-label ${
                                                 (item.days_until_stockout || 0) < 7 ? 'text-red-600' :
                                                 (item.days_until_stockout || 0) < 14 ? 'text-amber-600' : 'text-blue-600'
                                             }`}>

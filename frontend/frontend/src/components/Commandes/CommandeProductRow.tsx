@@ -186,14 +186,14 @@ export function CommandeProductRow({
 
                 {/* Stock Actuel */}
                 <TableCell className="text-center py-0.5 bg-amber-50/20 hidden lg:table-cell">
-                    <span className={`text-xs font-bold px-1 rounded ${currentStock <= 0 ? 'text-red-600 bg-red-50' : 'text-amber-600'}`}>
+                    <span className={`text-label font-bold px-1 rounded ${currentStock <= 0 ? 'text-red-600 bg-red-50' : 'text-amber-600'}`}>
                         {currentStock}
                     </span>
                 </TableCell>
 
                 {/* Rotation moyenne / mois */}
                 <TableCell className="text-center py-0.5 bg-blue-50/20 hidden lg:table-cell">
-                    <span className={`text-xs font-bold px-1 rounded ${rotation > 0 ? 'text-blue-600' : 'text-slate-400'}`}>
+                    <span className={`text-label font-bold px-1 rounded ${rotation > 0 ? 'text-blue-600' : 'text-slate-400'}`}>
                         {rotation > 0 ? rotation.toFixed(1) : '-'}
                     </span>
                 </TableCell>
@@ -233,7 +233,7 @@ export function CommandeProductRow({
                         }}
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, 1)}
                         onFocus={handleSelectAll}
-                        className={`h-8 px-2 text-xs w-full text-center font-bold bg-emerald-50 focus:bg-emerald-100 focus:text-emerald-600 ${!fieldsConfig[1].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                        className={`h-8 px-2 text-label w-full text-center font-bold bg-emerald-50 focus:bg-emerald-100 focus:text-emerald-600 ${!fieldsConfig[1].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                         placeholder="0"
                         autoFocus={focusedField?.row === index && focusedField?.field === 1}
                         readOnly={!fieldsConfig[1].editable}
@@ -363,7 +363,7 @@ export function CommandeProductRow({
                         onChange={(e) => updateCommandeProduitField(index, 'lot', e.target.value)}
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, (commandeType === 'DIR' ? 7 : 6))}
                         onFocus={handleSelectAll}
-                        className={`h-8 px-2 text-xs font-medium w-full focus:bg-white ${!fieldsConfig[6].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
+                        className={`h-8 px-2 text-label font-medium w-full focus:bg-white ${!fieldsConfig[6].editable ? 'bg-slate-100 cursor-not-allowed' : ''}`}
                         placeholder={t('orders:product_table.headers.lot')}
                         autoFocus={focusedField?.row === index && focusedField?.field === 6}
                         readOnly={!fieldsConfig[6].editable}
@@ -391,7 +391,7 @@ export function CommandeProductRow({
                         }}
                         onKeyDown={(e) => handleTableFieldKeyDown(e, index, (commandeType === 'DIR' ? 8 : 7))}
                         onFocus={handleSelectAll}
-                        className={`h-8 px-2 text-xs font-medium w-full focus:bg-white ${!fieldsConfig[7].editable ? 'bg-slate-100 cursor-not-allowed' : ''} ${p.date_expiration && (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(p.date_expiration) || isExpiryMMYYExpired(p.date_expiration)) ? 'border-red-500 text-red-600' : ''}`}
+                        className={`h-8 px-2 text-label font-medium w-full focus:bg-white ${!fieldsConfig[7].editable ? 'bg-slate-100 cursor-not-allowed' : ''} ${p.date_expiration && (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(p.date_expiration) || isExpiryMMYYExpired(p.date_expiration)) ? 'border-red-500 text-red-600' : ''}`}
                         placeholder={t('orders:product_table.expiry_placeholder')}
                         maxLength={5}
                         autoFocus={focusedField?.row === index && focusedField?.field === 7}

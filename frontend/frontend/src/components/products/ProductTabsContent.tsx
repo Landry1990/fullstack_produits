@@ -293,7 +293,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                 {isEditing ? (
                                     <Input
                                         type="text"
-                                        className="w-28 font-mono text-xs h-8"
+                                        className="w-28 font-mono text-label h-8"
                                         value={editValues.lot}
                                         onChange={e => setEditValues(v => ({ ...v, lot: e.target.value }))}
                                         autoFocus
@@ -305,7 +305,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                             <TableCell className="py-2 px-3">
                                 {isEditing ? (
                                     <LocalizedDateInput
-                                        className="w-36 text-xs h-8"
+                                        className="w-36 text-label h-8"
                                         value={editValues.date_expiration}
                                         onChange={e => setEditValues(v => ({ ...v, date_expiration: e.target.value }))}
                                     />
@@ -320,7 +320,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                 {isEditing ? (
                                     <Input
                                         type="number" min="0"
-                                        className="w-24 font-mono text-xs h-8 text-right ml-auto"
+                                        className="w-24 font-mono text-label h-8 text-right ml-auto"
                                         value={editValues.price_cost}
                                         onChange={e => setEditValues(v => ({ ...v, price_cost: e.target.value }))}
                                     />
@@ -332,7 +332,7 @@ const LotsTabContent = ({ lots, produitId, t }: { lots: StockLot[]; produitId: n
                                 {isEditing ? (
                                     <Input
                                         type="number" min="0"
-                                        className="w-24 font-mono text-xs h-8 text-right ml-auto"
+                                        className="w-24 font-mono text-label h-8 text-right ml-auto"
                                         value={editValues.selling_price}
                                         onChange={e => setEditValues(v => ({ ...v, selling_price: e.target.value }))}
                                     />

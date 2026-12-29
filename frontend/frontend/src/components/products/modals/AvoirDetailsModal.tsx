@@ -5,6 +5,7 @@ import type { Avoir } from '../../../types';
 import avoirService from '../../../services/avoirService';
 import { formatCurrency } from '../../../utils/formatters';
 import { format } from 'date-fns';
+import { getTypeAvoirLabel } from '../../avoirs/utils';
 import { fr, enUS } from 'date-fns/locale';
 import {
   Dialog,
@@ -186,8 +187,8 @@ export const AvoirDetailsModal: React.FC<AvoirDetailsModalProps> = ({
                         avoir.produits.map((ligne) => (
                           <TableRow key={ligne.id}>
                             <TableCell className="font-medium text-slate-900">{ligne.produit_nom}</TableCell>
-                            <TableCell className="text-slate-600 font-mono text-xs">{ligne.lot || '—'}</TableCell>
-                            <TableCell className="text-slate-600 text-xs">{ligne.motif || '—'}</TableCell>
+                            <TableCell className="text-slate-600 font-mono text-label">{ligne.lot || '—'}</TableCell>
+                            <TableCell className="text-slate-600 text-label">{ligne.motif ? getTypeAvoirLabel(ligne.motif, t) : '—'}</TableCell>
                             <TableCell className="text-right font-bold text-slate-700">{ligne.quantity}</TableCell>
                             <TableCell className="text-right font-mono text-slate-600">{formatCurrency(Number(ligne.price || 0))}</TableCell>
                             <TableCell className="text-right font-mono font-bold text-slate-700">{formatCurrency(Number(ligne.total || (ligne.quantity * Number(ligne.price))))}</TableCell>

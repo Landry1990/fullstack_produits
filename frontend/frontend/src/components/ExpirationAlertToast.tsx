@@ -56,10 +56,10 @@ export function ExpirationAlertToasts() {
       };
     }
 
-    // Grouper par bucket mensuel (30 jours) pour afficher les alertes en mois
+    // Grouper par urgence : ≤ 7 jours (« quelques jours »), puis buckets mensuels
     const buckets = new Map<number, ExpirationAlert[]>();
     for (const alert of alerts) {
-      const monthBucket = Math.floor(alert.days_until / 30);
+      const monthBucket = alert.days_until <= 7 ? -1 : Math.floor(alert.days_until / 30);
       const existing = buckets.get(monthBucket) || [];
       existing.push(alert);
       buckets.set(monthBucket, existing);
@@ -71,9 +71,11 @@ export function ExpirationAlertToasts() {
       const level = getHighestLevel(items);
       const count = items.length;
       const message =
-        monthBucket === 0
-          ? t('perimes.toasts.this_month', { count })
-          : t('perimes.toasts.months', { count, months: monthBucket });
+        monthBucket === -1
+          ? t('perimes.toasts.days', { count })
+          : monthBucket === 0
+            ? t('perimes.toasts.this_month', { count })
+            : t('perimes.toasts.months', { count, months: monthBucket });
 
       const showToast = () => {
         const action = {

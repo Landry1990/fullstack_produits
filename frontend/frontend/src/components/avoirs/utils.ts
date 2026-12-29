@@ -69,3 +69,13 @@ export const getTypeOptions = (): { value: string; labelKey: string; defaultLabe
   { value: 'NON_FACTURE', labelKey: 'stock:avoirs.types.non_facture', defaultLabel: 'Non facturé' },
   { value: 'AUTRE', labelKey: 'stock:avoirs.types.autre', defaultLabel: 'Autre' },
 ];
+
+// Motifs de ligne d'avoir : même sémantique que l'en-tête + CASSE (ligne = retour mixte).
+export const LINE_MOTIF_OPTIONS: { value: string; labelKey: string }[] = [
+  { value: 'PERIME', labelKey: 'stock:avoirs.types.perime' },
+  { value: 'AVARIE', labelKey: 'stock:avoirs.types.avarie' },
+  { value: 'CASSE', labelKey: 'stock:avoirs.types.casse' },
+  { value: 'NON_FACTURE', labelKey: 'stock:avoirs.types.non_facture' },
+  { value: 'ERREUR', labelKey: 'stock:avoirs.types.erreur_livraison' },
+  { value: 'AUTRE', labelKey: 'stock:avoirs.types.autre' },
+];

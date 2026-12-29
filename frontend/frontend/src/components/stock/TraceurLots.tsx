@@ -215,7 +215,7 @@ export default function TraceurLots() {
                                                         {lot.produit_nom}
                                                     </button>
                                                 </TableCell>
-                                                <TableCell className="font-mono text-xs">{lot.lot ?? '—'}</TableCell>
+                                                <TableCell className="font-mono text-label">{lot.lot ?? '—'}</TableCell>
                                                 <TableCell className="text-slate-600">{lot.fournisseur_nom || '—'}</TableCell>
                                                 <TableCell>{formatDate(lot.date_reception)}</TableCell>
                                                 <TableCell className="text-right">{lot.quantity_initial}</TableCell>
@@ -297,7 +297,7 @@ export default function TraceurLots() {
                                                 {mvt.quantite > 0 ? `+${mvt.quantite}` : mvt.quantite}
                                             </TableCell>
                                             <TableCell className="text-right">{mvt.solde_apres}</TableCell>
-                                            <TableCell className="font-mono text-xs">{mvt.reference || '—'}</TableCell>
+                                            <TableCell className="font-mono text-label">{mvt.reference || '—'}</TableCell>
                                             <TableCell className="text-slate-600">{mvt.detail || '—'}</TableCell>
                                             <TableCell className="text-slate-600">{mvt.user || '—'}</TableCell>
                                         </TableRow>

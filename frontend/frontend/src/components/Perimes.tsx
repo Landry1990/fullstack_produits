@@ -1127,9 +1127,9 @@ export default function Perimes() {
                   className="h-64"
                 />
               ) : (
-                <Table className="w-full text-xs">
+                <Table className="w-full text-label">
                   <TableHeader className="bg-slate-50 sticky top-0 z-30 border-b border-slate-100">
-                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-black hover:bg-slate-50">
+                    <TableRow className="text-slate-400 uppercase text-sm tracking-widest font-black hover:bg-slate-50">
                       <TableHead className="py-3 px-4 w-12 text-center">
                         <Checkbox
                           checked={selectedLotIds.size === lots.filter(l => l.quantity_remaining > 0).length && lots.filter(l => l.quantity_remaining > 0).length > 0}
@@ -1150,7 +1150,7 @@ export default function Perimes() {
                   <TableBody>
                     {displayRows.map((row) => row.kind === 'header' ? (
                       <TableRow key={row.key} className="bg-slate-100/80 hover:bg-slate-100/80">
-                        <TableCell colSpan={8} className="py-1.5 px-4 text-caption font-black uppercase tracking-widest text-slate-500">
+                        <TableCell colSpan={8} className="py-1.5 px-4 text-sm font-black uppercase tracking-widest text-slate-500">
                           {row.label} · {row.count}
                         </TableCell>
                       </TableRow>
@@ -1169,7 +1169,7 @@ export default function Perimes() {
                           <button
                             type="button"
                             onClick={() => openProduct(row.lot.produit)}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-base text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                             aria-label={t('perimes.view_product', { name: row.lot.produit_nom })}
                           >
                             <span className="truncate">{row.lot.produit_nom}</span>
@@ -1194,7 +1194,7 @@ export default function Perimes() {
                             {formatDate(row.lot.date_expiration || '')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs font-semibold text-slate-500 truncate max-w-[140px]" title={row.lot.fournisseur_nom}>
+                        <TableCell className="py-2.5 px-4 text-label font-semibold text-slate-500 truncate max-w-[140px]" title={row.lot.fournisseur_nom}>
                           {row.lot.fournisseur ? (
                             <button
                               type="button"
@@ -1208,11 +1208,11 @@ export default function Perimes() {
                           ) : row.lot.fournisseur_nom}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-right">
-                          <div className={cn("font-black text-sm", row.lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
+                          <div className={cn("font-black text-label", row.lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
                             {row.lot.quantity_remaining}
                           </div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-right text-red-500 font-mono font-black text-xs">
+                        <TableCell className="py-2.5 px-4 text-right text-red-500 font-mono font-black text-label">
                           {formatCurrency(Number(row.lot.price_cost || 0) * row.lot.quantity_remaining)}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-center">
@@ -1316,9 +1316,9 @@ export default function Perimes() {
                   className="h-64"
                 />
               ) : (
-                <Table className="w-full text-xs">
+                <Table className="w-full text-label">
                   <TableHeader className="bg-slate-50 sticky top-0 z-30 border-b border-slate-100">
-                    <TableRow className="text-slate-400 uppercase text-caption tracking-widest font-black hover:bg-slate-50">
+                    <TableRow className="text-slate-400 uppercase text-sm tracking-widest font-black hover:bg-slate-50">
                       <TableHead className="py-3 px-4 w-12 text-center">
                         <Checkbox
                           checked={selectedShelfIds.size === shelfLots.length && shelfLots.length > 0}
@@ -1351,7 +1351,7 @@ export default function Perimes() {
                           <button
                             type="button"
                             onClick={() => openProduct(lot.produit)}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-sm text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-sm text-left font-bold text-base text-emerald-700 hover:text-emerald-800 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                             aria-label={t('perimes.view_product', { name: lot.produit_nom })}
                           >
                             <span className="truncate">{lot.produit_nom}</span>
@@ -1368,15 +1368,15 @@ export default function Perimes() {
                             {formatDate(lot.date_expiration || '')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-xs font-semibold text-slate-500 truncate max-w-[140px]" title={lot.fournisseur_nom}>
+                        <TableCell className="py-2.5 px-4 text-label font-semibold text-slate-500 truncate max-w-[140px]" title={lot.fournisseur_nom}>
                           {lot.fournisseur_nom}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-right">
-                          <div className={cn("font-black text-sm", lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
+                          <div className={cn("font-black text-label", lot.quantity_remaining > 0 ? 'text-slate-800' : 'text-slate-300')}>
                             {lot.quantity_remaining}
                           </div>
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center text-xs text-slate-500">
+                        <TableCell className="py-2.5 px-4 text-center text-label text-slate-500">
                           {lot.deplace_peremption_le ? formatDate(lot.deplace_peremption_le) : '-'}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-center">

@@ -9,6 +9,7 @@ import type { UseAvoirsDataReturn } from '../../hooks/useAvoirsData';
 import { ProductSearch, type SearchResult } from '../common/ProductSearch';
 import { useProductSearch as useProductSearchBase } from '../../hooks/product-search/useProductSearch';
 import { formatCurrency } from '../../utils/formatters';
+import { LINE_MOTIF_OPTIONS } from './utils';
 import { Button } from '../shadcn/button';
 import { Badge } from '../shadcn/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../shadcn/card';
@@ -295,6 +296,11 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                                             <div className="text-xs text-slate-400">
                                                                 {ligne.date_expiration ? ligne.date_expiration : t('stock:avoirs.form.no_date')}
                                                             </div>
+                                                            {ligne.lot_fournisseur_nom && (
+                                                                <div className="text-caption text-slate-400">
+                                                                    {ligne.lot_fournisseur_nom}
+                                                                </div>
+                                                            )}
                                                             <Button
                                                                 type="button"
                                                                 variant="link"
@@ -307,15 +313,20 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>
-                                                        <Input
-                                                            type="text"
+                                                        <Select
                                                             className="h-9 text-xs"
-                                                            maxLength={200}
                                                             aria-label={t('stock:avoirs.form.table_motif')}
-                                                            placeholder={t('stock:avoirs.form.motif_placeholder')}
                                                             value={ligne.motif || ''}
                                                             onChange={(e) => updateLine(index, 'motif', e.target.value)}
-                                                        />
+                                                        >
+                                                            <option value="">{t('stock:avoirs.form.motif_placeholder')}</option>
+                                                            {LINE_MOTIF_OPTIONS.map(opt => (
+                                                                <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
+                                                            ))}
+                                                            {ligne.motif && !LINE_MOTIF_OPTIONS.some(o => o.value === ligne.motif) && (
+                                                                <option value={ligne.motif}>{ligne.motif}</option>
+                                                            )}
+                                                        </Select>
                                                     </TableCell>
                                                     <TableCell>
                                                         <Input

@@ -244,7 +244,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
                   </div>
                   <div className="max-h-40 overflow-auto">
                     <Table className="w-full text-sm">
-                      <TableHeader className="bg-slate-50 text-slate-500 text-xs sticky top-0">
+                      <TableHeader className="bg-slate-50 text-slate-500 text-sm sticky top-0">
                         <TableRow className="border-slate-100 hover:bg-transparent">
                           <TableHead className="text-left px-4 py-1.5 font-medium h-auto normal-case tracking-normal">{selectedCip.toUpperCase()}</TableHead>
                           <TableHead className="text-left px-4 py-1.5 font-medium h-auto normal-case tracking-normal">{t('table.libelle')}</TableHead>
@@ -254,14 +254,14 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
                       <TableBody>
                         {preview.produits_avec_cip.slice(0, 5).map((p) => (
                           <TableRow key={p.id} className="border-slate-100 hover:bg-transparent">
-                            <TableCell className="px-4 py-1.5 font-mono text-xs text-slate-600">{p.cip}</TableCell>
+                            <TableCell className="px-4 py-1.5 font-mono text-label text-slate-600">{p.cip}</TableCell>
                             <TableCell className="px-4 py-1.5 truncate max-w-[200px]" title={p.libelle}>{p.libelle}</TableCell>
                             <TableCell className="px-4 py-1.5 text-right font-medium">{p.quantite}</TableCell>
                           </TableRow>
                         ))}
                         {preview.produits_avec_cip.length > 5 && (
                           <TableRow className="border-slate-100 hover:bg-transparent">
-                            <TableCell colSpan={3} className="px-4 py-2 text-center text-xs text-slate-500">
+                            <TableCell colSpan={3} className="px-4 py-2 text-center text-label text-slate-500">
                               +{preview.produits_avec_cip.length - 5} {t('more')}
                             </TableCell>
                           </TableRow>
@@ -281,7 +281,7 @@ export const ExportCommandeModal: React.FC<ExportCommandeModalProps> = ({
                   </div>
                   <div className="max-h-40 overflow-auto">
                     <Table className="w-full text-sm">
-                      <TableHeader className="bg-amber-50 border-amber-100 text-xs sticky top-0">
+                      <TableHeader className="bg-amber-50 border-amber-100 text-sm sticky top-0">
                         <TableRow className="border-amber-100 hover:bg-transparent">
                           <TableHead className="text-left px-4 py-1.5 font-medium h-auto normal-case tracking-normal text-amber-700">{t('table.libelle')}</TableHead>
                           <TableHead className="text-right px-4 py-1.5 font-medium h-auto normal-case tracking-normal text-amber-700">{t('table.qte')}</TableHead>

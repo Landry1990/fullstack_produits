@@ -2,6 +2,103 @@
 
 > 📚 Archives mensuelles : `docs/changelog/YYYY-MM.md` (juin → septembre 2026).
 
+## 2026-12-28 — Avoirs : motif par ligne en liste fermée
+
+- Le champ `motif` des lignes d'avoir était un texte libre sans lien avec
+  `type_avoir` de l'en-tête (on pouvait déclarer « Périmé » en haut et taper
+  « cassé » sur une ligne). Sur décision utilisateur (option B), la colonne
+  MOTIF du formulaire devient un `Select` fermé : Périmé, Avarié, Cassé,
+  Non facturé, Erreur de livraison, Autre (`LINE_MOTIF_OPTIONS` dans
+  `avoirs/utils.ts`). Une ligne nouvelle hérite du motif de l'en-tête —
+  les retours mixtes se font en changeant uniquement les lignes concernées.
+- Les anciens motifs texte libre restent affichés (option de secours dans
+  le select + `getTypeAvoirLabel` qui passe les valeurs inconnues telles
+  quelles) ; les affichages (détails, modale, impression) traduisent
+  désormais les codes via `getTypeAvoirLabel`. Aucune migration (le champ
+  `LigneAvoir.motif` reste un CharField, les codes y tiennent).
+- Fichiers : `AvoirsForm.tsx`, `useAvoirsData.ts` (défaut `motif: typeAvoir`),
+  `avoirs/utils.ts`, `AvoirsDetails.tsx`, `AvoirDetailsModal.tsx`,
+  `AvoirPrintTemplate.tsx`.
+- Vérifications : ESLint OK, build Vite OK.
+- Alignements du détail (`AvoirsDetails.tsx`) : l'en-tête « STATUT » débordait
+  sa colonne `w-12` — passé en `sr-only` (convention des colonnes icône,
+  comme `AvoirsTable`) ; la quantité n'est plus dans une pilule grise
+  (padding qui décalait visuellement la valeur vs « QTÉ ») mais en texte
+  gras centré comme les autres cellules.
+
+## 2026-12-28 — Avoirs : blocage des lots d'autres fournisseurs
+
+- Un avoir n'a qu'un seul fournisseur au niveau document, mais la modale de
+  sélection permettait de choisir des lots d'autres provenances (estompés
+  mais cliquables) — retour envoyé au mauvais fournisseur. Sur décision
+  utilisateur (option « bloquer »), le bouton « Choisir » est désormais
+  désactivé sur ces lots avec infobulle, et l'en-tête de section rappelle
+  « créez un avoir séparé pour ce fournisseur ». Pas de garde-fou backend
+  ajouté (option non retenue) — à faire si besoin.
+- Fichiers : `AvoirsLotModal.tsx`, locales `stock.json` fr/en
+  (clé `other_suppliers_hint`).
+- Compléments : chaque lot de la modale affiche son fournisseur sous le
+  numéro de lot (gris discret / ambre si autre provenance) ; à la sélection
+  d'un lot, le fournisseur de l'avoir est **auto-rempli** depuis le lot si le
+  champ est vide, et le nom du fournisseur du lot s'affiche sur la ligne
+  (`lot_fournisseur_nom`, affichage seul — non persisté).
+- Vérifications : ESLint OK, JSON valides.
+
+## 2026-12-28 — Modale sélection de lot : barre de défilement horizontale
+
+- Effet de bord de l'harmonisation des polices : le tableau de la modale
+  `AvoirsLotModal` (max-w-lg, cellules `px-4`) débordait horizontalement.
+  Modale élargie à `max-w-xl`, padding cellules réduit à `px-2` et en-tête
+  « PRIX ACHAT » en `whitespace-nowrap`.
+- Fichier : `AvoirsLotModal.tsx`. Vérifications : ESLint OK, build Vite OK.
+
+## 2026-12-28 — Harmonisation polices : cellules de données trop petites
+
+- Audit global `text-xs` (~10,5 px sur racine 14 px) : sur choix utilisateur,
+  périmètre limité aux écrans métier (caisse, stock, commandes, avoirs +
+  divers). Les **cellules de données** (`td`/`TableCell`, inputs de ligne)
+  passent à `text-label` (13 px) ; les **en-têtes** de tableaux à `text-sm`
+  (12,25 px). Badges, labels secondaires, toggles et méta conservés à
+  l'échelle compacte.
+- Fichiers : `FacturesTable`, `JournalCaisseTable`, `BulkCancelModal`,
+  `ClotureDetailDialog`, `StockAnalysisTable`, `StockPilotagePanel`,
+  `Cadencier`, `TraceurLots`, `CommandeDetails`, `CommandeList`,
+  `ExportCommandeModal`, `SuggestionCommandeModal`, `CommandeProductRow`,
+  `AvoirsTable`, `AvoirsDetails`, `AvoirsLotModal`, `AvoirDetailsModal`,
+  `Transformations`, `AjustementsTable`, `ProductTabsContent`.
+- Non traités (volontairement) : rapports/dashboards (`ModuleFinancier`,
+  `StatistiquesFournisseur`, `RapportMensuel`, `PerformanceOverview`…),
+  écran POS caisse, templates d'impression — à signaler si besoin.
+- Vérifications : ESLint ciblé sur 20 fichiers OK, `npm run build` OK.
+
+## 2026-12-28 — Périmés « lots à risque » : polices trop petites
+
+- Même problème que le détail inventaire : les tableaux « Liste » et
+  « Étagère » affichaient les données à ~10,5 px (`text-xs`). Base des deux
+  tables en `text-label` (13 px), nom produit `text-base` (14 px), en-têtes
+  et séparateurs de groupe `text-sm`.
+- Fichier : `Perimes.tsx`. Vérifications : ESLint ciblé OK.
+
+## 2026-12-28 — Détail inventaire : polices trop petites
+
+- Les données du tableau de saisie s'affichaient à ~10,5 px (`text-xs` sur
+  racine 14 px). Les colonnes desktop CIP/lot/péremption/rayon/PMP/théo./
+  phys./écart passent à `text-label` (13 px), le nom produit et l'input de
+  quantité à `text-base` (14 px), l'en-tête à `text-sm`. Mobile conservé
+  compact (nom produit `text-sm`).
+- Fichiers : `InventaireLineRow.tsx`, `InventaireDataTab.tsx`.
+- Vérifications : 11 tests `InventaireDataTab` OK, ESLint ciblé OK.
+
+## 2026-12-28 — Alerte péremption démarrage : « dans quelques jours »
+
+- Les alertes de péremption à ≤ 7 jours forment désormais leur propre toast au
+  démarrage (« … perime(ent) dans quelques jours ») au lieu d'être noyées dans
+  le message « ce mois » du bucket 0-29 jours. Le reste du découpage mensuel est
+  inchangé ; niveau `critical` (toast persistant + son) aligné sur ce seuil.
+- Fichiers : `ExpirationAlertToast.tsx`, locales `stock.json` fr/en
+  (clé `perimes.toasts.days`).
+- Vérifications : JSON valides, ESLint ciblé OK.
+
 ## 2026-12-27 — PDA : bloc catalogue lisible sur petit écran
 
 - Correction de la compression du titre/compteur du catalogue : les boutons

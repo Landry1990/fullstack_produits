@@ -293,7 +293,7 @@ const StockPilotagePanel: React.FC = () => {
                                             <td className="px-3 py-2.5 min-w-0">
                                                 <div className="text-sm font-medium text-slate-800 leading-tight truncate max-w-[280px]">{item.produit_nom}</div>
                                             </td>
-                                            <td className="px-3 py-2.5 text-xs text-slate-500 font-mono hidden md:table-cell whitespace-nowrap">{item.produit_ref || '—'}</td>
+                                            <td className="px-3 py-2.5 text-label text-slate-500 font-mono hidden md:table-cell whitespace-nowrap">{item.produit_ref || '—'}</td>
                                             <td className="px-3 py-2.5 text-right text-sm text-slate-700 tabular-nums">{item.stock}</td>
                                             <td className="px-3 py-2.5 text-right text-sm text-slate-600 tabular-nums hidden lg:table-cell">{item.rotation_mois ?? '—'}</td>
                                             <td className="px-3 py-2.5 text-right text-sm text-amber-700 font-semibold tabular-nums hidden lg:table-cell">{item.stock_minimum ?? '—'}</td>
@@ -307,7 +307,7 @@ const StockPilotagePanel: React.FC = () => {
                                                     {t(`stock:pilotage.urgence.${item.urgence}`)}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-2.5 text-right text-xs text-slate-600 whitespace-nowrap">
+                                            <td className="px-3 py-2.5 text-right text-label text-slate-600 whitespace-nowrap">
                                                 {section === 'commander'
                                                     ? formatDate(item.date_rupture)
                                                     : formatDate(item.date_limite)}
@@ -348,7 +348,7 @@ const StockPilotagePanel: React.FC = () => {
                                             <div className="text-sm font-medium text-slate-800 leading-tight truncate max-w-[280px]">{item.produit_nom}</div>
                                             <div className="text-caption text-slate-400 font-mono mt-0.5">{item.produit_ref || '—'}</div>
                                         </td>
-                                        <td className="px-3 py-2.5 text-xs text-slate-500 hidden lg:table-cell truncate max-w-[140px]">{item.fournisseur_nom}</td>
+                                        <td className="px-3 py-2.5 text-label text-slate-500 hidden lg:table-cell truncate max-w-[140px]">{item.fournisseur_nom}</td>
                                         <td className="px-3 py-2.5 text-right text-sm text-slate-700 tabular-nums">{item.stock}</td>
                                         <td className="px-3 py-2.5 text-right text-sm text-slate-700 tabular-nums whitespace-nowrap">
                                             {item.valeur_stock > 0 ? formatCurrency(Math.round(item.valeur_stock)) : '—'}

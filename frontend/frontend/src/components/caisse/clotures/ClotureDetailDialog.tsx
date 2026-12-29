@@ -138,7 +138,7 @@ export default function ClotureDetailDialog({ state }: Props) {
                       <div>
                         <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_billets')}</div>
                         {Object.entries(selectedCloture.billetage.billets).filter(([, q]) => q > 0).map(([valeur, qte]) => (
-                          <div key={valeur} className="flex justify-between text-xs py-0.5">
+                          <div key={valeur} className="flex justify-between text-label py-0.5">
                             <span>{qte} × {formatMoney(parseInt(valeur))}</span>
                             <span className="font-bold">{formatMoney(qte * parseInt(valeur))}</span>
                           </div>
@@ -150,7 +150,7 @@ export default function ClotureDetailDialog({ state }: Props) {
                       <div>
                         <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_pieces')}</div>
                         {Object.entries(selectedCloture.billetage.pieces).filter(([, q]) => q > 0).map(([valeur, qte]) => (
-                          <div key={valeur} className="flex justify-between text-xs py-0.5">
+                          <div key={valeur} className="flex justify-between text-label py-0.5">
                             <span>{qte} × {formatMoney(parseInt(valeur))}</span>
                             <span className="font-bold">{formatMoney(qte * parseInt(valeur))}</span>
                           </div>
@@ -162,13 +162,13 @@ export default function ClotureDetailDialog({ state }: Props) {
                       <div>
                         <div className="text-caption font-bold uppercase text-slate-400 mb-1">{t('modal.billetage_mobile_money')}</div>
                         {(selectedCloture.billetage.orange_money ?? 0) > 0 && (
-                          <div className="flex justify-between text-xs py-0.5">
+                          <div className="flex justify-between text-label py-0.5">
                             <span>Orange Money</span>
                             <span className="font-bold">{formatMoney(selectedCloture.billetage.orange_money ?? 0)}</span>
                           </div>
                         )}
                         {(selectedCloture.billetage.mtn_momo ?? 0) > 0 && (
-                          <div className="flex justify-between text-xs py-0.5">
+                          <div className="flex justify-between text-label py-0.5">
                             <span>MTN MoMo</span>
                             <span className="font-bold">{formatMoney(selectedCloture.billetage.mtn_momo ?? 0)}</span>
                           </div>

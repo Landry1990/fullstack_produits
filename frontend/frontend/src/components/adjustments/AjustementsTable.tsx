@@ -79,7 +79,7 @@ export const AjustementsTable: React.FC<AjustementsTableProps> = ({
                         {adjustments.map((adj) => (
                             <tr key={adj.id} className="hover:bg-slate-50 transition-colors border-b border-slate-50">
                                 <td className="px-6 py-3">
-                                    <div className="font-mono text-xs text-slate-500">
+                                    <div className="font-mono text-label text-slate-500">
                                         {formatDate(adj.created_at)}
                                     </div>
                                     <div className="text-caption font-bold text-slate-400">
@@ -87,7 +87,7 @@ export const AjustementsTable: React.FC<AjustementsTableProps> = ({
                                     </div>
                                 </td>
                                 <td className="font-bold text-slate-800 tracking-tight py-3">{adj.produit_name}</td>
-                                <td className="font-mono text-xs text-slate-400 py-3">{adj.produit_cip || '-'}</td>
+                                <td className="font-mono text-label text-slate-400 py-3">{adj.produit_cip || '-'}</td>
                                 <td className="py-3">
                                     <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">
                                         {adj.user_name || adj.username || '-'}
@@ -96,7 +96,7 @@ export const AjustementsTable: React.FC<AjustementsTableProps> = ({
                                 <td className="py-3">
                                     {adj.lot_number ? (
                                         <div className="flex flex-col">
-                                            <span className="font-mono text-xs font-bold text-emerald-600">
+                                            <span className="font-mono text-label font-bold text-emerald-600">
                                                 {adj.lot_number}
                                             </span>
                                             {adj.lot_expiration && (
@@ -112,7 +112,7 @@ export const AjustementsTable: React.FC<AjustementsTableProps> = ({
                                 <td className="text-right font-mono text-slate-500 py-3">{adj.quantity_before}</td>
                                 <td className="text-right font-bold text-slate-700 py-3">{adj.quantity_after}</td>
                                 <td className="text-center py-3">
-                                    <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md text-xs font-black italic ${
+                                    <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md text-label font-black italic ${
                                         adj.quantity_change > 0 ? 'bg-emerald-50 text-emerald-600' :
                                         adj.quantity_change < 0 ? 'bg-red-50 text-red-500' :
                                         'bg-slate-100 text-slate-400'

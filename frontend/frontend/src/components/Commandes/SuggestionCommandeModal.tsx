@@ -567,12 +567,12 @@ export default function SuggestionCommandeModal({
                             }}
                           />
                         </TableHead>
-                        <TableHead className="px-3 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_designation')}</TableHead>
-                        <TableHead className="px-3 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_stock')}</TableHead>
-                        <TableHead className="px-3 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_sales')}</TableHead>
-                        <TableHead className="px-3 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_qty')}</TableHead>
-                        <TableHead className="px-3 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_total_ht')}</TableHead>
-                        <TableHead className="px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_priority')}</TableHead>
+                        <TableHead className="px-3 py-3 text-left text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_designation')}</TableHead>
+                        <TableHead className="px-3 py-3 text-center text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_stock')}</TableHead>
+                        <TableHead className="px-3 py-3 text-center text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_sales')}</TableHead>
+                        <TableHead className="px-3 py-3 text-right text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_qty')}</TableHead>
+                        <TableHead className="px-3 py-3 text-right text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_total_ht')}</TableHead>
+                        <TableHead className="px-3 py-3 text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('orders:suggestion_modal.table_priority')}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>

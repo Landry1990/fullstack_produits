@@ -582,7 +582,7 @@ export function useAvoirsData(): UseAvoirsDataReturn {
             price: product.cost_price || '0',
             lot: '',
             date_expiration: '',
-            motif: '',
+            motif: typeAvoir,
             total: product.cost_price || '0'
         };
         setLignes(prev => [newLine, ...prev]);
@@ -654,12 +654,18 @@ export function useAvoirsData(): UseAvoirsDataReturn {
             line.stock_lot = lot.id;
             line.lot = lot.lot || '';
             line.date_expiration = lot.date_expiration || '';
+            line.lot_fournisseur_nom = lot.fournisseur_nom || '';
             line.price = lot.price_cost?.toString() || line.price;
             line.total = (Number(line.quantity) * Number(line.price)).toString();
 
             newLignes[lotModal.lineIndex!] = line;
             return newLignes;
         });
+        // Le lot connaît son fournisseur : si l'avoir n'en a pas encore, on le renseigne.
+        if (!selectedFournisseurId && lot.fournisseur) {
+            setSelectedFournisseurId(String(lot.fournisseur));
+            setFournisseurSearch(lot.fournisseur_nom || '');
+        }
         setLotModal({ open: false, lineIndex: null, produitId: null });
     };
 

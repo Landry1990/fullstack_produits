@@ -2,6 +2,7 @@ import React from 'react';
 import { formatNumber, formatCurrency } from '../../utils/formatters';
 import { useTranslation } from 'react-i18next';
 import { useDocumentLocale } from '../../context/PharmacySettingsContext';
+import { getTypeAvoirLabel } from '../avoirs/utils';
 import type { PharmacySettings } from './InvoiceTemplate';
 
 interface AvoirLigne {
@@ -178,7 +179,7 @@ const AvoirPrintTemplate: React.FC<AvoirPrintTemplateProps> = ({ settings, data 
                                 </td>
                                 <td className="py-2 px-2 align-middle">
                                     {ligne.motif
-                                        ? <span className="text-micro italic text-gray-600">{ligne.motif}</span>
+                                        ? <span className="text-micro italic text-gray-600">{getTypeAvoirLabel(ligne.motif, t)}</span>
                                         : <span className="text-gray-300">—</span>
                                     }
                                 </td>

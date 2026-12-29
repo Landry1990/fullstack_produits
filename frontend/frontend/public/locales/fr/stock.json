@@ -242,6 +242,7 @@
             "click_to_confirm": "(Cliquez pour confirmer)"
         },
         "toasts": {
+            "days": "{{count}} produit(s) qui perime(ent) dans quelques jours",
             "this_month": "{{count}} produit(s) qui perime(ent) ce mois",
             "months": "{{count}} produit(s) qui perime(ent) dans {{months}} mois"
         }
@@ -1391,6 +1392,7 @@
             "days_left": "({{days}}j)",
             "choose": "Choisir",
             "other_suppliers": "Lots d'une autre provenance",
+            "other_suppliers_hint": "créez un avoir séparé pour ce fournisseur",
             "unknown_supplier": "Provenance inconnue"
         }
     },

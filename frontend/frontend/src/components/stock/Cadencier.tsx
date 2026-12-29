@@ -464,7 +464,7 @@ const Cadencier: React.FC = () => {
                         <TableHead
                           key={h}
                           scope="col"
-                          className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                          className={`px-3 py-2 whitespace-nowrap text-sm font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
                             i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                           }`}
                         >
@@ -510,7 +510,7 @@ const Cadencier: React.FC = () => {
                         <TableHead
                           key={h}
                           scope="col"
-                          className={`px-3 py-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
+                          className={`px-3 py-2 whitespace-nowrap text-sm font-semibold uppercase tracking-wide text-slate-500 ${widths[i]} ${
                             i === 0 ? 'text-left' : i === headers.length - 1 ? 'text-right' : 'text-center'
                           }`}
                         >
@@ -568,13 +568,13 @@ const Cadencier: React.FC = () => {
                               {item.stock}
                             </Badge>
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-center font-mono text-xs text-slate-700">
+                          <TableCell className="px-3 py-2 text-center font-mono text-label text-slate-700">
                             {Math.ceil(item.rotation_moyenne)}
                             <span className="text-caption text-slate-400 ml-1">/ {t('stock:analyse.per_month', 'mois')}</span>
                           </TableCell>
                           <TableCell className="px-3 py-2 text-center">
                             <span className={cn(
-                              'text-xs font-semibold',
+                              'text-label font-semibold',
                               item.couverture_jours === 9999 ? 'text-slate-400' :
                               item.couverture_jours < 7 ? 'text-red-600' :
                               item.couverture_jours < 14 ? 'text-amber-600' : 'text-blue-600'
@@ -588,7 +588,7 @@ const Cadencier: React.FC = () => {
                           <TableCell className="px-3 py-2 text-center font-bold text-emerald-600 text-sm">
                             {item.quantite_suggeree}
                           </TableCell>
-                          <TableCell className="px-3 py-2 text-right font-mono text-xs text-slate-600">
+                          <TableCell className="px-3 py-2 text-right font-mono text-label text-slate-600">
                             {formatCurrency(Math.round(item.prix_achat))}
                           </TableCell>
                           <TableCell className="px-3 py-2 text-right font-semibold text-emerald-600 text-sm">

@@ -849,6 +849,7 @@
             "days_left": "({{days}}d)",
             "choose": "Choose",
             "other_suppliers": "Lots from another supplier",
+            "other_suppliers_hint": "create a separate credit note for this supplier",
             "unknown_supplier": "Unknown origin"
         }
     },
@@ -1102,6 +1103,7 @@
             "click_to_confirm": "(Click to confirm)"
         },
         "toasts": {
+            "days": "{{count}} product(s) expiring within a few days",
             "this_month": "{{count}} product(s) expiring this month",
             "months": "{{count}} product(s) expiring in {{months}} month(s)"
         }

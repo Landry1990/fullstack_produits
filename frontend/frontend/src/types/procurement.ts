@@ -136,6 +136,8 @@ export interface LigneAvoir {
     price: string
     lot: string
     date_expiration: string
+    /** Nom du fournisseur du lot choisi (affichage ligne, non persisté). */
+    lot_fournisseur_nom?: string
     motif?: string
     total: string
     est_cloture?: boolean

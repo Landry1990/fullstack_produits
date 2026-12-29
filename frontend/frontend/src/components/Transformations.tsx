@@ -635,7 +635,7 @@ const Transformations: React.FC = () => {
                       {filteredHistorique.map(hist => (
                         <tr key={hist.id} className={`hover:bg-slate-50 transition-colors group ${hist.reversed ? 'opacity-50 line-through' : ''} ${hist.reversed_by ? 'bg-amber-50/50' : ''}`}>
                           <td className="w-28 px-3 py-2">
-                             <div className="font-bold text-xs text-slate-800">{formatDate(hist.date_transformation)}</div>
+                             <div className="font-bold text-label text-slate-800">{formatDate(hist.date_transformation)}</div>
                              <div className="text-caption text-slate-400 font-mono uppercase tracking-tighter">{formatDateTime(hist.date_transformation).split(' ').slice(1).join(' ')}</div>
                              {hist.reversed && (
                                <span className="inline-block mt-1 text-micro font-black uppercase tracking-wider text-red-500 bg-red-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversed')}</span>
@@ -644,9 +644,9 @@ const Transformations: React.FC = () => {
                                <span className="inline-block mt-1 text-micro font-black uppercase tracking-wider text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">{t('stock:transformations.labels.reversal')}</span>
                              )}
                           </td>
-                          <td className="w-28 px-3 py-2 font-black text-xs text-emerald-700">{hist.user_nom}</td>
+                          <td className="w-28 px-3 py-2 font-black text-label text-emerald-700">{hist.user_nom}</td>
                           <td className="w-[25%] px-3 py-2 max-w-xs">
-                             <div className="flex items-center gap-2 text-xs font-bold truncate">
+                             <div className="flex items-center gap-2 text-label font-bold truncate">
                                 <span className="text-slate-400">{hist.produit_source_nom}</span>
                                 <ChevronRight size={12} className="text-slate-300" />
                                 <span className="text-emerald-600">{hist.produit_destination_nom}</span>
@@ -783,7 +783,7 @@ const Transformations: React.FC = () => {
             <div className="bg-gradient-to-br from-emerald-50 to-blue-50 border border-emerald-200 rounded-xl p-4 shadow-inner">
               <div className="flex items-center justify-between text-sm">
                   <div className="text-center flex-1">
-                    <div className="font-bold text-slate-800 truncate text-xs">{selectedSource.name}</div>
+                    <div className="font-bold text-slate-800 truncate text-label">{selectedSource.name}</div>
                     <div className="text-caption font-black text-slate-400 mt-0.5">× 1 {t('stock:transformations.labels.unit')}</div>
                   </div>
                   <div className="px-4 text-emerald-400 flex flex-col items-center">
@@ -793,7 +793,7 @@ const Transformations: React.FC = () => {
                     <span className="text-caption font-black mt-1 bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">× {ratioValue}</span>
                   </div>
                   <div className="text-center flex-1">
-                    <div className="font-bold text-emerald-600 truncate text-xs">{selectedDestination.name}</div>
+                    <div className="font-bold text-emerald-600 truncate text-label">{selectedDestination.name}</div>
                     <div className="text-caption font-black text-emerald-400/60 mt-0.5">× {Math.floor(normalizeNumberInput(ratioValue))} {t('stock:transformations.labels.units')}</div>
                   </div>
               </div>
@@ -846,7 +846,7 @@ const Transformations: React.FC = () => {
                   </svg>
                   {t('common:source')}
                 </div>
-                <div className="font-bold text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_source_nom}>{transformationData.relation.produit_source_nom}</div>
+                <div className="font-bold text-slate-800 text-label mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_source_nom}>{transformationData.relation.produit_source_nom}</div>
                 <input 
                   type="number" 
                   className="w-full h-14 rounded-xl border-2 border-slate-200 bg-slate-50 text-2xl font-black text-center focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
@@ -878,7 +878,7 @@ const Transformations: React.FC = () => {
                   </svg>
                   {t('common:destination')}
                 </div>
-                <div className="font-bold text-slate-800 text-xs mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_destination_nom}>{transformationData.relation.produit_destination_nom}</div>
+                <div className="font-bold text-slate-800 text-label mb-4 h-8 flex items-center justify-center line-clamp-2" title={transformationData.relation.produit_destination_nom}>{transformationData.relation.produit_destination_nom}</div>
                 <div className="w-full h-14 rounded-xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center font-black text-2xl text-emerald-600 shadow-inner">
                   {formatNumber(quantiteDestinationCalculee)}
                 </div>
@@ -921,7 +921,7 @@ const Transformations: React.FC = () => {
                       {preview.lots.map((lot) => {
                         const currentQty = manualLots[lot.lot_id] || 0;
                         return (
-                          <div key={lot.lot_id} className="flex items-center gap-2 bg-white rounded-lg px-3 py-2 border border-slate-100 text-xs">
+                          <div key={lot.lot_id} className="flex items-center gap-2 bg-white rounded-lg px-3 py-2 border border-slate-100 text-label">
                             <Checkbox
                               checked={currentQty > 0}
                               onCheckedChange={() => toggleManualLot(lot.lot_id, lot.quantity_remaining, currentQty)}
@@ -949,7 +949,7 @@ const Transformations: React.FC = () => {
                                 const val = normalizeNumberInput(e.target.value);
                                 updateManualLotQty(lot.lot_id, Math.min(val, lot.quantity_remaining));
                               }}
-                              className="w-16 h-8 rounded-lg border border-slate-200 text-center text-xs font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-100 disabled:text-slate-400"
+                              className="w-16 h-8 rounded-lg border border-slate-200 text-center text-label font-bold focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-100 disabled:text-slate-400"
                             />
                             <div className="text-right w-14 shrink-0 text-caption text-slate-400">
                               {formatNumber(lot.quantity_remaining - currentQty)} {t('stock:transformations.preview.remaining')}

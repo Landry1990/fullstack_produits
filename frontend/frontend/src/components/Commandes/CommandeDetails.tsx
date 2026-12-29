@@ -543,7 +543,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
             <span className="text-xs uppercase font-bold text-slate-400 -mb-1">{t('orders:details.recap.coeff')}</span>
             <div className="flex items-baseline gap-1">
               <span className={cn("text-sm font-bold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-600' : 'text-amber-600')}>x{orderTotals?.globalMargin || '1.00'}</span>
-              <span className={cn("text-xs font-semibold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
+              <span className={cn("text-label font-semibold", Number(orderTotals?.globalMargin || 0) >= 1.34 ? 'text-emerald-500' : 'text-amber-500')}>({orderTotals?.globalMarginPercent || '0.00'}%)</span>
             </div>
           </div>
           {/* PRÉCOMPTE */}
@@ -644,24 +644,24 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                       }}
                     />
                   </TableHead>
-                  <TableHead className="w-[28%] px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } } }}>
+                  <TableHead className="w-[28%] px-3 py-2 whitespace-nowrap text-left text-sm font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'name') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('name'); setDetailSortOrder('asc'); } } }}>
                     {t('orders:product_table.headers.product')} {detailSortKey === 'name' && (detailSortOrder === 'asc' ? '↑' : '↓')}
                   </TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.cip')}</TableHead>
-                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500">{t('products:table.stock')}</TableHead>
-                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.rotation')}</TableHead>
-                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } } }}>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-sm font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.cip')}</TableHead>
+                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-sm font-semibold uppercase tracking-wide text-slate-500">{t('products:table.stock')}</TableHead>
+                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-center text-sm font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.rotation')}</TableHead>
+                  <TableHead className="w-20 px-3 py-2 whitespace-nowrap text-right text-sm font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'quantity') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('quantity'); setDetailSortOrder('desc'); } } }}>
                     {t('orders:product_table.headers.qty')} {detailSortKey === 'quantity' && (detailSortOrder === 'asc' ? '↑' : '↓')}
 
                   </TableHead>
 
-                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-xs font-semibold uppercase tracking-wide text-slate-500 bg-emerald-50">{t('orders:product_table.headers.ug')}</TableHead>
-                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } } }}>
+                  <TableHead className="w-16 px-3 py-2 whitespace-nowrap text-center text-sm font-semibold uppercase tracking-wide text-slate-500 bg-emerald-50">{t('orders:product_table.headers.ug')}</TableHead>
+                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-sm font-semibold uppercase tracking-wide text-slate-500 cursor-pointer hover:text-emerald-600 transition-colors" onClick={() => { if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } }} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (detailSortKey === 'price') { setDetailSortOrder(detailSortOrder === 'asc' ? 'desc' : 'asc'); } else { setDetailSortKey('price'); setDetailSortOrder('desc'); } } }}>
                     {t('orders:details.price_unit')} {detailSortKey === 'price' && (detailSortOrder === 'asc' ? '↑' : '↓')}
                   </TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.lot')}</TableHead>
-                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.exp_date')}</TableHead>
-                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.total_ht')}</TableHead>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-sm font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.lot')}</TableHead>
+                  <TableHead className="w-28 px-3 py-2 whitespace-nowrap text-left text-sm font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.headers.exp_date')}</TableHead>
+                  <TableHead className="w-24 px-3 py-2 whitespace-nowrap text-right text-sm font-semibold uppercase tracking-wide text-slate-500">{t('orders:product_table.total_ht')}</TableHead>
                   {selectedCommande.status === 'CLOT' && <TableHead className="w-20"></TableHead>}
                 </TableRow>
               </TableHeader>
@@ -697,7 +697,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                             {isDeleted && <span className="text-xs ml-2 text-slate-400">({t('products:us.deleted')})</span>}
                           </div>
                         </TableCell>
-                        <TableCell className="px-3 py-2 font-mono text-xs text-slate-500">{p.cip}</TableCell>
+                        <TableCell className="px-3 py-2 font-mono text-label text-slate-500">{p.cip}</TableCell>
                         <TableCell className="px-3 py-2 text-center">
                           <span className={cn("font-mono text-sm", stockNum === 0 ? 'text-red-500 font-semibold' : stockNum < 0 ? 'text-red-500' : 'text-emerald-600')}>{stock}</span>
                         </TableCell>
@@ -707,7 +707,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                             <Input
                               type="number"
                               min={0}
-                              className="w-20 ml-auto font-mono text-xs h-7 text-right"
+                              className="w-20 ml-auto font-mono text-label h-7 text-right"
                               aria-label={t('orders:details.received_qty')}
                               value={editQtyValue}
                               onChange={e => setEditQtyValue(e.target.value)}
@@ -718,7 +718,7 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                             <>
                               {p.quantity_received ?? p.quantity}
                               {selectedCommande.status === 'CLOT' && p.quantity_received != null && p.quantity_received !== p.quantity && (
-                                <span className="text-xs font-normal text-slate-400"> /{p.quantity}</span>
+                                <span className="text-label font-normal text-slate-400"> /{p.quantity}</span>
                               )}
                             </>
                           )}
@@ -727,11 +727,11 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                           <span className={cn("font-semibold text-sm", (p.unites_gratuites || 0) > 0 ? 'text-emerald-600' : 'text-slate-400')}>{p.unites_gratuites || 0}</span>
                         </TableCell>
                         <TableCell className="px-3 py-2 text-right font-mono text-sm text-slate-600">{formatCurrency(normalizeNumberInput(p.price))}</TableCell>
-                        <TableCell className="px-3 py-2 text-xs font-mono text-slate-500" onClick={e => e.stopPropagation()}>
+                        <TableCell className="px-3 py-2 text-label font-mono text-slate-500" onClick={e => e.stopPropagation()}>
                           {editingLotId === p.id ? (
                             <Input
                               type="text"
-                              className="w-24 font-mono text-xs h-7"
+                              className="w-24 font-mono text-label h-7"
                               aria-label={t('orders:product_table.headers.lot')}
                               value={editLotValues.lot}
                               onChange={e => setEditLotValues(v => ({ ...v, lot: e.target.value }))}
@@ -739,10 +739,10 @@ const CommandeDetails: React.FC<CommandeDetailsProps> = ({
                             />
                           ) : p.lot || '-'}
                         </TableCell>
-                        <TableCell className="px-3 py-2 text-xs text-slate-400" onClick={e => e.stopPropagation()}>
+                        <TableCell className="px-3 py-2 text-label text-slate-400" onClick={e => e.stopPropagation()}>
                           {editingLotId === p.id ? (
                             <LocalizedDateInput
-                              className="w-32 text-xs h-7"
+                              className="w-32 text-label h-7"
                               aria-label={t('orders:product_table.headers.exp_date')}
                               value={editLotValues.date_expiration}
                               onChange={e => setEditLotValues(v => ({ ...v, date_expiration: e.target.value }))}

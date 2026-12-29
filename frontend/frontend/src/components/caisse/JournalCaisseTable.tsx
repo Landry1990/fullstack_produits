@@ -151,7 +151,7 @@ export default function JournalCaisseTable({ state }: Props) {
                     const mouv = item as MouvementCaisse;
                     return (
                       <tr key={`mouv-${mouv.id}`} className={cn("hover:bg-slate-50/50 transition-colors", mouv.type === 'ENTREE' ? 'bg-emerald-50/50' : 'bg-red-50/50')}>
-                        <td className="font-mono text-xs whitespace-nowrap px-3 py-2">{formatDate(mouv.date)}</td>
+                        <td className="font-mono text-label whitespace-nowrap px-3 py-2">{formatDate(mouv.date)}</td>
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-3">
                             <div className="size-8 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500 border border-slate-200">
@@ -168,7 +168,7 @@ export default function JournalCaisseTable({ state }: Props) {
                         </td>
                         <td className="px-3 py-2">
                           <div className="font-bold text-sm text-slate-700">{mouv.motif}</div>
-                          <div className="text-xs text-slate-500 italic max-w-xs truncate" title={mouv.description}>{mouv.description || t('table.no_description')}</div>
+                          <div className="text-label text-slate-500 italic max-w-xs truncate" title={mouv.description}>{mouv.description || t('table.no_description')}</div>
                         </td>
                         <td className="font-mono text-caption px-3 py-2 text-slate-500">MOUV-{mouv.id}</td>
                         <td className={cn("text-right font-black text-base px-3 py-2", mouv.type === 'ENTREE' ? 'text-emerald-600' : 'text-red-600')}>
@@ -211,7 +211,7 @@ export default function JournalCaisseTable({ state }: Props) {
                           }
                         }}
                       >
-                        <td className="font-mono text-xs whitespace-nowrap px-3 py-2">
+                        <td className="font-mono text-label whitespace-nowrap px-3 py-2">
                           <div className="flex flex-col">
                             <span>{formatDate(transaction.date_paiement)}</span>
                             {transaction.isReleveGroup && (
@@ -261,7 +261,7 @@ export default function JournalCaisseTable({ state }: Props) {
                             <div className="text-caption text-emerald-600 font-bold mt-1">{t('caisse:journal.table.ref_label')} {transaction.releve_reference}</div>
                           )}
                         </td>
-                        <td className="font-mono text-xs px-3 py-2">
+                        <td className="font-mono text-label px-3 py-2">
                           {transaction.isReleveGroup ? (
                             <span className="text-emerald-600/70 font-bold italic">{transaction.items?.length} {t('caisse:common.pieces')}</span>
                           ) : (

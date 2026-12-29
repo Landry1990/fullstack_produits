@@ -73,7 +73,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             {/* Product Info — nom seul en desktop (CIP/Lot/Péremption en colonnes dédiées), tout inline sur mobile */}
             <div className="min-w-0">
                 <div className="md:hidden flex items-baseline gap-2 min-w-0">
-                    <span className="font-bold text-xs text-slate-800 truncate shrink-0 max-w-[55%]" title={l.produit_nom || getProduitName(l.produit)}>
+                    <span className="font-bold text-sm text-slate-800 truncate shrink-0 max-w-[55%]" title={l.produit_nom || getProduitName(l.produit)}>
                         {l.produit_nom || getProduitName(l.produit)}
                     </span>
                     {isDirty && (
@@ -101,7 +101,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
                         </span>
                     )}
                 </div>
-                <div className="hidden md:flex items-center gap-1 font-bold text-sm text-slate-800 truncate" title={l.produit_nom || getProduitName(l.produit)}>
+                <div className="hidden md:flex items-center gap-1 font-bold text-base text-slate-800 truncate" title={l.produit_nom || getProduitName(l.produit)}>
                     <span className="truncate">{l.produit_nom || getProduitName(l.produit)}</span>
                     {isDirty && (
                         <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" title={t('common:unsaved')} />
@@ -120,33 +120,33 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             </div>
 
             {/* CIP Column - hidden on mobile */}
-            <div className="hidden md:block truncate text-xs font-mono text-slate-500">
+            <div className="hidden md:block truncate text-label font-mono text-slate-500">
                 {cip || '-'}
             </div>
 
             {/* Lot Column - hidden on mobile */}
-            <div className="hidden md:block truncate text-xs font-mono font-bold text-emerald-600">
+            <div className="hidden md:block truncate text-label font-mono font-bold text-emerald-600">
                 {lotNumero || '-'}
             </div>
 
             {/* Péremption Column - hidden on mobile */}
-            <div className="hidden md:block truncate text-xs font-mono text-slate-500">
+            <div className="hidden md:block truncate text-label font-mono text-slate-500">
                 {lotExpiration ? formatDate(lotExpiration) : '-'}
             </div>
 
             {/* Rayon Column - hidden on mobile */}
-            <div className="hidden md:block truncate text-xs font-medium text-slate-500">
+            <div className="hidden md:block truncate text-label font-medium text-slate-500">
                 {rayonName}
             </div>
 
-            <div className="text-right text-caption md:text-xs font-medium text-slate-600">
+            <div className="text-right text-caption md:text-label font-medium text-slate-600">
                 {formatCurrency(normalizeNumberInput(String(l.pmp_snapshot || l.produit_cost_price || '0')))}
             </div>
 
             {/* Stock Théorique */}
             <div className="flex justify-center">
                 <div className="bg-slate-50 px-1 md:px-2 py-0.5 rounded border border-slate-200 min-w-[35px] md:min-w-[45px] text-center">
-                    <span className="font-mono font-bold text-caption md:text-xs text-slate-400">{l.stock_theorique}</span>
+                    <span className="font-mono font-bold text-caption md:text-label text-slate-400">{l.stock_theorique}</span>
                 </div>
             </div>
 
@@ -154,13 +154,13 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
             <div className="flex justify-center">
                 {isReadOnly ? (
                     <div className="bg-slate-50 px-1 md:px-2 py-1 rounded border border-slate-200 min-w-[35px] md:min-w-[45px] text-center">
-                        <span className="font-mono font-bold text-caption md:text-xs text-slate-700">{l.quantite_physique}</span>
+                        <span className="font-mono font-bold text-caption md:text-label text-slate-700">{l.quantite_physique}</span>
                     </div>
                 ) : (
                     <input
                         id={`qty-input-${l.id}`}
                         type="number"
-                        className="h-7 md:h-8 px-1 md:px-2 w-12 md:w-16 text-center font-mono font-bold text-xs md:text-sm rounded-lg border border-slate-200 bg-slate-50/30 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all"
+                        className="h-7 md:h-8 px-1 md:px-2 w-12 md:w-16 text-center font-mono font-bold text-xs md:text-base rounded-lg border border-slate-200 bg-slate-50/30 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all"
                         value={l.quantite_physique}
                         onChange={e => {
                             const val = e.target.value;
@@ -207,7 +207,7 @@ export const InventaireLineRow = React.memo<InventaireLineRowProps>(({
 
             {/* Ecart */}
             <div className="flex justify-center">
-                <div className={`px-1 md:px-2 py-0.5 rounded border font-mono font-bold text-caption md:text-xs min-w-[32px] md:min-w-[40px] text-center ${ecartClass}`}>
+                <div className={`px-1 md:px-2 py-0.5 rounded border font-mono font-bold text-caption md:text-label min-w-[32px] md:min-w-[40px] text-center ${ecartClass}`}>
                     {currentEcart > 0 ? '+' : ''}{currentEcart}
                 </div>
             </div>
