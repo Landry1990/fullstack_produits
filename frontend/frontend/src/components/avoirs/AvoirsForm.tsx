@@ -9,7 +9,7 @@ import type { UseAvoirsDataReturn } from '../../hooks/useAvoirsData';
 import { ProductSearch, type SearchResult } from '../common/ProductSearch';
 import { useProductSearch as useProductSearchBase } from '../../hooks/product-search/useProductSearch';
 import { formatCurrency } from '../../utils/formatters';
-import { LINE_MOTIF_OPTIONS } from './utils';
+import { LINE_MOTIF_OPTIONS, getTypeAvoirLabel } from './utils';
 import { Button } from '../shadcn/button';
 import { Badge } from '../shadcn/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../shadcn/card';
@@ -314,7 +314,7 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                                     </TableCell>
                                                     <TableCell>
                                                         <Select
-                                                            className="h-9 text-xs"
+                                                            className="h-9 text-label"
                                                             aria-label={t('stock:avoirs.form.table_motif')}
                                                             value={ligne.motif || ''}
                                                             onChange={(e) => updateLine(index, 'motif', e.target.value)}
@@ -324,7 +324,7 @@ export const AvoirsForm: React.FC<AvoirsFormProps> = ({ data }) => {
                                                                 <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
                                                             ))}
                                                             {ligne.motif && !LINE_MOTIF_OPTIONS.some(o => o.value === ligne.motif) && (
-                                                                <option value={ligne.motif}>{ligne.motif}</option>
+                                                                <option value={ligne.motif}>{getTypeAvoirLabel(ligne.motif, t)}</option>
                                                             )}
                                                         </Select>
                                                     </TableCell>

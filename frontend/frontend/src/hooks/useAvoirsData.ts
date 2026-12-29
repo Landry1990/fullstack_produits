@@ -582,7 +582,7 @@ export function useAvoirsData(): UseAvoirsDataReturn {
             price: product.cost_price || '0',
             lot: '',
             date_expiration: '',
-            motif: typeAvoir,
+            motif: typeAvoir === 'ERREUR_LIVRAISON' ? 'ERREUR' : typeAvoir,
             total: product.cost_price || '0'
         };
         setLignes(prev => [newLine, ...prev]);

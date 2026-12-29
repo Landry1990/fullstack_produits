@@ -16,6 +16,11 @@
   quelles) ; les affichages (détails, modale, impression) traduisent
   désormais les codes via `getTypeAvoirLabel`. Aucune migration (le champ
   `LigneAvoir.motif` reste un CharField, les codes y tiennent).
+- Correctif revue : l'en-tête utilise `ERREUR_LIVRAISON` mais les motifs de
+  ligne `ERREUR` (code backend `TYPE_CHOICES`) — une ligne héritée d'un
+  avoir « Erreur de livraison » affichait la valeur brute dans le select.
+  Le défaut est normalisé (`ERREUR_LIVRAISON` → `ERREUR`) et l'option de
+  secours passe par `getTypeAvoirLabel` pour traduire les codes inconnus.
 - Fichiers : `AvoirsForm.tsx`, `useAvoirsData.ts` (défaut `motif: typeAvoir`),
   `avoirs/utils.ts`, `AvoirsDetails.tsx`, `AvoirDetailsModal.tsx`,
   `AvoirPrintTemplate.tsx`.
